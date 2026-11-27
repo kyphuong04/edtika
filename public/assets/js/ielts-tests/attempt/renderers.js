@@ -1033,9 +1033,10 @@ const ExamRenderers = {
             const tbody = document.createElement('tbody');
             const savedByCell = AttemptState.getAnswer(q.id) || {};
 
-            // Mỗi cell có blank = 1 câu, đếm từ trái sang phải, trên xuống dưới —
-            // khớp slotCount của editor/payload và cách checkAnswer() chấm theo cell.
-            let cellNumber = entry.startNumber;
+            // Mỗi CHỖ TRỐNG = 1 câu (chuẩn IELTS): đếm trái sang phải, trên xuống
+            // dưới, trong 1 ô theo thứ tự chỗ trống — khớp slotCount của payload
+            // và gradeTableSlots() ở server. Ô 3 chỗ trống -> 3 badge 9, 10, 11.
+            let blankNumber = entry.startNumber;
 
             rows.forEach((row, rIdx) => {
                 const cells = Array.isArray(row) ? row : (row.cells || []);
@@ -1055,14 +1056,21 @@ const ExamRenderers = {
                     if (blankCount > 0) {
                         td.classList.add('has-blank');
 
-                        const firstInput = inner.querySelector('.exam-blank-input');
-                        const badge = document.createElement('span');
-                        badge.className = 'exam-table-number';
-                        badge.textContent = cellNumber++;
-                        firstInput.parentNode.insertBefore(badge, firstInput);
-
                         inner.querySelectorAll('.exam-blank-input').forEach((input, idx) => {
-                            input.setAttribute('aria-label', 'Câu ' + badge.textContent);
+                            const number = blankNumber++;
+
+                            // Badge + ô nhập dính liền nhau, không bị flex-wrap tách dòng.
+                            const pair = document.createElement('span');
+                            pair.className = 'exam-table-blank';
+                            const badge = document.createElement('span');
+                            badge.className = 'exam-table-number';
+                            badge.textContent = number;
+                            input.parentNode.insertBefore(pair, input);
+                            pair.appendChild(badge);
+                            pair.appendChild(input);
+
+                            input.dataset.slotNumber = String(number);
+                            input.setAttribute('aria-label', 'Câu ' + number);
                             input.addEventListener('input', () => {
                                 const current = AttemptState.getAnswer(q.id) || {};
                                 current[cellKey] = current[cellKey] || [];

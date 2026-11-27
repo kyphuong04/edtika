@@ -664,11 +664,24 @@ body.is-resizing-exam .exam-questions { pointer-events: none; }
     vertical-align: middle;
 }
 
+/* Chữ + chỗ trống chạy theo dòng như văn bản (giống trang chữa bài), giữ
+   xuống dòng giáo viên gõ trong ô (VD gạch đầu dòng "• ..."). Không dùng flex
+   nữa: flex biến mỗi đoạn chữ / ô nhập thành 1 khối và kéo giãn ô nhập. */
 .exam-table-cell {
-    display: flex;
+    display: block;
+    line-height: 2.4;
+    white-space: pre-line;
+}
+
+/* [badge][ô nhập] luôn dính nhau, không bị xuống dòng tách rời. */
+.exam-table-blank {
+    display: inline-flex;
     align-items: center;
-    flex-wrap: wrap;
-    gap: 12px;
+    gap: 8px;
+    max-width: 100%;
+    margin: 2px 6px 2px 0;
+    vertical-align: middle;
+    white-space: nowrap;
     line-height: 1.5;
 }
 
@@ -677,22 +690,23 @@ body.is-resizing-exam .exam-questions { pointer-events: none; }
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 34px;
-    height: 34px;
+    width: 30px;
+    height: 30px;
     border-radius: 50%;
     background: #5b21b6;
     color: #fff;
-    font-size: 15px;
+    font-size: 14px;
     font-weight: 700;
 }
 
-/* Ô nhập trong bảng: chỉ gạch chân */
+/* Ô nhập trong bảng: chỉ gạch chân, độ rộng chuẩn (không giãn theo ô bảng). */
 .exam-table-wrap .exam-blank-input {
-    flex: 1 1 120px;
-    min-width: 100px;
-    width: auto;
+    flex: 0 1 auto;
+    width: 140px;
+    min-width: 72px;
+    max-width: 100%;
     margin: 0;
-    padding: 6px 2px;
+    padding: 4px 2px;
     border: none;
     border-bottom: 2px solid #7c3aed;
     border-radius: 0;

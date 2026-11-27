@@ -244,7 +244,13 @@ class IeltsTestQuestion extends Model
         }
 
         if ($this->isDragDropType()) {
-            return $this->gradeOrderedSlots($this->expectedOrderedList(), $userAnswer);
+            // Đáp án lưu "B" nhưng ô kéo thả gửi nguyên chip "B. Bobby Foyle" -> đưa cả 2 về chip của đề.
+            $expected = array_map(
+                fn ($variants) => array_values(array_unique(array_map(fn ($v) => $this->canonicalDragDropValue($v), (array) $variants))),
+                $this->expectedOrderedList()
+            );
+            $submitted = array_map(fn ($v) => $this->canonicalDragDropValue($v), $this->parseSubmittedOrderedAnswers($userAnswer));
+            return $this->gradeOrderedSlots($expected, $submitted);
         }
 
         // 1 ô: MCQ 1 đáp án, True/False/NG, Yes/No/NG, Matching, loại khác.
@@ -330,8 +336,11 @@ class IeltsTestQuestion extends Model
     }
 
     /**
-     * Table completion: 1 slot = 1 Ô có chỗ trống (khớp cách renderers.js
-     * đánh số: mỗi ô 1 số). Ô đúng khi MỌI blank trong ô đúng.
+     * Table completion: 1 slot = 1 CHỖ TRỐNG (chuẩn IELTS — ô bảng có 3 chỗ
+     * trống chiếm 3 số câu). Thứ tự: trái sang phải, trên xuống dưới, trong
+     * cùng ô thì theo thứ tự chỗ trống — khớp renderers.js (badge trước từng
+     * chỗ trống) và countTableBlanks() dùng cho slotCount của payload.
+     * Mỗi slot có thêm 'cell' => "row-col" và 'blank' => vị trí trong ô.
      */
     private function gradeTableSlots($userAnswer): array
     {
@@ -358,25 +367,38 @@ class IeltsTestQuestion extends Model
         $slots = [];
         foreach ($cells as $cell) {
             $key = $cell['row'] . '-' . $cell['col'];
-            $parts = [];
 
             foreach (array_values((array) ($cell['answers'] ?? [])) as $blankIndex => $variants) {
                 $value = isset($userMap[$key][$blankIndex]) ? trim((string) $userMap[$key][$blankIndex]) : '';
-                $parts[] = $this->makeSlot($value === '' ? null : $value, $this->flattenAnswerValues($variants));
+                $slot = $this->makeSlot($value === '' ? null : $value, $this->flattenAnswerValues($variants));
+                $slots[] = ['cell' => $key, 'blank' => $blankIndex] + $slot;
             }
-
-            $filled = array_values(array_filter(array_column($parts, 'submitted'), fn ($v) => $v !== null));
-
-            $slots[] = [
-                'cell' => $key,
-                'submitted' => $filled ? implode(' / ', $filled) : null,
-                'accepted' => array_map(fn ($part) => implode(' / ', $part['accepted']), $parts),
-                'correct' => !empty($parts) && !in_array(false, array_column($parts, 'correct'), true),
-                'parts' => $parts,
-            ];
         }
 
         return $slots;
+    }
+
+    /**
+     * Số chỗ trống (= số câu) của 1 bảng table_completion, đọc từ
+     * table_structure['answers'] (mỗi ô: answers = mảng theo từng chỗ trống).
+     * Dùng cho slotCount của payload — phải khớp gradeTableSlots().
+     */
+    public static function countTableBlanks($tableStructure): int
+    {
+        if (is_string($tableStructure)) {
+            $tableStructure = json_decode($tableStructure, true);
+        }
+
+        $total = 0;
+        foreach ((is_array($tableStructure) ? ($tableStructure['answers'] ?? []) : []) as $cell) {
+            if (!is_array($cell) || !isset($cell['row'], $cell['col'])) {
+                continue;
+            }
+            $blanks = $cell['answers'] ?? $cell['answer'] ?? [];
+            $total += is_array($blanks) ? count($blanks) : 1;
+        }
+
+        return $total;
     }
 
     /**
@@ -441,6 +463,64 @@ class IeltsTestQuestion extends Model
     /**
      * Normalize answer for comparison
      */
+    /**
+     * Drag & drop: quy 1 giá trị (đáp án lưu hoặc chip học viên kéo) về đúng chip của đề.
+     * Chip có thể dạng "B. Bobby Foyle"; đáp án lưu có thể là "B", "B." hoặc "Bobby Foyle".
+     * Không khớp chip nào -> giữ nguyên.
+     */
+    private function canonicalDragDropValue($value)
+    {
+        if (!is_string($value) && !is_numeric($value)) {
+            return $value;
+        }
+        $text = trim((string) $value);
+        if ($text === '') {
+            return $text;
+        }
+
+        $options = $this->answer_options_array;
+        if (!is_array($options) || !$options) {
+            return $text;
+        }
+        $options = array_values(array_filter(array_map(
+            fn ($o) => is_array($o) ? trim((string) ($o['text'] ?? $o['value'] ?? reset($o))) : trim((string) $o),
+            $options
+        ), fn ($o) => $o !== ''));
+
+        $needle = $this->normalizeAnswer($text);
+        $letter = preg_match('/^\(?([A-Za-z]|[ivxIVX]{1,4})[.)]?$/', $text, $m) ? strtolower($m[1]) : null;
+
+        foreach ($options as $option) {
+            if ($this->normalizeAnswer($option) === $needle) {
+                return $option;
+            }
+        }
+
+        foreach ($options as $option) {
+            // "B. Bobby Foyle" / "B) Bobby Foyle" / "iv. Heading"
+            if (!preg_match('/^\(?([A-Za-z]|[ivxIVX]{1,4})[.)]\s+(.+)$/su', $option, $om)) {
+                continue;
+            }
+            if ($letter !== null && strtolower($om[1]) === $letter) {
+                return $option;
+            }
+            if ($this->normalizeAnswer($om[2]) === $needle) {
+                return $option;
+            }
+        }
+
+        // Chip không có tiền tố chữ cái: "B" = chip thứ 2.
+        if ($letter !== null && strlen($letter) === 1) {
+            $index = ord(strtoupper($letter)) - 65;
+            $hasPrefix = (bool) preg_match('/^\(?[A-Za-z][.)]\s/', $options[0] ?? '');
+            if (!$hasPrefix && isset($options[$index])) {
+                return $options[$index];
+            }
+        }
+
+        return $text;
+    }
+
     private function normalizeAnswer($answer)
     {
         if (!is_string($answer)) {

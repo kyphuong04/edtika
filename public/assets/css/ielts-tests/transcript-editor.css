@@ -229,3 +229,64 @@ body.tse-open { overflow: hidden; }
 .tse-seg-len { min-width: 70px; color: var(--tse-muted); font-size: 12px; }
 .tse-seg.is-bad .tse-seg-len { color: #b91c1c; font-weight: 600; }
 .tse-seg [data-act="seg-clear"] { margin-left: auto; }
+
+/* ── Nhập từ file CSV / SRT / VTT · Tự tìm đáp án · Tự tính đoạn nghe ── */
+.tse-head-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.tse-block--import .tse-tag-hint code {
+    padding: 1px 5px;
+    border-radius: 4px;
+    background: var(--tse-brand-soft);
+    color: var(--tse-brand);
+    font-size: 12px;
+}
+
+.tse-import {
+    margin-top: 10px;
+    padding: 14px 16px;
+    border: 1px solid #ddd3f7;
+    border-radius: 12px;
+    background: #faf8ff;
+}
+.tse-import[hidden] { display: none; }
+.tse-imp-file { margin-bottom: 8px; font-weight: 700; color: var(--tse-brand); word-break: break-all; }
+.tse-imp-file i { margin-right: 6px; }
+.tse-imp-stats { display: flex; flex-wrap: wrap; gap: 8px; }
+.tse-imp-stat {
+    padding: 4px 10px;
+    border: 1px solid var(--tse-line);
+    border-radius: 999px;
+    background: #fff;
+    font-size: 13px;
+    color: var(--tse-muted);
+}
+.tse-imp-stat b { color: var(--tse-ink); }
+.tse-imp-auto { margin: 10px 0 0; font-size: 13px; line-height: 1.55; color: var(--tse-ink); }
+
+.tse-import-issues {
+    max-height: 180px;
+    margin: 10px 0 0;
+    padding: 0;
+    overflow-y: auto;
+    list-style: none;
+    font-size: 13px;
+}
+.tse-import-issues[hidden] { display: none; }
+.tse-import-issues li { padding: 3px 0; list-style: none; }
+.tse-import-issues li i { width: 16px; margin-right: 4px; }
+.tse-import-issues li.is-warn { color: #a16207; }
+.tse-import-issues li.is-error { color: #b91c1c; font-weight: 600; }
+
+.tse-import-opts { display: flex; flex-direction: column; gap: 6px; margin-top: 12px; }
+.tse-import-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+
+.tse-auto-report {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: #fffbeb;
+    color: #78350f;
+    font-size: 13px;
+    line-height: 1.55;
+}
+.tse-auto-report[hidden] { display: none; }
+.tse-auto-report i { margin-right: 4px; }

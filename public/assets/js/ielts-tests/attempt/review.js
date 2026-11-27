@@ -35,7 +35,7 @@
  *   REVIEW_SECTION_DATA, REVIEW_SAVED_ANSWERS — cùng shape với trang làm bài
  *   REVIEW_RESULTS[questionId] = { slots: [...], explanation }
  *       slots = IeltsTestQuestion::gradeSlots(): mỗi phần tử
- *       { submitted, accepted: [], correct } (+ cell/parts cho table)
+ *       { submitted, accepted: [], correct } (+ cell/blank cho table: 1 slot = 1 chỗ trống)
  *   ATTEMPT_HIGHLIGHTS — highlight + note học viên tạo lúc làm bài (chỉ xem)
  */
 
@@ -108,6 +108,18 @@ const ReviewData = {
         if (statuses.every((s) => s === 'empty')) return 'empty';
         return 'incorrect';
     },
+
+    /**
+     * Table completion: { "r-c#i": slotIndex } — slot của chỗ trống thứ i
+     * trong ô hàng r, cột c (server: 1 slot = 1 chỗ trống, có cell + blank).
+     */
+    tableSlotIndex(slots) {
+        const map = {};
+        (slots || []).forEach((slot, i) => {
+            if (slot && slot.cell) map[slot.cell + '#' + (parseInt(slot.blank, 10) || 0)] = i;
+        });
+        return map;
+    },
 };
 
 /* =====================================================================
@@ -157,15 +169,17 @@ const ReviewMarker = {
     },
 
     markTable(scope, slots) {
-        const byCell = {};
-        slots.forEach((s) => { if (s.cell) byCell[s.cell] = s; });
+        const index = ReviewData.tableSlotIndex(slots);
+        let seq = 0;
 
         scope.querySelectorAll('tbody tr').forEach((tr, r) => {
             Array.from(tr.children).forEach((td, c) => {
-                const inputs = td.querySelectorAll('.exam-blank-input');
-                if (!inputs.length) return;
-                const parts = (byCell[r + '-' + c] || {}).parts || [];
-                inputs.forEach((input, i) => this.markField(input, parts[i]));
+                td.querySelectorAll('.exam-blank-input').forEach((input, i) => {
+                    const at = index[r + '-' + c + '#' + i];
+                    const slotIndex = at !== undefined ? at : seq;
+                    seq = slotIndex + 1;
+                    this.markField(input, slots[slotIndex]);
+                });
             });
         });
     },
@@ -377,6 +391,41 @@ const ReviewMcq = {
         return [];
     },
 
+    /** Vị trí phương án ứng với 1 giá trị đáp án (lưu theo chữ hoặc chữ cái A/B/C); -1 nếu không khớp. */
+    optionIndexOf(entry, value) {
+        const options = this.options(entry).map(rvNorm);
+        const norm = rvNorm(value);
+        let idx = options.indexOf(norm);
+        if (idx < 0 && /^[a-z]$/.test(norm)) idx = norm.charCodeAt(0) - 97;
+        return idx >= 0 && idx < options.length ? idx : -1;
+    },
+
+    /** "B. Rich biodiversity" — mã phương án + nội dung. */
+    optionLabel(entry, index) {
+        const text = this.options(entry)[index];
+        if (text === undefined) return '';
+        return this.letter(index) + '. ' + text;
+    },
+
+    /**
+     * Nhiều đáp án (chấm riêng từng đáp án): mỗi đáp án đúng là 1 câu (VD 21, 22).
+     * Slot i (do server chấm) <-> phương án đúng tương ứng.
+     * [{ slotIndex, number, optionIndex, correct }]
+     */
+    slotMap(entry) {
+        return ReviewData.slotsOf(entry.question.id).map((slot, i) => ({
+            slotIndex: i,
+            number: entry.startNumber + i,
+            optionIndex: this.optionIndexOf(entry, (slot.accepted || [])[0]),
+            correct: !!slot.correct,
+        }));
+    },
+
+    /** Slot của 1 phương án đúng; null nếu phương án không phải đáp án đúng. */
+    slotOfOption(entry, optionIndex) {
+        return this.slotMap(entry).find((m) => m.optionIndex === optionIndex) || null;
+    },
+
     /** Vị trí các phương án là đáp án đúng (đáp án lưu theo chữ hoặc theo chữ cái A/B/C). */
     keyIndexes(entry) {
         const options = this.options(entry).map(rvNorm);
@@ -479,7 +528,8 @@ const ReviewMcq = {
 
         if (optionIndex !== undefined) {
             btn.dataset.optionIndex = String(optionIndex);
-            btn.setAttribute('aria-label', 'Giải thích phương án ' + this.letter(optionIndex) + ' – câu ' + rvNumberLabel(entry));
+            const map = this.slotOfOption(entry, optionIndex);
+            btn.setAttribute('aria-label', 'Giải thích đáp án ' + this.letter(optionIndex) + ' – câu ' + (map ? map.number : rvNumberLabel(entry)));
         } else {
             btn.setAttribute('aria-label', 'Xem đáp án và giải thích câu ' + rvNumberLabel(entry));
         }
@@ -487,6 +537,14 @@ const ReviewMcq = {
         btn.title = 'Answer Help';
         btn.innerHTML = '<i class="far fa-lightbulb" aria-hidden="true"></i>';
         return btn;
+    },
+
+    /** Ô trống cùng cỡ bóng đèn (phương án không phải đáp án đúng) để các bóng đèn thẳng hàng. */
+    helpSpacer() {
+        const span = document.createElement('span');
+        span.className = 'rvx-help-spacer';
+        span.setAttribute('aria-hidden', 'true');
+        return span;
     },
 
     decorate(entry) {
@@ -567,7 +625,8 @@ const ReviewMcq = {
                 slot.className = 'rvx-opt-status';
                 if (opt.shown) slot.appendChild(this.statusIcon(opt.tone));
                 li.appendChild(slot);
-                li.appendChild(this.helpButton(entry, opt.index));
+                // Bóng đèn chỉ cạnh đáp án ĐÚNG (mỗi đáp án đúng = 1 câu); phương án sai giữ chỗ trống cho thẳng hàng.
+                li.appendChild(opt.key ? this.helpButton(entry, opt.index) : this.helpSpacer());
             } else if (opt.shown) {
                 const icon = document.createElement('i');
                 icon.className = 'rvx-opt-icon fas ' + (opt.tone === 'correct' ? 'fa-check' : 'fa-times');
@@ -646,7 +705,7 @@ const ReviewMcq = {
                 box.appendChild(icon);
                 li.appendChild(mark);
                 li.appendChild(box);
-                li.appendChild(this.helpButton(entry, opt.index));
+                li.appendChild(opt.key ? this.helpButton(entry, opt.index) : this.helpSpacer());
             } else {
                 // [A] [radio] nội dung ... ✔/✖  (cả dòng tô màu)
                 li.appendChild(letter);
@@ -810,44 +869,47 @@ const ReviewCompletion = {
     },
 
     /**
-     * Table completion: mỗi ô bảng có chỗ trống = 1 câu (slot có cell "r-c"
-     * và parts = từng chỗ trống trong ô). Ô: [số] [viên đáp án…] [bóng đèn].
+     * Table completion: mỗi CHỖ TRỐNG = 1 câu (slot có cell "r-c" + blank i).
+     * Mỗi chỗ trống: [số] [viên đáp án…] [bóng đèn].
      */
     decorateTable(entry, card) {
         const slots = ReviewData.slotsOf(entry.question.id);
-        const byCell = {};
-        slots.forEach((slot, i) => { if (slot && slot.cell) byCell[slot.cell] = { slot, index: i }; });
+        const index = ReviewData.tableSlotIndex(slots);
+        const listening = rvListening();
+        let seq = 0;
 
-        let fallbackIndex = 0;
+        card.querySelectorAll('.exam-table-number').forEach((b) => b.remove());
+
         card.querySelectorAll('tbody tr').forEach((tr, r) => {
             Array.from(tr.children).forEach((td, c) => {
                 const inputs = Array.from(td.querySelectorAll('.exam-blank-input'));
                 if (!inputs.length) return;
 
-                const found = byCell[r + '-' + c] || { slot: slots[fallbackIndex], index: fallbackIndex };
-                fallbackIndex = found.index + 1;
-                const slot = found.slot || {};
-                const parts = Array.isArray(slot.parts) && slot.parts.length ? slot.parts : [slot];
-                const number = entry.startNumber + found.index;
-
-                const badge = td.querySelector('.exam-table-number');
-                if (badge) badge.remove();
-
-                const listening = rvListening();
+                const statuses = [];
                 inputs.forEach((input, i) => {
+                    const at = index[r + '-' + c + '#' + i];
+                    const slotIndex = at !== undefined ? at : seq;
+                    seq = slotIndex + 1;
+                    const slot = slots[slotIndex] || {};
+                    const number = entry.startNumber + slotIndex;
+                    statuses.push(ReviewData.status(slot));
+
                     input.replaceWith(this.blankEl({
                         entry,
-                        slot: parts[i],
+                        slot,
                         number,
-                        slotIndex: found.index,
-                        withNumber: i === 0,
+                        slotIndex,
+                        withNumber: true,
                         // Listening: vòng số + ▶ nghe đoạn của câu; Answer Help ở tab mép phải.
-                        numberEl: listening && i === 0 ? window.ReviewListening.numberBlock(entry, number) : null,
-                        withHelp: i === inputs.length - 1,
+                        numberEl: listening ? window.ReviewListening.numberBlock(entry, number) : null,
+                        withHelp: true,
                     }));
                 });
 
-                td.classList.add('rvx-is-' + ReviewData.status(slot));
+                let cellStatus = 'incorrect';
+                if (statuses.every((x) => x === 'correct')) cellStatus = 'correct';
+                else if (statuses.every((x) => x === 'empty')) cellStatus = 'empty';
+                td.classList.add('rvx-is-' + cellStatus);
             });
         });
     },
@@ -1487,13 +1549,39 @@ const ReviewListenSheet = {
         const slots = ReviewData.slotsOf(q.id);
         card.querySelectorAll('.exam-blank-number, .exam-question-number, .attempt-save-indicator').forEach((el) => el.remove());
 
+        const listening = rvListening();
+
+        // Nhiều chỗ trống trong cùng 1 câu / đoạn: MỖI chỗ trống có vòng số + ▶
+        // riêng ngay trước nó (phát đúng đoạn audio của số đó), không dồn số
+        // đầu tiên ra cột trái với 1 nút ▶ chung cho cả đoạn.
+        if (inputs.length > 1) {
+            inputs.forEach((input, i) => {
+                const number = entry.startNumber + i;
+                input.replaceWith(ReviewCompletion.blankEl({
+                    entry,
+                    slot: slots[i],
+                    number,
+                    slotIndex: i,
+                    withNumber: true,
+                    numberEl: listening ? window.ReviewListening.numberBlock(entry, number) : null,
+                    withHelp: true,
+                }));
+            });
+
+            card.classList.add('rvx-ls-card', 'rvx-ls-card--multi', 'rvx-is-' + ReviewData.entryStatus(entry));
+            if (text.querySelector('ul, ol, h1, h2, h3, h4, h5') || text.querySelectorAll('p').length > 1) {
+                card.classList.add('is-rich');
+            }
+            return;
+        }
+
         inputs.forEach((input, i) => {
             input.replaceWith(ReviewCompletion.blankEl({
                 entry,
                 slot: slots[i],
                 number: entry.startNumber + i,
                 slotIndex: i,
-                withNumber: i > 0,      // ô đầu: số ở cột trái
+                withNumber: false,      // 1 chỗ trống: số ở cột trái
                 withHelp: true,         // bóng đèn của đúng ô (như Reading)
             }));
         });
@@ -1501,7 +1589,7 @@ const ReviewListenSheet = {
         const row = document.createElement('div');
         row.className = 'rvx-ls-row';
         let num;
-        if (rvListening()) {
+        if (listening) {
             num = window.ReviewListening.numberBlock(entry, entry.startNumber);
         } else {
             num = document.createElement('span');
@@ -2010,29 +2098,59 @@ const AnswerHelp = {
             + '</section>';
     },
 
+    /**
+     * Nhiều đáp án: phương án SAI học viên đã chọn "thay cho" câu này — ghép lần lượt các
+     * phương án chọn sai với các câu bị sai theo thứ tự câu. Không có -> '' (chưa chọn).
+     */
+    mcqWrongPickFor(entry, slot) {
+        const idx = ReviewMcq.optionIndexOf(entry, (slot.accepted || [])[0]);
+        // Đã chọn đúng đáp án này nhưng bị trừ vì chọn quá số đáp án cho phép.
+        if (idx >= 0 && ReviewMcq.pickedIndexes(entry).has(idx)) {
+            return ReviewMcq.optionLabel(entry, idx) + ' (chọn quá số đáp án cho phép)';
+        }
+        const wrongPicks = ReviewMcq.optionStates(entry).filter((o) => o.picked && !o.key);
+        const missed = ReviewData.slotsOf(entry.question.id).filter((s) => {
+            const i = ReviewMcq.optionIndexOf(entry, (s.accepted || [])[0]);
+            return !s.correct && !(i >= 0 && ReviewMcq.pickedIndexes(entry).has(i));
+        });
+        const k = missed.indexOf(slot);
+        const pick = k >= 0 ? wrongPicks[k] : null;
+        return pick ? ReviewMcq.optionLabel(entry, pick.index) : '';
+    },
+
     /** Ô "Đáp án đúng" (+ "Đáp án của bạn" khi sai / chưa trả lời). */
     answersHtml(entry, slot, st) {
         const isMcq = ReviewMcq.isMcq(entry);
         let keys;
         let yours;
 
-        if (isMcq) {
+        if (isMcq && slot && ReviewMcq.isMulti(entry)) {
+            // Nhiều đáp án, xem theo từng câu: đáp án đúng của câu này + phương án sai đã chọn thay.
+            const keyIdx = ReviewMcq.optionIndexOf(entry, (slot.accepted || [])[0]);
+            keys = keyIdx >= 0 ? ReviewMcq.optionLabel(entry, keyIdx) : (slot.accepted || [])[0];
+            yours = this.mcqWrongPickFor(entry, slot);
+            // Đã chọn 1 phương án sai thay cho câu này -> "sai", không phải "bỏ trống".
+            if (st !== 'correct') st = yours ? 'incorrect' : 'empty';
+        } else if (isMcq) {
+            // Mã phương án + nội dung: "B. Rich biodiversity".
             const states = ReviewMcq.optionStates(entry);
-            keys = states.filter((o) => o.key).map((o) => o.letter).join(', ');
-            yours = states.filter((o) => o.picked).map((o) => o.letter).join(', ');
+            keys = states.filter((o) => o.key).map((o) => ReviewMcq.optionLabel(entry, o.index)).join(', ');
+            yours = states.filter((o) => o.picked).map((o) => ReviewMcq.optionLabel(entry, o.index)).join(', ');
         } else {
             keys = slot ? (this.slotKeyText(slot).split(' / ').map((a) => this.choiceLabel(entry, a)).join(' / ')) : this.keyText(entry);
             yours = slot ? this.choiceLabel(entry, slot.submitted) : '';
         }
 
         const keyBox = '<div class="rvh-ans is-key"><span>Đáp án đúng</span><b>' + rvEscape(keys || '—') + '</b></div>';
+        // Đáp án dài (VD "B. Rich biodiversity in the area") -> mỗi ô 1 dòng, nhãn không bị bẻ.
+        const wrap = '<div class="rvh-answers' + (String(keys || '').length + String(yours || '').length > 28 ? ' is-long' : '') + '">';
         if (st === 'correct') {
-            return '<div class="rvh-answers">' + keyBox + '<div class="rvh-ans-ok"><i class="fas fa-check-circle" aria-hidden="true"></i> Bạn trả lời đúng</div></div>';
+            return wrap + keyBox + '<div class="rvh-ans-ok"><i class="fas fa-check-circle" aria-hidden="true"></i> Bạn trả lời đúng</div></div>';
         }
         const yourBox = st === 'empty'
-            ? '<div class="rvh-ans is-empty"><span>Đáp án của bạn</span><b>Chưa trả lời</b></div>'
+            ? '<div class="rvh-ans is-empty"><span>Đáp án của bạn</span><b>' + (isMcq && slot ? 'Chưa chọn đáp án này' : 'Chưa trả lời') + '</b></div>'
             : '<div class="rvh-ans is-wrong"><span>Đáp án của bạn</span><b>' + rvEscape(yours || '—') + '</b></div>';
-        return '<div class="rvh-answers">' + keyBox + yourBox + '</div>';
+        return wrap + keyBox + yourBox + '</div>';
     },
 
     /** 1. Phân tích câu hỏi */
@@ -2178,11 +2296,17 @@ const AnswerHelp = {
         const isMcq = ReviewMcq.isMcq(entry);
 
         let slotIndex = focus && focus.slotIndex !== undefined && focus.slotIndex !== null ? focus.slotIndex : 0;
-        if (isMcq || slotIndex >= slots.length) slotIndex = 0;
+        // Nhiều đáp án (chấm riêng từng đáp án): bóng đèn của 1 đáp án đúng -> đúng câu của đáp án đó.
+        const mcqMulti = isMcq && ReviewMcq.isMulti(entry) && slots.length > 1;
+        if (mcqMulti && focus && focus.optionIndex !== undefined && focus.optionIndex !== null) {
+            const map = ReviewMcq.slotOfOption(entry, focus.optionIndex);
+            if (map) slotIndex = map.slotIndex;
+        }
+        if ((isMcq && !mcqMulti) || slotIndex >= slots.length || slotIndex < 0) slotIndex = 0;
         this.slotIndex = slotIndex;
 
-        const multi = !isMcq && slots.length > 1;
-        const slot = isMcq ? null : slots[slotIndex];
+        const multi = (!isMcq || mcqMulti) && slots.length > 1;
+        const slot = isMcq && !mcqMulti ? null : slots[slotIndex];
         const st = multi ? ReviewData.status(slot) : ReviewData.entryStatus(entry);
         const number = multi ? String(entry.startNumber + slotIndex) : rvNumberLabel(entry);
         this.focusNumber = multi ? number : null;
@@ -2195,7 +2319,7 @@ const AnswerHelp = {
 
         this.body.innerHTML = ''
             + this.answersHtml(entry, multi ? slot : (isMcq ? null : slots[0]), st)
-            + (isMcq && focusIndex !== null ? this.mcqFocusHtml(entry, focusIndex) : '')
+            + (isMcq && !mcqMulti && focusIndex !== null ? this.mcqFocusHtml(entry, focusIndex) : '')
             + '<div class="rvh-flow">'
             + this.section('analysis', '<i class="far fa-lightbulb"></i>', 'Phân tích câu hỏi', this.analysisHtml(entry, slotIndex, data, legacy))
             + this.section('paraphrase', '<i class="fas fa-link"></i>', 'Đối chiếu paraphrase', this.paraphraseHtml(data))
@@ -2736,8 +2860,12 @@ const ReportModal = {
         const focusSlot = AnswerHelp.entry === entry && AnswerHelp.focusNumber
             ? ReviewData.slotsOf(entry.question.id)[AnswerHelp.slotIndex]
             : null;
-        document.getElementById('rvxReportAnswer').textContent =
-            (focusSlot ? AnswerHelp.slotKeyText(focusSlot) : AnswerHelp.keyText(entry)) || '—';
+        let reportKey = focusSlot ? AnswerHelp.slotKeyText(focusSlot) : AnswerHelp.keyText(entry);
+        if (focusSlot && ReviewMcq.isMcq(entry)) {
+            const idx = ReviewMcq.optionIndexOf(entry, (focusSlot.accepted || [])[0]);
+            if (idx >= 0) reportKey = ReviewMcq.optionLabel(entry, idx);
+        }
+        document.getElementById('rvxReportAnswer').textContent = reportKey || '—';
 
         // Giữ lại nội dung đang gõ dở nếu mở lại đúng câu đó.
         if (!sameEntry || this.form.classList.contains('is-sent')) this.textarea.value = '';
@@ -3206,7 +3334,13 @@ document.addEventListener('DOMContentLoaded', function () {
         if (RL) {
             partEntries.forEach((entry) => {
                 const card = document.getElementById('exam-q-' + entry.question.id);
-                RL.decorateNumber(card && card.querySelector('.rvx-num:not(.rvx-num--inline)'), entry);
+                if (!card || card.querySelector('.rvl-qnum, .rvl-qplay, .rvl-qplay-tri')) return; // đã có ▶ riêng
+                // Dạng chưa có giao diện chữa riêng ở Listening (Matching dạng bảng "List of options",
+                // Labeling…) vẫn giữ số câu gốc -> cũng gắn ▶ vào đó.
+                const num = card.querySelector('.rvx-num:not(.rvx-num--inline)')
+                    || (card.classList.contains('exam-match-board-row') ? card.querySelector('.exam-match-board-num') : null)
+                    || card.querySelector('.exam-match-board-num, .exam-question-number');
+                RL.decorateNumber(num, entry);
             });
         }
 
@@ -3279,7 +3413,12 @@ document.addEventListener('DOMContentLoaded', function () {
 
         // Bấm vào 1 ô trống (hoặc bóng đèn của ô) -> đúng số câu của ô đó.
         const blank = t.closest('.rvx-blank, .rvx-dd-row');
-        const blankNumber = blank ? parseInt(blank.dataset.number, 10) : NaN;
+        let blankNumber = blank ? parseInt(blank.dataset.number, 10) : NaN;
+        // Nhiều đáp án: bóng đèn cạnh 1 đáp án đúng -> số câu của đáp án đó (VD 22).
+        if (!(blankNumber > 0) && help && help.dataset.optionIndex !== undefined && ReviewMcq.isMcq(entry) && ReviewMcq.isMulti(entry)) {
+            const map = ReviewMcq.slotOfOption(entry, parseInt(help.dataset.optionIndex, 10));
+            if (map) blankNumber = map.number;
+        }
         goTo(blankNumber > 0 ? blankNumber : entry.startNumber, { scroll: false });
 
         if (help) {

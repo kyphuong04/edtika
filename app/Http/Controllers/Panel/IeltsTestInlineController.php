@@ -1484,7 +1484,7 @@ class IeltsTestInlineController extends Controller
         }
 
         if ($questionType === 'table_completion' && is_array($tableStructure)) {
-            $tableAnswerCount = count($tableStructure['answers'] ?? []);
+            $tableAnswerCount = \App\Models\IeltsTestQuestion::countTableBlanks($tableStructure);
             if ($tableAnswerCount > 0) {
                 $payload['slotCount'] = $tableAnswerCount;
             }

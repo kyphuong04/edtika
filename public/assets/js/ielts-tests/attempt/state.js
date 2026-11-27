@@ -87,10 +87,11 @@ const AttemptState = {
 
         if (value && typeof value === 'object') {
             // table_completion: { "row-col": [blank0, blank1] } — ô thứ i là
-            // cell có chỗ trống thứ i (trái sang phải, trên xuống dưới).
-            const key = this.tableSlotKeys(q)[slotIndex];
-            const cell = key ? value[key] : null;
-            return Array.isArray(cell) ? cell.some(filled) : filled(cell);
+            // CHỖ TRỐNG thứ i (trái sang phải, trên xuống dưới, trong ô theo thứ tự).
+            const ref = this.tableSlotKeys(q)[slotIndex];
+            if (!ref) return false;
+            const cell = value[ref.cell];
+            return Array.isArray(cell) ? filled(cell[ref.blank]) : (ref.blank === 0 && filled(cell));
         }
 
         return slotIndex === 0 && filled(value);
@@ -105,7 +106,7 @@ const AttemptState = {
         return n;
     },
 
-    /** Danh sách "row-col" của các cell có chỗ trống, đúng thứ tự đánh số. */
+    /** [{ cell: "row-col", blank: i }] — mỗi chỗ trống 1 phần tử, đúng thứ tự đánh số. */
     tableSlotKeys(question) {
         if (question.__tableSlotKeys) return question.__tableSlotKeys;
 
@@ -114,7 +115,8 @@ const AttemptState = {
         rows.forEach((row, rIdx) => {
             const cells = Array.isArray(row) ? row : (row.cells || []);
             cells.forEach((cellText, cIdx) => {
-                if (window.IeltsBlanks && window.IeltsBlanks.count(cellText || '') > 0) keys.push(rIdx + '-' + cIdx);
+                const count = window.IeltsBlanks ? window.IeltsBlanks.count(cellText || '') : 0;
+                for (let b = 0; b < count; b++) keys.push({ cell: rIdx + '-' + cIdx, blank: b });
             });
         });
 

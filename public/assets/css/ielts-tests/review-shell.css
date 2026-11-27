@@ -1522,6 +1522,25 @@ body.rvx-drawer-open { overflow: hidden; }
     box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--rs-brand);
 }
 .rvx-table-card .rvx-blank > .rvl-qnum .rvl-qplay-tri { width: 20px; height: 14px; font-size: 10px; }
+/* Listening Sentence / Note completion nhiều chỗ trống trong 1 câu / đoạn:
+   mỗi chỗ trống có [vòng số ▶] riêng nằm ngay trong dòng chữ. */
+.rvx-ls-card--multi .rvx-blank { flex-wrap: nowrap; }
+.rvx-ls-card--multi .rvx-blank > .rvx-blank-answers { flex-wrap: wrap; }
+.rvx-ls-card--multi .rvx-blank > .rvl-qnum {
+    display: inline-flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 0;
+}
+.rvx-ls-card--multi .rvx-blank > .rvl-qnum .rvl-ring {
+    width: 26px;
+    height: 26px;
+    margin: 4px;
+    font-size: 12px;
+    box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--rs-brand);
+}
+.rvx-ls-card--multi .rvx-blank > .rvl-qnum .rvl-qplay-tri { width: 20px; height: 20px; font-size: 11px; }
+.rvx-ls-card--multi .rvx-num.rvx-num--inline { width: 28px; height: 28px; font-size: 13px; }
 .rvx-group--completion .rvx-table-card .exam-table-wrap td:first-child { color: #3b0764; }
 .rvx-group--completion .rvx-table-card .exam-table-wrap th { text-align: center; }
 .rvx-table-card .rvx-blank { flex-wrap: nowrap; }
@@ -1982,3 +2001,11 @@ body.rvx-drawer-docked .exam-questions.rvx-questions { padding-left: 20px; paddi
 @media (prefers-reduced-motion: reduce) {
     .exam-root.rvx-root { transition: none; }
 }
+
+/* Nhiều đáp án: bóng đèn chỉ cạnh đáp án đúng; phương án khác giữ ô trống để thẳng hàng */
+.rvx-help-spacer { display: inline-block; width: 38px; height: 38px; flex-shrink: 0; }
+.rvl-opts.is-boxed .rvl-opt > .rvx-help-spacer { width: 32px; height: 32px; }
+.rvh-answers.is-long { flex-direction: column; }
+.rvh-answers.is-long .rvh-ans { display: flex; flex: 0 0 auto; align-items: baseline; gap: 14px; min-width: 0; width: 100%; }
+.rvh-answers.is-long .rvh-ans > span { flex-shrink: 0; white-space: nowrap; }
+.rvh-answers.is-long .rvh-ans b { font-size: 16px; line-height: 1.45; }

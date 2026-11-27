@@ -246,12 +246,12 @@ trait BuildsIeltsQuestionPayload
         }
 
         // table_completion không đi qua nhánh correctAnswers/correctAnswerGroups
-        // ở trên -> slotCount tính riêng = số cell có blank. Đây là điểm mà
+        // ở trên -> slotCount tính riêng = tổng số chỗ trống (mỗi chỗ trống 1 câu). Đây là điểm mà
         // trước đây bị bỏ sót ở bản build cho preview, và bị tính SAI KHÁC
         // NHAU giữa take_idp.blade.php và idp_questions_panel.blade.php khi
         // chưa gộp về đây.
         if ($questionType === 'table_completion' && is_array($tableStructure)) {
-            $tableAnswerCount = count($tableStructure['answers'] ?? []);
+            $tableAnswerCount = \App\Models\IeltsTestQuestion::countTableBlanks($tableStructure);
             if ($tableAnswerCount > 0) {
                 $payload['slotCount'] = $tableAnswerCount;
             }

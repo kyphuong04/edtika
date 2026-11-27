@@ -2163,6 +2163,9 @@ class DictionaryController extends Controller
             'flashcard_id' => 'nullable|integer|exists:user_flashcards,id',
             'selected_answer' => 'nullable|string',
             'skipped' => 'nullable|boolean',
+            // Luyện nhiều dạng: chỉ câu "quyết định" (câu sai đầu tiên, hoặc câu đúng cuối cùng
+            // khi mọi dạng đều đúng) mới đổi trạng thái đã học / cần ôn. Mặc định 1 = như cũ.
+            'update_status' => 'nullable|boolean',
         ]);
 
         if (!$request->word_id && !$request->flashcard_id) {
@@ -2207,10 +2210,17 @@ class DictionaryController extends Controller
 
         $progress->increment('practice_count');
 
-        // Áp dụng giống nhau cho từ Academic, Bundle và My Word List:
-        // đúng -> đã học, sai/bỏ qua -> cần học lại
         if ($isCorrect) {
             $progress->increment('correct_count');
+        }
+
+        // Áp dụng giống nhau cho từ Academic, Bundle và My Word List:
+        // đúng -> đã học, sai/bỏ qua -> cần học lại
+        $updateStatus = $request->has('update_status') ? $request->boolean('update_status') : true;
+
+        if (!$updateStatus) {
+            // Chưa đủ kết quả các dạng → giữ nguyên trạng thái từ
+        } elseif ($isCorrect) {
             $progress->update([
                 'is_learned'      => true,
                 'learned_at'      => $progress->learned_at ?: now(),

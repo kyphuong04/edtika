@@ -2095,6 +2095,12 @@
             background: rgba(255, 255, 255, 0.68);
         }
 
+        /* Edge/IE tự chèn nút hiện mật khẩu riêng vào ô password -> trùng với nút của mình */
+        .edtika-auth-input::-ms-reveal,
+        .edtika-auth-input::-ms-clear {
+            display: none;
+        }
+
         .edtika-auth-input-icon {
             position: absolute;
             right: 10px;
@@ -4301,7 +4307,6 @@ document.addEventListener('DOMContentLoaded', function () {
             var forgotMethodBtns = document.querySelectorAll('[data-forgot-method]');
             var forgotFieldBlocks = document.querySelectorAll('[data-forgot-field]');
             var forgotTypeInput = document.getElementById('edtikaForgotType');
-            var passwordToggleBtns = document.querySelectorAll('[data-password-toggle]');
             var authSliderSlides = document.querySelectorAll('[data-auth-slide]');
             var authSliderDots = document.querySelectorAll('[data-auth-slider-dot]');
             var authSliderIntervalId = null;
@@ -4462,34 +4467,9 @@ document.addEventListener('DOMContentLoaded', function () {
                 });
             });
 
-            passwordToggleBtns.forEach(function (toggleBtn) {
-                toggleBtn.addEventListener('click', function () {
-                    var targetId = toggleBtn.getAttribute('data-password-target');
-                    var targetInput = targetId ? document.getElementById(targetId) : null;
-
-                    if (!targetInput) {
-                        return;
-                    }
-
-                    var isHidden = targetInput.getAttribute('type') === 'password';
-                    targetInput.setAttribute('type', isHidden ? 'text' : 'password');
-
-                    var nowHidden = targetInput.getAttribute('type') === 'password';
-
-                    var icon = toggleBtn.querySelector('i');
-                    if (icon) {
-                        icon.classList.toggle('fa-eye', !nowHidden);
-                        icon.classList.toggle('fa-eye-slash', nowHidden);
-                    } else {
-                        var eye = toggleBtn.querySelector('.icons-eye');
-                        var eyeSlash = toggleBtn.querySelector('.icons-eye-slash');
-                        if (eye && eyeSlash) {
-                            eye.classList.toggle('d-none', nowHidden);
-                            eyeSlash.classList.toggle('d-none', !nowHidden);
-                        }
-                    }
-                });
-            });
+            // Nút ẩn/hiện mật khẩu ([data-password-toggle]) xử lý DUY NHẤT bằng handler
+            // ủy quyền trong layouts/app.blade.php — không gắn thêm listener ở đây, nếu không
+            // 1 cú click sẽ đổi type 2 lần (hiện rồi ẩn lại ngay) và nút trông như không hoạt động.
 
             setLoginMethod('email');
             setForgotMethod('email');

@@ -300,6 +300,12 @@
             background: rgba(255, 255, 255, 0.68);
         }
 
+        /* Edge/IE tự chèn nút hiện mật khẩu riêng vào ô password -> trùng với nút của mình */
+        .edtika-auth-input::-ms-reveal,
+        .edtika-auth-input::-ms-clear {
+            display: none;
+        }
+
         .edtika-auth-input-icon {
             position: absolute;
             right: 10px;
@@ -1044,7 +1050,6 @@
         var forgotMethodBtns = layoutAuthEnabled ? document.querySelectorAll('[data-forgot-method]') : [];
         var forgotFieldBlocks = layoutAuthEnabled ? document.querySelectorAll('[data-forgot-field]') : [];
         var forgotTypeInput = layoutAuthEnabled ? document.getElementById('edtikaForgotType') : null;
-        var passwordToggleBtns = layoutAuthEnabled ? document.querySelectorAll('[data-password-toggle]') : [];
         var authSliderSlides = layoutAuthEnabled ? document.querySelectorAll('[data-auth-slide]') : [];
         var authSliderDots = layoutAuthEnabled ? document.querySelectorAll('[data-auth-slider-dot]') : [];
         var authSliderIntervalId = null;
@@ -1261,34 +1266,9 @@
             });
         });
 
-        passwordToggleBtns.forEach(function (toggleBtn) {
-            toggleBtn.addEventListener('click', function () {
-                var targetId = toggleBtn.getAttribute('data-password-target');
-                var targetInput = targetId ? document.getElementById(targetId) : null;
-
-                if (!targetInput) {
-                    return;
-                }
-
-                var isHidden = targetInput.getAttribute('type') === 'password';
-                targetInput.setAttribute('type', isHidden ? 'text' : 'password');
-
-                var nowHidden = targetInput.getAttribute('type') === 'password';
-
-                var icon = toggleBtn.querySelector('i');
-                if (icon) {
-                    icon.classList.toggle('fa-eye', !nowHidden);
-                    icon.classList.toggle('fa-eye-slash', nowHidden);
-                } else {
-                    var eye = toggleBtn.querySelector('.icons-eye');
-                    var eyeSlash = toggleBtn.querySelector('.icons-eye-slash');
-                    if (eye && eyeSlash) {
-                        eye.classList.toggle('d-none', nowHidden);
-                        eyeSlash.classList.toggle('d-none', !nowHidden);
-                    }
-                }
-            });
-        });
+        // Nút ẩn/hiện mật khẩu ([data-password-toggle]) xử lý DUY NHẤT bằng handler
+        // ủy quyền trong layouts/app.blade.php — không gắn thêm listener ở đây, nếu không
+        // 1 cú click sẽ đổi type 2 lần (hiện rồi ẩn lại ngay) và nút trông như không hoạt động.
 
         authSliderDots.forEach(function (dot, dotIndex) {
             dot.addEventListener('click', function () {
@@ -1382,44 +1362,72 @@
 
 <script src="/assets/design_1/js/parts/general.min.js"></script>
 <script>
-    // Fallback delegated handler for password toggle buttons
+    // Ẩn/hiện mật khẩu cho mọi nút [data-password-toggle] (modal đăng nhập/đăng ký
+    // ở layout lẫn ở trang chủ). Đây là handler DUY NHẤT — đừng gắn thêm listener
+    // riêng cho các nút này ở view khác, 2 handler sẽ đổi type 2 lần và triệt tiêu nhau.
     (function () {
         'use strict';
+
+        var isEn = @json(app()->getLocale() === 'en');
+
+        function findInput(btn) {
+            var targetId = btn.getAttribute('data-password-target');
+            var input = targetId ? document.getElementById(targetId) : null;
+
+            if (!input) {
+                var wrap = btn.closest('.edtika-auth-input-wrap') || btn.closest('.form-group');
+                input = wrap ? wrap.querySelector('input[type="password"], input[type="text"]') : null;
+            }
+
+            return input;
+        }
+
+        function syncButton(btn, isHidden) {
+            var icon = btn.querySelector('i');
+            if (icon) {
+                icon.classList.toggle('fa-eye', isHidden);
+                icon.classList.toggle('fa-eye-slash', !isHidden);
+            }
+
+            // Đang ẩn -> hiện icon "mắt" (bấm để xem); đang hiện -> icon "mắt gạch" (bấm để ẩn).
+            var eye = btn.querySelector('.icons-eye');
+            var eyeSlash = btn.querySelector('.icons-eye-slash');
+            if (eye && eyeSlash) {
+                eye.classList.toggle('d-none', !isHidden);
+                eyeSlash.classList.toggle('d-none', isHidden);
+            }
+
+            btn.setAttribute('aria-pressed', isHidden ? 'false' : 'true');
+            btn.setAttribute('aria-label', isHidden
+                ? (isEn ? 'Show password' : 'Hiển thị mật khẩu')
+                : (isEn ? 'Hide password' : 'Ẩn mật khẩu'));
+        }
 
         document.addEventListener('click', function (e) {
             var btn = e.target && e.target.closest ? e.target.closest('[data-password-toggle]') : null;
             if (!btn) return;
 
-            var targetId = btn.getAttribute('data-password-target');
-            var targetInput = targetId ? document.getElementById(targetId) : null;
+            e.preventDefault();
 
-            if (!targetInput) {
-                // try to find input inside same wrap
-                var wrap = btn.closest('.edtika-auth-input-wrap') || btn.closest('.form-group');
-                if (wrap) {
-                    targetInput = wrap.querySelector('input[type="password"], input[type="text"]');
-                }
-            }
+            var input = findInput(btn);
+            if (!input) return;
 
-            if (!targetInput) return;
+            var showNow = input.getAttribute('type') === 'password';
+            input.setAttribute('type', showNow ? 'text' : 'password');
+            syncButton(btn, !showNow);
 
-            var wasHidden = targetInput.getAttribute('type') === 'password';
-            targetInput.setAttribute('type', wasHidden ? 'text' : 'password');
+            // Giữ con trỏ trong ô, ở cuối chuỗi, để gõ tiếp được ngay.
+            try {
+                input.focus({ preventScroll: true });
+                var len = input.value.length;
+                input.setSelectionRange(len, len);
+            } catch (err) {}
+        });
 
-            var nowHidden = targetInput.getAttribute('type') === 'password';
-
-            var icon = btn.querySelector('i');
-            if (icon) {
-                icon.classList.toggle('fa-eye', !nowHidden);
-                icon.classList.toggle('fa-eye-slash', nowHidden);
-            }
-
-            var eye = btn.querySelector('.icons-eye');
-            var eyeSlash = btn.querySelector('.icons-eye-slash');
-            if (eye && eyeSlash) {
-                eye.classList.toggle('d-none', nowHidden);
-                eyeSlash.classList.toggle('d-none', !nowHidden);
-            }
+        // Đồng bộ icon với trạng thái ban đầu của ô (VD: trình duyệt khôi phục trang).
+        document.querySelectorAll('[data-password-toggle]').forEach(function (btn) {
+            var input = findInput(btn);
+            if (input) syncButton(btn, input.getAttribute('type') === 'password');
         });
     })();
 </script>

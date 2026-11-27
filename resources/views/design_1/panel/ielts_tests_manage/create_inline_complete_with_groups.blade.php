@@ -3971,7 +3971,9 @@ function saveQuestionToGroup(button) {
             answers: tableAnswers.answers || []
         };
         questionData.correctAnswer = JSON.stringify(tableAnswers.answers);
-        questionData.slotCount = tableAnswers.answers.length;
+        // Mỗi CHỖ TRỐNG = 1 câu (ô có 3 chỗ trống chiếm 3 số) — khớp
+        // IeltsTestQuestion::countTableBlanks() / gradeTableSlots() ở server.
+        questionData.slotCount = countTableAnswerBlanks(tableAnswers.answers);
 
     } else if (isDragDropType) {
         const ddOptions = collectDDOptions(form);
@@ -4170,7 +4172,7 @@ function renderQuestionsList(groupItem, group, startNumber = 1) {
             let detailHTML = '';
 
             if (qType === 'table_completion' && question.table_structure) {
-                const blankCount = (question.table_structure.answers || []).length;
+                const blankCount = countTableAnswerBlanks(question.table_structure.answers);
                 const colCount = (question.table_structure.headers || []).length;
                 detailHTML = `<div style="font-size:12px;margin-top:4px;">
                     <span class="question-answer-badge">Table: ${colCount} cols, ${blankCount} blanks</span>
@@ -4770,6 +4772,15 @@ function makeTableCellAnswerListHTML(existingAnswers = [], desiredCount = 1) {
 
     const answers = normalized.length ? normalized : [''];
     return answers.map((answer, index) => makeTableCellAnswerRowHTML(answer, index > 0)).join('');
+}
+
+/** Tổng số chỗ trống của bảng (mỗi ô: answers = mảng theo từng chỗ trống). */
+function countTableAnswerBlanks(answers) {
+    return (Array.isArray(answers) ? answers : []).reduce((sum, cell) => {
+        if (!cell) return sum;
+        const blanks = cell.answers !== undefined ? cell.answers : cell.answer;
+        return sum + (Array.isArray(blanks) ? blanks.length : (blanks !== undefined && blanks !== null ? 1 : 0));
+    }, 0);
 }
 
 function getTableCellAnswerValues(td) {

@@ -514,3 +514,16 @@ mark.rvl-ans.is-focus {
         grid-template-areas: "num st help" "num ans ans";
     }
 }
+
+/* Matching dạng bảng "List of options" (Listening): ▶ gắn vào vòng số câu */
+.exam-match-board-row > .rvl-numwrap { align-self: center; }
+
+/* Cột bài chữa hẹp (sidebar ghim mở / màn nhỏ): bảng Matching xếp "List of options"
+   xuống dưới, mỗi hàng cho nội dung xuống dòng thay vì bị bóp còn 1 chữ / dòng. */
+.exam-questions.rvx-questions { container-type: inline-size; container-name: rvxq; }
+@container rvxq (max-width: 860px) {
+    .exam-match-board { flex-direction: column; align-items: stretch; }
+    .exam-match-board-rows, .exam-match-pool-board { flex: 1 1 auto; width: 100%; max-width: none; }
+    .exam-match-board-row { flex-wrap: wrap; }
+    .exam-match-board-text { flex: 1 1 180px; min-width: 0; }
+}
