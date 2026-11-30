@@ -84,7 +84,7 @@ trait BundleCourseFieldsTrait
     }
 
     /**
-     * Chuẩn hóa dữ liệu bước 3 (giá gốc, combo).
+     * Chuẩn hóa dữ liệu bước 3 (giá gốc).
      */
     protected function normalizeBundlePricing(array $data): array
     {
@@ -92,7 +92,7 @@ trait BundleCourseFieldsTrait
 
         return [
             'original_price' => (isset($originalPrice) and $originalPrice !== '' and is_numeric($originalPrice) and $originalPrice > 0) ? (int)$originalPrice : null,
-            'is_combo' => !empty($data['is_combo']),
+            // is_combo không còn do teacher đặt: combo khóa học do Manager tạo (Admin\BundleComboController)
         ];
     }
 

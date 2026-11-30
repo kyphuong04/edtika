@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Web;
 
 use App\Http\Controllers\Controller;
 use App\Models\Bundle;
+use App\Models\BundleWebinar;
 use App\Models\Cart;
 use App\Models\Discount;
 use App\Models\File;
@@ -26,7 +27,9 @@ class BundleStorefrontController extends Controller
         $bundles = Bundle::query()
             ->where('status', Bundle::$active)
             ->whereNull('hidden_at')
-            ->with(['gifts', 'tags', 'category'])
+            // Manager bật / tắt hiển thị combo (khóa thường mặc định hiển thị)
+            ->where('catalog_visible', true)
+            ->with(['gifts', 'tags', 'category', 'comboItems'])
             ->withCount('bundleWebinars')
             ->orderByDesc('created_at')
             ->get();
@@ -54,14 +57,36 @@ class BundleStorefrontController extends Controller
         $bundle = Bundle::query()
             ->where('slug', $slug)
             ->where('status', Bundle::$active)
-            ->with(['gifts', 'highlights', 'tags', 'teacher', 'category', 'checkpoints'])
+            ->with(['gifts', 'highlights', 'tags', 'teacher', 'category', 'checkpoints', 'comboItems'])
             ->firstOrFail();
 
-        $webinarIds = $bundle->bundleWebinars()
-            ->orderByRaw('`order` IS NULL, `order` ASC')
-            ->orderBy('id')
-            ->pluck('webinar_id')
-            ->all();
+        $user = auth()->user();
+        $owned = (!empty($user) && $bundle->checkUserHasBought($user));
+
+        // Combo đang ẩn: chỉ người đã mua (và Manager xem thử) mới mở được trang
+        if ($bundle->is_combo and !$bundle->catalog_visible and !$owned
+            and !(!empty($user) and method_exists($user, 'canManageBundleCombos') and $user->canManageBundleCombos())) {
+            abort(404);
+        }
+
+        // Combo: nội dung = các khóa học + bộ từ vựng Manager chọn
+        $comboCourses = $bundle->is_combo ? $bundle->comboBundles()->where('status', Bundle::$active)->values() : collect();
+        $comboSets = $bundle->is_combo ? $bundle->comboVocabularySets() : collect();
+
+        $webinarIds = $bundle->is_combo
+            ? BundleWebinar::query()
+                ->whereIn('bundle_id', $comboCourses->pluck('id'))
+                ->orderByRaw('`order` IS NULL, `order` ASC')
+                ->orderBy('id')
+                ->pluck('webinar_id')
+                ->unique()
+                ->values()
+                ->all()
+            : $bundle->bundleWebinars()
+                ->orderByRaw('`order` IS NULL, `order` ASC')
+                ->orderBy('id')
+                ->pluck('webinar_id')
+                ->all();
 
         $modules = Webinar::query()
             ->whereIn('id', $webinarIds)
@@ -94,6 +119,30 @@ class BundleStorefrontController extends Controller
             return ['title' => $highlight->title, 'description' => $highlight->description];
         });
 
+        if ($highlights->isEmpty() and $bundle->is_combo) {
+            $highlights = collect([[
+                'title' => trans('bundle_payment.combo_highlight_intro'),
+                'description' => strip_tags((string)$bundle->summary) ?: trans('bundle_payment.combo_highlight_intro_text', [
+                    'courses' => $comboCourses->count(),
+                    'sets' => $comboSets->count(),
+                ]),
+            ]]);
+
+            foreach ($comboCourses as $course) {
+                $highlights->push([
+                    'title' => $course->title,
+                    'description' => \Illuminate\Support\Str::limit(strip_tags((string)$course->summary), 180) ?: trans('bundle_payment.combo_course_modules', ['count' => (int)$course->bundle_webinars_count]),
+                ]);
+            }
+
+            foreach ($comboSets as $set) {
+                $highlights->push([
+                    'title' => $set->name,
+                    'description' => trans('bundle_payment.combo_set_words', ['count' => (int)$set->words_count]) . (!empty($set->description) ? ' · ' . \Illuminate\Support\Str::limit(strip_tags((string)$set->description), 140) : ''),
+                ]);
+            }
+        }
+
         if ($highlights->isEmpty()) {
             $highlights = collect([[
                 'title' => trans('bundle_payment.highlight_intro'),
@@ -125,9 +174,6 @@ class BundleStorefrontController extends Controller
             ]);
         }
 
-        $user = auth()->user();
-        $owned = (!empty($user) && $bundle->checkUserHasBought($user));
-
         return view('design_1.web.bundles.detail.index', [
             'pageTitle' => $bundle->title,
             'pageDescription' => $bundle->seo_description,
@@ -138,6 +184,8 @@ class BundleStorefrontController extends Controller
             'videosCount' => $videosCount,
             'highlights' => $highlights->values(),
             'owned' => $owned,
+            'comboCourses' => $comboCourses,
+            'comboSets' => $comboSets,
         ]);
     }
 
@@ -299,6 +347,10 @@ class BundleStorefrontController extends Controller
         return Bundle::query()
             ->where('id', $bundleId)
             ->where('status', Bundle::$active)
+            // Combo Manager đã ẩn thì ngừng bán
+            ->where(function ($query) {
+                $query->where('is_combo', false)->orWhere('catalog_visible', true);
+            })
             ->first();
     }
 

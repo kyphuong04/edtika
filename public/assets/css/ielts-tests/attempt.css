@@ -882,11 +882,23 @@ body.is-resizing-exam .exam-questions { pointer-events: none; }
 }
 
 .exam-match-chip.is-dragging { opacity: .35; }
-.exam-match-chip.used { opacity: .35; pointer-events: none; }
+
+/* Đã kéo vào ô (Headings / Sentence endings): xám hẳn, không kéo lại được
+   từ danh sách (kéo từ ô thả để đổi / gỡ). */
+.exam-match-chip.used {
+    border-color: #e5e7eb;
+    background: #f3f4f6;
+    color: #9ca3af;
+    box-shadow: none;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+.exam-match-chip.used .exam-match-chip-key { background: #d1d5db; color: #fff; }
+.exam-match-chip.used .exam-match-chip-grip { color: #d1d5db; }
 
 .exam-match-chip-grip {
     flex: 0 0 auto;
-    color: #c4b5fd;
+    color: #b9a7dd;
     font-size: 13px;
 }
 
@@ -898,7 +910,7 @@ body.is-resizing-exam .exam-questions { pointer-events: none; }
     width: 28px;
     height: 28px;
     border-radius: 50%;
-    background: #7c3aed;
+    background: #511D99;   /* tím chủ đạo — đồng bộ badge số câu / bảng kéo thả */
     color: #fff;
     font-size: 13px;
     font-weight: 700;
@@ -911,6 +923,7 @@ body.is-resizing-exam .exam-questions { pointer-events: none; }
 }
 
 /* ── 12. Matching: ô thả ──────────────────────────────────────────── */
+/* Bảng màu theo tím chủ đạo #511D99: viền nhạt #b9a7dd, viền đã điền #8f6cc9. */
 
 /* Ô thả cạnh statement (cột câu hỏi) */
 .exam-match-row {
@@ -935,10 +948,10 @@ body.is-resizing-exam .exam-questions { pointer-events: none; }
     width: 220px;
     min-height: 46px;
     padding: 8px 14px;
-    border: 2px dashed #c4b5fd;
+    border: 2px dashed #b9a7dd;
     border-radius: 10px;
     background: #faf8ff;
-    color: #8b5cf6;
+    color: #7a52b8;
     font-size: 13px;
     font-weight: 500;
     text-align: center;
@@ -950,7 +963,7 @@ body.is-resizing-exam .exam-questions { pointer-events: none; }
 
 .exam-match-slot.filled {
     border-style: solid;
-    border-color: #a78bfa;
+    border-color: #8f6cc9;
     background: #f5f3ff;
     color: #2e1065;
     font-weight: 600;
@@ -971,7 +984,7 @@ body.is-resizing-exam .exam-questions { pointer-events: none; }
     width: 34px;
     height: 34px;
     border-radius: 50%;
-    background: #5b21b6;
+    background: #511D99;
     color: #fff;
     font-size: 14px;
     font-weight: 700;
@@ -1021,10 +1034,10 @@ body.is-resizing-exam .exam-questions { pointer-events: none; }
     justify-content: center;
     min-height: 44px;
     padding: 8px 18px;
-    border: 2px dashed #c4b5fd;
+    border: 2px dashed #b9a7dd;
     border-radius: 999px;
     background: #fff;
-    color: #8b5cf6;
+    color: #7a52b8;
     font-size: 14px;
     font-weight: 500;
     transition: border-color .15s, background .15s, box-shadow .15s;
@@ -1032,7 +1045,7 @@ body.is-resizing-exam .exam-questions { pointer-events: none; }
 
 .exam-match-slot-inline.filled .exam-match-slot-text {
     border-style: solid;
-    border-color: #a78bfa;
+    border-color: #8f6cc9;
     background: #f5f3ff;
     color: #2e1065;
     font-weight: 600;
@@ -1051,7 +1064,7 @@ body.is-resizing-exam .exam-questions { pointer-events: none; }
     transform: translate(-50%, -50%);
     max-width: 420px;
     padding: 10px 16px;
-    border: 1px solid #c4b5fd;
+    border: 1px solid #b9a7dd;
     border-radius: 10px;
     background: #fff;
     color: #1f2937;

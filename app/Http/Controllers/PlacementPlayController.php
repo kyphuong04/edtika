@@ -463,6 +463,11 @@ class PlacementPlayController extends Controller
             'courses'            => $courses,
             'recommendedCourse'  => PlacementCourseCatalog::recommendedKeyFor($finalLevel),
             'consultRequest'     => $consultRequest,
+            // Bài nói Speaking của học viên — phát ở thanh audio trên cùng modal "Xem đáp án".
+            'speakingAudioUrl'   => (!$isDemoData && $attempt->speaking_recording_path)
+                ? Storage::disk('public')->url($attempt->speaking_recording_path)
+                : null,
+            'speakingPrompt'     => $isDemoData ? null : optional($attempt->speakingQuestion)->question_text,
             'consultPrefill'     => [
                 'full_name' => $user->full_name,
                 'mobile'    => $user->mobile,
@@ -573,30 +578,11 @@ class PlacementPlayController extends Controller
                 ];
             });
 
-            // Danh sách audio của đề, theo thứ tự xuất hiện — dùng cho player
-            // lớn ở đầu tab trong modal "Xem đáp án".
-            $audioClips = $questions
-                ->filter(fn ($item) => !empty($item['question']['audio_group_start']) && !empty($item['question']['audio_url']))
-                ->map(function ($item) use ($test) {
-                    $q = $item['question'];
-                    $clip = $test->audioClipById($q['audio_clip_id'] ?? null);
-
-                    return [
-                        'clip_id'     => $q['audio_clip_id'],
-                        'url'         => $q['audio_url'],
-                        'range'       => $q['audio_group_range'],
-                        'label'       => 'Câu ' . $q['audio_group_range'],
-                        'instruction' => $q['audio_group_instruction'] ?? ($clip['instruction'] ?? null),
-                    ];
-                })
-                ->values();
-
             return [
                 'test'        => $test,
                 'index'       => $i,
                 'is_scored'   => $attempt->isStepScored($i),
                 'questions'   => $questions,
-                'audio_clips' => $audioClips,
                 'score'       => $attempt->scores[$i] ?? null,
             ];
         })->filter()->values();

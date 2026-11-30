@@ -128,6 +128,9 @@ function decorateBlankNumbers(container, entry) {
  * thẻ câu hỏi, nên phải điều phối ở cấp document thay vì trong 1 thẻ.
  * Giá trị lưu là key đáp án ("A", "ii"...) — giống hệt bản dropdown cũ.
  */
+/** Matching mà mỗi lựa chọn chỉ được dùng cho 1 câu. */
+const MATCHING_SINGLE_USE_TYPES = ['matching_headings', 'matching_sentence_endings'];
+
 const ExamMatchingDnD = {
     bound: false,
     picked: null,
@@ -348,8 +351,9 @@ const ExamRenderers = {
         const pool = document.createElement('div');
         pool.className = 'exam-match-pool';
         pool.dataset.groupId = groupId;
-        // Headings: mỗi heading chỉ dùng cho 1 đoạn (theo chuẩn IELTS).
-        pool.dataset.singleUse = group.question_type === 'matching_headings' ? '1' : '0';
+        // Headings / Sentence endings: mỗi lựa chọn chỉ dùng 1 lần (chuẩn IELTS)
+        // -> kéo vào ô rồi thì lựa chọn đó bị làm mờ (xám) trong danh sách.
+        pool.dataset.singleUse = MATCHING_SINGLE_USE_TYPES.includes(group.question_type) ? '1' : '0';
 
         const label = document.createElement('div');
         label.className = 'exam-match-pool-label';
@@ -452,7 +456,7 @@ const ExamRenderers = {
         pool.className = 'exam-match-pool exam-match-pool-board';
         pool.dataset.groupId = groupId;
         // Matching Information / Features: 1 lựa chọn dùng được cho nhiều câu.
-        pool.dataset.singleUse = group.question_type === 'matching_headings' ? '1' : '0';
+        pool.dataset.singleUse = MATCHING_SINGLE_USE_TYPES.includes(group.question_type) ? '1' : '0';
 
         const poolLabel = document.createElement('div');
         poolLabel.className = 'exam-match-pool-title';

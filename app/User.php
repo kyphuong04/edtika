@@ -226,6 +226,14 @@ class User extends Authenticatable
     }
 
     /**
+     * Tạo / sửa combo khóa học và bật tắt hiển thị ở trang /classes (Manager, CEO, Admin).
+     */
+    public function canManageBundleCombos()
+    {
+        return $this->isManager() || $this->isCeo() || $this->isAdmin();
+    }
+
+    /**
      * All Adaptive Placement Test attempts this user has taken, most recent first.
      */
     public function placementAttempts()

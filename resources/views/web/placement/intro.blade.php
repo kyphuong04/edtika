@@ -23,7 +23,7 @@
     --pt-ink: #1A1033;            /* chữ tiêu đề */
     --pt-text: #3F3A55;           /* chữ nội dung */
     --pt-muted: #6B6683;
-    --pt-bg: #FBFAFF;
+    --pt-bg: #FFFFFF;             /* nền trang: trắng */
 }
 
 /* ── RESET TRANG: khóa scroll, không tràn ngang ── */
@@ -33,12 +33,7 @@ html, body {
     overflow-x: hidden;
     overflow-y: hidden;
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    background-color: var(--pt-bg);
-    /* Vầng sáng tím rất nhẹ ở 2 góc như ảnh thiết kế */
-    background-image:
-        radial-gradient(900px 600px at 100% 0%, rgba(196, 170, 255, 0.28), transparent 60%),
-        radial-gradient(700px 500px at 0% 100%, rgba(214, 196, 255, 0.22), transparent 60%);
-    background-repeat: no-repeat;
+    background: var(--pt-bg);
     min-height: 100%;
 }
 

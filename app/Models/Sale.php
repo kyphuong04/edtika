@@ -31,6 +31,8 @@ class Sale extends Model
         parent::boot();
 
         Sale::observe(SaleNumberObserver::class);
+        // Combo khóa học: mở / thu hồi quyền các khóa bên trong theo sale của combo
+        Sale::observe(\App\Models\Observers\ComboSaleObserver::class);
     }
 
     public function webinar()

@@ -760,6 +760,54 @@ class Bundle extends Model implements TranslatableContract
     {
         return !empty($this->hidden_at);
     }
+
+    /* ---------- Combo khóa học (Manager tạo) ---------- */
+
+    public function comboItems()
+    {
+        return $this->hasMany(BundleComboItem::class, 'combo_id', 'id')->orderBy('sort_order')->orderBy('id');
+    }
+
+    public function isComboPackage(): bool
+    {
+        return (bool)$this->is_combo;
+    }
+
+    /**
+     * Các khóa học trong combo, đúng thứ tự Manager sắp xếp.
+     */
+    public function comboBundles()
+    {
+        $ids = $this->comboItems->where('item_type', BundleComboItem::TYPE_BUNDLE)->pluck('item_id')->all();
+
+        if (empty($ids)) {
+            return collect();
+        }
+
+        $bundles = self::query()->whereIn('id', $ids)->with(['tags'])->withCount('bundleWebinars')->get()->keyBy('id');
+
+        return collect($ids)->map(function ($id) use ($bundles) {
+            return $bundles->get($id);
+        })->filter()->values();
+    }
+
+    /**
+     * Các bộ từ vựng trong combo, đúng thứ tự Manager sắp xếp.
+     */
+    public function comboVocabularySets()
+    {
+        $ids = $this->comboItems->where('item_type', BundleComboItem::TYPE_VOCABULARY_SET)->pluck('item_id')->all();
+
+        if (empty($ids)) {
+            return collect();
+        }
+
+        $sets = BundleVocabularySet::query()->whereIn('id', $ids)->get()->keyBy('id');
+
+        return collect($ids)->map(function ($id) use ($sets) {
+            return $sets->get($id);
+        })->filter()->values();
+    }
 }
 
 

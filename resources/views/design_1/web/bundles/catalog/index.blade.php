@@ -13,6 +13,17 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/assets/design_1/css/edtika-storefront.css?v=gd5-4">
     @include('design_1.web.bundles.storefront.styles')
+    <style>
+        /* Bộ lọc band: nhãn mức phù hợp + khóa không phù hợp gom lại */
+        .edk #discovery .edk-match { display: inline-flex; align-self: flex-start; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 650; background: #EBFEF7; color: #008A5A; }
+        .edk #discovery .edk-match.partial { background: #F3ECFA; color: #5A2B81; }
+        .edk #discovery .edk-match[hidden] { display: none; }
+        .edk #discovery .edk-catalog-note { text-align: center; color: var(--sub); font-size: 13px; margin: 0 0 16px; }
+        .edk #discovery .edk-catalog-note[hidden], .edk #discovery .edk-catalog-more[hidden] { display: none; }
+        .edk #discovery .edk-catalog-more { text-align: center; margin-top: 22px; }
+        .edk #discovery .course-card.is-other { opacity: .78; }
+        .edk #discovery .course-card[hidden] { display: none; }
+    </style>
 @endpush
 
 @section('content')
@@ -67,6 +78,7 @@
                     @if($bundles->isEmpty())
                         <p class="section-sub" style="text-align:center">{{ trans('bundle_payment.catalog_empty') }}</p>
                     @else
+                        <p class="edk-catalog-note js-edk-note" hidden></p>
                         <div id="course-catalog" class="catalog js-edk-catalog">
                             @foreach($bundles as $index => $bundle)
                                 @php
@@ -77,6 +89,8 @@
                                     $hasRibbon = ($hasGifts or $bundle->is_combo);
                                     $summary = \Illuminate\Support\Str::limit(trim(strip_tags((string)$bundle->summary)), 160);
                                     $classification = !empty($bundle->bundle_type) ? ($typeLabels[$bundle->bundle_type] ?? '') : optional($bundle->category)->title;
+                                    $comboCourseCount = $bundle->is_combo ? $bundle->comboItems->where('item_type', \App\Models\BundleComboItem::TYPE_BUNDLE)->count() : 0;
+                                    $comboSetCount = $bundle->is_combo ? $bundle->comboItems->where('item_type', \App\Models\BundleComboItem::TYPE_VOCABULARY_SET)->count() : 0;
                                 @endphp
 
                                 <article class="inner course-card {{ $hasRibbon ? 'has-ribbon' : '' }} js-edk-course"
@@ -92,6 +106,7 @@
                                         <div class="ed19-corner " aria-label="Có quà tặng khóa học"><span class="spark a">✦</span><span class="spark b">✧</span><span class="spark c">✦</span><span class="corner-core">{!! \App\Support\Storefront\StorefrontIcons::GIFT !!}</span></div>
                                     @endif
 
+                                    <span class="edk-match js-edk-match" hidden></span>
                                     <div class="classification">{{ $classification }}</div>
                                     <h3>{{ $bundle->title }}</h3>
                                     <p>{{ $summary }}</p>
@@ -99,6 +114,10 @@
                                     <div class="course-perks">
                                         @if($bundle->is_combo)
                                             <span class="tag ed19-pill">COMBO</span>
+                                            <span class="tag outline">{{ $comboCourseCount }} khóa học</span>
+                                            @if($comboSetCount > 0)
+                                                <span class="tag outline">{{ $comboSetCount }} bộ từ vựng</span>
+                                            @endif
                                         @endif
                                         @foreach($bundle->tags->take(4) as $tag)
                                             <span class="tag outline">{{ $tag->title }}</span>
@@ -123,7 +142,7 @@
 
                                         <div class="flex pu-card-actions" style="gap:8px">
                                             @if($owned)
-                                                <a href="/panel/courses/purchases/{{ $bundle->slug }}" class="action sm primary">Vào học →</a>
+                                                <a href="{{ $bundle->is_combo ? '/panel/courses/purchases' : '/panel/courses/purchases/' . $bundle->slug }}" class="action sm primary">Vào học →</a>
                                             @else
                                                 <button type="button" class="action sm js-edk-add-cart" data-bundle-id="{{ $bundle->id }}">+ Giỏ hàng</button>
                                                 <button type="button" class="action sm primary js-sf-buy" data-bundle-id="{{ $bundle->id }}" data-title="{{ $bundle->title }}">Mua ngay</button>
@@ -133,6 +152,11 @@
                                     </div>
                                 </article>
                             @endforeach
+                        </div>
+
+                        {{-- Khóa không thuộc lộ trình band đã chọn --}}
+                        <div class="edk-catalog-more js-edk-more-wrap" hidden>
+                            <button type="button" class="action sm js-edk-more"></button>
                         </div>
                     @endif
                 </div>
@@ -190,7 +214,11 @@
                 }
             }
 
-            // Khóa bắt đầu gần trình độ hiện tại và đưa tới band mục tiêu thì xếp trước
+            // Mức phù hợp của khóa với lộ trình [band hiện tại -> band mục tiêu]
+            //  3: bắt đầu từ trình độ hiện tại và đưa tới mục tiêu
+            //  2: phủ một phần lộ trình
+            //  1: khóa chưa khai báo band (luôn hiện, xếp sau)
+            //  0: không thuộc lộ trình (gom vào "Xem thêm")
             function relevance(card, currentEnd, targetStart) {
                 var from = parseFloat(card.dataset.bandFrom);
                 var to = parseFloat(card.dataset.bandTo);
@@ -202,10 +230,23 @@
                 if (from <= currentEnd + 0.5 && to >= targetStart) {
                     return 3;
                 }
-                if (from <= targetStart && to >= currentEnd) {
+                if (from < targetStart + 0.5 && to > currentEnd - 0.5) {
                     return 2;
                 }
                 return 0;
+            }
+
+            var showOthers = false;
+            var moreWrap = document.querySelector('.js-edk-more-wrap');
+            var moreButton = document.querySelector('.js-edk-more');
+            var note = document.querySelector('.js-edk-note');
+            var matchLabels = {3: '✓ Phù hợp lộ trình của bạn', 2: 'Phù hợp một phần lộ trình'};
+
+            if (moreButton) {
+                moreButton.addEventListener('click', function () {
+                    showOthers = !showOthers;
+                    render();
+                });
             }
 
             function bandButton(label, selected, disabled, onClick) {
@@ -225,6 +266,7 @@
                 fromGroups.forEach(function (group, index) {
                     fromBox.appendChild(bandButton(group.label, index === state.from, false, function () {
                         state.from = index;
+                        showOthers = false;
                         render();
                     }));
                 });
@@ -233,6 +275,7 @@
                 toGroups.forEach(function (group, index) {
                     toBox.appendChild(bandButton(group.label, index === state.to, group.start <= fromGroups[state.from].end, function () {
                         state.to = index;
+                        showOthers = false;
                         render();
                     }));
                 });
@@ -246,14 +289,42 @@
                     card._score = relevance(card, currentEnd, targetStart);
                 });
 
-                // Như bản demo: khóa có quà/combo lên trước, sau đó theo mức phù hợp band, rồi khóa mới nhất
+                // Mức phù hợp band trước, cùng mức thì khóa có quà / combo lên trước, rồi khóa mới nhất
                 cards.sort(function (a, b) {
-                    return (parseInt(b.dataset.featured, 10) - parseInt(a.dataset.featured, 10))
-                        || (b._score - a._score)
+                    return (b._score - a._score)
+                        || (parseInt(b.dataset.featured, 10) - parseInt(a.dataset.featured, 10))
                         || (parseInt(a.dataset.order, 10) - parseInt(b.dataset.order, 10));
                 }).forEach(function (card) {
                     catalog.appendChild(card);
                 });
+
+                var matched = cards.filter(function (card) { return card._score >= 2; }).length;
+                var others = cards.filter(function (card) { return card._score === 0; }).length;
+                // Không có khóa nào đúng lộ trình: hiện tất cả để học viên vẫn có lựa chọn
+                var revealAll = matched === 0 || showOthers;
+
+                cards.forEach(function (card) {
+                    var badge = card.querySelector('.js-edk-match');
+                    if (badge) {
+                        badge.hidden = !matchLabels[card._score];
+                        badge.textContent = matchLabels[card._score] || '';
+                        badge.className = 'edk-match js-edk-match' + (card._score === 2 ? ' partial' : '');
+                    }
+                    card.hidden = card._score === 0 && !revealAll;
+                    card.classList.toggle('is-other', card._score === 0 && matched > 0);
+                });
+
+                if (note) {
+                    note.hidden = false;
+                    note.textContent = matched > 0
+                        ? 'Có ' + matched + ' khóa học phù hợp lộ trình ' + fromGroups[state.from].label.replace('BAND ', 'band ') + ' → ' + toGroups[state.to].label.replace('BAND ', 'band ') + '.'
+                        : 'Chưa có khóa học đúng lộ trình này - bạn có thể tham khảo các khóa học bên dưới.';
+                }
+
+                if (moreWrap) {
+                    moreWrap.hidden = !(matched > 0 && others > 0);
+                    moreButton.textContent = showOthers ? 'Thu gọn ▴' : 'Xem thêm ' + others + ' khóa học khác ▾';
+                }
 
                 var best = cards.filter(function (card) { return card._score >= 3; })[0];
                 var modules = best && parseInt(best.dataset.modules, 10) ? parseInt(best.dataset.modules, 10) : (gap > 2 ? 4 : gap > 1 ? 3 : 2);

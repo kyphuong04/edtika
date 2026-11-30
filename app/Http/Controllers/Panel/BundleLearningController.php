@@ -44,6 +44,11 @@ class BundleLearningController extends Controller
     {
         $user = auth()->user();
 
+        // Combo không có bài học riêng: các khóa bên trong nằm ở "Khóa học của tôi"
+        if ($bundle->is_combo) {
+            return redirect('/panel/courses/purchases');
+        }
+
         $this->abortIfNoAccess($bundle, $user);
 
         $progress = $this->gate->progress($bundle, $user);
@@ -56,6 +61,7 @@ class BundleLearningController extends Controller
         $purchasedBundles = Bundle::query()
             ->whereIn('id', $user->getPurchasedBundlesIds())
             ->where('status', Bundle::$active)
+            ->where('is_combo', false)
             ->get();
 
         return view('design_1.panel.bundles.learning.course', [
@@ -85,14 +91,17 @@ class BundleLearningController extends Controller
         $user = auth()->user();
         $ownedIds = $user->getPurchasedBundlesIds();
 
+        // Combo không phải khóa để học: hiện các khóa bên trong (đã được mở khi mua combo)
         $owned = empty($ownedIds) ? collect() : Bundle::query()
             ->whereIn('id', $ownedIds)
             ->where('status', Bundle::$active)
+            ->where('is_combo', false)
             ->orderByDesc('id')
             ->get();
 
         $unowned = Bundle::query()
             ->where('status', Bundle::$active)
+            ->where('is_combo', false)
             ->whereNull('hidden_at')
             ->whereNotIn('id', $owned->pluck('id')->all())
             ->orderByDesc('id')

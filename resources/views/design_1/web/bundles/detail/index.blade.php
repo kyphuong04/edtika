@@ -14,6 +14,25 @@
     <link rel="stylesheet" href="/assets/design_1/css/edtika-storefront.css?v=gd5-4">
     @include('design_1.web.bundles.storefront.styles')
     <style>
+        /* Combo khóa học: danh sách khóa học + bộ từ vựng trong combo */
+        .edk #detail .edk-combo { padding: 24px 26px; margin: 22px 0 8px; }
+        .edk #detail .edk-combo__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px; margin-bottom: 16px; }
+        .edk #detail .edk-combo__head h2 { color: var(--p); font-size: 22px; margin: 0 0 3px; }
+        .edk #detail .edk-combo__head p { margin: 0; color: var(--sub); font-size: 12px; }
+        .edk #detail .edk-combo__saving { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; font-size: 12px; color: var(--sub); }
+        .edk #detail .edk-combo__saving b { color: #008A5A; font-size: 14px; }
+        .edk #detail .edk-combo__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+        .edk #detail .edk-combo__item { padding: 16px; display: flex; flex-direction: column; gap: 6px; }
+        .edk #detail .edk-combo__item.is-vocab { background: #faf7fd; }
+        .edk #detail .edk-combo__kind { font-size: 10px; font-weight: 650; letter-spacing: .08em; text-transform: uppercase; color: var(--sub); }
+        .edk #detail .edk-combo__item h3 { font-size: 16px; font-weight: 680; color: var(--ink, #21182e); margin: 0; line-height: 1.3; }
+        .edk #detail .edk-combo__item p { font-size: 12px; color: var(--sub); margin: 0; flex: 1; }
+        .edk #detail .edk-combo__meta { display: flex; flex-wrap: wrap; gap: 6px; }
+        .edk #detail .edk-combo__foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 4px; font-size: 12px; color: var(--sub); }
+        @media (max-width: 900px) { .edk #detail .edk-combo__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+        @media (max-width: 560px) { .edk #detail .edk-combo__grid { grid-template-columns: 1fr; } .edk #detail .edk-combo__saving { align-items: flex-start; } }
+    </style>
+    <style>
         /* Video giới thiệu thật nằm trong khung preview của demo */
         .edk #detail .preview-screen { position: relative; overflow: hidden; }
         .edk #detail .preview-screen iframe,
@@ -53,13 +72,13 @@
         <main class="wrap">
             <section id="detail" class="stage on">
                 <div class="crumb">
-                    <a href="/classes">Khóa học</a><span>›</span><b>Thông tin khóa học</b>
+                    <a href="/classes">Khóa học</a><span>›</span><b>{{ $bundle->is_combo ? 'Thông tin combo' : 'Thông tin khóa học' }}</b>
                 </div>
 
                 {{-- ===== Hero ===== --}}
                 <div class="shell detail-hero">
                     <div class="detail-intro">
-                        <div class="detail-eyebrow">THÔNG TIN KHÓA HỌC</div>
+                        <div class="detail-eyebrow">{{ $bundle->is_combo ? 'COMBO KHÓA HỌC' : 'THÔNG TIN KHÓA HỌC' }}</div>
                         <h1>{{ $bundle->title }}</h1>
                         @if(!empty($bundle->summary))
                             <p>{{ trim(strip_tags($bundle->summary)) }}</p>
@@ -67,6 +86,12 @@
 
                         <div class="meta-pills">
                             <span class="tag">{{ strtoupper($bundle->exam_type ?: 'ielts') }}</span>
+                            @if($bundle->is_combo)
+                                <span class="tag outline">{{ $comboCourses->count() }} khóa học</span>
+                                @if($comboSets->isNotEmpty())
+                                    <span class="tag outline">{{ $comboSets->count() }} bộ từ vựng</span>
+                                @endif
+                            @endif
                             <span class="tag outline">{{ $modules->count() }} module</span>
                             <span class="tag outline">{{ $lessonsCount }} lessons</span>
                             <span class="tag outline">{{ $videosCount }} video</span>
@@ -90,7 +115,8 @@
 
                             <div class="edk-detail-actions">
                                 @if($owned)
-                                    <a href="/panel/courses/purchases/{{ $bundle->slug }}" class="action primary">Vào học →</a>
+                                    {{-- Combo: các khóa bên trong nằm ở "Khóa học của tôi" --}}
+                                    <a href="{{ $bundle->is_combo ? '/panel/courses/purchases' : '/panel/courses/purchases/' . $bundle->slug }}" class="action primary">Vào học →</a>
                                 @else
                                     <button type="button" class="action primary js-sf-buy" data-bundle-id="{{ $bundle->id }}" data-title="{{ $bundle->title }}">Mua ngay →</button>
                                     <button type="button" class="action pu-detail-cart js-edk-add-cart" data-bundle-id="{{ $bundle->id }}">+ Thêm vào giỏ</button>
@@ -116,6 +142,75 @@
                         </div>
                     </div>
                 </div>
+
+                {{-- ===== Combo gồm những gì ===== --}}
+                @if($bundle->is_combo)
+                    @php
+                        $comboRetail = 0;
+                        foreach ($comboCourses as $comboCourse) {
+                            if ($comboCourse->getPriceCurrency() === $currency) { $comboRetail += (float)$comboCourse->price; }
+                        }
+                        foreach ($comboSets as $comboSet) {
+                            $comboSetCurrency = in_array($comboSet->currency_code, \App\Models\BundleVocabularySet::$currencies, true) ? $comboSet->currency_code : \App\Models\BundleVocabularySet::CURRENCY_VND;
+                            if ($comboSetCurrency === $currency) { $comboRetail += \App\Services\Bundle\ComboService::vocabularySetPrice($comboSet); }
+                        }
+                        $comboSaving = $comboRetail - (float)$bundle->price;
+                    @endphp
+                    <section class="shell edk-combo" aria-label="Combo gồm">
+                        <div class="edk-combo__head">
+                            <div>
+                                <h2>Combo gồm</h2>
+                                <p>Mua một lần, học tất cả khóa học và dùng các bộ từ vựng bên dưới.</p>
+                            </div>
+                            @if($comboRetail > 0 and $comboSaving > 0)
+                                <div class="edk-combo__saving">
+                                    <span>Mua lẻ: <s>{{ handleBundlePriceByCurrency($comboRetail, $currency) }}</s></span>
+                                    <b>Tiết kiệm {{ handleBundlePriceByCurrency($comboSaving, $currency) }}</b>
+                                </div>
+                            @endif
+                        </div>
+
+                        <div class="edk-combo__grid">
+                            @foreach($comboCourses as $comboIndex => $comboCourse)
+                                <article class="inner edk-combo__item">
+                                    <span class="edk-combo__kind">Khóa học {{ str_pad($comboIndex + 1, 2, '0', STR_PAD_LEFT) }}</span>
+                                    <h3>{{ $comboCourse->title }}</h3>
+                                    <p>{{ \Illuminate\Support\Str::limit(trim(strip_tags((string)$comboCourse->summary)), 120) }}</p>
+                                    <div class="edk-combo__meta">
+                                        <span class="tag outline">{{ (int)$comboCourse->bundle_webinars_count }} module</span>
+                                        @if(!is_null($comboCourse->band_from) or !is_null($comboCourse->band_to))
+                                            <span class="tag outline">Band {{ $comboCourse->band_from ?? '?' }} → {{ $comboCourse->band_to ?? '?' }}</span>
+                                        @endif
+                                    </div>
+                                    <div class="edk-combo__foot">
+                                        @if((float)$comboCourse->price > 0)
+                                            <s>{{ handleBundlePriceByCurrency($comboCourse->price, $comboCourse->getPriceCurrency()) }}</s>
+                                        @endif
+                                        @if($comboCourse->catalog_visible and empty($comboCourse->hidden_at))
+                                            <a href="{{ $comboCourse->getUrl() }}" class="action sm">Xem khóa →</a>
+                                        @endif
+                                    </div>
+                                </article>
+                            @endforeach
+
+                            @foreach($comboSets as $comboSet)
+                                <article class="inner edk-combo__item is-vocab">
+                                    <span class="edk-combo__kind">Bộ từ vựng</span>
+                                    <h3>{{ $comboSet->name }}</h3>
+                                    <p>{{ \Illuminate\Support\Str::limit(trim(strip_tags((string)$comboSet->description)), 120) }}</p>
+                                    <div class="edk-combo__meta">
+                                        <span class="tag outline">{{ (int)$comboSet->words_count }} từ</span>
+                                        <span class="tag outline">Dictionary &amp; Flashcard</span>
+                                    </div>
+                                    @php $comboSetPrice = \App\Services\Bundle\ComboService::vocabularySetPrice($comboSet); @endphp
+                                    @if($comboSetPrice > 0)
+                                        <div class="edk-combo__foot"><s>{{ number_format($comboSetPrice, 0, ',', '.') }} {{ $comboSet->currency_code ?: 'VND' }}</s></div>
+                                    @endif
+                                </article>
+                            @endforeach
+                        </div>
+                    </section>
+                @endif
 
                 {{-- ===== Quà tặng khóa học ===== --}}
                 @if($bundle->gifts->isNotEmpty())

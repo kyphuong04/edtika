@@ -124,8 +124,15 @@
     vertical-align: middle;
 }
 
-.exam-flow-card .ifc--chart .ifc-line .exam-blank-input {
+.exam-flow-card .ifc--chart .ifc-line .exam-blank-input,
+.exam-flow-card .ifc--steps .ifc-line .exam-blank-input {
     text-align: left;
+}
+
+/* Listening (thẻ từng bước): nội dung mỗi thẻ căn giữa, thẳng hàng với mũi tên. */
+.exam-question-card.exam-flow-card:not(.rvx-flow-card) .ifc--steps .ifc-step {
+    justify-content: center;
+    text-align: center;
 }
 
 /* ── Trình tạo đề: chỗ trống trong bản xem trước ──────────────────── */

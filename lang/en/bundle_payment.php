@@ -65,4 +65,10 @@ return [
     'highlight_teacher_support' => 'Ask questions and request support from teachers in every lesson.',
     'add_to_cart_short' => '+ Add to cart',
     'buy_now' => 'Buy now',
+
+    // Combo khóa học (Manager tạo)
+    'combo_highlight_intro' => 'About this combo',
+    'combo_highlight_intro_text' => 'This combo includes :courses courses and :sets vocabulary sets - one purchase for the whole roadmap.',
+    'combo_course_modules' => ':count modules',
+    'combo_set_words' => ':count words',
 ];

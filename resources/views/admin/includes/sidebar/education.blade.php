@@ -1,5 +1,6 @@
 @php
     $bundleVocabularyPendingCount = 0;
+    $canManageBundleCombos = method_exists($authUser, 'canManageBundleCombos') && $authUser->canManageBundleCombos();
 
     if (method_exists($authUser, 'canApproveBundleVocabulary') && $authUser->canApproveBundleVocabulary()) {
         $bundleVocabularyPendingCount = \App\Models\BundleVocabularySet::query()
@@ -18,10 +19,21 @@
                 $authUser->can('admin_webinar_assignments') or
                 $authUser->can('admin_enrollment') or
                 $authUser->can('admin_waitlists') or
-                $authUser->can('admin_dictionary')
+                $authUser->can('admin_dictionary') or
+                $canManageBundleCombos
             )
     <li class="menu-header">{{ trans('site.education') }}</li>
 @endif
+
+            {{-- Combo khóa học (Manager / CEO) --}}
+            @if($canManageBundleCombos)
+                <li class="nav-item {{ request()->is(getAdminPanelUrl('/bundle-combos*', false)) ? 'active' : '' }}">
+                    <a class="nav-link" href="{{ getAdminPanelUrl('/bundle-combos') }}">
+                        <x-iconsax-bul-box-1 class="icons" width="24px" height="24px"/>
+                        <span>Combo khóa học</span>
+                    </a>
+                </li>
+            @endif
 
 @can('admin_webinars')
                 <li class="nav-item dropdown {{ (request()->is(getAdminPanelUrl('/webinars*', false)) and !request()->is(getAdminPanelUrl('/webinars/comments*', false))) ? 'active' : '' }}">

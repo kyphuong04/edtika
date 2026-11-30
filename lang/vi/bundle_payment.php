@@ -65,4 +65,10 @@ return [
     'highlight_teacher_support' => 'Hỏi đáp và gửi yêu cầu hỗ trợ tới giáo viên trong từng lesson để được đồng hành trong quá trình học.',
     'add_to_cart_short' => '+ Thêm vào giỏ',
     'buy_now' => 'Mua ngay',
+
+    // Combo khóa học (Manager tạo)
+    'combo_highlight_intro' => 'Giới thiệu combo',
+    'combo_highlight_intro_text' => 'Combo gồm :courses khóa học và :sets bộ từ vựng, học trọn lộ trình với một lần mua.',
+    'combo_course_modules' => ':count module',
+    'combo_set_words' => ':count từ vựng',
 ];

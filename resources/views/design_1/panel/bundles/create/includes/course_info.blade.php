@@ -23,6 +23,8 @@
             <select name="bundle_type" class="form-control @error('bundle_type') is-invalid @enderror">
                 <option value="">{{ trans('bundle_learning.choose') }}</option>
                 @foreach(\App\Models\Bundle::TYPES as $bundleType)
+                    {{-- "Combo khóa học" chỉ Manager tạo; giữ lại lựa chọn cho khóa cũ đã chọn loại này --}}
+                    @continue($bundleType === \App\Models\Bundle::TYPE_COMBO and $courseInfoValue('bundle_type') !== $bundleType)
                     <option value="{{ $bundleType }}" {{ $courseInfoValue('bundle_type') === $bundleType ? 'selected' : '' }}>{{ trans('bundle_learning.bundle_type_' . $bundleType) }}</option>
                 @endforeach
             </select>

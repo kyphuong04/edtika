@@ -261,12 +261,16 @@
 .prs-modal__body { padding: 14px 22px 18px; overflow-y: auto; flex: 1; min-height: 0; }
 .prs-modal__footer { padding: 12px 22px; border-top: 1px solid var(--prs-border); display: flex; justify-content: flex-end; flex-shrink: 0; }
 
-/* Player audio */
-.prs-player-slot[hidden] { display: none; }
-.prs-player {
-    display: flex; align-items: center; gap: 16px;
-    background: var(--prs-soft); border: 1px solid var(--prs-border); border-radius: 14px; padding: 10px 16px;
-}
+/* Player audio — dùng chung cho thanh Speaking lớn (có dạng sóng) và thanh nhỏ ở từng câu */
+.prs-speak { background: var(--prs-soft); border: 1px solid var(--prs-border); border-radius: 14px; padding: 10px 16px 12px; }
+.prs-speak__head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; font-size: 13px; }
+.prs-speak__label { display: inline-flex; align-items: center; gap: 6px; font-weight: 800; color: var(--prs-primary-dark); text-transform: uppercase; letter-spacing: .4px; font-size: 12px; }
+.prs-speak__prompt { color: var(--prs-muted); min-width: 0; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.prs-speak__prompt strong { color: var(--prs-text); font-weight: 600; }
+.prs-speak__empty { display: flex; align-items: center; gap: 10px; color: var(--prs-muted); font-size: 14px; padding: 6px 2px; }
+.prs-speak__empty i { color: #a78bfa; font-size: 18px; }
+
+.prs-player { display: flex; align-items: center; gap: 16px; }
 .prs-player__play {
     width: 50px; height: 50px; border-radius: 50%; border: none; flex-shrink: 0;
     background: var(--prs-primary); color: #fff; font-size: 17px; cursor: pointer;
@@ -283,15 +287,27 @@
     border: 1px solid var(--prs-border); background: #e9defe; color: var(--prs-primary);
     font-weight: 700; font-size: 13px; padding: 6px 12px; border-radius: 999px; cursor: pointer; min-width: 52px;
 }
-.prs-player__clips { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 8px; }
-.prs-player__clips-label { font-size: 12px; font-weight: 700; color: var(--prs-muted); text-transform: uppercase; letter-spacing: .4px; }
-.prs-clip-btn {
-    border: 1px solid var(--prs-border); background: #fff; color: var(--prs-primary);
-    font-size: 13px; font-weight: 600; padding: 4px 12px; border-radius: 999px; cursor: pointer;
+
+/* Thanh audio nhỏ gắn ở câu có âm thanh */
+.prs-mini {
+    display: flex; align-items: center; gap: 10px; max-width: 520px;
+    background: #f7f4ff; border: 1px solid var(--prs-border); border-radius: 999px;
+    padding: 5px 12px 5px 5px; margin-bottom: 10px;
 }
-.prs-clip-btn.is-active { background: var(--prs-primary); border-color: var(--prs-primary); color: #fff; }
-.prs-player__instruction { font-size: 13px; color: var(--prs-primary-dark); font-weight: 600; margin-top: 8px; }
-.prs-player__instruction:empty { display: none; }
+.prs-mini__play {
+    width: 32px; height: 32px; border-radius: 50%; border: none; flex-shrink: 0;
+    background: var(--prs-primary); color: #fff; font-size: 12px; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+}
+.prs-mini__play:hover { background: var(--prs-primary-dark); }
+.prs-mini__play .fa-play { margin-left: 2px; }
+.prs-mini__label { font-size: 12px; font-weight: 700; color: var(--prs-primary-dark); white-space: nowrap; }
+.prs-mini__bar { position: relative; flex: 1; min-width: 60px; height: 6px; border-radius: 999px; background: #e2d7fb; cursor: pointer; }
+.prs-mini__bar::before { content: ''; position: absolute; inset: -8px 0; } /* vùng bấm rộng hơn thanh */
+.prs-mini__fill { position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: inherit; background: var(--prs-primary); }
+.prs-mini__time { font-size: 12px; color: var(--prs-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.prs-mini__speed { border: 0; background: #e9defe; color: var(--prs-primary); font-weight: 700; font-size: 11px; padding: 3px 8px; border-radius: 999px; cursor: pointer; min-width: 38px; }
+.prs-q__audio-note { font-size: 12.5px; color: var(--prs-muted); margin-bottom: 8px; }
 
 /* Tabs */
 .prs-tabs { display: flex; gap: 6px; margin-top: 12px; background: var(--prs-soft); border-radius: 12px; padding: 4px; }
@@ -332,12 +348,6 @@
 }
 .prs-q__text { font-size: 15px; font-weight: 700; color: var(--prs-text); margin: 6px 0 10px; line-height: 1.5; }
 .prs-q__text p { margin-bottom: 6px; }
-.prs-q__audio-hint {
-    display: inline-flex; align-items: center; gap: 8px; margin-bottom: 10px;
-    background: #eef2ff; border: 1px solid #c7d2fe; color: #4338ca;
-    font-size: 13px; font-weight: 600; padding: 5px 12px; border-radius: 999px; cursor: pointer;
-}
-.prs-q__audio-hint:hover { background: #e0e7ff; }
 
 .prs-opt {
     display: flex; align-items: center; gap: 10px;
@@ -426,7 +436,9 @@ body.prs-modal-open { overflow: hidden; }
     .prs-modal__dialog { max-height: 100vh; height: 100%; border-radius: 0; }
     .prs-modal__title { font-size: 16px; }
     .prs-modal__top, .prs-modal__body { padding-left: 14px; padding-right: 14px; }
-    .prs-player { gap: 10px; padding: 8px 10px; }
+    .prs-player { gap: 10px; }
+    .prs-speak { padding: 8px 10px 10px; }
+    .prs-mini__label { display: none; }
     .prs-player__play { width: 42px; height: 42px; font-size: 15px; }
     .prs-player__time { font-size: 12px; }
     .prs-q { grid-template-columns: 1fr; gap: 8px; }
@@ -648,32 +660,26 @@ body.prs-modal-open { overflow: hidden; }
         </div>
 
         <div class="prs-modal__top">
-            {{-- Player audio của từng đề — chỉ hiện player của tab đang mở --}}
-            @foreach($testBlocks as $block)
-                <div class="prs-player-slot" data-prs-player-slot="{{ $block['index'] }}" hidden>
-                    @if($block['audio_clips']->isNotEmpty())
-                        @php $firstClip = $block['audio_clips']->first(); @endphp
-                        <div class="prs-player" data-prs-player>
-                            <audio preload="metadata" src="{{ $firstClip['url'] }}"></audio>
-                            <button type="button" class="prs-player__play" data-play aria-label="Phát / tạm dừng"><i class="fas fa-play"></i></button>
-                            <div class="prs-player__wave" data-wave role="slider" aria-label="Tua audio" tabindex="0"></div>
-                            <span class="prs-player__time" data-time>00:00 / 00:00</span>
-                            <button type="button" class="prs-player__speed" data-speed aria-label="Tốc độ phát">1x</button>
-                        </div>
-                        @if($block['audio_clips']->count() > 1)
-                            <div class="prs-player__clips">
-                                <span class="prs-player__clips-label">Audio:</span>
-                                @foreach($block['audio_clips'] as $ci => $clip)
-                                    <button type="button" class="prs-clip-btn {{ $ci === 0 ? 'is-active' : '' }}"
-                                            data-prs-clip="{{ $ci }}" data-src="{{ $clip['url'] }}"
-                                            data-instruction="{{ $clip['instruction'] }}">{{ $clip['label'] }}</button>
-                                @endforeach
-                            </div>
-                        @endif
-                        <div class="prs-player__instruction" data-instruction-text>{{ $firstClip['instruction'] }}</div>
+            {{-- Bài nói Speaking của học viên (1 bản ghi cho cả bài, không đổi theo tab) --}}
+            <div class="prs-speak">
+                <div class="prs-speak__head">
+                    <span class="prs-speak__label"><i class="fas fa-microphone"></i>Bài nói Speaking của bạn</span>
+                    @if(!empty($speakingPrompt))
+                        <span class="prs-speak__prompt" title="{{ $speakingPrompt }}">· Đề: <strong>{{ $speakingPrompt }}</strong></span>
                     @endif
                 </div>
-            @endforeach
+                @if(!empty($speakingAudioUrl))
+                    <div class="prs-player" data-prs-player>
+                        <audio preload="metadata" src="{{ $speakingAudioUrl }}"></audio>
+                        <button type="button" class="prs-player__play" data-play aria-label="Phát / tạm dừng bài nói"><i class="fas fa-play"></i></button>
+                        <div class="prs-player__wave" data-wave role="slider" aria-label="Tua bài nói" tabindex="0"></div>
+                        <span class="prs-player__time" data-time>00:00 / 00:00</span>
+                        <button type="button" class="prs-player__speed" data-speed aria-label="Tốc độ phát">1x</button>
+                    </div>
+                @else
+                    <div class="prs-speak__empty"><i class="fas fa-microphone-slash"></i>Bạn chưa ghi âm phần Speaking trong lần làm bài này.</div>
+                @endif
+            </div>
 
             <div class="prs-tabs" role="tablist">
                 @foreach($testBlocks as $block)
@@ -690,7 +696,7 @@ body.prs-modal-open { overflow: hidden; }
             @foreach($testBlocks as $block)
                 @php
                     $blockPassages = collect($block['test']->reading_passages ?? [])->keyBy('position');
-                    $clipCounter = -1;
+                    $clipFirstNo = []; // audio_clip_id => số câu đầu tiên dùng audio đó
                 @endphp
                 <div class="prs-pane" role="tabpanel" data-prs-pane="{{ $block['index'] }}" hidden>
 
@@ -723,7 +729,6 @@ body.prs-modal-open { overflow: hidden; }
                             $state = $isCorrect ? 'correct' : ($isBlank ? 'blank' : 'wrong');
                             $stateLabel = ['correct' => 'Đúng', 'wrong' => 'Sai', 'blank' => 'Bỏ trống'][$state];
                             $givenScalar = is_scalar($given) ? trim((string) $given) : null;
-                            if (!empty($q['audio_group_start']) && !empty($q['audio_url'])) { $clipCounter++; }
                         @endphp
 
                         <div class="prs-q prs-q--{{ $state }}">
@@ -738,9 +743,22 @@ body.prs-modal-open { overflow: hidden; }
                                 @endif
 
                                 @if(!empty($q['audio_group_start']) && !empty($q['audio_url']))
-                                    <button type="button" class="prs-q__audio-hint" data-prs-jump-clip="{{ $clipCounter }}">
-                                        <i class="fas fa-headphones"></i>Nghe audio cho câu {{ $q['audio_group_range'] ?? ($idx + 1) }}
-                                    </button>
+                                    {{-- Audio của câu (hoặc nhóm câu dùng chung 1 audio, VD 9–10) --}}
+                                    <div class="prs-mini" data-prs-player>
+                                        <audio preload="none" src="{{ $q['audio_url'] }}"></audio>
+                                        <button type="button" class="prs-mini__play" data-play aria-label="Phát / tạm dừng audio câu {{ $q['audio_group_range'] ?? ($idx + 1) }}"><i class="fas fa-play"></i></button>
+                                        <span class="prs-mini__label">Audio câu {{ $q['audio_group_range'] ?? ($idx + 1) }}</span>
+                                        <div class="prs-mini__bar" data-bar role="slider" aria-label="Tua audio" tabindex="0"><span class="prs-mini__fill" data-fill></span></div>
+                                        <span class="prs-mini__time" data-time>00:00</span>
+                                        <button type="button" class="prs-mini__speed" data-speed aria-label="Tốc độ phát">1x</button>
+                                    </div>
+                                    @if(!empty($q['audio_group_instruction']))
+                                        <div class="prs-q__audio-note">{{ $q['audio_group_instruction'] }}</div>
+                                    @endif
+                                    @php if (!empty($q['audio_clip_id'])) { $clipFirstNo[$q['audio_clip_id']] = $idx + 1; } @endphp
+                                @elseif(!empty($q['audio_clip_id']) && isset($clipFirstNo[$q['audio_clip_id']]))
+                                    {{-- Câu dùng chung audio với câu phía trên (VD câu 10 trong nhóm 9–10) --}}
+                                    <div class="prs-q__audio-note"><i class="fas fa-headphones mr-1"></i>Dùng chung audio với câu {{ $clipFirstNo[$q['audio_clip_id']] }} ở phía trên.</div>
                                 @endif
 
                                 @if($q['type'] === 'multiple_choice')
@@ -851,29 +869,45 @@ body.prs-modal-open { overflow: hidden; }
     var SPEEDS = [1, 1.25, 1.5, 0.75];
     var allAudios = [];
 
-    function initPlayer(slot, seed) {
-        var root = slot.querySelector('[data-prs-player]');
-        if (!root) return null;
+    function pauseOthers(current) {
+        allAudios.forEach(function (a) { if (a !== current) a.pause(); });
+    }
 
+    /**
+     * Gắn điều khiển cho 1 player [data-prs-player]:
+     *  - thanh Speaking lớn: thanh tua dạng sóng [data-wave]
+     *  - thanh nhỏ ở từng câu: thanh tua mảnh [data-bar] + [data-fill]
+     * Chỉ 1 audio phát tại 1 thời điểm.
+     */
+    function initPlayer(root, seed) {
         var audio = root.querySelector('audio');
         var playBtn = root.querySelector('[data-play]');
         var wave = root.querySelector('[data-wave]');
+        var bar = root.querySelector('[data-bar]');
+        var fill = root.querySelector('[data-fill]');
         var timeEl = root.querySelector('[data-time]');
         var speedBtn = root.querySelector('[data-speed]');
-        var instructionEl = slot.querySelector('[data-instruction-text]');
-        var clipBtns = slot.querySelectorAll('[data-prs-clip]');
+        var seekEl = wave || bar;
         var speedIdx = 0;
-        var barCount = window.innerWidth < 576 ? 36 : 96;
+        var bars = [];
 
+        if (!audio || !playBtn) return;
         allAudios.push(audio);
-        buildWave(wave, seed + 1, barCount);
-        var bars = wave.children;
+
+        if (wave) {
+            buildWave(wave, seed + 1, window.innerWidth < 576 ? 36 : 96);
+            bars = wave.children;
+        }
 
         function render() {
             var d = audio.duration, t = audio.currentTime;
-            timeEl.textContent = fmt(t) + ' / ' + fmt(d);
-            var played = d ? Math.round((t / d) * bars.length) : 0;
-            for (var i = 0; i < bars.length; i++) bars[i].classList.toggle('is-played', i < played);
+            var ratio = d ? t / d : 0;
+            timeEl.textContent = wave ? fmt(t) + ' / ' + fmt(d) : (isFinite(d) && d ? fmt(t) + ' / ' + fmt(d) : fmt(t));
+            if (wave) {
+                var played = Math.round(ratio * bars.length);
+                for (var i = 0; i < bars.length; i++) bars[i].classList.toggle('is-played', i < played);
+            }
+            if (fill) fill.style.width = (ratio * 100) + '%';
         }
         function setIcon() {
             playBtn.innerHTML = audio.paused ? '<i class="fas fa-play"></i>' : '<i class="fas fa-pause"></i>';
@@ -881,7 +915,7 @@ body.prs-modal-open { overflow: hidden; }
 
         playBtn.addEventListener('click', function () {
             if (audio.paused) {
-                allAudios.forEach(function (a) { if (a !== audio) a.pause(); });
+                pauseOthers(audio);
                 var p = audio.play();
                 if (p && p.catch) p.catch(function () {});
             } else {
@@ -894,52 +928,30 @@ body.prs-modal-open { overflow: hidden; }
         audio.addEventListener('timeupdate', render);
         audio.addEventListener('loadedmetadata', function () { audio.playbackRate = SPEEDS[speedIdx]; render(); });
 
-        function seekTo(ratio) {
-            if (!audio.duration) return;
-            audio.currentTime = Math.min(Math.max(ratio, 0), 1) * audio.duration;
-            render();
+        if (seekEl) {
+            seekEl.addEventListener('click', function (e) {
+                if (!audio.duration) return;
+                var rect = seekEl.getBoundingClientRect();
+                audio.currentTime = Math.min(Math.max((e.clientX - rect.left) / rect.width, 0), 1) * audio.duration;
+                render();
+            });
+            seekEl.addEventListener('keydown', function (e) {
+                if (!audio.duration) return;
+                if (e.key === 'ArrowRight') { audio.currentTime = Math.min(audio.duration, audio.currentTime + 5); e.preventDefault(); }
+                if (e.key === 'ArrowLeft') { audio.currentTime = Math.max(0, audio.currentTime - 5); e.preventDefault(); }
+                render();
+            });
         }
-        wave.addEventListener('click', function (e) {
-            var rect = wave.getBoundingClientRect();
-            seekTo((e.clientX - rect.left) / rect.width);
-        });
-        wave.addEventListener('keydown', function (e) {
-            if (!audio.duration) return;
-            if (e.key === 'ArrowRight') { audio.currentTime = Math.min(audio.duration, audio.currentTime + 5); e.preventDefault(); }
-            if (e.key === 'ArrowLeft') { audio.currentTime = Math.max(0, audio.currentTime - 5); e.preventDefault(); }
-            render();
-        });
 
-        speedBtn.addEventListener('click', function () {
-            speedIdx = (speedIdx + 1) % SPEEDS.length;
-            audio.playbackRate = SPEEDS[speedIdx];
-            speedBtn.textContent = SPEEDS[speedIdx] + 'x';
-        });
-
-        function selectClip(i, autoplay) {
-            var btn = clipBtns[i];
-            if (btn) {
-                clipBtns.forEach(function (b) { b.classList.toggle('is-active', b === btn); });
-                if (audio.getAttribute('src') !== btn.dataset.src) {
-                    audio.pause();
-                    audio.setAttribute('src', btn.dataset.src);
-                    audio.load();
-                    buildWave(wave, seed + 1 + i * 7, barCount);
-                    bars = wave.children;
-                }
-                if (instructionEl) instructionEl.textContent = btn.dataset.instruction || '';
-            }
-            render();
-            if (autoplay) {
-                allAudios.forEach(function (a) { if (a !== audio) a.pause(); });
-                var p = audio.play();
-                if (p && p.catch) p.catch(function () {});
-            }
+        if (speedBtn) {
+            speedBtn.addEventListener('click', function () {
+                speedIdx = (speedIdx + 1) % SPEEDS.length;
+                audio.playbackRate = SPEEDS[speedIdx];
+                speedBtn.textContent = SPEEDS[speedIdx] + 'x';
+            });
         }
-        clipBtns.forEach(function (b, i) { b.addEventListener('click', function () { selectClip(i, false); }); });
 
         render();
-        return { selectClip: selectClip };
     }
 
     /* ─────────────── Modal + tabs ─────────────── */
@@ -949,30 +961,33 @@ body.prs-modal-open { overflow: hidden; }
         var bodyEl = modal.querySelector('[data-prs-body]');
         var tabs = modal.querySelectorAll('[data-prs-tab]');
         var panes = modal.querySelectorAll('[data-prs-pane]');
-        var slots = modal.querySelectorAll('[data-prs-player-slot]');
-        var players = {};
         var lastFocus = null;
 
-        slots.forEach(function (slot) {
-            var key = slot.getAttribute('data-prs-player-slot');
-            players[key] = initPlayer(slot, parseInt(key, 10) * 13);
+        modal.querySelectorAll('[data-prs-player]').forEach(function (root, i) {
+            initPlayer(root, i * 13);
         });
 
-        function pauseAll() { allAudios.forEach(function (a) { a.pause(); }); }
+        function pauseAll() { pauseOthers(null); }
 
         function activate(key) {
             key = String(key);
-            pauseAll();
+            // Đổi tab chỉ dừng audio của câu hỏi; bài nói Speaking (dùng chung cả modal) vẫn phát tiếp.
+            panes.forEach(function (p) {
+                p.querySelectorAll('audio').forEach(function (a) { a.pause(); });
+            });
             tabs.forEach(function (t) {
                 var on = t.getAttribute('data-prs-tab') === key;
                 t.classList.toggle('is-active', on);
                 t.setAttribute('aria-selected', on ? 'true' : 'false');
                 if (on) titleEl.textContent = t.dataset.title;
             });
-            panes.forEach(function (p) { p.hidden = p.getAttribute('data-prs-pane') !== key; });
-            slots.forEach(function (s) {
-                var on = s.getAttribute('data-prs-player-slot') === key;
-                s.hidden = !on || !s.querySelector('[data-prs-player]');
+            panes.forEach(function (p) {
+                var on = p.getAttribute('data-prs-pane') === key;
+                p.hidden = !on;
+                // Audio câu hỏi để preload="none" cho nhẹ trang -> khi mở tab mới tải độ dài.
+                if (on) {
+                    p.querySelectorAll('audio[preload="none"]').forEach(function (a) { a.preload = 'metadata'; });
+                }
             });
             bodyEl.scrollTop = 0;
         }
@@ -1003,15 +1018,6 @@ body.prs-modal-open { overflow: hidden; }
         });
         tabs.forEach(function (t) {
             t.addEventListener('click', function () { activate(t.getAttribute('data-prs-tab')); });
-        });
-
-        // Nút "Nghe audio cho câu x–y" trong câu hỏi -> chọn đúng đoạn audio ở player trên đầu.
-        modal.querySelectorAll('[data-prs-jump-clip]').forEach(function (b) {
-            b.addEventListener('click', function () {
-                var pane = b.closest('[data-prs-pane]');
-                var player = pane ? players[pane.getAttribute('data-prs-pane')] : null;
-                if (player) player.selectClip(parseInt(b.dataset.prsJumpClip, 10) || 0, true);
-            });
         });
     }
 

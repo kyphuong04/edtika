@@ -3988,9 +3988,18 @@ class DictionaryController extends Controller
             return collect();
         }
 
+        // Bộ từ vựng nằm trong combo khóa học học viên đã mua (Manager chọn, có thể thuộc khóa khác)
+        $comboSetIds = app(\App\Services\Bundle\ComboService::class)->vocabularySetIdsForUser($user, $bundleIds);
+
         return BundleVocabularySet::query()
             ->approved()
-            ->whereIn('bundle_id', $bundleIds)
+            ->where(function ($query) use ($bundleIds, $comboSetIds) {
+                $query->whereIn('bundle_id', $bundleIds);
+
+                if (!empty($comboSetIds)) {
+                    $query->orWhereIn('id', $comboSetIds);
+                }
+            })
             ->orderByDesc('approved_at')
             ->orderByDesc('id')
             ->get();

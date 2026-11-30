@@ -1336,6 +1336,17 @@ Route::group(['prefix' => $prefix, 'namespace' => 'Admin', 'middleware' => ['web
             Route::get('/{id}/delete', 'LandingBuilderController@delete');
         });
         
+        // Combo khóa học: nhiều khóa học + bộ từ vựng, bật / tắt hiển thị ở /classes (Manager / CEO)
+        Route::group(['prefix' => 'bundle-combos'], function () {
+            Route::get('/', 'BundleComboController@index')->name('admin.bundle_combos.index');
+            Route::get('/create', 'BundleComboController@create')->name('admin.bundle_combos.create');
+            Route::post('/store', 'BundleComboController@store')->name('admin.bundle_combos.store');
+            Route::get('/{id}/edit', 'BundleComboController@edit')->where('id', '[0-9]+')->name('admin.bundle_combos.edit');
+            Route::post('/{id}/update', 'BundleComboController@update')->where('id', '[0-9]+')->name('admin.bundle_combos.update');
+            Route::post('/{id}/toggle', 'BundleComboController@toggle')->where('id', '[0-9]+')->name('admin.bundle_combos.toggle');
+            Route::post('/{id}/delete', 'BundleComboController@destroy')->where('id', '[0-9]+')->name('admin.bundle_combos.delete');
+        });
+
         // Ảnh slider modal Đăng nhập / Đăng ký (Manager / CEO)
         Route::group(['prefix' => 'auth-modal-slides'], function () {
             Route::get('/', 'AuthModalSlideController@index')->name('admin.auth_modal_slides.index');

@@ -52,15 +52,7 @@
         <p class="font-12 text-gray-500 mt-8">- {{ trans('bundle_learning.original_price_hint') }}</p>
     </div>
 
-    <div class="form-group">
-        <div class="d-flex align-items-center">
-            <div class="custom-switch mr-8">
-                <input id="isComboSwitch" type="checkbox" name="is_combo" class="custom-control-input" {{ (old('is_combo') or (!empty($bundle) and $bundle->is_combo)) ? 'checked' : '' }}>
-                <label class="custom-control-label cursor-pointer" for="isComboSwitch"></label>
-            </div>
-            <label class="cursor-pointer mb-0" for="isComboSwitch">{{ trans('bundle_learning.is_combo') }}</label>
-        </div>
-    </div>
+    {{-- Nút "Đây là khóa combo" đã bỏ: combo khóa học giờ do Manager tạo ở trang quản trị --}}
 
     {{-- Các tùy chọn giá cũ (thời hạn truy cập, subscribe, gói giá) - ẩn theo design mới, bật lại bằng config --}}
     @if(config('bundle_learning.show_legacy_pricing'))

@@ -160,3 +160,15 @@
     color: #1f2937;
 }
 .exam-root.is-review .rv-hidden { display: none; }
+
+/* Trang chữa bài: danh sách lựa chọn Matching luôn hiện đủ, không làm xám
+   lựa chọn đã dùng (khác trang làm bài). */
+.exam-root.is-review .exam-match-chip.used {
+    border-color: #ede9fe;
+    background: #fff;
+    color: #1f2937;
+    cursor: default;
+}
+.exam-root.is-review .exam-match-chip.used .exam-match-chip-key { background: #511D99; }
+.exam-root.is-review .exam-match-chip.used .exam-match-chip-grip { color: #b9a7dd; }
+
