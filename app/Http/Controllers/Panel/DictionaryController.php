@@ -1967,7 +1967,12 @@ class DictionaryController extends Controller
 
         // Generate practice questions (Quiz: đề là nghĩa tiếng Việt, đáp án là từ)
         $pool = $wordList->words->map(function ($w) {
-            return ['id' => $w->id, 'word' => $w->word, 'pronunciation' => $w->pronunciation ?? ''];
+            return [
+                'id' => $w->id,
+                'word' => $w->word,
+                'pronunciation' => $w->pronunciation ?? '',
+                'meaning' => $this->practiceMeaning($w->translation),
+            ];
         });
 
         $questions = [];
@@ -1985,7 +1990,7 @@ class DictionaryController extends Controller
                     $word->id,
                     $pool
                 ),
-            ];
+            ] + $this->bilingualPracticeFields($word->id, $word->pronunciation ?? '', $word->translation, $pool);
         }
 
         // Shuffle questions
@@ -2042,7 +2047,12 @@ class DictionaryController extends Controller
 
         // Generate practice questions (Quiz: đề là nghĩa tiếng Việt, đáp án là từ)
         $pool = $myWordList->flashcards->map(function ($f) {
-            return ['id' => $f->id, 'word' => $f->word, 'pronunciation' => $f->pronunciation ?? ''];
+            return [
+                'id' => $f->id,
+                'word' => $f->word,
+                'pronunciation' => $f->pronunciation ?? '',
+                'meaning' => $this->practiceMeaning(optional($f->bundleWord)->translation_vi ?: $f->translation),
+            ];
         });
 
         $questions = [];
@@ -2060,7 +2070,12 @@ class DictionaryController extends Controller
                     $flashcard->id,
                     $pool
                 ),
-            ];
+            ] + $this->bilingualPracticeFields(
+                $flashcard->id,
+                optional($flashcard->bundleWord)->pronunciation ?: ($flashcard->pronunciation ?? ''),
+                optional($flashcard->bundleWord)->translation_vi ?: $flashcard->translation,
+                $pool
+            );
         }
 
         // Shuffle questions
@@ -2121,6 +2136,10 @@ class DictionaryController extends Controller
             ], 400);
         }
 
+        $meaningPool = $allFlashcards->map(function ($f) {
+            return ['id' => $f['id'], 'meaning' => $this->practiceMeaning($f['translation'] ?? null)];
+        });
+
         $questions = [];
         foreach ($practiceFlashcards as $flashcard) {
             $questions[] = [
@@ -2136,7 +2155,12 @@ class DictionaryController extends Controller
                     $flashcard['id'],
                     $allFlashcards
                 ),
-            ];
+            ] + $this->bilingualPracticeFields(
+                $flashcard['id'],
+                $flashcard['pronunciation'] ?? '',
+                $flashcard['translation'] ?? null,
+                $meaningPool
+            );
         }
 
         shuffle($questions);
@@ -2166,6 +2190,8 @@ class DictionaryController extends Controller
             // Luyện nhiều dạng: chỉ câu "quyết định" (câu sai đầu tiên, hoặc câu đúng cuối cùng
             // khi mọi dạng đều đúng) mới đổi trạng thái đã học / cần ôn. Mặc định 1 = như cũ.
             'update_status' => 'nullable|boolean',
+            // Chiều câu hỏi: vi_en (mặc định, đáp án là từ tiếng Anh) | en_vi (đáp án là nghĩa tiếng Việt)
+            'direction' => 'nullable|in:vi_en,en_vi',
         ]);
 
         if (!$request->word_id && !$request->flashcard_id) {
@@ -2183,22 +2209,32 @@ class DictionaryController extends Controller
             }
 
             $correctAnswer = $word->word;
+            $meaning = $this->practiceMeaning($word->translation);
             $progressKey = ['user_id' => $user->id, 'academic_word_list_word_id' => $word->id];
         } else {
-            $flashcard = Flashcard::where('user_id', $user->id)->find($request->flashcard_id);
+            $flashcard = Flashcard::with('bundleWord')->where('user_id', $user->id)->find($request->flashcard_id);
 
             if (!$flashcard) {
                 return response()->json(['success' => false, 'message' => 'Access denied'], 403);
             }
 
             $correctAnswer = $flashcard->word;
+            $meaning = $this->practiceMeaning(optional($flashcard->bundleWord)->translation_vi ?: $flashcard->translation);
             $progressKey = ['user_id' => $user->id, 'flashcard_id' => $flashcard->id];
         }
 
         // Bỏ qua (hoặc bấm Tiếp theo khi chưa chọn) được tính là sai
         $isSkipped = $request->boolean('skipped') || $request->selected_answer === null || trim($request->selected_answer) === '';
-        $isCorrect = !$isSkipped
-            && $this->normalizePracticeAnswer($request->selected_answer) === $this->normalizePracticeAnswer($correctAnswer);
+        // Anh → Việt chỉ áp dụng khi từ có nghĩa tiếng Việt; không có thì chấm như Việt → Anh
+        $isEnVi = $request->input('direction') === 'en_vi' && $meaning !== '';
+
+        if ($isSkipped) {
+            $isCorrect = false;
+        } elseif ($isEnVi) {
+            $isCorrect = $this->matchesPracticeMeaning($request->selected_answer, $meaning);
+        } else {
+            $isCorrect = $this->normalizePracticeAnswer($request->selected_answer) === $this->normalizePracticeAnswer($correctAnswer);
+        }
 
         $progress = UserWordProgress::updateOrCreate(
             $progressKey,
@@ -2239,7 +2275,7 @@ class DictionaryController extends Controller
             'success' => true,
             'is_correct' => $isCorrect,
             'is_skipped' => $isSkipped,
-            'correct_answer' => $correctAnswer,
+            'correct_answer' => $isEnVi ? $meaning : $correctAnswer,
             'message' => $isCorrect ? 'Correct!' : 'Incorrect',
         ]);
     }
@@ -2426,6 +2462,93 @@ class DictionaryController extends Controller
         $value = preg_replace('/\s+/u', ' ', $value);
 
         return trim($value, " \t\n\r\0\x0B.,!?;:\"'()");
+    }
+
+    /**
+     * Nghĩa tiếng Việt dùng cho luyện tập song ngữ: bỏ thẻ HTML, gộp khoảng trắng.
+     */
+    private function practiceMeaning($translation): string
+    {
+        $text = html_entity_decode(strip_tags((string) $translation), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+
+        return trim(preg_replace('/\s+/u', ' ', $text));
+    }
+
+    /**
+     * Trường thêm cho câu hỏi song ngữ (Anh → Việt): nghĩa tiếng Việt, phiên âm và
+     * 4 lựa chọn nghĩa cho Trắc nghiệm. Từ không có nghĩa Việt → client tự dùng chiều Việt → Anh.
+     *
+     * @param \Illuminate\Support\Collection $pool mỗi phần tử có id, meaning
+     */
+    private function bilingualPracticeFields($id, $pronunciation, $translation, $pool): array
+    {
+        $meaning = $this->practiceMeaning($translation);
+
+        return [
+            'pronunciation'   => (string) $pronunciation,
+            'meaning'         => $meaning,
+            'meaning_answers' => $meaning === '' ? [] : $this->buildMeaningOptions($meaning, $id, $pool),
+        ];
+    }
+
+    /**
+     * 1 nghĩa đúng + tối đa 3 nghĩa nhiễu lấy từ các từ khác trong cùng bộ.
+     */
+    private function buildMeaningOptions(string $meaning, $correctId, $pool): array
+    {
+        $correctKey = mb_strtolower($meaning);
+
+        $distractors = collect($pool)
+            ->filter(function ($item) use ($correctId, $correctKey) {
+                $m = (string) ($item['meaning'] ?? '');
+                return $item['id'] != $correctId && $m !== '' && mb_strtolower($m) !== $correctKey;
+            })
+            ->unique(function ($item) {
+                return mb_strtolower($item['meaning']);
+            })
+            ->shuffle()
+            ->take(3)
+            ->pluck('meaning')
+            ->values()
+            ->all();
+
+        $options = array_merge([$meaning], $distractors);
+        shuffle($options);
+
+        return $options;
+    }
+
+    /**
+     * Chấm câu Anh → Việt. Đúng khi khớp cả ô nghĩa hoặc 1 trong các nghĩa tách bởi , ; /
+     * (bỏ phần trong ngoặc như "(n)"). Học viên gõ không dấu → so khớp không dấu.
+     * Giống pqMatchMeaning() phía client.
+     */
+    private function matchesPracticeMeaning($answer, string $meaning): bool
+    {
+        $typed = $this->normalizePracticeAnswer($answer);
+        if ($typed === '') {
+            return false;
+        }
+
+        $candidates = [$meaning];
+        foreach (preg_split('/[,;\/]+/u', $meaning) as $part) {
+            $candidates[] = $part;
+        }
+
+        $typedAscii = Str::ascii($typed);
+        $noDiacritics = $typedAscii === $typed;
+
+        foreach ($candidates as $candidate) {
+            $candidate = $this->normalizePracticeAnswer(preg_replace('/\([^)]*\)/u', ' ', $candidate));
+            if ($candidate === '') {
+                continue;
+            }
+            if ($candidate === $typed || ($noDiacritics && Str::ascii($candidate) === $typedAscii)) {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     /**

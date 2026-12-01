@@ -2350,6 +2350,40 @@
     .pq-mode__start:not(:disabled):hover { background: #43177f; }
     .pq-mode__start:disabled { background: #c9bce6; cursor: not-allowed; }
     .dark-mode .pq-mode__option { color: #f1f5f9; }
+    .pq-quiz__badges { display: flex; flex-wrap: wrap; gap: 6px; }
+    .pq-quiz__badge--dir { background: #fff4dd; color: #9a5b00; letter-spacing: .02em; }
+    .pq-quiz__sub { display: flex; align-items: center; gap: 8px; margin: -10px 0 16px; }
+    .pq-quiz__sub.hidden { display: none; }
+    .pq-quiz__ipa { font-size: 15px; color: #64748b; }
+    .pq-quiz__speak {
+        display: inline-flex; align-items: center; justify-content: center;
+        width: 30px; height: 30px; padding: 0;
+        border: 1px solid #ddd3f0; border-radius: 50%;
+        background: #f6f2fd; color: #511D99; cursor: pointer;
+    }
+    .pq-quiz__speak:hover { background: #ebe2fb; }
+    .pq-fill__word { margin-bottom: 4px; list-style: none; margin-left: -22px; font-size: 15px; color: #475569; }
+    .pq-fill__word strong { font-size: 20px; color: #1e1b4b; }
+    .pq-fill__sentences mark { padding: 0 2px; border-radius: 3px; background: #efe9fb; color: #511D99; font-weight: 700; }
+    .pq-fill__reveal { font-size: 14px; color: #475569; }
+    .pq-fill__reveal strong { color: #1e1b4b; }
+    .pq-dir { margin: 20px 10px 0; text-align: left; }
+    .pq-dir__title { display: block; margin-bottom: 8px; font-size: 14px; font-weight: 700; color: #1e1b4b; }
+    .pq-dir__group { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; padding: 4px; border-radius: 12px; background: #f3effa; }
+    .pq-dir__item { position: relative; margin: 0; cursor: pointer; }
+    .pq-dir__item input { position: absolute; opacity: 0; pointer-events: none; }
+    .pq-dir__item span {
+        display: block; padding: 8px 4px; border-radius: 9px;
+        text-align: center; font-size: 13px; font-weight: 600; color: #5b5375;
+        transition: background .15s, color .15s, box-shadow .15s;
+    }
+    .pq-dir__item input:checked + span { background: #fff; color: #511D99; box-shadow: 0 2px 8px rgba(60, 30, 110, .12); }
+    .pq-dir__item input:focus-visible + span { outline: 2px solid #511D99; outline-offset: 1px; }
+    .pq-dir__note { min-height: 0; margin: 8px 0 0; font-size: 12px; line-height: 1.45; color: #6b6480; }
+    .pq-dir__note:empty { display: none; }
+    .dark-mode .pq-dir__title, .dark-mode .pq-fill__word strong { color: #f1f5f9; }
+    .dark-mode .pq-dir__group { background: #1e293b; }
+    .dark-mode .pq-dir__item input:checked + span { background: #334155; color: #C4B5FD; }
     .pq-mode__hint { margin: -6px 0 16px; font-size: 13px; line-height: 1.5; color: #6b6480; }
     .pq-mode__summary { min-height: 20px; margin: 16px 0 -6px; font-size: 13px; font-weight: 600; color: #511D99; }
     .dark-mode .pq-mode__hint { color: #94a3b8; }
@@ -3642,8 +3676,18 @@
 
             <!-- Practice Mode Container: Quiz (hidden by default) -->
             <div class="practice-mode-container pq-quiz hidden" id="practiceModeContainer">
-                <span class="pq-quiz__badge" id="pqModeBadge">Trắc nghiệm (Quiz)</span>
+                <div class="pq-quiz__badges">
+                    <span class="pq-quiz__badge" id="pqModeBadge">Trắc nghiệm (Quiz)</span>
+                    <span class="pq-quiz__badge pq-quiz__badge--dir" id="pqDirBadge">VI → EN</span>
+                </div>
                 <h2 class="pq-quiz__prompt" id="pqPrompt"></h2>
+                {{-- Anh → Việt: phiên âm + nút nghe dưới từ tiếng Anh --}}
+                <div class="pq-quiz__sub hidden" id="pqPromptSub">
+                    <span class="pq-quiz__ipa" id="pqPromptIpa"></span>
+                    <button type="button" class="pq-quiz__speak" id="pqPromptSpeak" aria-label="Nghe phát âm">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                    </button>
+                </div>
 
                 <div class="pq-quiz__options" id="pqOptions" role="radiogroup" aria-labelledby="pqPrompt">
                     <!-- Options are rendered by JS -->
@@ -3981,6 +4025,26 @@
                 <span class="pq-mode__box" aria-hidden="true"></span>
                 <span class="pq-mode__label">Điền từ (Word Completion)</span>
             </label>
+        </div>
+
+        {{-- Chiều ngôn ngữ: Việt → Anh (mặc định), Anh → Việt, Kết hợp (mỗi câu ngẫu nhiên 1 chiều, chia đều) --}}
+        <div class="pq-dir">
+            <span class="pq-dir__title">Chiều ngôn ngữ</span>
+            <div class="pq-dir__group" role="radiogroup" aria-label="Chiều ngôn ngữ">
+                <label class="pq-dir__item">
+                    <input type="radio" name="pq_direction" class="pq-dir__input" value="vi_en" checked>
+                    <span>Việt → Anh</span>
+                </label>
+                <label class="pq-dir__item">
+                    <input type="radio" name="pq_direction" class="pq-dir__input" value="en_vi">
+                    <span>Anh → Việt</span>
+                </label>
+                <label class="pq-dir__item">
+                    <input type="radio" name="pq_direction" class="pq-dir__input" value="mix">
+                    <span>Kết hợp</span>
+                </label>
+            </div>
+            <p class="pq-dir__note" id="pqDirNote"></p>
         </div>
 
         <p class="pq-mode__summary" id="pqModeSummary"></p>
@@ -5452,6 +5516,7 @@
     const pq = {
         ctx: null,          // bộ từ đang luyện: { listId, listType, sourceType, sourceId }
         modes: [],          // các dạng đã chọn: 'quiz' | 'dictation' | 'completion' (1–3 dạng)
+        direction: 'vi_en', // chiều ngôn ngữ: 'vi_en' | 'en_vi' | 'mix' (mỗi câu ngẫu nhiên 1 chiều)
         roundIds: [],       // id các từ của vòng hiện tại (dùng cho "Làm lại")
         questions: [],
         answers: [],        // mỗi phần tử: null | { selected, status: 'correct'|'incorrect'|'skipped' }
@@ -5529,6 +5594,8 @@
 
         // Mặc định không tích sẵn ô nào
         $pqModeModal.find('.pq-mode__input').prop('checked', false);
+        // Giữ chiều ngôn ngữ đã chọn ở lần trước trong phiên
+        $pqModeModal.find('.pq-dir__input[value="' + pq.direction + '"]').prop('checked', true);
         pqUpdateModeSummary();
         pqOpenModal($pqModeModal);
     });
@@ -5541,7 +5608,18 @@
         return PQ_MODE_ORDER.filter(function(m) { return picked.indexOf(m) !== -1; });
     }
 
+    function pqCheckedDirection() {
+        return $('.pq-dir__input:checked').val() || 'vi_en';
+    }
+
+    const PQ_DIR_NOTES = {
+        vi_en: 'Đề tiếng Việt (hoặc âm thanh), trả lời bằng từ tiếng Anh.',
+        en_vi: 'Đề là từ tiếng Anh, trả lời bằng nghĩa tiếng Việt. Gõ có dấu hoặc không dấu đều được.',
+        mix: 'Mỗi câu ngẫu nhiên 1 chiều, hai chiều được chia đều.'
+    };
+
     function pqUpdateModeSummary() {
+        $('#pqDirNote').text(PQ_DIR_NOTES[pqCheckedDirection()] || '');
         const modes = pqCheckedModes();
         const words = (pq.roundIds || []).length;
         $('#pqStartBtn').prop('disabled', !modes.length);
@@ -5551,7 +5629,7 @@
     }
 
     // Cho chọn 1, 2 hoặc cả 3 dạng
-    $(document).on('change', '.pq-mode__input', pqUpdateModeSummary);
+    $(document).on('change', '.pq-mode__input, .pq-dir__input', pqUpdateModeSummary);
 
     $(document).on('click', '.js-pq-mode-close', function() {
         pqCloseModal($pqModeModal);
@@ -5563,6 +5641,7 @@
 
         pqCloseModal($pqModeModal);
         pq.modes = modes;
+        pq.direction = pqCheckedDirection();
         pqStartSession(pq.roundIds);
     });
 
@@ -5593,7 +5672,68 @@
         for (let tries = 0; tries < 30 && modes.length > 1 && baseQuestions.length > 1 && adjacentDup(list); tries++) {
             shuffle(list);
         }
-        return list;
+
+        // Gán chiều cho từng câu. Kết hợp: nửa Việt → Anh, nửa Anh → Việt, xáo ngẫu nhiên.
+        const direction = pq.direction || 'vi_en';
+        let dirs = list.map(function(_, i) {
+            if (direction === 'mix') return i % 2 === 0 ? 'vi_en' : 'en_vi';
+            return direction;
+        });
+        if (direction === 'mix') dirs = shuffle(dirs);
+
+        return list.map(function(q, i) {
+            return pqApplyDirection(q, dirs[i]);
+        });
+    }
+
+    // Câu Anh → Việt: đáp án là nghĩa tiếng Việt. Từ chưa có nghĩa Việt (hoặc Trắc nghiệm
+    // không đủ 2 nghĩa để chọn) thì giữ chiều Việt → Anh.
+    function pqApplyDirection(q, dir) {
+        const canEnVi = !!q.meaning && (q.mode !== 'quiz' || q.meaningOptions.length >= 2);
+        if (dir !== 'en_vi' || !canEnVi) {
+            return $.extend(q, { dir: 'vi_en' });
+        }
+
+        return $.extend(q, {
+            dir: 'en_vi',
+            prompt: q.word,
+            correct: q.meaning,
+            options: q.mode === 'quiz' ? q.meaningOptions.slice() : q.options,
+            hintTarget: pqMeaningParts(q.meaning)[0] || q.meaning
+        });
+    }
+
+    // Tách ô nghĩa thành các nghĩa con: "số lượng, lượng" → ["số lượng", "lượng"]; bỏ "(n)" ...
+    function pqMeaningParts(meaning) {
+        return String(meaning || '').split(/[,;\/]+/).map(function(part) {
+            return part.replace(/\([^)]*\)/g, ' ').replace(/\s+/g, ' ').trim();
+        }).filter(Boolean);
+    }
+
+    function pqStripVi(value) {
+        return String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D');
+    }
+
+    // Giống matchesPracticeMeaning() phía server: khớp cả ô nghĩa hoặc 1 nghĩa con;
+    // học viên gõ không dấu thì so khớp không dấu.
+    function pqMatchMeaning(value, meaning) {
+        const typed = pqNormalizeAnswer(value);
+        if (!typed) return false;
+
+        const noDiacritics = pqStripVi(typed) === typed;
+        const candidates = [String(meaning || '').replace(/\([^)]*\)/g, ' ')].concat(pqMeaningParts(meaning));
+
+        return candidates.some(function(c) {
+            const cand = pqNormalizeAnswer(c);
+            if (!cand) return false;
+            return cand === typed || (noDiacritics && pqStripVi(cand) === typed);
+        });
+    }
+
+    function pqIsFillCorrect(q, value) {
+        return q.dir === 'en_vi'
+            ? pqMatchMeaning(value, q.correct)
+            : pqNormalizeAnswer(value) === pqNormalizeAnswer(q.correct);
     }
 
     // ── 2. Tải câu hỏi (dùng chung cho Quiz / Điền từ) ───────────
@@ -5674,7 +5814,15 @@
                 return String((a && typeof a === 'object') ? (a.word || '') : a);
             }),
             sentencesHtml: pqBuildSentencesHtml(q),
-            audioUrl: q.audio_url || ''
+            sentencesMarkedHtml: pqBuildSentencesHtml(q, true),
+            audioUrl: q.audio_url || '',
+            // Song ngữ
+            word: String(q.correct_answer || ''),
+            pronunciation: String(q.pronunciation || '').trim(),
+            meaning: String(q.meaning || q.translation || '').trim(),
+            meaningOptions: (q.meaning_answers || []).map(String),
+            dir: 'vi_en',
+            hintTarget: String(q.correct_answer || '')
         };
     }
 
@@ -5740,7 +5888,7 @@
 
         let url = String(q.audioUrl || '').trim();
         if (!url) {
-            pqSpeak(q.correct, token);
+            pqSpeak(q.word, token);
             return;
         }
         if (url.indexOf('//') === 0) url = 'https:' + url;
@@ -5753,7 +5901,7 @@
         const fallback = function() {
             if (token !== pqAudioToken || pqAudioEl !== audio) return;
             pqAudioEl = null;
-            pqSpeak(q.correct, token);
+            pqSpeak(q.word, token);
         };
 
         audio.onended = function() { if (token === pqAudioToken) pqSetPlaying(false); };
@@ -5771,6 +5919,8 @@
             });
         }
     }
+
+    $('#pqPromptSpeak').on('click', function() { pqPlayCurrent(); });
 
     $('#pqPlayBtn').on('click', function() {
         pqPlayCurrent();
@@ -5805,7 +5955,8 @@
     }
 
     // Tách example thành các câu, chỉ giữ câu có chứa từ cần điền và thay từ đó bằng ô trống
-    function pqBuildSentencesHtml(q) {
+    // markWord = true (Anh → Việt): giữ nguyên từ và tô đậm thay vì đục ô trống
+    function pqBuildSentencesHtml(q, markWord) {
         const raw = String(q.example || '')
             .replace(/<br\s*\/?>/gi, '\n')
             .replace(/<[^>]*>/g, ' ')
@@ -5833,7 +5984,8 @@
 
             while ((m = re.exec(sentence)) !== null) {
                 const start = m.index + m[1].length;
-                out += pqEsc(sentence.slice(last, start)) + PQ_BLANK;
+                out += pqEsc(sentence.slice(last, start))
+                     + (markWord ? '<mark>' + pqEsc(m[2]) + '</mark>' : PQ_BLANK);
                 last = start + m[2].length;
                 found = true;
                 if (m[0].length === 0) re.lastIndex++;
@@ -5843,6 +5995,10 @@
                 items.push('<li>' + out + pqEsc(sentence.slice(last)) + '</li>');
             }
         });
+
+        if (markWord) {
+            return items.join('');
+        }
 
         if (items.length) {
             return items.join('');
@@ -5886,7 +6042,18 @@
     }
 
     function pqRenderFill(q, a) {
-        $('#pqFillSentences').html(q.sentencesHtml);
+        let sentences = q.sentencesHtml;
+        if (q.dir === 'en_vi' && q.mode === 'completion') {
+            // Anh → Việt: hiện từ tiếng Anh + câu ví dụ có từ được tô đậm, gõ nghĩa tiếng Việt
+            sentences = '<li class="pq-fill__word">Nghĩa tiếng Việt của <strong>' + pqEsc(q.word) + '</strong>'
+                + (q.pronunciation ? ' <span class="pq-quiz__ipa">' + pqEsc(q.pronunciation) + '</span>' : '')
+                + ' là gì?</li>' + q.sentencesMarkedHtml;
+        } else if (q.dir === 'vi_en' && q.mode === 'completion' && q.meaning
+            && q.sentencesHtml.indexOf('pq-fill__meaning') === -1) {
+            // Việt → Anh: kèm nghĩa tiếng Việt làm gợi ý phía trên câu ví dụ
+            sentences = '<li class="pq-fill__meaning">Nghĩa: <strong>' + pqEsc(q.meaning) + '</strong></li>' + sentences;
+        }
+        $('#pqFillSentences').html(sentences);
 
         const $input = $('#pqFillInput');
         const $result = $('#pqFillResult');
@@ -5896,7 +6063,7 @@
             $result.empty();
             $input.removeClass('hidden').val(pq.drafts[pq.index] || '');
             $hint.prop('disabled', !!pq.hints[pq.index]);
-            $('#pqHintText').text(pqMaskWord(q.correct, !!pq.hints[pq.index]));
+            $('#pqHintText').text(pqMaskWord(q.hintTarget, !!pq.hints[pq.index]));
             setTimeout(function() { $input.trigger('focus'); }, 0);
 
             // Nghe Viết: tự phát âm thanh khi mở câu mới
@@ -5917,6 +6084,11 @@
             }
             html += pqFillBox('is-correct', q.correct, PQ_ICON_CHECK);
         }
+        // Nghe viết Anh → Việt: lộ từ tiếng Anh vừa nghe sau khi chấm
+        if (q.dir === 'en_vi' && q.mode === 'dictation') {
+            html += '<div class="pq-fill__reveal">Từ bạn vừa nghe: <strong>' + pqEsc(q.word) + '</strong>'
+                + (q.pronunciation ? ' <span class="pq-quiz__ipa">' + pqEsc(q.pronunciation) + '</span>' : '') + '</div>';
+        }
         $result.html(html);
         $hint.prop('disabled', true);
         $('#pqHintText').text(q.correct);
@@ -5932,7 +6104,7 @@
         }
 
         const q = pq.questions[pq.index];
-        const isCorrect = pqNormalizeAnswer(value) === pqNormalizeAnswer(q.correct);
+        const isCorrect = pqIsFillCorrect(q, value);
 
         pq.answers[pq.index] = { selected: value, status: isCorrect ? 'correct' : 'incorrect' };
         pq.drafts[pq.index] = '';
@@ -5952,7 +6124,7 @@
     $('#pqHintBtn').on('click', function() {
         if (pq.answers[pq.index] || pq.hints[pq.index]) return;
         pq.hints[pq.index] = true;
-        $('#pqHintText').text(pqMaskWord(pq.questions[pq.index].correct, true));
+        $('#pqHintText').text(pqMaskWord(pq.questions[pq.index].hintTarget, true));
         $(this).prop('disabled', true);
         $('#pqFillInput').trigger('focus');
     });
@@ -5968,6 +6140,9 @@
         const isFill = q.mode === 'completion' || isDictation;   // 2 dạng gõ đáp án
 
         $('#pqModeBadge').text(PQ_MODE_LABELS[q.mode] || PQ_MODE_LABELS.quiz);
+        $('#pqDirBadge').text(q.dir === 'en_vi' ? 'EN → VI' : 'VI → EN');
+        $('#pqPromptSub').toggleClass('hidden', isFill || q.dir !== 'en_vi');
+        $('#pqPromptIpa').text(q.pronunciation || '');
 
         pqStopAudio();
         $('#pqAudioMsg').text('');
@@ -5975,9 +6150,9 @@
         $('#pqFill').toggleClass('hidden', !isFill);
         $('#pqAudio').toggleClass('hidden', !isDictation);
         $('#pqFillSentences, #pqHintBtn').toggleClass('hidden', isDictation);
-        $('#pqFillInput').attr('placeholder', isDictation
-            ? 'Nhập đáp án bạn nghe được vào đây...'
-            : 'Điền từ vào ô trống...');
+        $('#pqFillInput').attr('placeholder', q.dir === 'en_vi'
+            ? (isDictation ? 'Nhập nghĩa tiếng Việt của từ bạn nghe được...' : 'Nhập nghĩa tiếng Việt...')
+            : (isDictation ? 'Nhập đáp án bạn nghe được vào đây...' : 'Điền từ vào ô trống...'));
 
         $('#pqSkippedNote').remove();
         if (a && a.status === 'skipped') {
@@ -5995,6 +6170,7 @@
         }
 
         $('#pqPrompt').text(q.prompt);
+        $('#pqPrompt').attr('lang', q.dir === 'en_vi' ? 'en' : 'vi');
 
         let html = '';
         q.options.forEach(function(word, i) {
@@ -6107,7 +6283,8 @@
             _token: pqCsrf(),
             selected_answer: selected || '',
             skipped: skipped ? 1 : 0,
-            update_status: updateStatus ? 1 : 0
+            update_status: updateStatus ? 1 : 0,
+            direction: q.dir === 'en_vi' ? 'en_vi' : 'vi_en'
         };
         data[q.idKey] = q.id;
 
@@ -6194,7 +6371,7 @@
             if (!items.length) {
                 return '<li class="pq-result__empty">Không có từ nào</li>';
             }
-            return items.map(function(q) { return '<li>' + pqEsc(q.correct) + '</li>'; }).join('');
+            return items.map(function(q) { return '<li>' + pqEsc(q.word || q.correct) + '</li>'; }).join('');
         };
 
         $('#pqResultScore').text(correctCount + ' / ' + pq.questions.length);
