@@ -68,7 +68,8 @@ return [
 
     // Combo khóa học (Manager tạo)
     'combo_highlight_intro' => 'Giới thiệu combo',
-    'combo_highlight_intro_text' => 'Combo gồm :courses khóa học và :sets bộ từ vựng, học trọn lộ trình với một lần mua.',
+    'combo_highlight_intro_text' => 'Combo gồm :courses khóa học và :sets folder / bộ từ vựng, học trọn lộ trình với một lần mua.',
     'combo_course_modules' => ':count module',
     'combo_set_words' => ':count từ vựng',
+    'combo_folder_summary' => 'Folder gồm :sets bộ từ · :words từ vựng',
 ];

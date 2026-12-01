@@ -28,6 +28,10 @@
         .edk #detail .edk-combo__item h3 { font-size: 16px; font-weight: 680; color: var(--ink, #21182e); margin: 0; line-height: 1.3; }
         .edk #detail .edk-combo__item p { font-size: 12px; color: var(--sub); margin: 0; flex: 1; }
         .edk #detail .edk-combo__meta { display: flex; flex-wrap: wrap; gap: 6px; }
+        .edk #detail .edk-combo__sets { list-style: none; margin: 2px 0 4px; padding: 0; display: grid; gap: 3px; font-size: 12px; color: var(--ink, #21182e); }
+        .edk #detail .edk-combo__sets li::before { content: "• "; color: var(--p); }
+        .edk #detail .edk-combo__sets li span, .edk #detail .edk-combo__sets li.more { color: var(--sub); }
+        .edk #detail .edk-combo__sets li.more::before { content: ""; }
         .edk #detail .edk-combo__foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 4px; font-size: 12px; color: var(--sub); }
         @media (max-width: 900px) { .edk #detail .edk-combo__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
         @media (max-width: 560px) { .edk #detail .edk-combo__grid { grid-template-columns: 1fr; } .edk #detail .edk-combo__saving { align-items: flex-start; } }
@@ -88,6 +92,9 @@
                             <span class="tag">{{ strtoupper($bundle->exam_type ?: 'ielts') }}</span>
                             @if($bundle->is_combo)
                                 <span class="tag outline">{{ $comboCourses->count() }} khóa học</span>
+                                @if($comboFolders->isNotEmpty())
+                                    <span class="tag outline">{{ $comboFolders->count() }} folder từ vựng</span>
+                                @endif
                                 @if($comboSets->isNotEmpty())
                                     <span class="tag outline">{{ $comboSets->count() }} bộ từ vựng</span>
                                 @endif
@@ -150,17 +157,16 @@
                         foreach ($comboCourses as $comboCourse) {
                             if ($comboCourse->getPriceCurrency() === $currency) { $comboRetail += (float)$comboCourse->price; }
                         }
-                        foreach ($comboSets as $comboSet) {
-                            $comboSetCurrency = in_array($comboSet->currency_code, \App\Models\BundleVocabularySet::$currencies, true) ? $comboSet->currency_code : \App\Models\BundleVocabularySet::CURRENCY_VND;
-                            if ($comboSetCurrency === $currency) { $comboRetail += \App\Services\Bundle\ComboService::vocabularySetPrice($comboSet); }
-                        }
+                        // Bộ từ lẻ + các bộ trong folder (bộ vừa lẻ vừa trong folder chỉ tính 1 lần)
+                        $comboAllSets = $comboSets->merge($comboFolders->flatMap(function ($comboFolder) { return $comboFolder->approved_sets; }))->unique('id');
+                        $comboRetail += \App\Services\Bundle\ComboService::folderPrice($comboAllSets, $currency);
                         $comboSaving = $comboRetail - (float)$bundle->price;
                     @endphp
                     <section class="shell edk-combo" aria-label="Combo gồm">
                         <div class="edk-combo__head">
                             <div>
                                 <h2>Combo gồm</h2>
-                                <p>Mua một lần, học tất cả khóa học và dùng các bộ từ vựng bên dưới.</p>
+                                <p>Mua một lần, học tất cả khóa học và dùng mọi bộ từ trong các folder bên dưới.</p>
                             </div>
                             @if($comboRetail > 0 and $comboSaving > 0)
                                 <div class="edk-combo__saving">
@@ -190,6 +196,35 @@
                                             <a href="{{ $comboCourse->getUrl() }}" class="action sm">Xem khóa →</a>
                                         @endif
                                     </div>
+                                </article>
+                            @endforeach
+
+                            @foreach($comboFolders as $comboFolder)
+                                @php $comboFolderPrice = \App\Services\Bundle\ComboService::folderPrice($comboFolder->approved_sets, $currency); @endphp
+                                <article class="inner edk-combo__item is-vocab">
+                                    <span class="edk-combo__kind">Folder từ vựng</span>
+                                    <h3>{{ $comboFolder->name }}</h3>
+                                    <p>{{ \Illuminate\Support\Str::limit(trim(strip_tags((string)$comboFolder->description)), 120) }}</p>
+                                    @if($comboFolder->approved_sets->isNotEmpty())
+                                        <ul class="edk-combo__sets">
+                                            @foreach($comboFolder->approved_sets->take(4) as $folderSet)
+                                                <li>{{ $folderSet->name }} <span>· {{ (int)$folderSet->words_count }} từ</span></li>
+                                            @endforeach
+                                            @if($comboFolder->approved_sets->count() > 4)
+                                                <li class="more">+ {{ $comboFolder->approved_sets->count() - 4 }} bộ từ khác</li>
+                                            @endif
+                                        </ul>
+                                    @endif
+                                    <div class="edk-combo__meta">
+                                        <span class="tag outline">{{ $comboFolder->approved_sets->count() }} bộ từ</span>
+                                        <span class="tag outline">{{ (int)$comboFolder->approved_sets->sum('words_count') }} từ</span>
+                                        @if(!empty($comboFolder->level))
+                                            <span class="tag outline">{{ $comboFolder->level }}</span>
+                                        @endif
+                                    </div>
+                                    @if($comboFolderPrice > 0)
+                                        <div class="edk-combo__foot"><s>{{ handleBundlePriceByCurrency($comboFolderPrice, $currency) }}</s></div>
+                                    @endif
                                 </article>
                             @endforeach
 

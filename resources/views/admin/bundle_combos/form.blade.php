@@ -2,7 +2,7 @@
 
 {{--
     Manager tạo / sửa combo khóa học.
-    Biến: $combo (null khi tạo mới), $bundles, $vocabularySets, $selectedBundleIds, $selectedSetIds
+    Biến: $combo (null khi tạo mới), $bundles, $vocabularyFolders, $legacySets, $selectedBundleIds, $selectedFolderIds
 --}}
 
 @push('styles_top')
@@ -21,6 +21,9 @@
         .bc-option__meta { font-size: 12px; color: #6b7280; }
         .bc-option__price { font-size: 12px; color: #374151; white-space: nowrap; }
         .bc-option.is-checked { background: #f6f1fc; }
+        .bc-option__sets { font-size: 12px; color: #8a7d99; margin-top: 2px; }
+        .bc-legacy { border: 1px dashed #e8c88f; border-radius: 10px; background: #fffaf0; }
+        .bc-legacy__title { font-size: 12px; font-weight: 700; color: #b25b00; padding: 8px 12px 0; }
         .bc-option[hidden] { display: none; }
         .bc-empty-list { padding: 18px 12px; color: #6b7280; font-size: 13px; }
         .bc-summary { background: #faf8fd; border: 1px dashed #d9c9ec; border-radius: 10px; padding: 12px 14px; font-size: 13px; }
@@ -125,42 +128,70 @@
                             </div>
                         </div>
 
-                        {{-- ===== Bộ từ vựng ===== --}}
+                        {{-- ===== Folder từ vựng ===== --}}
                         <div class="card">
-                            <div class="card-header"><h4>Bộ từ vựng trong combo</h4></div>
+                            <div class="card-header"><h4>Folder từ vựng trong combo</h4></div>
                             <div class="card-body">
-                                <div class="bc-picker js-picker" data-kind="set">
+                                <div class="bc-picker js-picker" data-kind="folder">
                                     <div class="bc-picker__head">
-                                        <input type="search" class="form-control form-control-sm js-picker-search" placeholder="Tìm bộ từ vựng...">
+                                        <input type="search" class="form-control form-control-sm js-picker-search" placeholder="Tìm folder, bộ từ hoặc teacher...">
                                         <span class="bc-picker__count js-picker-count"></span>
                                     </div>
                                     <div class="bc-picker__list">
-                                        @forelse($vocabularySets as $setOption)
+                                        @forelse($vocabularyFolders as $folderOption)
                                             @php
-                                                $setPrice = \App\Services\Bundle\ComboService::vocabularySetPrice($setOption);
-                                                $setCurrency = in_array($setOption->currency_code, \App\Models\BundleVocabularySet::$currencies, true) ? $setOption->currency_code : \App\Models\BundleVocabularySet::CURRENCY_VND;
+                                                $folderSets = $folderOption->approved_sets;
+                                                $folderWords = (int)$folderSets->sum('words_count');
+                                                $folderPrices = [];
+                                                foreach (\App\Models\BundleVocabularySet::$currencies as $folderCurrency) {
+                                                    $folderPrices[$folderCurrency] = (int)\App\Services\Bundle\ComboService::folderPrice($folderSets, $folderCurrency);
+                                                }
+                                                $folderPriceLabel = collect($folderPrices)->filter()->map(function ($value, $code) {
+                                                    return number_format($value, 0, ',', '.') . ' ' . $code;
+                                                })->implode(' + ');
                                             @endphp
-                                            <label class="bc-option js-picker-option" data-search="{{ mb_strtolower($setOption->name . ' ' . optional($setOption->creator)->full_name . ' ' . optional($setOption->bundle)->title) }}"
-                                                   data-price="{{ (int)$setPrice }}" data-currency="{{ $setCurrency }}">
-                                                <input type="checkbox" name="vocabulary_sets[]" value="{{ $setOption->id }}" {{ in_array((int)$setOption->id, $selectedSetIds, true) ? 'checked' : '' }}>
+                                            <label class="bc-option js-picker-option"
+                                                   data-search="{{ mb_strtolower($folderOption->name . ' ' . optional($folderOption->creator)->full_name . ' ' . $folderSets->pluck('name')->implode(' ')) }}"
+                                                   data-prices="{{ json_encode($folderPrices) }}">
+                                                <input type="checkbox" name="vocabulary_folders[]" value="{{ $folderOption->id }}" {{ in_array((int)$folderOption->id, $selectedFolderIds, true) ? 'checked' : '' }}>
                                                 <span class="bc-option__main">
-                                                    <span class="bc-option__title d-block">{{ $setOption->name }}</span>
+                                                    <span class="bc-option__title d-block">📁 {{ $folderOption->name }}</span>
                                                     <span class="bc-option__meta">
-                                                        {{ (int)$setOption->words_count }} từ · {{ optional($setOption->creator)->full_name ?? '—' }}
-                                                        @if(!empty($setOption->bundle)) · Khóa: {{ $setOption->bundle->title }} @endif
+                                                        {{ $folderSets->count() }} bộ từ · {{ $folderWords }} từ · {{ optional($folderOption->creator)->full_name ?? '—' }}
+                                                        @if(!empty($folderOption->level)) · {{ $folderOption->level }} @endif
                                                     </span>
+                                                    <span class="bc-option__sets d-block">{{ \Illuminate\Support\Str::limit($folderSets->pluck('name')->implode(' · '), 160) }}</span>
                                                 </span>
-                                                <span class="bc-option__price">{{ $setPrice > 0 ? number_format($setPrice, 0, ',', '.') . ' ' . $setCurrency : 'Chưa đặt giá' }}</span>
+                                                <span class="bc-option__price">{{ $folderPriceLabel !== '' ? $folderPriceLabel : 'Chưa đặt giá' }}</span>
                                             </label>
                                         @empty
-                                            <div class="bc-empty-list">Chưa có bộ từ vựng nào đã được duyệt.</div>
+                                            <div class="bc-empty-list">Chưa có folder nào có bộ từ đã được duyệt.</div>
                                         @endforelse
                                     </div>
                                 </div>
-                                <small class="text-muted d-block mt-2">Bộ từ vựng do teacher tạo và đã được duyệt. Sau khi mua, bộ từ hiện trong Dictionary &amp; Flashcard của học viên.</small>
+                                <small class="text-muted d-block mt-2">
+                                    Folder do teacher tạo ở Thư viện từ vựng. Học viên mua combo được dùng <strong>mọi bộ từ đã duyệt trong folder</strong>
+                                    (kể cả bộ teacher thêm vào folder sau này) trong Dictionary &amp; Flashcard. Giá lẻ của folder = tổng giá các bộ từ bên trong.
+                                </small>
+
+                                @if($legacySets->isNotEmpty())
+                                    {{-- Combo tạo trước khi chọn theo folder: giữ các bộ từ lẻ đã chọn --}}
+                                    <div class="bc-legacy mt-3 js-picker">
+                                        <div class="bc-legacy__title">Bộ từ lẻ đã chọn trước đây</div>
+                                        @foreach($legacySets as $legacySet)
+                                            <label class="bc-option js-picker-option" data-prices="{{ json_encode([\App\Services\Bundle\ComboService::vocabularySetCurrency($legacySet) => (int)\App\Services\Bundle\ComboService::vocabularySetPrice($legacySet)]) }}">
+                                                <input type="checkbox" name="vocabulary_sets[]" value="{{ $legacySet->id }}" checked>
+                                                <span class="bc-option__main">
+                                                    <span class="bc-option__title d-block">{{ $legacySet->name }}</span>
+                                                    <span class="bc-option__meta">{{ (int)$legacySet->words_count }} từ · bỏ chọn để gỡ khỏi combo</span>
+                                                </span>
+                                            </label>
+                                        @endforeach
+                                    </div>
+                                @endif
                             </div>
                         </div>
-                    </div>
+</div>
 
                     <div class="col-12 col-lg-4">
                         <div class="bc-sticky">
@@ -262,13 +293,27 @@
                             return;
                         }
                         checked++;
-                        if (option.getAttribute('data-currency') === currency.value) {
+                        if (option.hasAttribute('data-prices')) {
+                            // Folder: giá theo từng đơn vị tiền của các bộ từ bên trong
+                            var prices = {};
+                            try { prices = JSON.parse(option.getAttribute('data-prices')) || {}; } catch (e) {}
+                            Object.keys(prices).forEach(function (code) {
+                                if (code === currency.value) {
+                                    sum += parseFloat(prices[code]) || 0;
+                                } else if ((parseFloat(prices[code]) || 0) > 0) {
+                                    skipped++;
+                                }
+                            });
+                        } else if (option.getAttribute('data-currency') === currency.value) {
                             sum += parseFloat(option.getAttribute('data-price')) || 0;
                         } else if ((parseFloat(option.getAttribute('data-price')) || 0) > 0) {
                             skipped++;
                         }
                     });
-                    picker.querySelector('.js-picker-count').textContent = 'Đã chọn ' + checked;
+                    var counter = picker.querySelector('.js-picker-count');
+                    if (counter) {
+                        counter.textContent = 'Đã chọn ' + checked;
+                    }
                 });
 
                 lastSum = sum;
@@ -289,6 +334,9 @@
 
             form.querySelectorAll('.js-picker').forEach(function (picker) {
                 var search = picker.querySelector('.js-picker-search');
+                if (!search) {
+                    return;
+                }
                 search.addEventListener('input', function () {
                     var term = search.value.trim().toLowerCase();
                     picker.querySelectorAll('.js-picker-option').forEach(function (option) {

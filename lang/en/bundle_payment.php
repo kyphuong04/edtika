@@ -68,7 +68,8 @@ return [
 
     // Combo khóa học (Manager tạo)
     'combo_highlight_intro' => 'About this combo',
-    'combo_highlight_intro_text' => 'This combo includes :courses courses and :sets vocabulary sets - one purchase for the whole roadmap.',
+    'combo_highlight_intro_text' => 'This combo includes :courses courses and :sets vocabulary folders / sets - one purchase for the whole roadmap.',
     'combo_course_modules' => ':count modules',
     'combo_set_words' => ':count words',
+    'combo_folder_summary' => 'Folder with :sets sets · :words words',
 ];

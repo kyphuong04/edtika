@@ -72,6 +72,7 @@ class BundleStorefrontController extends Controller
         // Combo: nội dung = các khóa học + bộ từ vựng Manager chọn
         $comboCourses = $bundle->is_combo ? $bundle->comboBundles()->where('status', Bundle::$active)->values() : collect();
         $comboSets = $bundle->is_combo ? $bundle->comboVocabularySets() : collect();
+        $comboFolders = $bundle->is_combo ? $bundle->comboVocabularyFolders() : collect();
 
         $webinarIds = $bundle->is_combo
             ? BundleWebinar::query()
@@ -124,7 +125,7 @@ class BundleStorefrontController extends Controller
                 'title' => trans('bundle_payment.combo_highlight_intro'),
                 'description' => strip_tags((string)$bundle->summary) ?: trans('bundle_payment.combo_highlight_intro_text', [
                     'courses' => $comboCourses->count(),
-                    'sets' => $comboSets->count(),
+                    'sets' => $comboFolders->count() + $comboSets->count(),
                 ]),
             ]]);
 
@@ -132,6 +133,16 @@ class BundleStorefrontController extends Controller
                 $highlights->push([
                     'title' => $course->title,
                     'description' => \Illuminate\Support\Str::limit(strip_tags((string)$course->summary), 180) ?: trans('bundle_payment.combo_course_modules', ['count' => (int)$course->bundle_webinars_count]),
+                ]);
+            }
+
+            foreach ($comboFolders as $folder) {
+                $highlights->push([
+                    'title' => $folder->name,
+                    'description' => trans('bundle_payment.combo_folder_summary', [
+                        'sets' => $folder->approved_sets->count(),
+                        'words' => (int)$folder->approved_sets->sum('words_count'),
+                    ]) . (!empty($folder->description) ? ' · ' . \Illuminate\Support\Str::limit(strip_tags((string)$folder->description), 140) : ''),
                 ]);
             }
 
@@ -186,6 +197,7 @@ class BundleStorefrontController extends Controller
             'owned' => $owned,
             'comboCourses' => $comboCourses,
             'comboSets' => $comboSets,
+            'comboFolders' => $comboFolders,
         ]);
     }
 

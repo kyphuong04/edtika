@@ -30,8 +30,8 @@
             <div class="card">
                 <div class="card-body d-flex flex-wrap align-items-center justify-content-between" style="gap:12px">
                     <p class="mb-0 text-muted" style="max-width:760px">
-                        Combo gồm nhiều <strong>khóa học</strong> và <strong>bộ từ vựng</strong>, bán với một giá. Học viên mua combo sẽ được học tất cả khóa học bên trong
-                        và dùng các bộ từ vựng trong <em>Dictionary &amp; Flashcard</em>. Công tắc <strong>Hiển thị</strong> quyết định combo có xuất hiện ở trang <a href="/classes" target="_blank">/classes</a> hay không
+                        Combo gồm nhiều <strong>khóa học</strong> và <strong>folder từ vựng</strong> của teacher, bán với một giá. Học viên mua combo sẽ được học tất cả khóa học bên trong
+                        và dùng mọi bộ từ đã duyệt trong các folder ở <em>Dictionary &amp; Flashcard</em>. Công tắc <strong>Hiển thị</strong> quyết định combo có xuất hiện ở trang <a href="/classes" target="_blank">/classes</a> hay không
                         (học viên đã mua vẫn học bình thường khi combo bị ẩn).
                     </p>
                     <a href="{{ getAdminPanelUrl('/bundle-combos/create') }}" class="btn btn-primary">+ Tạo combo</a>
@@ -60,6 +60,7 @@
                                     @php
                                         $courseCount = $combo->comboItems->where('item_type', \App\Models\BundleComboItem::TYPE_BUNDLE)->count();
                                         $setCount = $combo->comboItems->where('item_type', \App\Models\BundleComboItem::TYPE_VOCABULARY_SET)->count();
+                                        $folderCount = $combo->comboItems->where('item_type', \App\Models\BundleComboItem::TYPE_VOCABULARY_FOLDER)->count();
                                         $currency = $combo->getPriceCurrency();
                                         $sold = (int)($salesCount[$combo->id] ?? 0);
                                     @endphp
@@ -70,7 +71,10 @@
                                         </td>
                                         <td>
                                             <div>{{ $courseCount }} khóa học</div>
-                                            <div class="bc-sub">{{ $setCount }} bộ từ vựng</div>
+                                            <div class="bc-sub">
+                                                {{ $folderCount }} folder từ vựng
+                                                @if($setCount > 0) · {{ $setCount }} bộ từ lẻ @endif
+                                            </div>
                                         </td>
                                         <td>
                                             <strong>{{ handleBundlePriceByCurrency($combo->price, $currency) }}</strong>

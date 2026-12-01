@@ -792,7 +792,37 @@ class Bundle extends Model implements TranslatableContract
     }
 
     /**
-     * Các bộ từ vựng trong combo, đúng thứ tự Manager sắp xếp.
+     * Các folder bộ từ trong combo (đúng thứ tự Manager sắp xếp), kèm các bộ từ đã duyệt trong folder (approved_sets).
+     */
+    public function comboVocabularyFolders()
+    {
+        $ids = $this->comboItems->where('item_type', BundleComboItem::TYPE_VOCABULARY_FOLDER)->pluck('item_id')->all();
+
+        if (empty($ids)) {
+            return collect();
+        }
+
+        $folders = VocabularyFolder::query()
+            ->whereIn('id', $ids)
+            ->with(['creator:id,full_name', 'sets' => function ($query) {
+                $query->approved()->orderBy('id');
+            }])
+            ->get()
+            ->keyBy('id');
+
+        return collect($ids)->map(function ($id) use ($folders) {
+            $folder = $folders->get($id);
+
+            if (!empty($folder)) {
+                $folder->setAttribute('approved_sets', $folder->sets);
+            }
+
+            return $folder;
+        })->filter()->values();
+    }
+
+    /**
+     * Các bộ từ vựng lẻ trong combo, đúng thứ tự Manager sắp xếp.
      */
     public function comboVocabularySets()
     {

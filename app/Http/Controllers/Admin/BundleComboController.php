@@ -12,7 +12,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
 /**
- * Manager / CEO tạo combo khóa học (nhiều khóa học + nhiều bộ từ vựng) và bật / tắt hiển thị ở trang /classes.
+ * Manager / CEO tạo combo khóa học (nhiều khóa học + nhiều folder bộ từ của teacher) và bật / tắt hiển thị ở trang /classes.
  * Combo được lưu là một bundle (is_combo = 1) để dùng chung giỏ hàng, thanh toán, mã giảm giá, đơn hàng.
  */
 class BundleComboController extends Controller
@@ -81,7 +81,7 @@ class BundleComboController extends Controller
             ]);
 
             $this->saveTranslation($combo, $data);
-            $this->combos->syncItems($combo, $data['bundles'], $data['vocabulary_sets']);
+            $this->combos->syncItems($combo, $data['bundles'], $data['vocabulary_sets'], $data['vocabulary_folders']);
 
             return $combo;
         });
@@ -109,7 +109,7 @@ class BundleComboController extends Controller
             $combo->update($this->comboColumns($data) + ['updated_at' => time()]);
             $this->saveTranslation($combo, $data);
 
-            return $this->combos->syncItems($combo, $data['bundles'], $data['vocabulary_sets']);
+            return $this->combos->syncItems($combo, $data['bundles'], $data['vocabulary_sets'], $data['vocabulary_folders']);
         });
 
         // Học viên đã mua combo được học luôn khóa vừa thêm
@@ -182,7 +182,11 @@ class BundleComboController extends Controller
         $selectedBundleIds = old('bundles', !empty($combo)
             ? $combo->comboItems->where('item_type', BundleComboItem::TYPE_BUNDLE)->pluck('item_id')->all()
             : []);
-        $selectedSetIds = old('vocabulary_sets', !empty($combo)
+        $selectedFolderIds = old('vocabulary_folders', !empty($combo)
+            ? $combo->comboItems->where('item_type', BundleComboItem::TYPE_VOCABULARY_FOLDER)->pluck('item_id')->all()
+            : []);
+        // Bộ từ lẻ của combo tạo trước khi chuyển sang chọn folder: vẫn giữ, Manager có thể bỏ
+        $legacySetIds = old('vocabulary_sets', !empty($combo)
             ? $combo->comboItems->where('item_type', BundleComboItem::TYPE_VOCABULARY_SET)->pluck('item_id')->all()
             : []);
 
@@ -190,9 +194,10 @@ class BundleComboController extends Controller
             'pageTitle' => !empty($combo) ? 'Sửa combo khóa học' : 'Tạo combo khóa học',
             'combo' => $combo,
             'bundles' => $this->combos->selectableBundles(),
-            'vocabularySets' => $this->combos->selectableVocabularySets(),
+            'vocabularyFolders' => $this->combos->selectableVocabularyFolders(),
+            'legacySets' => empty($legacySetIds) ? collect() : \App\Models\BundleVocabularySet::query()->whereIn('id', $legacySetIds)->get(),
             'selectedBundleIds' => array_map('intval', (array)$selectedBundleIds),
-            'selectedSetIds' => array_map('intval', (array)$selectedSetIds),
+            'selectedFolderIds' => array_map('intval', (array)$selectedFolderIds),
         ];
     }
 
@@ -209,6 +214,8 @@ class BundleComboController extends Controller
             'catalog_visible' => 'nullable|boolean',
             'bundles' => 'nullable|array',
             'bundles.*' => 'integer|exists:bundles,id',
+            'vocabulary_folders' => 'nullable|array',
+            'vocabulary_folders.*' => 'integer|exists:vocabulary_folders,id',
             'vocabulary_sets' => 'nullable|array',
             'vocabulary_sets.*' => 'integer|exists:bundle_vocabulary_sets,id',
         ], [
@@ -218,6 +225,7 @@ class BundleComboController extends Controller
 
         $data['bundles'] = array_values(array_unique(array_map('intval', $data['bundles'] ?? [])));
         $data['vocabulary_sets'] = array_values(array_unique(array_map('intval', $data['vocabulary_sets'] ?? [])));
+        $data['vocabulary_folders'] = array_values(array_unique(array_map('intval', $data['vocabulary_folders'] ?? [])));
 
         // Không cho đưa combo vào combo
         $data['bundles'] = Bundle::query()->whereIn('id', $data['bundles'])->where('is_combo', false)->pluck('id')
@@ -233,14 +241,14 @@ class BundleComboController extends Controller
             ->values()
             ->all();
 
-        if (count($data['bundles']) + count($data['vocabulary_sets']) < 2) {
+        if (count($data['bundles']) + count($data['vocabulary_folders']) + count($data['vocabulary_sets']) < 2) {
             throw \Illuminate\Validation\ValidationException::withMessages([
-                'bundles' => 'Combo cần ít nhất 2 mục (khóa học và/hoặc bộ từ vựng).',
+                'bundles' => 'Combo cần ít nhất 2 mục (khóa học và/hoặc folder từ vựng).',
             ]);
         }
 
         if (empty($data['original_price'])) {
-            $data['original_price'] = $this->combos->sumItemPrices($data['bundles'], $data['vocabulary_sets'], $data['price_currency']);
+            $data['original_price'] = $this->combos->sumItemPrices($data['bundles'], $data['vocabulary_sets'], $data['price_currency'], $data['vocabulary_folders']);
         }
 
         return $data;

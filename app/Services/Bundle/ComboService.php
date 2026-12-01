@@ -6,6 +6,7 @@ use App\Models\Bundle;
 use App\Models\BundleComboItem;
 use App\Models\BundleVocabularySet;
 use App\Models\Sale;
+use App\Models\VocabularyFolder;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 
@@ -16,7 +17,8 @@ use Illuminate\Support\Facades\DB;
  * để tạo thêm sale 0đ cho từng khóa học trong combo (combo_sale_id = sale của combo), nhờ vậy mọi chỗ kiểm tra
  * "đã mua khóa" hiện có (học, tiến độ, Khóa học của tôi, bộ từ của khóa) dùng được ngay.
  * Hoàn tiền / khóa quyền sale của combo -> đồng bộ sang các sale con.
- * Bộ từ vựng trong combo: mở qua vocabularySetIdsForUser() (Dictionary & Flashcard).
+ * Folder bộ từ / bộ từ vựng trong combo: mở qua vocabularySetIdsForUser() (Dictionary & Flashcard).
+ * Folder được tính lúc học viên mở Dictionary, nên bộ từ teacher thêm vào folder sau này (và đã được duyệt) cũng mở luôn.
  */
 class ComboService
 {
@@ -118,10 +120,21 @@ class ComboService
             return [];
         }
 
-        return BundleComboItem::query()
+        $items = BundleComboItem::query()
             ->whereIn('combo_id', $comboIds)
-            ->where('item_type', BundleComboItem::TYPE_VOCABULARY_SET)
-            ->pluck('item_id')
+            ->whereIn('item_type', [BundleComboItem::TYPE_VOCABULARY_SET, BundleComboItem::TYPE_VOCABULARY_FOLDER])
+            ->get(['item_type', 'item_id']);
+
+        $setIds = $items->where('item_type', BundleComboItem::TYPE_VOCABULARY_SET)->pluck('item_id');
+        $folderIds = $items->where('item_type', BundleComboItem::TYPE_VOCABULARY_FOLDER)->pluck('item_id');
+
+        if ($folderIds->isNotEmpty()) {
+            $setIds = $setIds->merge(
+                BundleVocabularySet::query()->approved()->whereIn('folder_id', $folderIds)->pluck('id')
+            );
+        }
+
+        return $setIds
             ->map(function ($id) {
                 return (int)$id;
             })
@@ -135,10 +148,11 @@ class ComboService
      *
      * @return array id các khóa học mới được thêm (để mở cho học viên đã mua)
      */
-    public function syncItems(Bundle $combo, array $bundleIds, array $vocabularySetIds): array
+    public function syncItems(Bundle $combo, array $bundleIds, array $vocabularySetIds, array $folderIds = []): array
     {
         $bundleIds = $this->cleanIds($bundleIds);
         $vocabularySetIds = $this->cleanIds($vocabularySetIds);
+        $folderIds = $this->cleanIds($folderIds);
 
         $existingBundleIds = $combo->comboItems()
             ->where('item_type', BundleComboItem::TYPE_BUNDLE)
@@ -148,7 +162,7 @@ class ComboService
             })
             ->all();
 
-        DB::transaction(function () use ($combo, $bundleIds, $vocabularySetIds) {
+        DB::transaction(function () use ($combo, $bundleIds, $vocabularySetIds, $folderIds) {
             BundleComboItem::query()->where('combo_id', $combo->id)->delete();
 
             $rows = [];
@@ -157,6 +171,10 @@ class ComboService
 
             foreach ($bundleIds as $id) {
                 $rows[] = ['combo_id' => $combo->id, 'item_type' => BundleComboItem::TYPE_BUNDLE, 'item_id' => $id, 'sort_order' => $order++, 'created_at' => $now, 'updated_at' => $now];
+            }
+
+            foreach ($folderIds as $id) {
+                $rows[] = ['combo_id' => $combo->id, 'item_type' => BundleComboItem::TYPE_VOCABULARY_FOLDER, 'item_id' => $id, 'sort_order' => $order++, 'created_at' => $now, 'updated_at' => $now];
             }
 
             foreach ($vocabularySetIds as $id) {
@@ -202,6 +220,60 @@ class ComboService
     }
 
     /**
+     * Folder bộ từ của teacher có ít nhất 1 bộ từ đã duyệt (có từ), kèm các bộ đó (approved_sets).
+     */
+    public function selectableVocabularyFolders(): Collection
+    {
+        $sets = BundleVocabularySet::query()
+            ->approved()
+            ->whereNotNull('folder_id')
+            ->where('words_count', '>', 0)
+            ->orderBy('id')
+            ->get();
+
+        if ($sets->isEmpty()) {
+            return collect();
+        }
+
+        $setsByFolder = $sets->groupBy('folder_id');
+
+        return VocabularyFolder::query()
+            ->whereIn('id', $setsByFolder->keys())
+            ->with('creator:id,full_name')
+            ->orderBy('created_by')
+            ->orderBy('sort_order')
+            ->orderBy('id')
+            ->get()
+            ->each(function (VocabularyFolder $folder) use ($setsByFolder) {
+                $folder->setAttribute('approved_sets', $setsByFolder->get($folder->id, collect())->values());
+            });
+    }
+
+    /**
+     * Đơn vị tiền của một bộ từ (mặc định VND).
+     */
+    public static function vocabularySetCurrency(BundleVocabularySet $set): string
+    {
+        return in_array($set->currency_code, BundleVocabularySet::$currencies, true) ? $set->currency_code : BundleVocabularySet::CURRENCY_VND;
+    }
+
+    /**
+     * Giá lẻ của cả folder = tổng giá các bộ từ đã duyệt trong folder (cùng đơn vị tiền).
+     */
+    public static function folderPrice($sets, string $currency): float
+    {
+        $total = 0.0;
+
+        foreach ($sets as $set) {
+            if (self::vocabularySetCurrency($set) === $currency) {
+                $total += self::vocabularySetPrice($set);
+            }
+        }
+
+        return $total;
+    }
+
+    /**
      * Giá bán lẻ của một bộ từ (giá bán nếu có, không thì giá gốc).
      */
     public static function vocabularySetPrice(BundleVocabularySet $set): float
@@ -216,7 +288,7 @@ class ComboService
     /**
      * Giá gốc combo = tổng giá bán lẻ các khóa học + bộ từ bên trong (chỉ cộng mục cùng đơn vị tiền với combo).
      */
-    public function sumItemPrices(array $bundleIds, array $vocabularySetIds, string $currency): float
+    public function sumItemPrices(array $bundleIds, array $vocabularySetIds, string $currency, array $folderIds = []): float
     {
         $total = 0.0;
 
@@ -226,15 +298,20 @@ class ComboService
             }
         });
 
-        BundleVocabularySet::query()->whereIn('id', $this->cleanIds($vocabularySetIds))->get()->each(function ($set) use (&$total, $currency) {
-            $setCurrency = in_array($set->currency_code, BundleVocabularySet::$currencies, true) ? $set->currency_code : BundleVocabularySet::CURRENCY_VND;
+        // Bộ lẻ + các bộ đã duyệt trong folder (bộ nằm trong folder đã chọn không cộng 2 lần)
+        $sets = BundleVocabularySet::query()
+            ->where(function ($query) use ($vocabularySetIds, $folderIds) {
+                $query->whereIn('id', $this->cleanIds($vocabularySetIds));
 
-            if ($setCurrency === $currency) {
-                $total += self::vocabularySetPrice($set);
-            }
-        });
+                if (!empty($folderIds)) {
+                    $query->orWhere(function ($query) use ($folderIds) {
+                        $query->approved()->whereIn('folder_id', $this->cleanIds($folderIds));
+                    });
+                }
+            })
+            ->get();
 
-        return $total;
+        return $total + self::folderPrice($sets, $currency);
     }
 
     /**

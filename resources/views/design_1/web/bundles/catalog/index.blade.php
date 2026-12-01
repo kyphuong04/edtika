@@ -91,6 +91,7 @@
                                     $classification = !empty($bundle->bundle_type) ? ($typeLabels[$bundle->bundle_type] ?? '') : optional($bundle->category)->title;
                                     $comboCourseCount = $bundle->is_combo ? $bundle->comboItems->where('item_type', \App\Models\BundleComboItem::TYPE_BUNDLE)->count() : 0;
                                     $comboSetCount = $bundle->is_combo ? $bundle->comboItems->where('item_type', \App\Models\BundleComboItem::TYPE_VOCABULARY_SET)->count() : 0;
+                                    $comboFolderCount = $bundle->is_combo ? $bundle->comboItems->where('item_type', \App\Models\BundleComboItem::TYPE_VOCABULARY_FOLDER)->count() : 0;
                                 @endphp
 
                                 <article class="inner course-card {{ $hasRibbon ? 'has-ribbon' : '' }} js-edk-course"
@@ -115,6 +116,9 @@
                                         @if($bundle->is_combo)
                                             <span class="tag ed19-pill">COMBO</span>
                                             <span class="tag outline">{{ $comboCourseCount }} khóa học</span>
+                                            @if($comboFolderCount > 0)
+                                                <span class="tag outline">{{ $comboFolderCount }} folder từ vựng</span>
+                                            @endif
                                             @if($comboSetCount > 0)
                                                 <span class="tag outline">{{ $comboSetCount }} bộ từ vựng</span>
                                             @endif
