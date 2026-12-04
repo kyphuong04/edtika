@@ -495,6 +495,147 @@ class DictionaryController extends Controller
      * Tra từ trong các bộ từ nội bộ mà học viên được học:
      * bộ từ khoá học (đã duyệt + đã mua) và Academic Word List đang mở.
      */
+    /**
+     * Gợi ý từ khi gõ ở Dictionary Hub (GET /panel/dictionary/suggest?q=hi).
+     * Thứ tự ưu tiên: Word List của học viên → bộ từ khóa học được mở → Academic Word List
+     * (có nghĩa tiếng Việt), thiếu thì bổ sung từ Datamuse (chỉ có từ, cache 7 ngày).
+     */
+    public function suggestWords(Request $request)
+    {
+        $limit = 8;
+        $query = mb_strtolower(preg_replace('/\s+/u', ' ', trim((string) $request->get('q', ''))));
+
+        // Chỉ gợi ý cho chữ cái tiếng Anh (cho phép khoảng trắng, gạch nối, nháy đơn)
+        if ($query === '' || mb_strlen($query) > 40 || !preg_match("/^[a-z][a-z '\-]*$/", $query)) {
+            return response()->json(['success' => true, 'data' => []]);
+        }
+
+        $user = Auth::user();
+        $like = str_replace(['\\', '%', '_'], ['\\\\', '\%', '\_'], $query) . '%';
+        $items = [];
+
+        $add = function ($word, $meaning, string $source) use (&$items) {
+            $word = trim(preg_replace('/\s+/u', ' ', (string) $word));
+            $key = mb_strtolower($word);
+            if ($word === '' || isset($items[$key])) {
+                return;
+            }
+            $items[$key] = [
+                'word'    => $word,
+                'meaning' => $this->practiceMeaning($meaning) ?: null,
+                'source'  => $source,
+            ];
+        };
+
+        $shortestFirst = function ($rows) {
+            return $rows->sortBy(function ($row) {
+                return sprintf('%04d%s', mb_strlen($row->word), mb_strtolower($row->word));
+            });
+        };
+
+        try {
+            // 1. Từ học viên đã lưu
+            $shortestFirst(Flashcard::query()
+                ->where('user_id', $user->id)
+                ->whereRaw('LOWER(word) LIKE ?', [$like])
+                ->limit(30)
+                ->get(['word', 'translation']))
+                ->each(function ($f) use ($add) {
+                    $add($f->word, $f->translation, 'my');
+                });
+
+            // 2. Bộ từ khóa học học viên được mở (gồm cả bộ tặng kèm combo)
+            $setIds = $this->getApprovedBundleVocabularySetsForUser($user)->pluck('id')->all();
+            if (!empty($setIds)) {
+                $shortestFirst(BundleVocabularyWord::query()
+                    ->whereIn('vocabulary_set_id', $setIds)
+                    ->whereRaw('LOWER(word) LIKE ?', [$like])
+                    ->limit(30)
+                    ->get(['word', 'translation_vi']))
+                    ->each(function ($w) use ($add) {
+                        $add($w->word, $w->translation_vi, 'course');
+                    });
+            }
+
+            // 3. Academic Word List học viên được mở
+            $shortestFirst(AcademicWordListWord::query()
+                ->with('academicWordList')
+                ->whereRaw('LOWER(word) LIKE ?', [$like])
+                ->limit(30)
+                ->get()
+                ->filter(function ($w) use ($user) {
+                    $list = $w->academicWordList;
+                    return $list && $list->is_active && $list->hasAccess($user->id);
+                }))
+                ->each(function ($w) use ($add) {
+                    $add($w->word, $w->translation, 'academic');
+                });
+        } catch (\Throwable $e) {
+            Log::warning('Word suggest (internal) failed', ['query' => $query, 'message' => $e->getMessage()]);
+        }
+
+        // Từ có trong dữ liệu nội bộ: khớp nguyên từ lên đầu, rồi từ ngắn trước
+        $internal = collect($items)->sortBy(function ($item) use ($query) {
+            $key = mb_strtolower($item['word']);
+            return ($key === $query ? '0' : '1') . sprintf('%04d', mb_strlen($key)) . $key;
+        })->take($limit)->values();
+
+        // 4. Datamuse bổ sung cho đủ (từ 2 ký tự trở lên)
+        if ($internal->count() < $limit && mb_strlen($query) >= 2) {
+            $taken = $internal->pluck('word')->map(function ($w) {
+                return mb_strtolower($w);
+            })->all();
+
+            foreach ($this->externalWordSuggestions($query) as $word) {
+                if ($internal->count() >= $limit) {
+                    break;
+                }
+                if (!in_array($word, $taken, true)) {
+                    $taken[] = $word;
+                    $internal->push(['word' => $word, 'meaning' => null, 'source' => 'dictionary']);
+                }
+            }
+        }
+
+        return response()->json(['success' => true, 'data' => $internal->values()]);
+    }
+
+    /** Gợi ý từ Datamuse (miễn phí, không cần key). Chỉ cache khi gọi thành công. */
+    private function externalWordSuggestions(string $query): array
+    {
+        $cacheKey = 'dictionary_suggest:' . md5($query);
+        $cached = Cache::get($cacheKey);
+        if (is_array($cached)) {
+            return $cached;
+        }
+
+        try {
+            $response = Http::timeout(3)->get('https://api.datamuse.com/sug', ['s' => $query, 'max' => 12]);
+            if (!$response->ok()) {
+                return [];
+            }
+
+            $words = collect($response->json() ?: [])
+                ->pluck('word')
+                ->map(function ($w) {
+                    return mb_strtolower(trim((string) $w));
+                })
+                ->filter(function ($w) {
+                    return $w !== '' && preg_match("/^[a-z][a-z '\-]*$/", $w);
+                })
+                ->unique()
+                ->values()
+                ->all();
+
+            Cache::put($cacheKey, $words, now()->addDays(7));
+
+            return $words;
+        } catch (\Throwable $e) {
+            Log::info('Datamuse suggest unavailable', ['query' => $query, 'message' => $e->getMessage()]);
+            return [];
+        }
+    }
+
     private function lookupInternalVocabulary($user, string $query): array
     {
         $groups = [];

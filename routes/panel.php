@@ -890,6 +890,7 @@ Route::group(['namespace' => 'Panel', 'prefix' => 'panel', 'middleware' => ['imp
 
         // Lịch sử tra từ (Dictionary Hub)
         Route::get('/search-history', 'DictionaryController@searchHistory');
+        Route::get('/suggest', 'DictionaryController@suggestWords'); // gợi ý từ khi gõ (Dictionary Hub)
         Route::post('/search-history/delete', 'DictionaryController@deleteSearchHistory');
         Route::get('/word-lists-dropdown', 'DictionaryController@getUserWordLists');
 

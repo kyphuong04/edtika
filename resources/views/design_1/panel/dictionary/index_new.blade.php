@@ -2835,6 +2835,36 @@
         cursor: pointer;
     }
     .dh-history__remove:hover { background: #fff; color: #E11D48; }
+    /* Gợi ý từ khi gõ */
+    .dh-history__head + .dh-history__item, .dh-history__item + .dh-history__head { margin-top: 0; }
+    .dh-history__item + .dh-history__head { margin-top: 6px; padding-top: 10px; border-top: 1px solid var(--dh-border); }
+    .dh-history__item--suggest { padding-right: 10px; }
+    .dh-history__meaning {
+        flex: 0 1 45%;
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        text-align: right;
+        font-size: 13px;
+        color: var(--dh-muted);
+    }
+    .dh-history__tag {
+        flex-shrink: 0;
+        padding: 2px 8px;
+        border-radius: 999px;
+        background: var(--dh-softer);
+        font-size: 11px;
+        font-weight: 600;
+        color: var(--dh-primary);
+        white-space: nowrap;
+    }
+    .dh-history__item.is-active .dh-history__tag { background: #fff; }
+    .dh-history__loading { padding: 8px 10px 10px; font-size: 13px; color: var(--dh-muted); }
+    @media (max-width: 575.98px) {
+        .dh-history__tag { display: none; }
+        .dh-history__meaning { flex-basis: 50%; }
+    }
 
     /* Banner (trạng thái chưa tra) */
     .dh-banner {
@@ -3272,6 +3302,7 @@
     .dark-mode .dh-search__input,
     .dark-mode .wf-search__input,
     .dark-mode .dh-history__text { color: #F1F5F9; }
+    .dark-mode .dh-history__tag, .dark-mode .dh-history__item.is-active .dh-history__tag { background: #1E293B; color: #C4B5FD; }
     .dark-mode .dh-banner { background: #0F172A; border-color: #334155; }
     .dark-mode .dh-title,
     .dark-mode .dh-entry__word,
@@ -3456,7 +3487,7 @@
                                role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="dhHistory">
                         <button type="button" class="dh-search__clear" id="dhClearBtn" aria-label="Xoá nội dung tìm kiếm"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
 
-                        <div class="dh-history" id="dhHistory" role="listbox" aria-label="Lịch sử tìm kiếm" hidden></div>
+                        <div class="dh-history" id="dhHistory" role="listbox" aria-label="Lịch sử tìm kiếm và gợi ý từ" hidden></div>
                     </div>
                     <button type="submit" class="dh-search__btn" id="searchBtn">Tra từ &rarr;</button>
                 </form>
@@ -4312,6 +4343,9 @@
     let dhHistoryItems = [];       // các mục đang hiện trong dropdown
     let dhHistoryActive = -1;
     let dhHistorySuppressed = false; // vừa bấm Esc / vừa tra → không tự mở lại khi lịch sử tải xong
+    const dhSuggestCache = {};       // q → [{word, meaning, source}]
+    let dhSuggestTimer = null;
+    let dhSuggestXhr = null;
     let dhLastFolderId = null;     // folder vừa lưu gần nhất → chọn sẵn lần sau
     let dhSaveEntry = null;
     let dhSaveTrigger = null;
@@ -4319,6 +4353,8 @@
     const DH_ICON_AUDIO = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>';
     const DH_ICON_PLUS = '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
     const DH_ICON_CLOCK = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="2"/><path d="M12 7.5V12l3 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+    const DH_ICON_SEARCH = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="2"/><path d="M16 16l4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+    const DH_SUGGEST_TAGS = { my: 'Word List của bạn', course: 'Khóa học', academic: 'Academic' };
     const DH_ICON_X = '<svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
     const WF_ICON_FOLDER = '<svg width="40" height="40" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3.5 7.5a2 2 0 0 1 2-2h4l2 2h7a2 2 0 0 1 2 2v7.5a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2v-9.5z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M3.5 10h17" stroke="currentColor" stroke-width="1.6"/></svg>';
 
@@ -4395,6 +4431,7 @@
 
         $('#searchInput').val(term);
         dhHistorySuppressed = true;
+        clearTimeout(dhSuggestTimer);
         dhCloseHistory();
         dhSearching = true;
         $('#searchBtn').prop('disabled', true).text('Đang tra...');
@@ -4564,34 +4601,103 @@
         const $input = $('#searchInput');
         if (!$input.is(':focus') || dhHistorySuppressed) return;
 
-        const q = String($input.val() || '').trim().toLowerCase();
-        dhHistoryItems = (dhHistory || []).filter(function(h) {
-            return !q || String(h.query).indexOf(q) !== -1;
-        }).slice(0, 10);
+        const q = dhSuggestKey($input.val());
 
-        if (!dhHistoryItems.length) {
+        // Ô trống: 10 mục lịch sử. Đang gõ: tối đa 3 mục lịch sử khớp + gợi ý từ.
+        const history = (dhHistory || []).filter(function(h) {
+            return !q || String(h.query).indexOf(q) !== -1;
+        }).slice(0, q ? 3 : 10).map(function(h) {
+            return { type: 'history', query: h.query, id: h.id };
+        });
+
+        const taken = {};
+        history.forEach(function(h) { taken[String(h.query).toLowerCase()] = true; });
+
+        const suggestions = q ? (dhSuggestCache[q] || []).filter(function(sg) {
+            return !taken[String(sg.word).toLowerCase()];
+        }).map(function(sg) {
+            return { type: 'suggest', query: sg.word, meaning: sg.meaning, source: sg.source };
+        }) : [];
+
+        const loading = q && !dhSuggestCache[q] && dhSuggestWanted(q);
+        dhHistoryItems = history.concat(suggestions);
+
+        if (!dhHistoryItems.length && !loading) {
             dhCloseHistory();
             return;
         }
 
-        let html = '<div class="dh-history__head"><span>Tìm kiếm gần đây</span>'
-            + '<button type="button" class="dh-history__clear-all" data-history-clear>Xoá tất cả</button></div>';
+        const mark = function(text) {
+            text = dhEsc(text);
+            return q ? text.replace(new RegExp('(' + dhRegexEscape(dhEsc(q)) + ')', 'i'), '<mark>$1</mark>') : text;
+        };
 
+        let html = '';
         dhHistoryItems.forEach(function(h, i) {
-            let text = dhEsc(h.query);
-            if (q) {
-                text = text.replace(new RegExp('(' + dhRegexEscape(dhEsc(q)) + ')', 'i'), '<mark>$1</mark>');
+            if (h.type === 'history' && i === 0) {
+                html += '<div class="dh-history__head"><span>Tìm kiếm gần đây</span>'
+                    + '<button type="button" class="dh-history__clear-all" data-history-clear>Xoá tất cả</button></div>';
             }
-            html += '<div class="dh-history__item" role="option" id="dhHistOpt' + i + '" data-index="' + i + '" aria-selected="false">'
-                + '<span class="dh-history__icon">' + DH_ICON_CLOCK + '</span>'
-                + '<span class="dh-history__text">' + text + '</span>'
-                + '<button type="button" class="dh-history__remove" data-history-remove="' + i + '" aria-label="Xoá &ldquo;' + dhEsc(h.query) + '&rdquo; khỏi lịch sử">' + DH_ICON_X + '</button>'
-                + '</div>';
+            if (h.type === 'suggest' && (i === 0 || dhHistoryItems[i - 1].type !== 'suggest')) {
+                html += '<div class="dh-history__head"><span>Gợi ý từ</span></div>';
+            }
+
+            if (h.type === 'history') {
+                html += '<div class="dh-history__item" role="option" id="dhHistOpt' + i + '" data-index="' + i + '" aria-selected="false">'
+                    + '<span class="dh-history__icon">' + DH_ICON_CLOCK + '</span>'
+                    + '<span class="dh-history__text">' + mark(h.query) + '</span>'
+                    + '<button type="button" class="dh-history__remove" data-history-remove="' + i + '" aria-label="Xoá &ldquo;' + dhEsc(h.query) + '&rdquo; khỏi lịch sử">' + DH_ICON_X + '</button>'
+                    + '</div>';
+            } else {
+                const tag = DH_SUGGEST_TAGS[h.source];
+                html += '<div class="dh-history__item dh-history__item--suggest" role="option" id="dhHistOpt' + i + '" data-index="' + i + '" aria-selected="false">'
+                    + '<span class="dh-history__icon">' + DH_ICON_SEARCH + '</span>'
+                    + '<span class="dh-history__text">' + mark(h.query) + '</span>'
+                    + (h.meaning ? '<span class="dh-history__meaning" title="' + dhEsc(h.meaning) + '">' + dhEsc(h.meaning) + '</span>' : '')
+                    + (tag ? '<span class="dh-history__tag">' + tag + '</span>' : '')
+                    + '</div>';
+            }
         });
+
+        if (loading && !suggestions.length) {
+            html += '<div class="dh-history__head"><span>Gợi ý từ</span></div><div class="dh-history__loading">Đang tìm gợi ý...</div>';
+        }
 
         dhHistoryActive = -1;
         $('#dhHistory').html(html).prop('hidden', false);
         $input.attr('aria-expanded', 'true');
+    }
+
+    function dhSuggestKey(value) {
+        return String(value || '').trim().toLowerCase().replace(/\s+/g, ' ');
+    }
+
+    // Chỉ gợi ý cho chữ cái tiếng Anh, tối đa 40 ký tự (giống điều kiện ở server)
+    function dhSuggestWanted(q) {
+        return !!q && q.length <= 40 && /^[a-z][a-z '\-]*$/.test(q);
+    }
+
+    // Gõ xong 180ms mới gọi server; huỷ request cũ; kết quả được nhớ theo từng chuỗi đã gõ
+    function dhRequestSuggestions() {
+        const q = dhSuggestKey($('#searchInput').val());
+        clearTimeout(dhSuggestTimer);
+
+        if (!dhSuggestWanted(q) || dhSuggestCache[q]) return;
+
+        dhSuggestTimer = setTimeout(function() {
+            if (dhSuggestXhr && dhSuggestXhr.abort) dhSuggestXhr.abort();
+
+            dhSuggestXhr = $.ajax({ url: '/panel/dictionary/suggest', method: 'GET', data: { q: q } })
+                .done(function(res) {
+                    dhSuggestCache[q] = (res && res.success && Array.isArray(res.data)) ? res.data : [];
+                })
+                .fail(function(xhr, status) {
+                    if (status !== 'abort') dhSuggestCache[q] = [];
+                })
+                .always(function() {
+                    if (dhSuggestKey($('#searchInput').val()) === q) dhRenderHistory();
+                });
+        }, 180);
     }
 
     function dhSetHistoryActive(index) {
@@ -4610,10 +4716,12 @@
         .on('focus click', function() {
             dhHistorySuppressed = false;
             dhLoadHistory(dhRenderHistory);
+            dhRequestSuggestions();
         })
         .on('input', function() {
             dhHistorySuppressed = false;
             dhRenderHistory();
+            dhRequestSuggestions();
         })
         .on('keydown', function(e) {
             const open = !$('#dhHistory').prop('hidden');
@@ -4643,7 +4751,7 @@
         const $remove = $(e.target).closest('[data-history-remove]');
         if ($remove.length) {
             const item = dhHistoryItems[parseInt($remove.attr('data-history-remove'), 10)];
-            if (!item) return;
+            if (!item || item.type !== 'history') return;
 
             dhHistory = (dhHistory || []).filter(function(h) { return h.query !== item.query; });
             dhRenderHistory();
@@ -4656,7 +4764,7 @@
 
         if ($(e.target).closest('[data-history-clear]').length) {
             dhHistory = [];
-            dhCloseHistory();
+            dhRenderHistory();   // vẫn giữ phần gợi ý từ nếu đang gõ
             $.post('/panel/dictionary/search-history/delete', { all: 1, _token: dhCsrf() });
             return;
         }

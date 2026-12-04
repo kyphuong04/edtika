@@ -17,6 +17,7 @@
 @endphp
 
 @push('styles_top')
+<link rel="stylesheet" href="/assets/vendors/fontawesome/css/all.min.css">
 <style>
 /* ════════════════════════════════════════════════════════════════════
    Trang kết quả Placement Test — tiền tố prs- (placement result) để không

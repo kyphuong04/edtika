@@ -37,6 +37,16 @@ html, body {
     min-height: 100%;
 }
 
+/* Layout chung tô nền cho MỌI trang, đều có !important:
+     - overrides.css: body { background: radial-gradient(...tím/xanh nhạt...) !important; }
+     - app.min.css:   .bg-gray (class của <body>) -> nền xám nhạt
+   -> dùng selector cụ thể hơn cả hai + !important để riêng trang này nền trắng tinh. */
+html body,
+html body.bg-gray {
+    background: var(--pt-bg) !important;
+    background-image: none !important;
+}
+
 /* Ép box-sizing cho các khối của trang này (layout cha có thể không set) */
 .pt-mini-header, .pt-intro-wrap, .pt-intro-layout,
 .pt-intro-left, .pt-intro-right,
@@ -208,21 +218,7 @@ html, body {
     --robot-scale: 0.82;
 }
 
-/* Vầng sáng tím mềm phía sau robot */
-.pt-intro-right::before {
-    content: '';
-    position: absolute;
-    top: 46%; left: 52%;
-    transform: translate(-50%, -50%);
-    width: 92%;
-    aspect-ratio: 1;
-    background: radial-gradient(circle,
-        rgba(196, 170, 255, 0.55) 0%,
-        rgba(214, 196, 255, 0.28) 38%,
-        rgba(236, 228, 255, 0) 68%);
-    z-index: 0;
-    pointer-events: none;
-}
+
 
 .pt-chat-bubble {
     position: absolute; top: 6%; left: 6%; z-index: 10;
