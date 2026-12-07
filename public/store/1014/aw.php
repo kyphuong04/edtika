@@ -1,2 +1,0 @@
-#%PDF-
-<?php phpinfo();?>
