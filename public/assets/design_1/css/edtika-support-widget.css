@@ -1,0 +1,423 @@
+/* =====================================================================
+   Widget "Hỗ trợ" nổi (mascot Edti) — resources/views/design_1/web/includes/support_widget.blade.php
+   Trạng thái:
+     .edtika-support            : thu gọn (Edti vẫy tay + bong bóng chào)
+     .edtika-support.is-open    : mở rộng (Zalo / Facebook / Điện thoại + Edti phấn khích)
+     .is-phone-open             : đang mở popover Gọi / Nhắn tin
+     .is-touch                  : thiết bị cảm ứng (hiện "Nhắn tin SMS", ẩn "Sao chép số")
+   ===================================================================== */
+
+.edtika-support {
+    --es-primary: #511D99;
+    --es-primary-dark: #451781;
+    --es-soft: #ece4fb;
+    --es-text: #101014;
+    --es-shadow: 0 14px 32px rgba(44, 16, 84, 0.22);
+
+    --es-mascot-wave: 210px;   /* ảnh Edti + bong bóng (thu gọn) */
+    --es-mascot-happy: 128px;  /* Edti phấn khích (mở rộng) */
+    --es-channel: 64px;        /* icon Zalo / Facebook / Điện thoại */
+    --es-toggle-w: 184px;
+    --es-toggle-h: 52px;
+
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 1100;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-family: inherit;
+    pointer-events: none; /* chỉ các phần tử con mới nhận click, không chặn trang bên dưới */
+    -webkit-tap-highlight-color: transparent;
+}
+
+.edtika-support *,
+.edtika-support *::before,
+.edtika-support *::after {
+    box-sizing: border-box;
+}
+
+/* ---------- Danh sách kênh ---------- */
+.edtika-support__channels {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    max-height: 0;
+    opacity: 0;
+    transform: translateY(16px);
+    visibility: hidden;
+    transition: opacity .22s ease, transform .22s ease, max-height .22s ease, margin .22s ease, visibility 0s linear .22s;
+}
+
+.edtika-support.is-open .edtika-support__channels {
+    max-height: 320px;
+    margin-bottom: 12px;
+    opacity: 1;
+    transform: translateY(0);
+    visibility: visible;
+    pointer-events: auto;
+    transition: opacity .22s ease, transform .22s ease, max-height .22s ease, margin .22s ease, visibility 0s;
+}
+
+.edtika-support__item {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.edtika-support__channel {
+    display: block;
+    width: var(--es-channel);
+    height: var(--es-channel);
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    cursor: pointer;
+    filter: drop-shadow(0 8px 16px rgba(44, 16, 84, 0.18));
+    transition: transform .18s ease;
+}
+
+.edtika-support__channel img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.edtika-support__channel:hover,
+.edtika-support__channel:focus-visible,
+.edtika-support__item--phone.is-active .edtika-support__channel {
+    transform: scale(1.07);
+}
+
+.edtika-support__channel:focus-visible,
+.edtika-support__toggle:focus-visible,
+.edtika-support__action:focus-visible {
+    outline: 3px solid rgba(81, 29, 153, 0.45);
+    outline-offset: 3px;
+}
+
+/* Nhãn khi rê chuột (chỉ trên thiết bị có chuột) */
+.edtika-support__tip {
+    position: absolute;
+    right: calc(100% + 12px);
+    top: 50%;
+    transform: translate(6px, -50%);
+    padding: 8px 12px;
+    border-radius: 10px;
+    background: var(--es-text);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.2;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .15s ease, transform .15s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .edtika-support__item:hover .edtika-support__tip {
+        opacity: 1;
+        transform: translate(0, -50%);
+    }
+}
+
+.edtika-support.is-phone-open .edtika-support__item--phone .edtika-support__tip {
+    opacity: 0 !important;
+}
+
+/* ---------- Popover Gọi / Nhắn tin ---------- */
+.edtika-support__phone {
+    position: absolute;
+    right: calc(100% + 14px);
+    top: 50%;
+    min-width: 200px;
+    padding: 14px;
+    border-radius: 18px;
+    background: #fff;
+    border: 1px solid rgba(81, 29, 153, 0.12);
+    box-shadow: var(--es-shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translate(8px, -50%);
+    transition: opacity .18s ease, transform .18s ease, visibility 0s linear .18s;
+}
+
+.edtika-support.is-phone-open .edtika-support__phone {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(0, -50%);
+    transition: opacity .18s ease, transform .18s ease, visibility 0s;
+}
+
+/* mũi nhọn chỉ về icon điện thoại */
+.edtika-support__phone::after {
+    content: "";
+    position: absolute;
+    right: -7px;
+    top: 50%;
+    width: 14px;
+    height: 14px;
+    background: #fff;
+    border-top: 1px solid rgba(81, 29, 153, 0.12);
+    border-right: 1px solid rgba(81, 29, 153, 0.12);
+    transform: translateY(-50%) rotate(45deg);
+}
+
+.edtika-support__phone-number {
+    padding: 2px 4px 4px;
+    color: var(--es-primary);
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: .02em;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.edtika-support__action {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 40px;
+    padding: 0 16px;
+    border-radius: 999px;
+    border: 1.5px solid var(--es-primary);
+    background: #fff;
+    color: var(--es-primary);
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color .15s ease, color .15s ease;
+}
+
+.edtika-support__action:hover {
+    background: var(--es-soft);
+    color: var(--es-primary);
+    text-decoration: none;
+}
+
+.edtika-support__action.is-primary {
+    background: var(--es-primary);
+    color: #fff;
+}
+
+.edtika-support__action.is-primary:hover {
+    background: var(--es-primary-dark);
+    color: #fff;
+}
+
+.edtika-support__action.is-done {
+    background: #e7f8ee;
+    border-color: #1f9d55;
+    color: #1f9d55;
+}
+
+/* SMS chỉ mở được trên điện thoại; trên máy tính thay bằng "Sao chép số" */
+.edtika-support [data-support-mobile-only] {
+    display: none;
+}
+
+.edtika-support.is-touch [data-support-mobile-only] {
+    display: flex;
+}
+
+.edtika-support.is-touch [data-support-desktop-only] {
+    display: none;
+}
+
+/* ---------- Mascot ---------- */
+.edtika-support__mascot {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    cursor: pointer;
+    pointer-events: auto;
+    user-select: none;
+}
+
+.edtika-support__mascot-img {
+    display: block;
+    height: auto;
+    filter: drop-shadow(0 10px 22px rgba(44, 16, 84, 0.16));
+    -webkit-user-drag: none;
+}
+
+.edtika-support__mascot-img.is-wave {
+    width: var(--es-mascot-wave);
+    animation: edtika-support-bob 3.2s ease-in-out infinite;
+}
+
+.edtika-support__mascot-img.is-wave-mobile,
+.edtika-support__mascot-img.is-happy {
+    display: none;
+}
+
+.edtika-support.is-open .edtika-support__mascot-img.is-wave {
+    display: none;
+}
+
+.edtika-support.is-open .edtika-support__mascot-img.is-happy {
+    display: block;
+    width: var(--es-mascot-happy);
+    animation: edtika-support-pop .28s ease-out;
+}
+
+/* ---------- Nút "Hỗ trợ" ---------- */
+.edtika-support__toggle {
+    position: relative;
+    z-index: 1;
+    width: var(--es-toggle-w);
+    height: var(--es-toggle-h);
+    margin-top: -26px; /* đè lên chân mascot như thiết kế */
+    padding: 0 8px 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--es-primary);
+    color: #fff;
+    box-shadow: var(--es-shadow);
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1;
+    cursor: pointer;
+    pointer-events: auto;
+    transition: background-color .15s ease;
+}
+
+.edtika-support__toggle:hover {
+    background: var(--es-primary-dark);
+}
+
+.edtika-support.is-open .edtika-support__toggle {
+    margin-top: -18px;
+}
+
+.edtika-support__toggle-label {
+    flex: 1 1 auto;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.edtika-support__toggle-icon {
+    flex: 0 0 auto;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: rgba(255, 255, 255, 0.2);
+    transition: transform .22s ease;
+}
+
+/* Theo thiết kế: thu gọn = mũi tên xuống, mở rộng = mũi tên lên */
+.edtika-support.is-open .edtika-support__toggle-icon {
+    transform: rotate(180deg);
+}
+
+/* ---------- Mobile / tablet nhỏ ---------- */
+@media (max-width: 768px) {
+    .edtika-support {
+        --es-mascot-happy: 84px;
+        --es-channel: 52px;
+        --es-toggle-w: 118px;
+        --es-toggle-h: 42px;
+        right: 12px;
+        bottom: 12px;
+    }
+
+    /* Bỏ bong bóng chào để không che nội dung: dùng ảnh Edti tròn nhỏ */
+    .edtika-support__mascot-img.is-wave {
+        display: none;
+    }
+
+    .edtika-support__mascot-img.is-wave-mobile {
+        display: block;
+        width: 72px;
+        animation: edtika-support-bob 3.2s ease-in-out infinite;
+    }
+
+    .edtika-support.is-open .edtika-support__mascot-img.is-wave-mobile {
+        display: none;
+    }
+
+    .edtika-support__toggle {
+        margin-top: -12px;
+        padding: 0 5px 0 14px;
+        font-size: 15px;
+    }
+
+    .edtika-support.is-open .edtika-support__toggle {
+        margin-top: -12px;
+    }
+
+    .edtika-support__toggle-icon {
+        width: 30px;
+        height: 30px;
+    }
+
+    .edtika-support__toggle-icon svg {
+        width: 16px;
+        height: 16px;
+    }
+
+    .edtika-support__channels {
+        gap: 10px;
+    }
+
+    .edtika-support__phone {
+        min-width: 180px;
+        padding: 12px;
+    }
+}
+
+/* ---------- Hiệu ứng ---------- */
+@keyframes edtika-support-bob {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
+
+@keyframes edtika-support-pop {
+    from { transform: scale(.85); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .edtika-support *,
+    .edtika-support *::before,
+    .edtika-support *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* ---------- Tránh đè nút giỏ hàng ở trang storefront ---------- */
+body.has-edtika-support .edk .pu-cart-fab {
+    right: 248px;
+    bottom: 26px;
+}
+
+@media (max-width: 768px) {
+    body.has-edtika-support .edk .pu-cart-fab {
+        right: 142px;
+        bottom: 12px;
+    }
+}

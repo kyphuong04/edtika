@@ -608,16 +608,11 @@ body.is-resizing-exam .exam-questions { pointer-events: none; }
 
 .exam-blank-sheet .exam-question-card.is-compact { padding-left: 0; }
 
-/* Chấm đầu dòng dùng ::marker để trình duyệt tự canh theo dòng đầu */
+/* Không tự thêm chấm đầu dòng cho từng câu — chỉ hiện bullet khi giáo viên
+   tự soạn danh sách (<ul>/<ol>) trong nội dung câu hỏi. */
 .exam-blank-sheet .exam-question-card.is-compact .exam-question-text {
-    display: list-item;
-    list-style: disc;
-    margin-left: 24px;
-}
-
-.exam-blank-sheet .exam-question-card.is-compact .exam-question-text::marker {
-    color: #a78bfa;
-    font-size: 15px;
+    display: block;
+    margin-left: 0;
 }
 
 .exam-blank-sheet .exam-question-card.is-compact .exam-question-number {

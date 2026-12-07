@@ -166,6 +166,32 @@ class SettingsController extends Controller
                 if (empty($values['user_languages']) or !is_array($values['user_languages'])) {
                     $values['content_translate'] = false;
                 }
+            } elseif ($name == 'floating_support_cta') {
+                // Widget Hỗ trợ (mascot Edti): hotline, SMS soạn sẵn, Zalo OA, Facebook Fanpage
+                $validator = Validator::make($values, [
+                    'support_label' => 'nullable|string|max:20',
+                    'contact_phone' => ['nullable', 'string', 'max:20', 'regex:/^\+?[0-9\s.\-()]{8,20}$/'],
+                    'sms_body' => 'nullable|string|max:160',
+                    'zalo_oa_id' => ['nullable', 'string', 'max:255', 'regex:/^(https?:\/\/\S+|[A-Za-z0-9._\-\/@]+)$/'],
+                    'zalo_label' => 'nullable|string|max:40',
+                    'facebook_page' => ['nullable', 'string', 'max:255', 'regex:/^(https?:\/\/\S+|[A-Za-z0-9._\-\/@]+)$/'],
+                    'facebook_label' => 'nullable|string|max:40',
+                ], [
+                    'contact_phone.regex' => 'Số điện thoại không hợp lệ.',
+                    'zalo_oa_id.regex' => 'Zalo OA ID chỉ gồm chữ, số, dấu chấm, gạch ngang hoặc là một link https.',
+                    'facebook_page.regex' => 'Tên Fanpage chỉ gồm chữ, số, dấu chấm, gạch ngang hoặc là một link https.',
+                ], [
+                    'support_label' => 'Nhãn nút chính',
+                    'contact_phone' => 'Số điện thoại hotline',
+                    'sms_body' => 'Tin nhắn SMS soạn sẵn',
+                    'zalo_oa_id' => 'Zalo OA ID',
+                    'facebook_page' => 'Fanpage',
+                ]);
+
+                $validator->validate();
+
+                // Đã chuyển sang zalo_oa_id -> bỏ khoá cũ
+                unset($values['zalo_url'], $values['contact_url']);
             } elseif ($name == 'maintenance_settings') {
                 if (!empty($values['end_date'])) {
                     $values['end_date'] = convertTimeToUTCzone($values['end_date'], null)->getTimestamp();

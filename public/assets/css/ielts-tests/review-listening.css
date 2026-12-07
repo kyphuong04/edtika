@@ -259,13 +259,14 @@ mark.rvl-ans.is-focus {
     justify-content: center;
     width: 40px;
     height: 40px;
-    margin: 5px;
+    margin: 0;
     border-radius: 50%;
     background: var(--rs-brand);
     color: #fff;
     font-size: 17px;
     font-weight: 800;
-    box-shadow: 0 0 0 3px #fff, 0 0 0 5px var(--rs-brand);
+    /* Vòng số đặc, không viền đôi (trắng + tím) quanh số. */
+    box-shadow: none;
 }
 .rvl-qplay-tri {
     display: inline-flex;

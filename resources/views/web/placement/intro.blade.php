@@ -246,12 +246,12 @@ html body.bg-gray {
 .pt-robot-pic { display: contents; }
 .pt-robot-img {
     position: absolute;
-    bottom: 3%;
+    bottom: -3%;
     left: 53%;
     transform: translateX(-50%);
     /* Rộng theo chiều cao màn hình (ảnh tỉ lệ 900x1154 ≈ 0.78) nhưng không vượt 84% cột,
        để robot luôn nằm giữa các badge mà không đè lên chúng */
-    width: min(84%, calc((100vh - 120px) * 0.78 * var(--robot-scale)));
+    width: min(124%, calc((100vh - 120px) * 1.18 * var(--robot-scale)));
     height: auto;
     max-width: none;
     object-fit: contain;
@@ -334,8 +334,10 @@ html body.bg-gray {
         bottom: auto;
         transform: none;
         height: auto;
-        width: 100%;
-        max-width: 400px;
+        width: 150%;
+        max-width: 600px;
+        flex-shrink: 0;          /* ảnh rộng hơn cột; flexbox của cột tự căn giữa */
+        margin: -12% 0 -5%;      /* bù phần trong suốt ở trên / dưới ảnh */
     }
     .pt-badge-time { top: 46%; }
     .pt-badge-tag  { bottom: 18%; }
@@ -347,7 +349,7 @@ html body.bg-gray {
     .pt-feature-grid { grid-template-columns: 1fr 1fr; }
     .pt-intro-right { padding-top: 92px; min-height: 0; }
     .pt-chat-bubble { width: 200px; top: 0; left: 0; padding: 12px 14px; }
-    .pt-robot-img { max-width: 300px; }
+    .pt-robot-img { max-width: 460px; }
     .pt-badge-free { width: 76px; height: 76px; top: 4%; right: 0; }
     .pt-badge-time { width: 70px; height: 70px; left: 0; }
     .pt-badge-tag  { width: 88px; height: 88px; right: 0; }
@@ -490,10 +492,10 @@ html body.bg-gray {
             </div>
 
             <picture class="pt-robot-pic">
-                <source srcset="{{ asset('assets/placement/edti-robot-podium.webp') }}" type="image/webp">
+                <source srcset="{{ asset('assets/placement/edti-robot-podium.png') }}" type="image/png">
                 <img src="{{ asset('assets/placement/edti-robot-podium.png') }}"
                      alt="Edti — trợ lý của EDTIKA"
-                     width="900" height="1154"
+                    width="1280" height="1280"
                      fetchpriority="high"
                      class="pt-robot-img">
             </picture>

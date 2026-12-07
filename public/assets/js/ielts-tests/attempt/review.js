@@ -49,6 +49,17 @@ const AttemptAnswers = {
 };
 
 const RV_TFNG_TYPES = ['true_false_not_given', 'yes_no_not_given'];
+
+/**
+ * Icon bóng đèn "đang sáng" của nút mở sidebar Answer Help: bóng đèn + các tia
+ * sáng xung quanh (SVG, cỡ theo font-size của nút; bóng và tia cùng màu
+ * currentColor của nút — xem .rvx-bulb trong review-shell.css).
+ */
+const RV_BULB_ICON = '<svg class="rvx-bulb" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'
+    + '<g class="rvx-bulb-rays"><path d="M12 1.6v2"/><path d="M4.6 4.6l1.4 1.4"/><path d="M19.4 4.6L18 6"/><path d="M1.8 11.4h2"/><path d="M20.2 11.4h2"/></g>'
+    + '<path class="rvx-bulb-glass" d="M9.3 16.6c-1.9-1.1-3.1-3.1-3.1-5.2a5.8 5.8 0 0 1 11.6 0c0 2.1-1.2 4.1-3.1 5.2v1.3H9.3z"/>'
+    + '<path class="rvx-bulb-base" d="M9.8 20.4h4.4"/>'
+    + '</svg>';
 const RV_MCQ_TYPES = ['multiple_choice_single', 'multiple_choice_multiple'];
 const RV_COMPLETION_TYPES = ['sentence_completion', 'summary_completion', 'note_completion', 'table_completion'];
 // Ô trống nằm ngay trong đoạn văn (số câu tròn đứng trước viên đáp án), cả group gom vào 1 khung.
@@ -350,7 +361,7 @@ const ReviewTfng = {
         help.dataset.questionId = q.id;
         help.setAttribute('aria-label', 'Xem đáp án và giải thích câu ' + entry.startNumber);
         help.title = 'Answer Help';
-        help.innerHTML = '<i class="far fa-lightbulb" aria-hidden="true"></i>';
+        help.innerHTML = RV_BULB_ICON;
 
         row.appendChild(num);
         row.appendChild(textWrap);
@@ -535,7 +546,7 @@ const ReviewMcq = {
         }
 
         btn.title = 'Answer Help';
-        btn.innerHTML = '<i class="far fa-lightbulb" aria-hidden="true"></i>';
+        btn.innerHTML = RV_BULB_ICON;
         return btn;
     },
 
@@ -864,7 +875,7 @@ const ReviewCompletion = {
         help.dataset.slotIndex = String(slotIndex);
         help.setAttribute('aria-label', 'Xem đáp án và giải thích câu ' + number);
         help.title = 'Answer Help';
-        help.innerHTML = '<i class="far fa-lightbulb" aria-hidden="true"></i>';
+        help.innerHTML = RV_BULB_ICON;
         return help;
     },
 
@@ -1208,7 +1219,7 @@ const ReviewMatching = {
         help.dataset.questionId = q.id;
         help.setAttribute('aria-label', 'Xem đáp án và giải thích câu ' + entry.startNumber);
         help.title = 'Answer Help';
-        help.innerHTML = '<i class="far fa-lightbulb" aria-hidden="true"></i>';
+        help.innerHTML = RV_BULB_ICON;
         side.appendChild(help);
 
         const rows = document.createElement('span');
@@ -1791,8 +1802,9 @@ const ReviewDragDrop = {
      1. Phân tích câu hỏi   (câu hỏi + từ khoá tô vàng + bản dịch, phương án,
                               phân tích của giáo viên, từ vựng quan trọng)
      2. Đối chiếu paraphrase
-     3. Trích dẫn trong bài  (Reading: đoạn trích + "Xem vị trí trong bài";
-                              Listening: trích transcript + "Nghe đoạn này")
+     3. Trích dẫn trong bài  (Reading: đoạn trích + "Xem vị trí trong bài")
+        Trích dẫn trong bài nghe (Listening: trích transcript + "Nghe đoạn trích dẫn"
+                              — thay cho nút ▶ dưới số câu trước đây)
      4. Vì sao các đáp án khác không đúng (theo dạng bài + tự phân tích bài điền từ)
      5. Vì sao bạn làm sai câu này? (câu sai / bỏ trống — lưu DB)
      6. Tài liệu IELTS liên quan  (giáo viên nhập theo đề)
@@ -2014,12 +2026,14 @@ const AnswerHelp = {
             const t = e.target;
             if (!t.closest) return;
 
-            // Listening: "Nghe đoạn này" trong mục Trích transcript.
+            // Listening: "Nghe đoạn trích dẫn" trong mục Trích dẫn trong bài nghe.
             const play = t.closest('.rvl-help-play');
             if (play && this.entry && window.ReviewListening) {
                 const entry = this.entry;
+                const only = play.dataset.number ? Number(play.dataset.number) : undefined;
+                // Sidebar phủ lên nội dung (màn hẹp) -> đóng để thấy transcript đang tô.
                 if (!this.isDocked()) this.close();
-                window.ReviewListening.playEntry(entry);
+                window.ReviewListening.playEntry(entry, only);
                 return;
             }
 
@@ -2214,11 +2228,9 @@ const AnswerHelp = {
     },
 
     /** 3. Trích dẫn trong bài */
-    evidenceHtml(entry, data) {
+    evidenceHtml(entry, data, number) {
         if (window.ReviewListening && window.ReviewListening.enabled) {
-            const ex = window.ReviewListening.excerptHtml(entry);
-            // Bỏ tiêu đề riêng của khối transcript (đã có tiêu đề mục).
-            return ex ? ex.replace(/<h4>[\s\S]*?<\/h4>/, '') : '';
+            return window.ReviewListening.excerptHtml(entry, number);
         }
         if (!data || !data.evidence) return '';
         return '<blockquote class="rvh-quote">“' + rvEscape(data.evidence) + '”</blockquote>'
@@ -2323,7 +2335,7 @@ const AnswerHelp = {
             + '<div class="rvh-flow">'
             + this.section('analysis', '<i class="far fa-lightbulb"></i>', 'Phân tích câu hỏi', this.analysisHtml(entry, slotIndex, data, legacy))
             + this.section('paraphrase', '<i class="fas fa-link"></i>', 'Đối chiếu paraphrase', this.paraphraseHtml(data))
-            + this.section('evidence', '<i class="fas fa-quote-left"></i>', isListening ? 'Trích transcript' : 'Trích dẫn trong bài', this.evidenceHtml(entry, data))
+            + this.section('evidence', '<i class="fas fa-quote-left"></i>', isListening ? 'Trích dẫn trong bài nghe' : 'Trích dẫn trong bài', this.evidenceHtml(entry, data, multi ? Number(number) : null))
             + this.section('wrong', '<i class="fas fa-times"></i>', 'Vì sao các đáp án khác không đúng', this.wrongHtml(entry, slot || slots[0], data))
             + this.section('mistake', '<i class="fas fa-question"></i>', 'Vì sao bạn làm sai câu này?', st === 'correct' ? '' : MistakeReason.html(entry, slotIndex, number), 'rvh-sec--mistake')
             + this.section('resources', '<i class="fas fa-book-open"></i>', 'Tài liệu IELTS liên quan', this.resourcesHtml())
@@ -3106,7 +3118,7 @@ document.addEventListener('DOMContentLoaded', function () {
             player: document.getElementById('rvlPlayer'),
             entries,
             sectionFiles: (window.REVIEW_SECTION_DATA || {}).files || {},
-            onPlayEntry: (entry) => goTo(entry.startNumber, { scroll: true, fromPlay: true }),
+            onPlayEntry: (entry, only) => goTo(only || entry.startNumber, { scroll: true, fromPlay: true }),
         });
         root.classList.add('rvl-root');
 
@@ -3329,20 +3341,6 @@ document.addEventListener('DOMContentLoaded', function () {
             if (holder.classList.contains('rvx-group--completion')) ReviewCompletion.decorateGroup(holder);
             if (holder.classList.contains('rvx-group--lsheet')) ReviewListenSheet.decorateGroup(holder);
         });
-
-        // Nút ▶ cạnh vòng số câu (dạng đã làm lại giao diện chữa bài).
-        if (RL) {
-            partEntries.forEach((entry) => {
-                const card = document.getElementById('exam-q-' + entry.question.id);
-                if (!card || card.querySelector('.rvl-qnum, .rvl-qplay, .rvl-qplay-tri')) return; // đã có ▶ riêng
-                // Dạng chưa có giao diện chữa riêng ở Listening (Matching dạng bảng "List of options",
-                // Labeling…) vẫn giữ số câu gốc -> cũng gắn ▶ vào đó.
-                const num = card.querySelector('.rvx-num:not(.rvx-num--inline)')
-                    || (card.classList.contains('exam-match-board-row') ? card.querySelector('.exam-match-board-num') : null)
-                    || card.querySelector('.exam-match-board-num, .exam-question-number');
-                RL.decorateNumber(num, entry);
-            });
-        }
 
         ExamLayout.lockAllInputs();
         els.context.scrollTop = 0;

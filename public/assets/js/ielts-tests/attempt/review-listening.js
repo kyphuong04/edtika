@@ -18,7 +18,7 @@
  * ngược, Lặp đoạn / Nghe lại đoạn / Nghe tiếp. Câu chưa có đoạn -> phát từ dòng
  * chứa đáp án và chạy tiếp như bình thường.
  *
- * review.js gọi: init(), renderPart(), decorateNumber(), focusEntry().
+ * review.js gọi: init(), renderPart(), numberBlock(), focusEntry(), excerptHtml(), playEntry().
  */
 (function () {
     'use strict';
@@ -508,9 +508,9 @@
             return marks;
         },
 
-        /** Nút ▶: tua tới dòng chứa đáp án, phát, tô đậm đoạn đáp án. */
+        /** Nút "Nghe đoạn trích dẫn" (sidebar): tua tới đoạn đáp án, phát, tô đậm đoạn đáp án. */
         playEntry: function (entry, onlyNumber) {
-            if (this.onPlayEntry) this.onPlayEntry(entry);
+            if (this.onPlayEntry) this.onPlayEntry(entry, onlyNumber);
 
             var marks = this.focusEntry(entry, { scroll: true, number: onlyNumber });
             var label = onlyNumber
@@ -552,72 +552,54 @@
         },
 
         /**
-         * Khối số câu kiểu mockup Listening: vòng tròn viền đôi + nút ▶ bên dưới.
-         * number: số câu hiển thị (câu nhiều ô dựng 1 khối cho mỗi số).
+         * Vòng số câu kiểu mockup Listening (viền đôi). Nút nghe đoạn audio KHÔNG
+         * còn nằm dưới số câu — đã chuyển vào sidebar Answer Help, mục
+         * "Trích dẫn trong bài nghe" (nút "Nghe đoạn trích dẫn", xem excerptHtml).
          */
         numberBlock: function (entry, number) {
             var box = el('div', 'rvl-qnum');
             var ring = el('span', 'rvl-ring', String(number));
-            ring.setAttribute('aria-hidden', 'true');
+            ring.setAttribute('aria-label', 'Câu ' + number);
             box.appendChild(ring);
-
-            var btn = el('button', 'rvl-qplay-tri rv-allow');
-            btn.type = 'button';
-            btn.innerHTML = '<i class="fas fa-play" aria-hidden="true"></i>';
-            btn.setAttribute('aria-label', 'Nghe đoạn audio của câu ' + number);
-            btn.title = 'Nghe đoạn audio của câu ' + number;
-
-            var self = this;
-            var only = entry.slotCount > 1 ? number : undefined;
-            btn.addEventListener('click', function () { self.playEntry(entry, only); });
-            box.appendChild(btn);
             return box;
         },
 
-        /** Gắn nút ▶ vào vòng số câu (review.js gọi cho mỗi thẻ câu hỏi). */
-        decorateNumber: function (numEl, entry) {
-            if (!this.enabled || !numEl || numEl.parentNode.classList.contains('rvl-numwrap')) return;
-
-            var wrap = el('span', 'rvl-numwrap');
-            numEl.replaceWith(wrap);
-            wrap.appendChild(numEl);
-
-            var label = entry.slotCount > 1 ? (entry.startNumber + ' – ' + entry.endNumber) : String(entry.startNumber);
-            var btn = el('button', 'rvl-qplay rv-allow');
-            btn.type = 'button';
-            btn.innerHTML = '<i class="fas fa-play" aria-hidden="true"></i>';
-            btn.setAttribute('aria-label', 'Nghe đoạn audio của câu ' + label);
-            btn.title = 'Nghe đoạn audio của câu ' + label;
-
-            var self = this;
-            btn.addEventListener('click', function () { self.playEntry(entry); });
-            wrap.appendChild(btn);
-        },
-
-        /** Trích đoạn đáp án cho sidebar Answer Help. */
-        excerptHtml: function (entry) {
+        /**
+         * Mục "Trích dẫn trong bài nghe" của sidebar Answer Help: đoạn transcript
+         * chứa đáp án + nút "Nghe đoạn trích dẫn" (chức năng y như nút ▶ cũ:
+         * tua / phát đúng đoạn audio và tô đậm đoạn đáp án trong transcript).
+         * onlyNumber: câu nhiều ô -> chỉ số đang xem trong sidebar.
+         * Không có đoạn đánh dấu lẫn mốc đoạn nghe -> '' (ẩn mục).
+         */
+        excerptHtml: function (entry, onlyNumber) {
             if (!this.enabled) return '';
-            var marks = this.marksOf(entry);
-            if (!marks.length) return '';
+            var only = entry.slotCount > 1 && onlyNumber ? Number(onlyNumber) : undefined;
+            var marks = this.marksOf(entry, only);
+            var seg = this.segmentFor(entry, only);
+            if (!marks.length && !seg) return '';
 
             var esc = function (s) {
-                return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+                return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
             };
 
             var items = marks.map(function (m) {
                 var line = m.closest('.rvl-line');
                 var turn = m.closest('.rvl-turn');
-                var who = turn ? turn.querySelector('.rvl-who').textContent : '';
+                var whoEl = turn ? turn.querySelector('.rvl-who') : null;
+                var who = whoEl ? whoEl.textContent : '';
                 var html = esc(line ? line.textContent : m.textContent)
                     .replace(esc(m.textContent), '<mark>' + esc(m.textContent) + '</mark>');
-                return '<p><b>' + esc(who) + '</b> ' + html + '</p>';
+                return '<p>' + (who ? '<b>' + esc(who) + '</b> ' : '') + html + '</p>';
             }).join('');
 
-            return '<section class="rvl-help-excerpt">'
-                + '<h4>Trích transcript</h4>' + items
-                + '<button type="button" class="rvl-help-play" data-question-id="' + entry.question.id + '">'
-                + '<i class="fas fa-play"></i> Nghe đoạn này</button>'
-                + '</section>';
+            var button = this.audioUrl
+                ? '<button type="button" class="rvl-help-play" data-question-id="' + entry.question.id + '"'
+                    + (only ? ' data-number="' + only + '"' : '') + '>'
+                    + '<i class="fas fa-play" aria-hidden="true"></i> Nghe đoạn trích dẫn</button>'
+                : '';
+            if (!items && !button) return '';
+
+            return '<section class="rvl-help-excerpt">' + items + button + '</section>';
         },
     };
 

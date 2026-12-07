@@ -388,6 +388,23 @@
 .rvx-help:hover { background: var(--rs-brand); color: #fff; }
 .rvx-help:focus-visible { outline: 2px solid var(--rs-brand); outline-offset: 2px; }
 
+/* Bóng đèn "đang sáng": thêm các tia quanh bóng, cùng màu với bóng
+   (currentColor — tím, chuyển trắng khi rê chuột như icon cũ).
+   Cỡ theo font-size của nút (.rvx-help, .rvx-help--sm...). */
+.rvx-bulb {
+    display: block;
+    width: 1.35em;
+    height: 1.35em;
+    overflow: visible;
+}
+.rvx-bulb-glass,
+.rvx-bulb-base,
+.rvx-bulb-rays {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+}
+
 /* ── Multiple choice (1 đáp án / nhiều đáp án) ────────────────────── */
 .rvx-group--mcq .exam-part-instructions { margin-bottom: 14px; font-size: 14px; color: var(--rs-ink); }
 .rvx-group--mcq .exam-part-instructions strong { color: var(--rs-ink); }
@@ -1428,7 +1445,7 @@ body.rvx-drawer-open { overflow: hidden; }
 .exam-matrix.rvx-mx--listening .exam-matrix-statement-inner { align-items: center; gap: 14px; }
 .exam-matrix.rvx-mx--listening .rvl-qnum { flex: 0 0 auto; gap: 2px; }
 .exam-matrix.rvx-mx--listening .rvl-qnum { gap: 0; }
-.exam-matrix.rvx-mx--listening .rvl-ring { width: 28px; height: 28px; margin: 4px; font-size: 13px; box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--rs-brand); }
+.exam-matrix.rvx-mx--listening .rvl-ring { width: 28px; height: 28px; margin: 0; font-size: 13px; }
 .exam-matrix.rvx-mx--listening .rvl-qplay-tri { width: 22px; height: 16px; font-size: 11px; }
 .exam-matrix.rvx-mx--listening td.exam-matrix-statement { min-width: 220px; padding: 6px 14px; }
 .exam-matrix.rvx-mx--listening .exam-matrix-cell label { min-height: 44px; }
@@ -1478,28 +1495,16 @@ body.rvx-drawer-open { overflow: hidden; }
     align-items: center;
     gap: 14px;
 }
-/* Ghi đè chấm đầu dòng kiểu list-item của trang làm bài: dùng chấm riêng */
+/* Không tự thêm chấm đầu dòng (chỉ hiện bullet khi giáo viên tự soạn danh sách). */
 .exam-blank-sheet.rvx-ls-sheet .rvx-ls-card .exam-question-text {
     display: block;
     position: relative;
     margin: 0;
-    padding-left: 18px;
+    padding-left: 0;
     font-size: 14px;
     line-height: 2;
     color: var(--rs-ink);
 }
-.exam-blank-sheet.rvx-ls-sheet .rvx-ls-card .exam-question-text::before {
-    content: "";
-    position: absolute;
-    left: 2px;
-    top: 13px;
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--rs-ink);
-}
-.exam-blank-sheet.rvx-ls-sheet .rvx-ls-card.is-rich .exam-question-text { padding-left: 0; }
-.exam-blank-sheet.rvx-ls-sheet .rvx-ls-card.is-rich .exam-question-text::before { display: none; }
 .rvx-ls-card .exam-question-text > :first-child { margin-top: 0; }
 .rvx-ls-card .exam-question-text > :last-child { margin-bottom: 0; }
 .rvx-ls-card .rvx-pill,
@@ -1517,9 +1522,8 @@ body.rvx-drawer-open { overflow: hidden; }
 .rvx-table-card .rvx-blank > .rvl-qnum .rvl-ring {
     width: 26px;
     height: 26px;
-    margin: 4px;
+    margin: 0 2px;
     font-size: 12px;
-    box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--rs-brand);
 }
 .rvx-table-card .rvx-blank > .rvl-qnum .rvl-qplay-tri { width: 20px; height: 14px; font-size: 10px; }
 /* Listening Sentence / Note completion nhiều chỗ trống trong 1 câu / đoạn:
@@ -1535,9 +1539,8 @@ body.rvx-drawer-open { overflow: hidden; }
 .rvx-ls-card--multi .rvx-blank > .rvl-qnum .rvl-ring {
     width: 26px;
     height: 26px;
-    margin: 4px;
+    margin: 0 2px;
     font-size: 12px;
-    box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--rs-brand);
 }
 .rvx-ls-card--multi .rvx-blank > .rvl-qnum .rvl-qplay-tri { width: 20px; height: 20px; font-size: 11px; }
 .rvx-ls-card--multi .rvx-num.rvx-num--inline { width: 28px; height: 28px; font-size: 13px; }
