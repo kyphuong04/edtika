@@ -1199,6 +1199,28 @@ body.is-resizing-exam .exam-questions { pointer-events: none; }
     color: #511D99;
 }
 
+/* Map & Diagram: chữ cái A, B, C… trong chú thích = vòng tròn tím, chữ trắng
+   (giống số thứ tự câu và chữ cái ở đầu cột). */
+.exam-diagram-matrix .exam-matrix-legend > div {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.exam-diagram-matrix .exam-matrix-legend strong {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    min-width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #511D99;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+}
+
 .exam-matrix-scroll {
     overflow-x: auto;
     border: 1px solid #ede9fe;

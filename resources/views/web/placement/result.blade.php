@@ -687,7 +687,6 @@ body.prs-modal-open { overflow: hidden; }
                     <button type="button" class="prs-tab" role="tab" data-prs-tab="{{ $block['index'] }}"
                             data-title="Chi tiết bài làm — Đề {{ $block['index'] + 1 }} (Level {{ $block['test']->level }})">
                         Đề {{ $block['index'] + 1 }}
-                        @unless($block['is_scored'])<span class="prs-tab__ref">Tham khảo</span>@endunless
                     </button>
                 @endforeach
             </div>
@@ -707,11 +706,6 @@ body.prs-modal-open { overflow: hidden; }
                         <span><strong>{{ $block['score'] ?? '—' }}/{{ count($block['questions']) }}</strong> câu đúng</span>
                     </div>
 
-                    @unless($block['is_scored'])
-                        <div class="prs-pane__ref-note">
-                            <i class="fas fa-info-circle mr-1"></i>Đề này chỉ mang tính tham khảo, không tính vào kết quả level của bạn.
-                        </div>
-                    @endunless
 
                     @foreach($block['questions'] as $idx => $item)
 

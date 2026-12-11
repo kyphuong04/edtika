@@ -508,13 +508,6 @@ mark.rvl-ans.is-focus {
 .rvl-opts.is-boxed .rvl-opt > .rvx-help { width: 32px; height: 32px; font-size: 14px; }
 .rvx-ls-card .rvx-help.rvx-help--sm,
 .rvx-flow-card .rvx-help.rvx-help--sm { margin-left: 6px; vertical-align: middle; }
-.rvx-dd-list.is-listening .rvx-dd-row { grid-template-columns: minmax(0, 1fr) 56px minmax(0, 1.25fr) 40px; }
-@media (max-width: 640px) {
-    .rvx-dd-list.is-listening .rvx-dd-row {
-        grid-template-columns: 44px minmax(0, 1fr) 34px;
-        grid-template-areas: "num st help" "num ans ans";
-    }
-}
 
 /* Matching dạng bảng "List of options" (Listening): ▶ gắn vào vòng số câu */
 .exam-match-board-row > .rvl-numwrap { align-self: center; }

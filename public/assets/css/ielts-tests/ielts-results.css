@@ -634,26 +634,36 @@ body.rs-modal-open:has(.rs-page) {
 
 /* Hai tab chiếm hết chiều cao còn lại */
 .rs-panel { flex: 1; min-height: 0; }
-.rs-panel[data-panel="overall"] { display: flex; flex-direction: column; gap: 12px; }
+.rs-panel[data-panel="overall"] {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    overflow-y: auto;       /* banner phủ hết ngang -> có thể cao hơn màn hình */
+    scrollbar-width: thin;
+    scrollbar-color: #d6cdf0 transparent;
+}
+.rs-panel[data-panel="overall"] > * { flex-shrink: 0; }
 .rs-panel[data-panel="breakdown"] { overflow-y: auto; padding-right: 4px; }
 .rs-panel[hidden] { display: none !important; }
 
-/* ── Banner: co theo chiều cao màn hình, giữ tỉ lệ, không cắt chữ ── */
+/* ── Banner: luôn phủ hết chiều ngang khung (khớp các thẻ bên dưới) ở mọi
+   mức zoom, giữ tỉ lệ ảnh, không cắt chữ. Trước đây ảnh bị giới hạn theo
+   chiều cao màn hình (22vh) nên ở zoom 100% ảnh hẹp hơn khung; giờ phần
+   Overall tự cuộn nếu nội dung cao hơn màn hình. ── */
 .rs-banner {
     flex-shrink: 0;
-    display: flex;
-    justify-content: center;
+    display: block;
     margin: 0;
-    overflow: visible;
-    border-radius: 0;
+    overflow: hidden;
+    border-radius: 16px;
     background: transparent;
 }
 .rs-banner img {
-    width: auto;
+    display: block;
+    width: 100%;
     height: auto;
     max-width: 100%;
-    max-height: clamp(110px, 22vh, 240px);
-    border-radius: 16px;
+    max-height: none;
 }
 
 /* ── Hàng kết quả + giải thích: gọn lại ────────────────────────── */
@@ -683,8 +693,8 @@ body.rs-modal-open:has(.rs-page) {
 
 /* ── Bảng chi tiết: lấp phần còn lại, cuộn bên trong ────────────── */
 .rs-table-card {
-    flex: 1;
-    min-height: 150px;
+    flex: 1 0 auto;
+    min-height: 220px;
     margin-top: 0;
     display: flex;
     flex-direction: column;

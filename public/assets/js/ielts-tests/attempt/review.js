@@ -76,6 +76,11 @@ function rvListening() {
 }
 const RV_NUMBER_WORDS = ['ZERO', 'ONE', 'TWO', 'THREE', 'FOUR', 'FIVE', 'SIX', 'SEVEN', 'EIGHT', 'NINE', 'TEN'];
 
+/** Chữ cái A, B, C… theo vị trí (0 -> A). */
+function rvLetter(index) {
+    return String.fromCharCode(65 + index);
+}
+
 function rvNorm(value) {
     return String(value == null ? '' : value).trim().toLowerCase();
 }
@@ -1641,25 +1646,63 @@ const ReviewListenSheet = {
 
 /* =====================================================================
    Drag & Drop — Remove from list (disappear) / Keep in list (reuse)
-   Mỗi chỗ trống thành 1 hàng:
-     [câu / nhãn]          [số ▶]   [original, new ideas        ✔]
-     [câu / nhãn]          [số ▶]   [retail experience          ✖]   <- học viên chọn
-                                    [an understanding of food   ✔]   <- đáp án đúng
-   Dòng không có chỗ trống (VD "Area of voluntary work") làm tiêu đề cột.
-   Kho đáp án giữ ở dưới, hiện đủ (không làm mờ đáp án đã dùng).
-   Reading: số là vòng tròn thường + bóng đèn theo từng ô.
+   Áp dụng cho cả Reading lẫn Listening. Mỗi chỗ trống = 1 hàng:
+
+   Chỗ trống ở CUỐI câu (kiểu bảng):
+     [số]  [câu văn………………]   [B – Annetta        ✖]  [💡]
+                                [→ A – Charlotte    ✔]
+   Chỗ trống ở ĐẦU / GIỮA câu (kiểu "in line": đáp án nằm đúng chỗ trống):
+     [số]  [chữ trước] [use a cheaper material ✖] [chữ sau]          [💡]
+                       [→ get help from …      ✔]
+
+   Nhiều chỗ trống trên cùng 1 dòng: câu văn in ở hàng đầu, chỗ trống đánh
+   (số câu), các hàng sau chỉ còn đáp án (kiểu bảng).
+   Đáp án có chữ cái A, B, C… theo thứ tự kho đáp án; kho đáp án hiện thành
+   "List of options" (vòng tím + nội dung) ở dưới. Listening: vòng số không có
+   nút ▶ — nghe đoạn trích dẫn trong sidebar.
    ===================================================================== */
 const ReviewDragDrop = {
     applies(entry) {
         return !!entry && (entry.question.type === 'drag_drop_disappear' || entry.question.type === 'drag_drop_reuse');
     },
 
-    answerRow(text, tone) {
+    norm(text) {
+        return String(text == null ? '' : text).replace(/\s+/g, ' ').trim().toLowerCase();
+    },
+
+    /** Danh sách đáp án trong kho (đúng thứ tự trang làm bài). */
+    optionsOf(entry) {
+        const opts = entry.question.options;
+        if (Array.isArray(opts)) return opts.map((o) => String(o));
+        if (opts && typeof opts === 'object') return Object.values(opts).map((o) => String(o));
+        return [];
+    },
+
+    /** Chữ cái A, B, C… của 1 đáp án theo thứ tự kho; không có trong kho -> ''. */
+    letterOf(entry, text) {
+        const key = this.norm(text);
+        if (!key) return '';
+        const i = this.optionsOf(entry).findIndex((o) => this.norm(o) === key);
+        return i >= 0 ? rvLetter(i) : '';
+    },
+
+    answerRow(entry, text, tone, isKey) {
         const row = document.createElement('span');
-        row.className = 'rvx-dd-answer is-' + tone;
+        row.className = 'rvx-dd-answer is-' + tone + (isKey ? ' is-key' : '');
+
         const t = document.createElement('span');
         t.className = 'rvx-dd-answer-text';
-        t.textContent = text;
+        if (isKey) t.appendChild(document.createTextNode('→ '));
+        const letter = this.letterOf(entry, String(text).split(' / ')[0]);
+        if (letter) {
+            const b = document.createElement('b');
+            b.className = 'rvx-dd-letter';
+            b.textContent = letter;
+            t.appendChild(b);
+            t.appendChild(document.createTextNode(' – '));
+        }
+        t.appendChild(document.createTextNode(text));
+
         const icon = document.createElement('span');
         icon.className = 'rvx-dd-answer-icon';
         icon.innerHTML = '<i class="fas ' + (tone === 'correct' ? 'fa-check' : 'fa-times') + '" aria-hidden="true"></i>';
@@ -1668,7 +1711,7 @@ const ReviewDragDrop = {
         return row;
     },
 
-    answersFor(slot) {
+    answersFor(entry, slot) {
         const st = ReviewData.status(slot);
         const submitted = ReviewCompletion.submittedOf(slot);
         const accepted = ReviewCompletion.acceptedOf(slot);
@@ -1676,17 +1719,17 @@ const ReviewDragDrop = {
         const box = document.createElement('div');
         box.className = 'rvx-dd-answers';
         if (st === 'correct') {
-            box.appendChild(this.answerRow(submitted || accepted[0] || '', 'correct'));
+            box.appendChild(this.answerRow(entry, submitted || accepted[0] || '', 'correct', false));
         } else {
-            const mine = this.answerRow(submitted, 'incorrect');
+            const mine = submitted
+                ? this.answerRow(entry, submitted, 'incorrect', false)
+                : this.answerRow(entry, '', 'incorrect', false);
             if (!submitted) {
                 mine.classList.add('is-blank');
                 mine.querySelector('.rvx-dd-answer-text').textContent = 'Chưa trả lời';
             }
             box.appendChild(mine);
-            const key = this.answerRow(accepted.join(' / ') || '—', 'correct');
-            key.classList.add('is-key');
-            box.appendChild(key);
+            box.appendChild(this.answerRow(entry, accepted.join(' / ') || '—', 'correct', true));
         }
         return box;
     },
@@ -1713,6 +1756,67 @@ const ReviewDragDrop = {
             if (range.toString().replace(/[\s.:;,!?…]/g, '') === '') last.remove();
         }
         return box;
+    },
+
+    /** Chỗ trống có đứng cuối dòng không (sau nó chỉ còn dấu câu / khoảng trắng). */
+    isAtEnd(holder, slotEl) {
+        if (!holder.lastChild) return true;
+        const range = document.createRange();
+        range.setStartAfter(slotEl);
+        range.setEndAfter(holder.lastChild);
+        return range.toString().replace(/[\s.:;,!?…]/g, '') === '';
+    },
+
+    numberEl(entry, number, listening) {
+        let num;
+        if (listening) {
+            num = window.ReviewListening.numberBlock(entry, number);
+        } else {
+            num = document.createElement('span');
+            num.className = 'rvx-num';
+            num.textContent = number;
+        }
+        const col = document.createElement('div');
+        col.className = 'rvx-dd-num';
+        col.appendChild(num);
+        return col;
+    },
+
+    helpEl(entry, index, number) {
+        const col = document.createElement('span');
+        col.className = 'rvx-dd-help';
+        col.appendChild(ReviewCompletion.helpButton(entry, index, number));
+        return col;
+    },
+
+    /** "List of options": vòng tím chữ cái + nội dung, thay cho kho đáp án dạng viên. */
+    optionListEl(entry) {
+        const opts = this.optionsOf(entry);
+        if (!opts.length) return null;
+
+        const wrap = document.createElement('div');
+        wrap.className = 'rvx-dd-options';
+        const title = document.createElement('div');
+        title.className = 'rvx-dd-options-title';
+        title.textContent = 'List of options';
+        wrap.appendChild(title);
+
+        const list = document.createElement('ol');
+        list.className = 'rvx-dd-options-list';
+        opts.forEach((o, i) => {
+            const li = document.createElement('li');
+            const key = document.createElement('span');
+            key.className = 'rvx-dd-options-key';
+            key.textContent = rvLetter(i);
+            const txt = document.createElement('span');
+            txt.className = 'rvx-dd-options-text';
+            txt.textContent = o;
+            li.appendChild(key);
+            li.appendChild(txt);
+            list.appendChild(li);
+        });
+        wrap.appendChild(list);
+        return wrap;
     },
 
     decorate(entry) {
@@ -1746,13 +1850,37 @@ const ReviewDragDrop = {
                 return;
             }
 
+            // 1 chỗ trống ở đầu / giữa câu -> đáp án nằm đúng chỗ trống ("in line").
+            if (ddSlots.length === 1 && !this.isAtEnd(holder, ddSlots[0])) {
+                const index = slotIndex++;
+                const number = entry.startNumber + index;
+                const slot = slots[index];
+
+                const row = document.createElement('div');
+                row.className = 'rvx-dd-row is-inline rvx-is-' + ReviewData.status(slot);
+                row.dataset.number = String(number);
+
+                const flow = document.createElement('div');
+                flow.className = 'rvx-dd-flow';
+                Array.from(holder.childNodes).forEach((n) => flow.appendChild(n.cloneNode(true)));
+                flow.querySelector('.exam-dd-slot').replaceWith(this.answersFor(entry, slot));
+
+                // Bóng đèn ở cột riêng bên phải, cùng hàng với số câu (như kiểu bảng).
+                row.appendChild(this.numberEl(entry, number, listening));
+                row.appendChild(flow);
+                row.appendChild(this.helpEl(entry, index, number));
+                list.appendChild(row);
+                return;
+            }
+
+            // Chỗ trống cuối câu / nhiều chỗ trống trên 1 dòng -> kiểu bảng.
             ddSlots.forEach((slotEl, k) => {
                 const index = slotIndex++;
                 const number = entry.startNumber + index;
                 const slot = slots[index];
 
                 const row = document.createElement('div');
-                row.className = 'rvx-dd-row rvx-is-' + ReviewData.status(slot);
+                row.className = 'rvx-dd-row is-table rvx-is-' + ReviewData.status(slot);
                 row.dataset.number = String(number);
 
                 // Nhiều chỗ trống cùng 1 dòng: câu văn chỉ in ở hàng đầu.
@@ -1764,32 +1892,24 @@ const ReviewDragDrop = {
                     statement.querySelectorAll('.rvx-dd-gap').forEach((g, gi) => { g.textContent = '(' + (number + gi) + ')'; });
                 }
 
-                let num;
-                if (listening) {
-                    num = window.ReviewListening.numberBlock(entry, number);
-                } else {
-                    num = document.createElement('span');
-                    num.className = 'rvx-num';
-                    num.textContent = number;
-                }
-                const numCol = document.createElement('div');
-                numCol.className = 'rvx-dd-num';
-                numCol.appendChild(num);
-
+                row.appendChild(this.numberEl(entry, number, listening));
                 row.appendChild(statement);
-                row.appendChild(numCol);
-                row.appendChild(this.answersFor(slot));
-                const helpCol = document.createElement('div');
-                helpCol.className = 'rvx-dd-help';
-                helpCol.appendChild(ReviewCompletion.helpButton(entry, index, number));
-                row.appendChild(helpCol);
+                row.appendChild(this.answersFor(entry, slot));
+                row.appendChild(this.helpEl(entry, index, number));
                 list.appendChild(row);
             });
         });
 
         text.replaceWith(list);
         card.querySelectorAll('.exam-question-number, .attempt-save-indicator').forEach((el) => el.remove());
-        card.querySelectorAll('.exam-dd-chip').forEach((chip) => chip.classList.remove('used', 'active-pick'));
+
+        // Kho đáp án dạng viên -> "List of options" có chữ cái.
+        const bank = card.querySelector('.exam-dd-bank-wrap');
+        const options = this.optionListEl(entry);
+        if (bank && options) bank.replaceWith(options);
+        else if (options) card.appendChild(options);
+        else card.querySelectorAll('.exam-dd-chip').forEach((chip) => chip.classList.remove('used', 'active-pick'));
+
         card.classList.add('rvx-dd-card', 'rvx-is-' + ReviewData.entryStatus(entry));
     },
 };

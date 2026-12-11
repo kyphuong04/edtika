@@ -1194,6 +1194,9 @@ const ExamLayout = {
         this.root.querySelectorAll(
             'input, textarea, select, button.exam-mic-btn, button.speaking-mic-btn, button.speaking-listen-btn'
         ).forEach((el) => {
+            // .rv-allow: điều khiển vẫn dùng được trên trang chữa bài (VD thanh tua
+            // audio + thanh âm lượng của trình phát Listening) — không khoá.
+            if (el.classList.contains('rv-allow')) return;
             el.disabled = true;
         });
     },

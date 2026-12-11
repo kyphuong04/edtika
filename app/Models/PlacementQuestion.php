@@ -98,10 +98,17 @@ class PlacementQuestion extends Model
                 if (!is_array($correct)) {
                     return '—';
                 }
-                return collect($correct)->map(function ($variants, $i) {
+                $blanks = collect($correct)->map(function ($variants) {
                     $variants = is_array($variants) ? $variants : [$variants];
-                    return 'Chỗ trống ' . ($i + 1) . ': ' . implode(' / ', $variants);
-                })->implode('; ');
+                    return implode(' / ', $variants);
+                })->values();
+                // 1 chỗ trống: chỉ hiện đáp án (không kèm chữ "Chỗ trống 1:" thừa).
+                // Nhiều chỗ trống: đánh số ngắn gọn để biết đáp án nào cho ô nào.
+                if ($blanks->count() === 1) {
+                    return $blanks->first();
+                }
+
+                return $blanks->map(fn ($text, $i) => '(' . ($i + 1) . ') ' . $text)->implode('; ');
         }
 
         return '—';

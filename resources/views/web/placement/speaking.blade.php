@@ -83,7 +83,7 @@
         <form id="ptSpeakingForm" action="{{ route('placement.submit_speaking') }}" method="POST" enctype="multipart/form-data">
             @csrf
             <input type="file" name="recording" id="ptRecordingInput" style="display:none;">
-            <button type="submit" class="pt-mic-continue-btn">Nộp bài</button>
+            <button type="submit" class="pt-mic-continue-btn" id="ptSpeakingSubmitBtn">Nộp bài</button>
             <span class="pt-mic-skip-link" id="ptSkipLink">Bỏ qua phần này</span>
         </form>
     </div>
@@ -106,6 +106,7 @@
     var audioChunks = [];
     var isRecording = false;
     var recordedBlobUrl = null;
+    var stopWaiters = [];   // các Promise đang chờ ghi âm dừng hẳn (để nộp bài)
 
     function setMicIdle() {
         isRecording = false;
@@ -133,7 +134,14 @@
         try {
             var stream = await navigator.mediaDevices.getUserMedia({ audio: true });
             audioChunks = [];
-            mediaRecorder = new MediaRecorder(stream);
+            // 32 kbps (Opus) là đủ rõ cho giọng nói: 7 phút ≈ 1,7 MB, nằm dưới giới hạn
+            // upload_max_filesize = 2M mặc định của PHP. Để bitrate mặc định (~128 kbps)
+            // thì bài nói dài sẽ vượt giới hạn và PHP âm thầm bỏ file -> mất bài nói.
+            try {
+                mediaRecorder = new MediaRecorder(stream, { audioBitsPerSecond: 32000 });
+            } catch (e) {
+                mediaRecorder = new MediaRecorder(stream);
+            }
 
             mediaRecorder.ondataavailable = function (e) {
                 if (e.data.size > 0) audioChunks.push(e.data);
@@ -154,6 +162,10 @@
                 recordingInput.files = dt.files;
 
                 showRecordedState();
+
+                // Báo cho các lần "nộp bài" đang chờ: file đã gắn vào form xong.
+                var waiters = stopWaiters; stopWaiters = [];
+                waiters.forEach(function (resolve) { resolve(); });
             };
 
             mediaRecorder.start();
@@ -170,7 +182,33 @@
         }
     }
 
+    /**
+     * Dừng ghi âm (nếu đang ghi) và chờ tới khi file đã được gắn vào form.
+     * Dùng khi học viên bấm "Nộp bài" hoặc hết giờ trong lúc VẪN ĐANG ghi âm:
+     * trước đây form gửi đi ngay khi file chưa kịp tạo -> bài nói không được ghi nhận.
+     */
+    window.ptIsRecording = function () {
+        return !!(mediaRecorder && mediaRecorder.state !== 'inactive');
+    };
+    window.ptFinishRecording = function () {
+        if (!window.ptIsRecording()) return Promise.resolve();
+        return new Promise(function (resolve) {
+            stopWaiters.push(resolve);
+            // Phòng hờ trình duyệt không bắn sự kiện onstop -> vẫn nộp sau 4 giây.
+            setTimeout(resolve, 4000);
+            try { mediaRecorder.stop(); } catch (e) { resolve(); }
+        });
+    };
+    // "Bỏ qua phần này" khi đang ghi âm: tắt mic, không gắn file.
+    window.ptCancelRecording = function () {
+        if (!window.ptIsRecording()) return;
+        mediaRecorder.onstop = null;
+        try { mediaRecorder.stop(); } catch (e) {}
+        try { mediaRecorder.stream.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {}
+    };
+
     micBtn.addEventListener('click', function () {
+        if (window.ptSpeakingSubmitted) return;   // đang nộp bài -> không cho ghi âm lại
         if (isRecording) {
             stopRecording();
         } else {
@@ -233,6 +271,7 @@
     document.getElementById('ptSkipLink').addEventListener('click', function () {
         if (window.ptSpeakingSubmitted) return;
         window.ptSpeakingSubmitted = true;
+        window.ptCancelRecording();
         recordingInput.value = '';
         document.getElementById('ptSpeakingForm').submit();
     });
@@ -264,7 +303,8 @@
             window.ptSpeakingSubmitted = true;
             // Hết giờ -> tự nộp form Speaking với bất kỳ ghi âm nào đã có
             // (kể cả chưa ghi âm gì), server sẽ tự xử lý như 1 lần nộp bình thường.
-            form.submit();
+            // Nếu VẪN ĐANG ghi âm: dừng lại, chờ file gắn vào form rồi mới gửi.
+            window.ptSubmitSpeaking(true);
         }
     }, 1000);
 })();
@@ -272,10 +312,25 @@
 (function () {
     var form = document.getElementById('ptSpeakingForm');
 
+    var submitBtn = document.getElementById('ptSpeakingSubmitBtn');
+
+    // Nộp bài: nếu đang ghi âm thì dừng, chờ file ghi âm gắn vào form xong rồi mới gửi.
+    window.ptSubmitSpeaking = function (isAuto) {
+        var recording = window.ptIsRecording && window.ptIsRecording();
+        if (submitBtn) {
+            submitBtn.disabled = true;
+            submitBtn.textContent = recording ? 'Đang lưu bài nói...' : (isAuto ? 'Hết giờ, đang nộp bài...' : 'Đang nộp bài...');
+        }
+        var ready = recording ? window.ptFinishRecording() : Promise.resolve();
+        ready.then(function () { form.submit(); });
+    };
+
     // Bấm "Nộp bài" -> đánh dấu đã nộp để đồng hồ không tự nộp thêm lần nữa.
     form.addEventListener('submit', function (e) {
-        if (window.ptSpeakingSubmitted) { e.preventDefault(); return; }
+        e.preventDefault();
+        if (window.ptSpeakingSubmitted) return;
         window.ptSpeakingSubmitted = true;
+        window.ptSubmitSpeaking(false);
     });
 
     // Trang được khôi phục từ bộ đệm Back/Forward -> tải lại để server trả đúng bước hiện tại.

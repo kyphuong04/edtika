@@ -1439,6 +1439,14 @@ body.rvx-drawer-open { overflow: hidden; }
 .rvx-group--map .exam-diagram-image img { max-height: 520px; width: auto; max-width: 100%; margin: 0 auto; object-fit: contain; }
 .rvx-group--map .exam-diagram-matrix { flex: none; }
 .exam-matrix.rvx-mx.is-diagram th.exam-matrix-col { min-width: 44px; padding: 12px 4px; }
+.exam-matrix.rvx-mx.is-diagram th.exam-matrix-col .exam-matrix-chip {
+    width: 28px;
+    height: 28px;
+    background: var(--rs-brand);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+}
 
 /* Listening: vòng số + ▶ trong cột statement */
 .exam-matrix.rvx-mx--listening th.exam-matrix-statement-head { padding-left: 16px; }
@@ -1550,7 +1558,7 @@ body.rvx-drawer-open { overflow: hidden; }
 .rvx-table-card .rvx-blank > .rvx-blank-answers { flex-wrap: wrap; }
 .rvx-table-card .exam-table-wrap td:last-child { min-width: 260px; }
 
-/* ── Drag & Drop (Remove from list / Keep in list) ────────────────── */
+/* ── Drag & Drop (Remove from list / Keep in list) — Reading + Listening ── */
 .exam-question-card.rvx-dd-card {
     margin: 0;
     padding: 0;
@@ -1558,72 +1566,144 @@ body.rvx-drawer-open { overflow: hidden; }
     background: transparent;
     box-shadow: none;
 }
-.rvx-dd-list { display: flex; flex-direction: column; }
+.rvx-dd-list {
+    display: flex;
+    flex-direction: column;
+    padding: 6px 14px;
+    border: 1px solid var(--rs-line);
+    border-radius: 14px;
+    background: #fff;
+}
 .rvx-dd-heading {
-    margin: 4px 0 8px;
+    margin: 10px 0 6px;
     font-size: 16px;
     font-weight: 800;
     color: #3b0764;
 }
 .rvx-dd-heading > :first-child { margin-top: 0; }
 .rvx-dd-heading > :last-child { margin-bottom: 0; }
+
 .rvx-dd-row {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 56px minmax(0, 1.25fr) 40px;
     align-items: center;
     gap: 14px;
-    padding: 8px 10px;
+    padding: 10px 6px;
     border-bottom: 1px solid var(--rs-line);
     border-radius: 10px;
     transition: background .15s, box-shadow .15s;
 }
-.rvx-dd-list.is-listening .rvx-dd-row { grid-template-columns: minmax(0, 1fr) 56px minmax(0, 1.25fr); }
 .rvx-dd-row:last-child { border-bottom: 0; }
 .rvx-dd-row.rvx-current { background: #faf7ff; box-shadow: inset 3px 0 0 #8b5cf6; }
+
+/* Kiểu bảng: [số] [câu] [đáp án] [bóng đèn] */
+.rvx-dd-row.is-table { grid-template-columns: 44px minmax(0, 1fr) minmax(200px, 250px) 40px; }
+/* Kiểu in line: [số] [chữ trước · đáp án · chữ sau] [bóng đèn] */
+.rvx-dd-row.is-inline { grid-template-columns: 44px minmax(0, 1fr) 40px; }
+
+.rvx-dd-num { display: flex; justify-content: center; align-self: center; }
+.rvx-dd-num .rvl-qnum { gap: 0; }
+.rvx-dd-num .rvl-ring { width: 36px; height: 36px; font-size: 15px; }
+
 .rvx-dd-statement { font-size: 14px; line-height: 1.55; color: var(--rs-ink); }
 .rvx-dd-statement > :first-child { margin-top: 0; }
 .rvx-dd-statement > :last-child { margin-bottom: 0; }
 .rvx-dd-gap { color: var(--rs-muted); letter-spacing: 1px; }
-.rvx-dd-num { display: flex; justify-content: center; }
-.rvx-dd-num .rvl-qnum { gap: 0; }
+
+.rvx-dd-flow {
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--rs-ink);
+}
+.rvx-dd-flow > p, .rvx-dd-flow > div { display: inline; margin: 0; }
+.rvx-dd-flow .rvx-dd-answers {
+    display: inline-flex;
+    vertical-align: middle;
+    margin: 2px 10px 2px 0;
+    max-width: 100%;
+}
+
 .rvx-dd-help { display: flex; justify-content: center; }
 .rvx-dd-help .rvx-help.rvx-help--sm { width: 34px; height: 34px; font-size: 15px; }
 
-.rvx-dd-answers { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.rvx-dd-answers { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; min-width: 0; }
+.rvx-dd-row.is-table .rvx-dd-answers { align-items: stretch; }
 .rvx-dd-answer {
-    display: flex;
+    display: inline-flex;
     align-items: center;
     justify-content: space-between;
     gap: 12px;
-    min-height: 40px;
-    padding: 8px 14px;
-    border-radius: 8px;
+    max-width: 100%;
+    min-height: 34px;
+    padding: 5px 12px;
+    border: 1.5px solid transparent;
+    border-radius: 9px;
     font-size: 14px;
-    font-weight: 600;
+    font-weight: 700;
+    line-height: 1.35;
 }
 .rvx-dd-answer-text { min-width: 0; overflow-wrap: anywhere; }
 .rvx-dd-answer-icon { flex: 0 0 auto; font-size: 15px; }
-.rvx-dd-answer.is-correct { background: #ecfdf3; color: #15803d; }
-.rvx-dd-answer.is-incorrect { background: #fff1f2; color: #e11d48; }
+.rvx-dd-answer.is-correct { border-color: #86efac; background: #f0fdf4; color: #15803d; }
+.rvx-dd-answer.is-incorrect { border-color: #fda4af; background: #fff1f2; color: #e11d48; }
+.rvx-dd-answer.is-key { font-size: 13px; }
 .rvx-dd-answer.is-blank .rvx-dd-answer-text { font-weight: 500; font-style: italic; opacity: .85; }
+.rvx-dd-letter { font-weight: 800; color: inherit; }
 
-/* Kho đáp án: chỉ xem, hiện đủ */
-.rvx-dd-card .exam-dd-bank-wrap { margin-top: 16px; }
-.rvx-dd-card .exam-dd-chip,
-.rvx-dd-card .exam-dd-chip.used { opacity: 1; cursor: default; pointer-events: none; }
+/* "List of options": vòng tím chữ cái + nội dung (thay kho đáp án dạng viên) */
+.rvx-dd-options { margin-top: 18px; }
+.rvx-dd-options-title {
+    margin-bottom: 10px;
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--rs-brand);
+}
+.rvx-dd-options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.rvx-dd-options-list li {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 6px 12px;
+    border-radius: 9px;
+    background: #f5f3ff;
+    font-size: 14px;
+    color: var(--rs-ink);
+}
+.rvx-dd-options-key {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--rs-brand);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+}
+.rvx-dd-options-text { min-width: 0; overflow-wrap: anywhere; }
 
 @media (max-width: 640px) {
-    .rvx-dd-row,
-    .rvx-dd-list.is-listening .rvx-dd-row {
-        grid-template-columns: 44px minmax(0, 1fr) 34px;
+    .rvx-dd-list { padding: 4px 8px; }
+    .rvx-dd-row.is-table {
+        grid-template-columns: 40px minmax(0, 1fr) 34px;
         grid-template-areas: "num st help" "num ans ans";
         gap: 8px 10px;
     }
-    .rvx-dd-list.is-listening .rvx-dd-row { grid-template-areas: "num st st" "num ans ans"; }
-    .rvx-dd-num { grid-area: num; align-self: start; }
-    .rvx-dd-statement { grid-area: st; }
-    .rvx-dd-answers { grid-area: ans; }
-    .rvx-dd-help { grid-area: help; }
+    .rvx-dd-row.is-table .rvx-dd-num { grid-area: num; align-self: start; }
+    .rvx-dd-row.is-table .rvx-dd-statement { grid-area: st; }
+    .rvx-dd-row.is-table .rvx-dd-answers { grid-area: ans; }
+    .rvx-dd-row.is-table .rvx-dd-help { grid-area: help; }
+    .rvx-dd-row.is-inline { grid-template-columns: 40px minmax(0, 1fr) 34px; gap: 10px; }
+    .rvx-dd-row.is-inline .rvx-dd-num,
+    .rvx-dd-row.is-inline .rvx-dd-help { align-self: start; }
 }
 /* =====================================================================
    Sidebar "Giải thích đáp án" — bản theo từng số câu (review.js: AnswerHelp)
