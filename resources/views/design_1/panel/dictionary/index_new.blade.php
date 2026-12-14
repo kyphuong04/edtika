@@ -2362,11 +2362,6 @@
         background: #f6f2fd; color: #511D99; cursor: pointer;
     }
     .pq-quiz__speak:hover { background: #ebe2fb; }
-    .pq-fill__word { margin-bottom: 4px; list-style: none; margin-left: -22px; font-size: 15px; color: #475569; }
-    .pq-fill__word strong { font-size: 20px; color: #1e1b4b; }
-    .pq-fill__sentences mark { padding: 0 2px; border-radius: 3px; background: #efe9fb; color: #511D99; font-weight: 700; }
-    .pq-fill__reveal { font-size: 14px; color: #475569; }
-    .pq-fill__reveal strong { color: #1e1b4b; }
     .pq-dir { margin: 20px 10px 0; text-align: left; }
     .pq-dir__title { display: block; margin-bottom: 8px; font-size: 14px; font-weight: 700; color: #1e1b4b; }
     .pq-dir__group { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; padding: 4px; border-radius: 12px; background: #f3effa; }
@@ -2381,7 +2376,25 @@
     .pq-dir__item input:focus-visible + span { outline: 2px solid #511D99; outline-offset: 1px; }
     .pq-dir__note { min-height: 0; margin: 8px 0 0; font-size: 12px; line-height: 1.45; color: #6b6480; }
     .pq-dir__note:empty { display: none; }
-    .dark-mode .pq-dir__title, .dark-mode .pq-fill__word strong { color: #f1f5f9; }
+    /* Thông báo giới hạn 50 từ mỗi lượt luyện tập */
+    .pq-limit-note {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin: 0 0 10px;
+        padding: 9px 12px;
+        border: 1px solid #f3d9a4;
+        border-radius: 10px;
+        background: #fff8e8;
+        font-size: 13px;
+        line-height: 1.45;
+        color: #8a5a00;
+    }
+    .dark-mode .pq-limit-note { background: #3a2f17; border-color: #6b5320; color: #f5d48a; }
+    .pq-dir__title small { font-size: 12px; font-weight: 600; color: #8a82a3; }
+    .pq-dir.is-disabled .pq-dir__group { opacity: .45; }
+    .pq-dir.is-disabled .pq-dir__item { cursor: not-allowed; }
+    .dark-mode .pq-dir__title { color: #f1f5f9; }
     .dark-mode .pq-dir__group { background: #1e293b; }
     .dark-mode .pq-dir__item input:checked + span { background: #334155; color: #C4B5FD; }
     .pq-mode__hint { margin: -6px 0 16px; font-size: 13px; line-height: 1.5; color: #6b6480; }
@@ -2652,7 +2665,8 @@
     }
     .dark-mode .vc-media { background: #0f172a; }
 
-    /* Thẻ flashcard (Luyện tập nâng cao PRO): khung 3:2, rộng tối đa 340px */
+    /* Thẻ flashcard (Luyện tập nâng cao PRO): mặc định 3:2 rộng tối đa 340px; khi ảnh tải xong,
+       vcFitMedia() đổi khung theo đúng tỉ lệ ảnh (1:1 → 240×240, 3:2 → 340×227...) */
     #flashcardVisual.vc-media {
         width: 100%;
         max-width: 340px;
@@ -2663,6 +2677,7 @@
     }
     /* Cửa sổ chi tiết từ: giữ khung 3:2 nhưng ảnh không còn bị cắt */
     .wdc-image-wrap.vc-media img { object-fit: contain; }
+    .wdc-image-wrap.vc-media { margin-left: auto; margin-right: auto; }
 
     /* ═════════════════════════════════════════════════════════
      * Dictionary Hub (dh-*) + Word List dạng folder (wf-*)
@@ -4059,8 +4074,9 @@
         </div>
 
         {{-- Chiều ngôn ngữ: Việt → Anh (mặc định), Anh → Việt, Kết hợp (mỗi câu ngẫu nhiên 1 chiều, chia đều) --}}
-        <div class="pq-dir">
-            <span class="pq-dir__title">Chiều ngôn ngữ</span>
+        {{-- Chỉ áp dụng cho Trắc nghiệm; Điền từ & Nghe viết giữ cách làm mặc định --}}
+        <div class="pq-dir is-disabled" id="pqDirBox">
+            <span class="pq-dir__title">Chiều ngôn ngữ <small>(Trắc nghiệm)</small></span>
             <div class="pq-dir__group" role="radiogroup" aria-label="Chiều ngôn ngữ">
                 <label class="pq-dir__item">
                     <input type="radio" name="pq_direction" class="pq-dir__input" value="vi_en" checked>
@@ -4146,6 +4162,26 @@
         el.style.backgroundImage = url ? vcCssUrl(url) : 'none';
     }
 
+    // Khung ảnh tự theo đúng tỉ lệ của ảnh (1:1 → vuông, 3:2 → ngang...) nên ảnh lấp kín khung,
+    // không méo, không cắt. Tỉ lệ quá dọc / quá ngang được giới hạn trong 3:4 – 2:1, phần dư
+    // hiện bằng nền mờ. Khung rộng tối đa maxW px, cao tối đa maxH px.
+    function vcFitMedia(img, maxW, maxH) {
+        const frame = img && img.parentNode;
+        if (!frame || !img.naturalWidth || !img.naturalHeight) return;
+
+        const ratio = Math.min(2, Math.max(0.75, img.naturalWidth / img.naturalHeight));
+        frame.style.aspectRatio = String(ratio);
+        frame.style.width = 'min(100%, ' + Math.min(maxW, Math.round(maxH * ratio)) + 'px)';
+    }
+
+    function vcResetMedia(frame) {
+        if (!frame) return;
+        frame.style.aspectRatio = '';
+        frame.style.width = '';
+    }
+
+    window.vcFitMedia = vcFitMedia;   // dùng trong onload của ảnh chèn bằng HTML (cửa sổ chi tiết từ)
+
     let currentWordListId = null;
     let currentWordListType = null;
     let currentWordListSourceType = null;
@@ -4153,6 +4189,8 @@
     let currentWordData = null;
     let practicedCorrectIds = new Set(); // word/flashcard IDs answered correctly in normal practice
     let lastSelectedIds = [];
+    // Mỗi lượt luyện tập (Trắc nghiệm / Điền từ / Nghe viết / Flashcard PRO) tối đa 50 từ
+    const PQ_MAX_WORDS = 50;
 
     // ── Profile card: hover (CSS handles it) + click toggle (JS) ──────
     $('#dictProfileTrigger').on('click', function(e) {
@@ -5003,7 +5041,8 @@
             return;
         }
 
-        $boxes.prop('checked', true);
+        $boxes.prop('checked', false);
+        pqSelectUpToLimit($expanded);
         $expanded.find('.btn-practice:not(.btn-flashcard)').first().trigger('click');
     }
 
@@ -5480,7 +5519,7 @@
     function restoreSelection() {
         if (!lastSelectedIds.length) return;
 
-        lastSelectedIds.forEach(function(id) {
+        lastSelectedIds.slice(0, PQ_MAX_WORDS).forEach(function(id) {
             $('.word-checkbox[data-word-id="' + id + '"]').prop('checked', true);
         });
     }
@@ -5543,10 +5582,53 @@
         });
     });
 
+
+    function pqLimitNotice($expanded, text) {
+        let $note = $expanded.find('.pq-limit-note');
+        if (!$note.length) {
+            $note = $('<div class="pq-limit-note" role="status"></div>');
+            const $bar = $expanded.find('.action-bar').first();
+            $bar.length ? $note.insertBefore($bar) : $expanded.prepend($note);
+        }
+        $note.text(text).stop(true, true).show();
+        clearTimeout($note.data('timer'));
+        $note.data('timer', setTimeout(function() { $note.fadeOut(200); }, 5000));
+    }
+
+    // Tích thêm cho đủ tối đa 50 từ (giữ các từ đã tích, lấy tiếp theo thứ tự trong danh sách)
+    function pqSelectUpToLimit($expanded) {
+        const $boxes = $expanded.find('.word-checkbox');
+        let checked = $boxes.filter(':checked').length;
+
+        $boxes.each(function() {
+            if (checked >= PQ_MAX_WORDS) return false;
+            if (!this.checked) {
+                this.checked = true;
+                checked++;
+            }
+        });
+
+        if ($boxes.length > PQ_MAX_WORDS) {
+            pqLimitNotice($expanded, 'Mỗi lượt luyện tập tối đa ' + PQ_MAX_WORDS + ' từ, đã chọn '
+                + PQ_MAX_WORDS + '/' + $boxes.length + ' từ.');
+        }
+    }
+
+    // Không cho tích quá 50 từ
+    $(document).on('change', '.word-checkbox', function() {
+        if (!this.checked) return;
+        const $expanded = $(this).closest('.word-list-expanded');
+        if ($expanded.find('.word-checkbox:checked').length > PQ_MAX_WORDS) {
+            this.checked = false;
+            pqLimitNotice($expanded, 'Mỗi lượt luyện tập chỉ chọn tối đa ' + PQ_MAX_WORDS
+                + ' từ. Bỏ chọn bớt từ khác để chọn từ này.');
+        }
+    });
+
     // Select All
     $(document).on('click', '.btn-select-all', function(e) {
         e.stopPropagation();
-        $(this).closest('.word-list-expanded').find('.word-checkbox').prop('checked', true);
+        pqSelectUpToLimit($(this).closest('.word-list-expanded'));
     });
 
     // Deselect All
@@ -5691,6 +5773,12 @@
             return;
         }
 
+        if (selectedIds.length > PQ_MAX_WORDS) {
+            pqLimitNotice($(this).closest('.word-list-expanded'), 'Mỗi lượt luyện tập tối đa ' + PQ_MAX_WORDS
+                + ' từ, bạn đang chọn ' + selectedIds.length + ' từ. Bỏ chọn bớt rồi thử lại.');
+            return;
+        }
+
         lastSelectedIds = selectedIds.slice();
         pq.roundIds = selectedIds.slice();
         pq.ctx = {
@@ -5721,14 +5809,24 @@
     }
 
     const PQ_DIR_NOTES = {
-        vi_en: 'Đề tiếng Việt (hoặc âm thanh), trả lời bằng từ tiếng Anh.',
-        en_vi: 'Đề là từ tiếng Anh, trả lời bằng nghĩa tiếng Việt. Gõ có dấu hoặc không dấu đều được.',
-        mix: 'Mỗi câu ngẫu nhiên 1 chiều, hai chiều được chia đều.'
+        vi_en: 'Đề là nghĩa tiếng Việt, chọn từ tiếng Anh.',
+        en_vi: 'Đề là từ tiếng Anh, chọn nghĩa tiếng Việt.',
+        mix: 'Mỗi câu Trắc nghiệm ngẫu nhiên 1 chiều, hai chiều được chia đều.'
     };
 
     function pqUpdateModeSummary() {
-        $('#pqDirNote').text(PQ_DIR_NOTES[pqCheckedDirection()] || '');
         const modes = pqCheckedModes();
+        const hasQuiz = modes.indexOf('quiz') !== -1;
+        const hasTyping = modes.some(function(m) { return m !== 'quiz'; });
+
+        // Song ngữ chỉ dành cho Trắc nghiệm
+        $('#pqDirBox').toggleClass('is-disabled', !hasQuiz);
+        $('.pq-dir__input').prop('disabled', !hasQuiz);
+        $('#pqDirNote').text(!hasQuiz
+            ? 'Chọn dạng Trắc nghiệm để luyện song ngữ Anh – Việt.'
+            : (PQ_DIR_NOTES[pqCheckedDirection()] || '')
+                + (hasTyping ? ' Điền từ và Nghe viết giữ cách làm mặc định.' : ''));
+
         const words = (pq.roundIds || []).length;
         $('#pqStartBtn').prop('disabled', !modes.length);
         $('#pqModeSummary').text(modes.length
@@ -5781,23 +5879,26 @@
             shuffle(list);
         }
 
-        // Gán chiều cho từng câu. Kết hợp: nửa Việt → Anh, nửa Anh → Việt, xáo ngẫu nhiên.
+        // Song ngữ chỉ áp dụng cho Trắc nghiệm; Điền từ & Nghe viết luôn giữ cách làm mặc định.
+        // Kết hợp: các câu Trắc nghiệm chia nửa Việt → Anh, nửa Anh → Việt, xáo ngẫu nhiên.
         const direction = pq.direction || 'vi_en';
-        let dirs = list.map(function(_, i) {
-            if (direction === 'mix') return i % 2 === 0 ? 'vi_en' : 'en_vi';
-            return direction;
-        });
-        if (direction === 'mix') dirs = shuffle(dirs);
+        const quizCount = list.filter(function(q) { return q.mode === 'quiz'; }).length;
+        let quizDirs = [];
+        for (let i = 0; i < quizCount; i++) {
+            quizDirs.push(direction === 'mix' ? (i % 2 === 0 ? 'vi_en' : 'en_vi') : direction);
+        }
+        if (direction === 'mix') quizDirs = shuffle(quizDirs);
 
-        return list.map(function(q, i) {
-            return pqApplyDirection(q, dirs[i]);
+        let qi = 0;
+        return list.map(function(q) {
+            return pqApplyDirection(q, q.mode === 'quiz' ? quizDirs[qi++] : 'vi_en');
         });
     }
 
-    // Câu Anh → Việt: đáp án là nghĩa tiếng Việt. Từ chưa có nghĩa Việt (hoặc Trắc nghiệm
-    // không đủ 2 nghĩa để chọn) thì giữ chiều Việt → Anh.
+    // Câu Trắc nghiệm Anh → Việt: đề là từ tiếng Anh, chọn nghĩa tiếng Việt. Từ chưa có nghĩa Việt
+    // (hoặc không đủ 2 nghĩa để chọn) thì giữ chiều Việt → Anh.
     function pqApplyDirection(q, dir) {
-        const canEnVi = !!q.meaning && (q.mode !== 'quiz' || q.meaningOptions.length >= 2);
+        const canEnVi = q.mode === 'quiz' && !!q.meaning && q.meaningOptions.length >= 2;
         if (dir !== 'en_vi' || !canEnVi) {
             return $.extend(q, { dir: 'vi_en' });
         }
@@ -5806,42 +5907,8 @@
             dir: 'en_vi',
             prompt: q.word,
             correct: q.meaning,
-            options: q.mode === 'quiz' ? q.meaningOptions.slice() : q.options,
-            hintTarget: pqMeaningParts(q.meaning)[0] || q.meaning
+            options: q.meaningOptions.slice()
         });
-    }
-
-    // Tách ô nghĩa thành các nghĩa con: "số lượng, lượng" → ["số lượng", "lượng"]; bỏ "(n)" ...
-    function pqMeaningParts(meaning) {
-        return String(meaning || '').split(/[,;\/]+/).map(function(part) {
-            return part.replace(/\([^)]*\)/g, ' ').replace(/\s+/g, ' ').trim();
-        }).filter(Boolean);
-    }
-
-    function pqStripVi(value) {
-        return String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D');
-    }
-
-    // Giống matchesPracticeMeaning() phía server: khớp cả ô nghĩa hoặc 1 nghĩa con;
-    // học viên gõ không dấu thì so khớp không dấu.
-    function pqMatchMeaning(value, meaning) {
-        const typed = pqNormalizeAnswer(value);
-        if (!typed) return false;
-
-        const noDiacritics = pqStripVi(typed) === typed;
-        const candidates = [String(meaning || '').replace(/\([^)]*\)/g, ' ')].concat(pqMeaningParts(meaning));
-
-        return candidates.some(function(c) {
-            const cand = pqNormalizeAnswer(c);
-            if (!cand) return false;
-            return cand === typed || (noDiacritics && pqStripVi(cand) === typed);
-        });
-    }
-
-    function pqIsFillCorrect(q, value) {
-        return q.dir === 'en_vi'
-            ? pqMatchMeaning(value, q.correct)
-            : pqNormalizeAnswer(value) === pqNormalizeAnswer(q.correct);
     }
 
     // ── 2. Tải câu hỏi (dùng chung cho Quiz / Điền từ) ───────────
@@ -5922,15 +5989,13 @@
                 return String((a && typeof a === 'object') ? (a.word || '') : a);
             }),
             sentencesHtml: pqBuildSentencesHtml(q),
-            sentencesMarkedHtml: pqBuildSentencesHtml(q, true),
             audioUrl: q.audio_url || '',
             // Song ngữ
             word: String(q.correct_answer || ''),
             pronunciation: String(q.pronunciation || '').trim(),
             meaning: String(q.meaning || q.translation || '').trim(),
             meaningOptions: (q.meaning_answers || []).map(String),
-            dir: 'vi_en',
-            hintTarget: String(q.correct_answer || '')
+            dir: 'vi_en'
         };
     }
 
@@ -6063,8 +6128,7 @@
     }
 
     // Tách example thành các câu, chỉ giữ câu có chứa từ cần điền và thay từ đó bằng ô trống
-    // markWord = true (Anh → Việt): giữ nguyên từ và tô đậm thay vì đục ô trống
-    function pqBuildSentencesHtml(q, markWord) {
+    function pqBuildSentencesHtml(q) {
         const raw = String(q.example || '')
             .replace(/<br\s*\/?>/gi, '\n')
             .replace(/<[^>]*>/g, ' ')
@@ -6092,8 +6156,7 @@
 
             while ((m = re.exec(sentence)) !== null) {
                 const start = m.index + m[1].length;
-                out += pqEsc(sentence.slice(last, start))
-                     + (markWord ? '<mark>' + pqEsc(m[2]) + '</mark>' : PQ_BLANK);
+                out += pqEsc(sentence.slice(last, start)) + PQ_BLANK;
                 last = start + m[2].length;
                 found = true;
                 if (m[0].length === 0) re.lastIndex++;
@@ -6103,10 +6166,6 @@
                 items.push('<li>' + out + pqEsc(sentence.slice(last)) + '</li>');
             }
         });
-
-        if (markWord) {
-            return items.join('');
-        }
 
         if (items.length) {
             return items.join('');
@@ -6150,18 +6209,7 @@
     }
 
     function pqRenderFill(q, a) {
-        let sentences = q.sentencesHtml;
-        if (q.dir === 'en_vi' && q.mode === 'completion') {
-            // Anh → Việt: hiện từ tiếng Anh + câu ví dụ có từ được tô đậm, gõ nghĩa tiếng Việt
-            sentences = '<li class="pq-fill__word">Nghĩa tiếng Việt của <strong>' + pqEsc(q.word) + '</strong>'
-                + (q.pronunciation ? ' <span class="pq-quiz__ipa">' + pqEsc(q.pronunciation) + '</span>' : '')
-                + ' là gì?</li>' + q.sentencesMarkedHtml;
-        } else if (q.dir === 'vi_en' && q.mode === 'completion' && q.meaning
-            && q.sentencesHtml.indexOf('pq-fill__meaning') === -1) {
-            // Việt → Anh: kèm nghĩa tiếng Việt làm gợi ý phía trên câu ví dụ
-            sentences = '<li class="pq-fill__meaning">Nghĩa: <strong>' + pqEsc(q.meaning) + '</strong></li>' + sentences;
-        }
-        $('#pqFillSentences').html(sentences);
+        $('#pqFillSentences').html(q.sentencesHtml);
 
         const $input = $('#pqFillInput');
         const $result = $('#pqFillResult');
@@ -6171,7 +6219,7 @@
             $result.empty();
             $input.removeClass('hidden').val(pq.drafts[pq.index] || '');
             $hint.prop('disabled', !!pq.hints[pq.index]);
-            $('#pqHintText').text(pqMaskWord(q.hintTarget, !!pq.hints[pq.index]));
+            $('#pqHintText').text(pqMaskWord(q.correct, !!pq.hints[pq.index]));
             setTimeout(function() { $input.trigger('focus'); }, 0);
 
             // Nghe Viết: tự phát âm thanh khi mở câu mới
@@ -6192,11 +6240,6 @@
             }
             html += pqFillBox('is-correct', q.correct, PQ_ICON_CHECK);
         }
-        // Nghe viết Anh → Việt: lộ từ tiếng Anh vừa nghe sau khi chấm
-        if (q.dir === 'en_vi' && q.mode === 'dictation') {
-            html += '<div class="pq-fill__reveal">Từ bạn vừa nghe: <strong>' + pqEsc(q.word) + '</strong>'
-                + (q.pronunciation ? ' <span class="pq-quiz__ipa">' + pqEsc(q.pronunciation) + '</span>' : '') + '</div>';
-        }
         $result.html(html);
         $hint.prop('disabled', true);
         $('#pqHintText').text(q.correct);
@@ -6212,7 +6255,7 @@
         }
 
         const q = pq.questions[pq.index];
-        const isCorrect = pqIsFillCorrect(q, value);
+        const isCorrect = pqNormalizeAnswer(value) === pqNormalizeAnswer(q.correct);
 
         pq.answers[pq.index] = { selected: value, status: isCorrect ? 'correct' : 'incorrect' };
         pq.drafts[pq.index] = '';
@@ -6232,7 +6275,7 @@
     $('#pqHintBtn').on('click', function() {
         if (pq.answers[pq.index] || pq.hints[pq.index]) return;
         pq.hints[pq.index] = true;
-        $('#pqHintText').text(pqMaskWord(pq.questions[pq.index].hintTarget, true));
+        $('#pqHintText').text(pqMaskWord(pq.questions[pq.index].correct, true));
         $(this).prop('disabled', true);
         $('#pqFillInput').trigger('focus');
     });
@@ -6248,7 +6291,8 @@
         const isFill = q.mode === 'completion' || isDictation;   // 2 dạng gõ đáp án
 
         $('#pqModeBadge').text(PQ_MODE_LABELS[q.mode] || PQ_MODE_LABELS.quiz);
-        $('#pqDirBadge').text(q.dir === 'en_vi' ? 'EN → VI' : 'VI → EN');
+        // Nhãn chiều chỉ có ở câu Trắc nghiệm (2 dạng gõ chữ không có song ngữ)
+        $('#pqDirBadge').text(q.dir === 'en_vi' ? 'EN → VI' : 'VI → EN').toggle(q.mode === 'quiz');
         $('#pqPromptSub').toggleClass('hidden', isFill || q.dir !== 'en_vi');
         $('#pqPromptIpa').text(q.pronunciation || '');
 
@@ -6258,9 +6302,9 @@
         $('#pqFill').toggleClass('hidden', !isFill);
         $('#pqAudio').toggleClass('hidden', !isDictation);
         $('#pqFillSentences, #pqHintBtn').toggleClass('hidden', isDictation);
-        $('#pqFillInput').attr('placeholder', q.dir === 'en_vi'
-            ? (isDictation ? 'Nhập nghĩa tiếng Việt của từ bạn nghe được...' : 'Nhập nghĩa tiếng Việt...')
-            : (isDictation ? 'Nhập đáp án bạn nghe được vào đây...' : 'Điền từ vào ô trống...'));
+        $('#pqFillInput').attr('placeholder', isDictation
+            ? 'Nhập đáp án bạn nghe được vào đây...'
+            : 'Điền từ vào ô trống...');
 
         $('#pqSkippedNote').remove();
         if (a && a.status === 'skipped') {
@@ -6637,6 +6681,12 @@
             return;
         }
 
+        if (selectedIds.length > PQ_MAX_WORDS) {
+            pqLimitNotice($(this).closest('.word-list-expanded'), 'Mỗi lượt luyện tập tối đa ' + PQ_MAX_WORDS
+                + ' từ, bạn đang chọn ' + selectedIds.length + ' từ. Bỏ chọn bớt rồi thử lại.');
+            return;
+        }
+
         lastSelectedIds = selectedIds.slice();
         startFlashcardPractice(selectedIds);
     });
@@ -6781,6 +6831,7 @@
             $('#flashcardExample').html('-');
             $('#flashcardAudioBtn').hide().data('audio', '');
             $('#flashcardImage').hide().attr('src', '');
+            vcResetMedia(document.getElementById('flashcardVisual'));
             vcSetMediaBg('#flashcardImageBg', '');
             $('#flashcardImageFallback').show();
             $('#flashcardCard').css('justify-content', 'flex-start');
@@ -6833,16 +6884,19 @@
             imageEl.onload = function() {
                 fallbackEl.style.display = 'none';
                 imageEl.style.display = 'block';
+                vcFitMedia(imageEl, 340, 240);
                 vcSetMediaBg('#flashcardImageBg', imageUrl);
             };
             imageEl.onerror = function() {
                 imageEl.style.display = 'none';
                 fallbackEl.style.display = 'flex';
+                vcResetMedia(document.getElementById('flashcardVisual'));
                 vcSetMediaBg('#flashcardImageBg', '');
             };
             imageEl.src = imageUrl;
         } else {
             $('#flashcardImage').hide().attr('src', '');
+            vcResetMedia(document.getElementById('flashcardVisual'));
             vcSetMediaBg('#flashcardImageBg', '');
             $('#flashcardImageFallback').show();
         }
@@ -7093,11 +7147,11 @@
         }
  
         if (d.image_url) {
-            // Khung 3:2, ảnh hiện trọn (contain) + nền mờ từ chính ảnh → không méo, không cắt
+            // Khung theo tỉ lệ ảnh (vcFitMedia), ảnh hiện trọn + nền mờ khi ảnh quá dọc / quá ngang
             body += '<div class="wdc-image-wrap vc-media">'
                 + '<div class="vc-media__bg" aria-hidden="true" style="background-image:' + wdEsc(vcCssUrl(d.image_url)) + '"></div>'
                 + '<img class="vc-media__img" src="' + wdEsc(d.image_url) + '" alt="' + wdEsc('Hình minh hoạ cho ' + word) + '"'
-                + ' loading="lazy" onerror="this.parentNode.remove()">'
+                + ' loading="lazy" onload="window.vcFitMedia && window.vcFitMedia(this, 560, 340)" onerror="this.parentNode.remove()">'
                 + '</div>';
         }
  

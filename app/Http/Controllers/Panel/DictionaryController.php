@@ -2077,8 +2077,11 @@ class DictionaryController extends Controller
     {
         $request->validate([
             'word_list_id' => 'required|exists:academic_word_lists,id',
-            'word_ids' => 'nullable|array',
+            'word_ids' => 'nullable|array|max:50',
             'word_ids.*' => 'exists:academic_word_list_words,id',
+        ], [
+            'word_ids.max' => 'Mỗi lượt luyện tập tối đa 50 từ.',
+            'flashcard_ids.max' => 'Mỗi lượt luyện tập tối đa 50 từ.',
         ]);
 
         $user = Auth::user();
@@ -2096,7 +2099,7 @@ class DictionaryController extends Controller
         if ($request->word_ids && count($request->word_ids) > 0) {
             $practiceWords = $wordList->words->whereIn('id', $request->word_ids);
         } else {
-            $practiceWords = $wordList->words;
+            $practiceWords = $wordList->words->take(50); // tối đa 50 từ mỗi lượt
         }
 
         if ($practiceWords->isEmpty()) {
@@ -2155,8 +2158,11 @@ class DictionaryController extends Controller
     {
         $request->validate([
             'folder_id' => 'nullable|integer',
-            'flashcard_ids' => 'nullable|array',
+            'flashcard_ids' => 'nullable|array|max:50',
             'flashcard_ids.*' => 'exists:user_flashcards,id',
+        ], [
+            'word_ids.max' => 'Mỗi lượt luyện tập tối đa 50 từ.',
+            'flashcard_ids.max' => 'Mỗi lượt luyện tập tối đa 50 từ.',
         ]);
 
         $user = Auth::user();
@@ -2176,7 +2182,7 @@ class DictionaryController extends Controller
         if ($request->flashcard_ids && count($request->flashcard_ids) > 0) {
             $practiceFlashcards = $myWordList->flashcards->whereIn('id', $request->flashcard_ids);
         } else {
-            $practiceFlashcards = $myWordList->flashcards;
+            $practiceFlashcards = $myWordList->flashcards->take(50); // tối đa 50 từ mỗi lượt
         }
 
         if ($practiceFlashcards->isEmpty()) {
@@ -2241,8 +2247,11 @@ class DictionaryController extends Controller
     {
         $request->validate([
             'vocabulary_set_id' => 'required|integer',
-            'flashcard_ids' => 'nullable|array',
+            'flashcard_ids' => 'nullable|array|max:50',
             'flashcard_ids.*' => 'exists:user_flashcards,id',
+        ], [
+            'word_ids.max' => 'Mỗi lượt luyện tập tối đa 50 từ.',
+            'flashcard_ids.max' => 'Mỗi lượt luyện tập tối đa 50 từ.',
         ]);
 
         $user = Auth::user();
@@ -2267,7 +2276,7 @@ class DictionaryController extends Controller
         if ($request->flashcard_ids && count($request->flashcard_ids) > 0) {
             $practiceFlashcards = $allFlashcards->whereIn('id', $request->flashcard_ids);
         } else {
-            $practiceFlashcards = $allFlashcards;
+            $practiceFlashcards = $allFlashcards->take(50); // tối đa 50 từ mỗi lượt
         }
 
         if ($practiceFlashcards->isEmpty()) {
