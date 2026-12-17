@@ -145,7 +145,17 @@ class ReviewExplanation
             ]),
         ]);
 
-        return $out ?: null;
+        if (!$out) {
+            return null;
+        }
+
+        // Multiple choice nhiều đáp án: nội dung phương án đúng mà slot này giải thích.
+        $option = self::text($slot['option'] ?? null, 500);
+        if ($option !== null) {
+            $out['option'] = $option;
+        }
+
+        return $out;
     }
 
     /** [{ title, description, url }] — chỉ link http(s). */

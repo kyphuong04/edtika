@@ -10,6 +10,11 @@
  * Matching / Diagram / Map labeling: 1 form = nhiều statement = nhiều câu hỏi
  * -> collectMatching() trả mảng theo thứ tự statement, mỗi câu hỏi giữ slot 0.
  *
+ * Multiple choice nhiều đáp án: MỖI ĐÁP ÁN ĐÚNG = 1 số câu = 1 tab (B, E…), slot i = đáp án
+ * đúng thứ i theo thứ tự phương án (khớp gradeSlots ở server). Mỗi slot lưu thêm
+ * option = nội dung phương án, để trang chữa bài và lần sửa đề sau ghép đúng đáp án
+ * kể cả khi giáo viên đổi đáp án đúng.
+ *
  * Trình tạo đề gọi:
  *   panelHtml(type, skill)   chèn sau getQuestionFormHTML()
  *   reset(form)              trong resetQuestionForm()
@@ -113,6 +118,49 @@
         return out;
     }
 
+    /** MCQ: các phương án đúng (đã tích) theo thứ tự — [{ letter, text }]. */
+    function mcqKeyOptions(form) {
+        var out = [];
+        var idx = 0;
+        form.querySelectorAll('.mc-option-row').forEach(function (row) {
+            var input = row.querySelector('input[type="text"]');
+            var value = input ? input.value.trim() : '';
+            if (!value) return;
+            var letter = String.fromCharCode(65 + idx++);
+            var mark = row.querySelector('input[type="radio"], input[type="checkbox"]');
+            if (mark && mark.checked) out.push({ letter: letter, text: value });
+        });
+        return out;
+    }
+
+    function normOpt(value) {
+        return String(value == null ? '' : value).replace(/\s+/g, ' ').trim().toLowerCase();
+    }
+
+    /**
+     * Nhiều đáp án: xếp lại các slot đã nhập theo đáp án đúng hiện tại (slot.option),
+     * để giáo viên đổi / thêm đáp án đúng thì phần giải thích vẫn theo đúng phương án.
+     * Slot chưa gắn option (dữ liệu cũ) giữ nguyên vị trí nếu còn trống.
+     */
+    function remapByOption(form, list) {
+        var st = stateOf(form);
+        var keys = Object.keys(st.slots);
+        if (!keys.some(function (k) { return st.slots[k] && st.slots[k].option; })) return;
+
+        var next = {};
+        var leftovers = [];
+        keys.forEach(function (k) {
+            var slot = st.slots[k];
+            if (!slot) return;
+            var at = slot.option ? list.findIndex(function (s) { return normOpt(s.option) === normOpt(slot.option); }) : -1;
+            if (at >= 0 && !next[at]) next[at] = slot;
+            else if (!slot.option) leftovers.push({ k: parseInt(k, 10) || 0, slot: slot });
+            // slot có option nhưng phương án đó không còn là đáp án đúng -> bỏ.
+        });
+        leftovers.forEach(function (l) { if (!next[l.k]) next[l.k] = l.slot; });
+        st.slots = next;
+    }
+
     function slotList(form) {
         var panel = panelOf(form);
         var type = panel ? panel.dataset.qtype : '';
@@ -159,7 +207,14 @@
             });
         }
 
-        // MCQ, TFNG, Short answer: 1 câu
+        // Nhiều đáp án: mỗi đáp án đúng (đã tích) = 1 câu.
+        if (type === 'multiple_choice_multiple') {
+            return mcqKeyOptions(form).map(function (o) {
+                return { label: 'Đáp án ' + o.letter, tab: o.letter, ctx: o.letter + '. ' + o.text, option: o.text };
+            });
+        }
+
+        // MCQ 1 đáp án, TFNG, Short answer: 1 câu
         return [{ label: 'Câu hỏi', ctx: plain(text) }];
     }
 
@@ -297,13 +352,21 @@
         var panel = panelOf(form);
         var st = stateOf(form);
         var list = slotList(form);
+        if (panel.dataset.qtype === 'multiple_choice_multiple') {
+            // Tab đang mở theo phương án, không theo vị trí.
+            var curOpt = (st.optList || [])[st.current];
+            remapByOption(form, list);
+            var found = curOpt ? list.findIndex(function (s) { return normOpt(s.option) === normOpt(curOpt); }) : -1;
+            if (found >= 0) st.current = found;
+        }
+        st.optList = list.map(function (s) { return s.option || null; });
         st.count = list.length;
         if (st.current >= list.length) st.current = Math.max(0, list.length - 1);
 
         panel.querySelector('.eb-slots').innerHTML = list.map(function (s, i) {
             var filled = hasData(st.slots[i]);
             return '<button type="button" role="tab" class="eb-slot' + (i === st.current ? ' is-active' : '') + (filled ? ' is-filled' : '')
-                + '" data-eb-slot="' + i + '" title="' + esc(s.ctx) + '">' + esc(list.length > 1 ? String(i + 1) : s.label)
+                + '" data-eb-slot="' + i + '" title="' + esc(s.ctx) + '">' + esc(s.tab || (list.length > 1 ? String(i + 1) : s.label))
                 + (filled ? ' <i class="fas fa-check"></i>' : '') + '</button>';
         }).join('');
 
@@ -311,7 +374,12 @@
         panel.querySelector('.eb-ctx').innerHTML = ctx
             ? '<b>' + esc(ctx.label) + ':</b> ' + esc(short(ctx.ctx, 220) || '(chưa có nội dung)')
             : '';
-        panel.querySelector('.eb-none').hidden = list.length > 0;
+        var none = panel.querySelector('.eb-none');
+        if (!none.dataset.text) none.dataset.text = none.innerHTML;
+        none.innerHTML = panel.dataset.qtype === 'multiple_choice_multiple'
+            ? 'Chưa có đáp án đúng: hãy nhập các phương án và <b>tích chọn đáp án đúng</b> — mỗi đáp án đúng có 1 ô giải thích riêng.'
+            : none.dataset.text;
+        none.hidden = list.length > 0;
         panel.querySelector('.eb-fields').hidden = list.length === 0;
         updateBadge(form);
     }
@@ -423,8 +491,13 @@
         if (common.length) wrong.common = common;
         if (wrong.options || wrong.common) slot.wrong = wrong;
 
-        if (hasData(slot)) st.slots[st.current] = slot;
-        else delete st.slots[st.current];
+        if (hasData(slot)) {
+            var opt = (st.optList || [])[st.current];
+            if (opt) slot.option = opt;   // nhiều đáp án: gắn nội dung phương án
+            st.slots[st.current] = slot;
+        } else {
+            delete st.slots[st.current];
+        }
         updateBadge(form);
     }
 
@@ -521,6 +594,22 @@
             document.execCommand('insertText', false, text);
         });
 
+        // Nhiều đáp án: tích / bỏ tích đáp án đúng hoặc sửa phương án -> cập nhật các tab.
+        form.addEventListener('change', function (e) {
+            if (panel.dataset.qtype !== 'multiple_choice_multiple') return;
+            if (!e.target.closest || !e.target.closest('.mc-option-row')) return;
+            if (panel.querySelector('.eb-body').hidden) {
+                var st = stateOf(form);
+                remapByOption(form, slotList(form));
+                st.optList = slotList(form).map(function (s) { return s.option || null; });
+                st.count = st.optList.length;
+                updateBadge(form);
+                return;
+            }
+            saveCurrent(form);
+            render(form);
+        });
+
         // Gõ xong rời ô -> cập nhật dấu ✓ của số câu.
         panel.addEventListener('focusout', function () {
             window.setTimeout(function () {
@@ -571,18 +660,26 @@
             });
         }
 
-        st.count = slotList(form).length;
+        var list = slotList(form);
+        if (panel.dataset.qtype === 'multiple_choice_multiple') remapByOption(form, list);
+        st.optList = list.map(function (s) { return s.option || null; });
+        st.count = list.length;
         updateBadge(form);
     }
 
     function prunedSlots(form) {
         saveCurrent(form);
         var st = stateOf(form);
-        var count = slotList(form).length;
+        var list = slotList(form);
+        if (panelOf(form).dataset.qtype === 'multiple_choice_multiple') remapByOption(form, list);
+        var count = list.length;
         var out = {};
         Object.keys(st.slots).forEach(function (k) {
             var i = parseInt(k, 10);
-            if (i >= 0 && i < count && hasData(st.slots[k])) out[String(i)] = st.slots[k];
+            if (i >= 0 && i < count && hasData(st.slots[k])) {
+                out[String(i)] = st.slots[k];
+                if (list[i].option) out[String(i)].option = list[i].option;
+            }
         });
         return out;
     }

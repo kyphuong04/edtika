@@ -647,10 +647,12 @@ const ExamLayout = {
 
                         if (AttemptState.isSlotAnswered(entry, n - entry.startNumber)) btn.classList.add('answered');
 
-                        if (entry.question.id === AttemptState.current.questionId) btn.classList.add('current');
+                        // Câu nhiều ô (Summary / Note / Table…): chỉ số đang xem được khoanh, không khoanh cả câu.
+                        if (entry.question.id === AttemptState.current.questionId
+                            && n - entry.startNumber === AttemptState.currentSlot()) btn.classList.add('current');
 
                         btn.addEventListener('click', () => {
-                            if (typeof onJumpQuestion === 'function') onJumpQuestion(entry);
+                            if (typeof onJumpQuestion === 'function') onJumpQuestion(entry, n - entry.startNumber);
                             else if (typeof onSelectPart === 'function') onSelectPart(entry.partIndex);
                         });
                         numsWrap.appendChild(btn);
@@ -1180,6 +1182,27 @@ const ExamLayout = {
         el.appendChild(ExamRenderers.render(partEntries[index]));
     },
     
+    /** Ô trả lời theo thứ tự số câu trong 1 câu hỏi nhiều ô (chỗ trống / ô kéo thả). */
+    slotTargets(questionId) {
+        const card = document.getElementById('exam-q-' + questionId);
+        if (!card) return [];
+        return Array.from(card.querySelectorAll('.exam-blank-input, .exam-dd-slot'));
+    },
+
+    /** Cuộn tới đúng chỗ trống của số câu (slot) trong câu hỏi; không có thì cuộn tới cả câu. */
+    scrollToSlot(questionId, slot) {
+        const target = (slot || 0) > 0 || this.slotTargets(questionId).length > 1
+            ? this.slotTargets(questionId)[slot || 0]
+            : null;
+        if (!target) {
+            this.scrollToQuestion(questionId);
+            return;
+        }
+        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        target.classList.add('exam-slot-flash');
+        window.setTimeout(() => target.classList.remove('exam-slot-flash'), 1200);
+    },
+
     scrollToQuestion(questionId) {
         const card = document.getElementById('exam-q-' + questionId);
         if (card) {

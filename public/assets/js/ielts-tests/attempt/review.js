@@ -665,8 +665,9 @@ const ReviewMcq = {
     /**
      * Listening (mockup):
      *  - 1 đáp án : [vòng số + ▶] | đề bài đậm + hàng A–E (radio), hàng đã chọn tô cả dòng, ✔/✖ cuối dòng
-     *  - nhiều    : đề bài như dòng hướng dẫn + mỗi phương án là 1 ô viền (checkbox bên ngoài)
-     *               | cột phải: mỗi số câu 1 vòng số + ▶ riêng (VD 14, 15)
+     *  - nhiều    : đầu thẻ = [nhãn gộp số câu "24–25"] + đề bài; bên dưới mỗi phương án là
+     *               1 ô viền (checkbox bên ngoài). Không còn cột số rời bên phải — nghe lại
+     *               qua nút "Nghe đoạn trích dẫn" trong sidebar.
      * Bóng đèn như Reading: 1 đáp án -> cuối thẻ; nhiều đáp án -> cuối từng phương án.
      * (Tab ở mép phải vẫn mở sidebar của câu đang xem.)
      */
@@ -677,8 +678,22 @@ const ReviewMcq = {
         const body = document.createElement('div');
         body.className = 'rvl-qbody';
 
-        if (textEl) {
-            textEl.className = multi ? 'rvl-qtext rvl-qtext--plain' : 'rvl-qtext';
+        if (multi) {
+            // Đầu thẻ: nhãn gộp số câu (VD "24–25") + đề bài.
+            const head = document.createElement('div');
+            head.className = 'rvl-qhead';
+            const range = document.createElement('span');
+            range.className = 'rvl-qrange';
+            range.textContent = entry.startNumber + (entry.endNumber > entry.startNumber ? '–' + entry.endNumber : '');
+            range.setAttribute('aria-label', 'Câu ' + range.textContent);
+            head.appendChild(range);
+            if (textEl) {
+                textEl.className = 'rvl-qtext rvl-qtext--plain';
+                head.appendChild(textEl);
+            }
+            body.appendChild(head);
+        } else if (textEl) {
+            textEl.className = 'rvl-qtext';
             body.appendChild(textEl);
         }
 
@@ -733,16 +748,14 @@ const ReviewMcq = {
         });
         body.appendChild(list);
 
-        const nums = document.createElement('div');
-        nums.className = 'rvl-qnums' + (multi ? ' is-right' : '');
-        for (let n = entry.startNumber; n <= entry.endNumber; n++) nums.appendChild(RL.numberBlock(entry, n));
-
         card.innerHTML = '';
         card.classList.add('rvl-mcq', multi ? 'rvl-mcq--multi' : 'rvl-mcq--single', 'rvx-is-' + st);
         if (multi) {
             card.appendChild(body);
-            card.appendChild(nums);
         } else {
+            const nums = document.createElement('div');
+            nums.className = 'rvl-qnums';
+            nums.appendChild(RL.numberBlock(entry, entry.startNumber));
             card.appendChild(nums);
             card.appendChild(body);
             card.appendChild(this.helpButton(entry));
@@ -1951,6 +1964,21 @@ const ReviewExplain = {
         const ex = ReviewData.resultOf(entry.question.id).explain;
         const slots = ex && ex.slots;
         if (!slots) return null;
+
+        // Nhiều đáp án: mỗi đáp án đúng có giải thích riêng — ghép theo nội dung phương án
+        // (slot.option), rồi theo vị trí; đề cũ chỉ có 1 giải thích chung -> dùng slot 0.
+        if (ReviewMcq.isMcq(entry) && ReviewMcq.isMulti(entry)) {
+            const graded = ReviewData.slotsOf(entry.question.id)[slotIndex || 0];
+            const key = rvNorm(graded && (graded.accepted || [])[0]);
+            const list = Object.keys(slots).map((k) => slots[k]);
+            const byOption = key ? list.find((d) => d && d.option && rvNorm(d.option) === key) : null;
+            if (byOption) return byOption;
+            const hasOptions = list.some((d) => d && d.option);
+            const at = slots[slotIndex || 0] || slots[String(slotIndex || 0)];
+            if (at && !(hasOptions && at.option)) return at;
+            return hasOptions ? null : (slots[0] || slots['0'] || null);
+        }
+
         const idx = ReviewMcq.isMcq(entry) ? 0 : (slotIndex || 0);
         return slots[idx] || slots[String(idx)] || null;
     },
@@ -2233,58 +2261,69 @@ const AnswerHelp = {
     },
 
     /**
-     * Nhiều đáp án: phương án SAI học viên đã chọn "thay cho" câu này — ghép lần lượt các
-     * phương án chọn sai với các câu bị sai theo thứ tự câu. Không có -> '' (chưa chọn).
+     * Mã + nội dung của 1 đáp án: "B. coastline" -> { code: "B", text: "coastline" }.
+     * Drag & Drop: gắn chữ cái A, B, C… theo thứ tự kho đáp án (khớp thẻ câu hỏi).
      */
-    mcqWrongPickFor(entry, slot) {
-        const idx = ReviewMcq.optionIndexOf(entry, (slot.accepted || [])[0]);
-        // Đã chọn đúng đáp án này nhưng bị trừ vì chọn quá số đáp án cho phép.
-        if (idx >= 0 && ReviewMcq.pickedIndexes(entry).has(idx)) {
-            return ReviewMcq.optionLabel(entry, idx) + ' (chọn quá số đáp án cho phép)';
+    splitLabel(entry, label) {
+        const raw = String(label == null ? '' : label).trim();
+        if (ReviewDragDrop.applies(entry)) {
+            const letter = ReviewDragDrop.letterOf(entry, raw.split(' / ')[0]);
+            return { code: letter, text: raw };
         }
-        const wrongPicks = ReviewMcq.optionStates(entry).filter((o) => o.picked && !o.key);
-        const missed = ReviewData.slotsOf(entry.question.id).filter((s) => {
-            const i = ReviewMcq.optionIndexOf(entry, (s.accepted || [])[0]);
-            return !s.correct && !(i >= 0 && ReviewMcq.pickedIndexes(entry).has(i));
-        });
-        const k = missed.indexOf(slot);
-        const pick = k >= 0 ? wrongPicks[k] : null;
-        return pick ? ReviewMcq.optionLabel(entry, pick.index) : '';
+        // Chỉ tách mã ở dạng có danh sách phương án (MCQ, Matching, Labeling A–K) — đáp án
+        // điền từ như "St. Mary's" giữ nguyên.
+        const coded = ReviewMcq.isMcq(entry) || ReviewMatching.applies(entry) || ReviewEndings.applies(entry) || ReviewMatrix.applies(entry);
+        const m = coded ? raw.match(/^([A-Za-z]{1,2}|[ivxlcdm]{1,6}|\d{1,2})[.)]\s+(.+)$/i) : null;
+        return m ? { code: m[1], text: m[2] } : { code: '', text: raw };
     },
 
-    /** Ô "Đáp án đúng" (+ "Đáp án của bạn" khi sai / chưa trả lời). */
+    /** 1 dòng đáp án: [mã. nội dung ……… (✓ / ✕)]. tone: correct | wrong | empty */
+    answerRow(entry, label, tone, extraClass) {
+        const icon = tone === 'correct' ? 'fa-check' : (tone === 'wrong' ? 'fa-times' : 'fa-minus');
+        const part = tone === 'empty' ? { code: '', text: label } : this.splitLabel(entry, label);
+        return '<div class="rvh-arow is-' + tone + (extraClass ? ' ' + extraClass : '') + '">'
+            + '<span class="rvh-arow-text">'
+            + (part.code ? '<b class="rvh-arow-code">' + rvEscape(part.code) + '.</b>' : '')
+            + '<span>' + rvEscape(part.text || '—') + '</span></span>'
+            + '<span class="rvh-arow-icon" aria-hidden="true"><i class="fas ' + icon + '"></i></span>'
+            + '</div>';
+    },
+
+    /**
+     * Khối đáp án đầu sidebar (mọi dạng bài, xếp dọc):
+     *   Đáp án của bạn (đã chọn / cần chọn)   – mỗi đáp án 1 dòng, đỏ ✕ / xanh ✓ / xám "Chưa trả lời"
+     *   Đáp án đúng                           – mỗi đáp án 1 dòng xanh ✓
+     */
     answersHtml(entry, slot, st) {
         const isMcq = ReviewMcq.isMcq(entry);
-        let keys;
-        let yours;
+        let yours = [];        // [{ label, tone }]
+        let keys = [];         // [{ label, focus }]
+        let count = '';
 
-        if (isMcq && slot && ReviewMcq.isMulti(entry)) {
-            // Nhiều đáp án, xem theo từng câu: đáp án đúng của câu này + phương án sai đã chọn thay.
-            const keyIdx = ReviewMcq.optionIndexOf(entry, (slot.accepted || [])[0]);
-            keys = keyIdx >= 0 ? ReviewMcq.optionLabel(entry, keyIdx) : (slot.accepted || [])[0];
-            yours = this.mcqWrongPickFor(entry, slot);
-            // Đã chọn 1 phương án sai thay cho câu này -> "sai", không phải "bỏ trống".
-            if (st !== 'correct') st = yours ? 'incorrect' : 'empty';
-        } else if (isMcq) {
-            // Mã phương án + nội dung: "B. Rich biodiversity".
+        if (isMcq) {
+            // MCQ (1 hoặc nhiều đáp án): toàn bộ phương án đã chọn + toàn bộ đáp án đúng.
             const states = ReviewMcq.optionStates(entry);
-            keys = states.filter((o) => o.key).map((o) => ReviewMcq.optionLabel(entry, o.index)).join(', ');
-            yours = states.filter((o) => o.picked).map((o) => ReviewMcq.optionLabel(entry, o.index)).join(', ');
+            const focusOpt = slot && ReviewMcq.isMulti(entry) ? ReviewMcq.optionIndexOf(entry, (slot.accepted || [])[0]) : -1;
+            yours = states.filter((o) => o.picked).map((o) => ({ label: ReviewMcq.optionLabel(entry, o.index), tone: o.key ? 'correct' : 'wrong' }));
+            keys = states.filter((o) => o.key).map((o) => ({ label: ReviewMcq.optionLabel(entry, o.index), focus: o.index === focusOpt }));
+            if (ReviewMcq.isMulti(entry)) count = ' (' + yours.length + '/' + (keys.length || entry.slotCount) + ')';
         } else {
-            keys = slot ? (this.slotKeyText(slot).split(' / ').map((a) => this.choiceLabel(entry, a)).join(' / ')) : this.keyText(entry);
-            yours = slot ? this.choiceLabel(entry, slot.submitted) : '';
+            const one = slot || ReviewData.slotsOf(entry.question.id)[0] || {};
+            const sub = this.choiceLabel(entry, one.submitted);
+            if (sub) yours = [{ label: sub, tone: st === 'correct' ? 'correct' : 'wrong' }];
+            const key = this.slotKeyText(one).split(' / ').map((a) => this.choiceLabel(entry, a)).filter(Boolean).join(' / ');
+            keys = [{ label: key || this.keyText(entry) }];
         }
 
-        const keyBox = '<div class="rvh-ans is-key"><span>Đáp án đúng</span><b>' + rvEscape(keys || '—') + '</b></div>';
-        // Đáp án dài (VD "B. Rich biodiversity in the area") -> mỗi ô 1 dòng, nhãn không bị bẻ.
-        const wrap = '<div class="rvh-answers' + (String(keys || '').length + String(yours || '').length > 28 ? ' is-long' : '') + '">';
-        if (st === 'correct') {
-            return wrap + keyBox + '<div class="rvh-ans-ok"><i class="fas fa-check-circle" aria-hidden="true"></i> Bạn trả lời đúng</div></div>';
-        }
-        const yourBox = st === 'empty'
-            ? '<div class="rvh-ans is-empty"><span>Đáp án của bạn</span><b>' + (isMcq && slot ? 'Chưa chọn đáp án này' : 'Chưa trả lời') + '</b></div>'
-            : '<div class="rvh-ans is-wrong"><span>Đáp án của bạn</span><b>' + rvEscape(yours || '—') + '</b></div>';
-        return wrap + keyBox + yourBox + '</div>';
+        const yourRows = yours.length
+            ? yours.map((y) => this.answerRow(entry, y.label, y.tone)).join('')
+            : this.answerRow(entry, 'Chưa trả lời', 'empty');
+        const keyRows = keys.map((k) => this.answerRow(entry, k.label, 'correct', k.focus ? 'is-focus' : '')).join('');
+
+        return '<div class="rvh-anslist">'
+            + '<h4 class="rvh-anslist-title">Đáp án của bạn' + count + '</h4>' + yourRows
+            + '<h4 class="rvh-anslist-title">Đáp án đúng</h4>' + keyRows
+            + '</div>';
     },
 
     /** 1. Phân tích câu hỏi */

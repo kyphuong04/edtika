@@ -30,7 +30,9 @@ const AttemptState = {
     entries: [],
     answers: {},
     part: { index: 0 },
-    current: { questionId: null },
+    // slot = vị trí số câu trong câu hỏi đang xem (câu nhiều ô: 12, 13, 14, 15 = slot 0..3);
+    // chỉ có nghĩa khi slotQid === questionId.
+    current: { questionId: null, slot: 0, slotQid: null },
     listeners: [],
 
     onChange(fn) {
@@ -39,6 +41,18 @@ const AttemptState = {
 
     emitChange() {
         this.listeners.forEach((fn) => fn());
+    },
+
+    /** Số câu đang xem trong câu hỏi hiện tại (0 = số đầu). */
+    currentSlot() {
+        const c = this.current;
+        return c.slotQid === c.questionId ? (c.slot || 0) : 0;
+    },
+
+    setCurrent(questionId, slot) {
+        this.current.questionId = questionId;
+        this.current.slot = slot || 0;
+        this.current.slotQid = questionId;
     },
 
     setAnswer(questionId, value) {

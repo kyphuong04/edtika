@@ -2403,3 +2403,12 @@ mark.exam-hl.has-note {
     list-style: inherit;
     margin: 0 0 4px;
 }
+
+/* Điều hướng tới đúng chỗ trống của 1 số câu (câu nhiều ô) */
+.exam-blank-input.exam-slot-flash,
+.exam-dd-slot.exam-slot-flash {
+    outline: 2px solid #511D99;
+    outline-offset: 2px;
+    transition: outline-color .2s;
+}
+

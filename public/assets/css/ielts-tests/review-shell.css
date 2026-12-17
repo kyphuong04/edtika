@@ -1714,26 +1714,48 @@ body.rvx-drawer-open { overflow: hidden; }
 .rvx-drawer-head h3 { font-size: 22px; font-weight: 800; color: var(--rs-brand); letter-spacing: -.01em; }
 .rvx-drawer-body { padding: 18px 22px 28px; }
 
-/* Đáp án đúng / của bạn */
-.rvh-answers { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
-.rvh-ans {
-    display: inline-flex;
+/* Đáp án của bạn / Đáp án đúng — xếp dọc, mỗi đáp án 1 dòng (mọi dạng bài) */
+.rvh-anslist { display: flex; flex-direction: column; gap: 8px; margin-bottom: 20px; }
+.rvh-anslist-title {
+    margin: 6px 0 2px;
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--rs-brand);
+}
+.rvh-anslist-title:first-child { margin-top: 0; }
+.rvh-arow {
+    display: flex;
     align-items: center;
-    gap: 22px;
-    min-width: 200px;
-    padding: 10px 18px;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 44px;
+    padding: 9px 12px 9px 16px;
+    border: 1px solid transparent;
     border-radius: 10px;
     font-size: 15px;
     font-weight: 700;
+    line-height: 1.4;
 }
-.rvh-ans b { font-size: 20px; font-weight: 800; }
-.rvh-ans.is-key { background: #dcf8ea; color: #16794a; }
-.rvh-ans.is-key b { color: #16a34a; }
-.rvh-ans.is-wrong { background: var(--rs-incorrect-bg); color: #9f1239; }
-.rvh-ans.is-wrong b { color: var(--rs-incorrect); }
-.rvh-ans.is-empty { background: var(--rs-empty-bg); color: #6d5e9c; }
-.rvh-ans.is-empty b { font-size: 15px; }
-.rvh-ans-ok { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; color: var(--rs-correct); }
+.rvh-arow-text { display: flex; gap: 8px; min-width: 0; overflow-wrap: anywhere; }
+.rvh-arow-code { flex: 0 0 auto; font-weight: 800; }
+.rvh-arow-icon {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    font-size: 12px;
+}
+.rvh-arow.is-correct { border-color: #b7ecd3; background: #ecfdf5; color: #047857; }
+.rvh-arow.is-correct .rvh-arow-icon { background: #d1fae5; color: #059669; }
+.rvh-arow.is-wrong { border-color: #fbcfd3; background: #fff1f2; color: #b91c1c; }
+.rvh-arow.is-wrong .rvh-arow-icon { background: #fee2e2; color: #dc2626; }
+.rvh-arow.is-empty { border-color: #e7e3f1; background: var(--rs-empty-bg); color: #6d5e9c; font-weight: 600; font-style: italic; }
+.rvh-arow.is-empty .rvh-arow-icon { background: #e9e4f6; color: #8b7fb3; }
+/* Nhiều đáp án: đáp án của câu đang xem */
+.rvh-arow.is-focus { box-shadow: 0 0 0 2px #34d399; }
 
 /* Dòng thời gian các mục */
 .rvh-flow { position: relative; }
@@ -1987,7 +2009,7 @@ mark.rvh-evidence {
 
 @media (max-width: 640px) {
     .rvx-drawer-head h3 { font-size: 18px; }
-    .rvh-ans { min-width: 0; flex: 1 1 140px; gap: 12px; }
+    .rvh-arow { font-size: 14px; }
     .rvh-sec { grid-template-columns: 28px minmax(0, 1fr); column-gap: 8px; }
     .rvh-sec-icon { width: 28px; height: 28px; font-size: 12px; }
     .rvh-flow::before { left: 13px; }
@@ -2037,7 +2059,6 @@ body.rvx-drawer-resizing .rvx-drawer-panel { transition: none; }
 .rvh-rich table :is(td, th) { overflow-wrap: anywhere; }
 .rvh-para { table-layout: fixed; }
 .rvh-para :is(th, td) { overflow-wrap: anywhere; }
-.rvh-ans { flex: 1 1 200px; }
 
 @media (max-width: 767.98px) {
     .rvx-drawer-resize { display: none; }
@@ -2088,7 +2109,3 @@ body.rvx-drawer-docked .exam-questions.rvx-questions { padding-left: 20px; paddi
 /* Nhiều đáp án: bóng đèn chỉ cạnh đáp án đúng; phương án khác giữ ô trống để thẳng hàng */
 .rvx-help-spacer { display: inline-block; width: 38px; height: 38px; flex-shrink: 0; }
 .rvl-opts.is-boxed .rvl-opt > .rvx-help-spacer { width: 32px; height: 32px; }
-.rvh-answers.is-long { flex-direction: column; }
-.rvh-answers.is-long .rvh-ans { display: flex; flex: 0 0 auto; align-items: baseline; gap: 14px; min-width: 0; width: 100%; }
-.rvh-answers.is-long .rvh-ans > span { flex-shrink: 0; white-space: nowrap; }
-.rvh-answers.is-long .rvh-ans b { font-size: 16px; line-height: 1.45; }

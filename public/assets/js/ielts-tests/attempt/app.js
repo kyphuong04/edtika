@@ -214,15 +214,16 @@ document.addEventListener('DOMContentLoaded', function () {
     //     window.setTimeout(() => ExamLayout.scrollToQuestion(entry.question.id), 30);
     // }
 
-    // SAU
-    function jumpToEntry(entry) {
+    // SAU — slot: số câu trong câu hỏi nhiều ô (0 = số đầu)
+    function jumpToEntry(entry, slot) {
         const needsPartSwitch = AttemptState.part.index !== entry.partIndex;
+        slot = Math.max(0, Math.min((entry.slotCount || 1) - 1, slot || 0));
 
         if (needsPartSwitch && !confirmListeningPartChange(entry.partIndex)) {
             return; // người dùng huỷ -> giữ nguyên Part/câu hiện tại
         }
 
-        AttemptState.current.questionId = entry.question.id;
+        AttemptState.setCurrent(entry.question.id, slot);
 
         if (needsPartSwitch) {
             if (skill === 'speaking' && isMock) {
@@ -249,7 +250,7 @@ document.addEventListener('DOMContentLoaded', function () {
             updateFabState();
         }
 
-        window.setTimeout(() => ExamLayout.scrollToQuestion(entry.question.id), 30);
+        window.setTimeout(() => ExamLayout.scrollToSlot(entry.question.id, slot), 30);
     }
 
     // function goToQuestionOffset(offset) {
@@ -296,11 +297,20 @@ document.addEventListener('DOMContentLoaded', function () {
 
         let idx = entries.findIndex((e) => e.question.id === AttemptState.current.questionId);
         if (idx === -1) idx = 0;
+
+        // Câu nhiều ô (Summary / Note / Table completion…): đi lần lượt từng số câu
+        // (12 -> 13 -> 14 -> 15) rồi mới sang câu hỏi kế tiếp.
+        const slot = AttemptState.currentSlot();
+        const cur = entries[idx];
+        if (offset > 0 && slot < (cur.slotCount || 1) - 1) { jumpToEntry(cur, slot + 1); return; }
+        if (offset < 0 && slot > 0) { jumpToEntry(cur, slot - 1); return; }
+
         idx += offset;
 
         if (idx < 0 || idx >= entries.length) return;
 
         const targetEntry = entries[idx];
+        const targetSlot = offset < 0 ? (targetEntry.slotCount || 1) - 1 : 0;
 
         if (targetEntry.partIndex !== AttemptState.part.index) {
             if (!confirmListeningPartChange(targetEntry.partIndex)) {
@@ -312,27 +322,28 @@ document.addEventListener('DOMContentLoaded', function () {
                 const targetPart = AttemptState.parts[targetEntry.partIndex];
                 activateSpeakingPart(targetPart.id).then(() => {
                     AttemptState.part.index = targetEntry.partIndex;
-                    AttemptState.current.questionId = targetEntry.question.id;
+                    AttemptState.setCurrent(targetEntry.question.id, targetSlot);
                     refreshView();
                     window.setTimeout(() => ExamLayout.scrollToQuestion(targetEntry.question.id), 30);
                 });
                 return;
             }
             AttemptState.part.index = targetEntry.partIndex;
-            AttemptState.current.questionId = targetEntry.question.id;
+            AttemptState.setCurrent(targetEntry.question.id, targetSlot);
             refreshView();
-            window.setTimeout(() => ExamLayout.scrollToQuestion(targetEntry.question.id), 30);
+            window.setTimeout(() => ExamLayout.scrollToSlot(targetEntry.question.id, targetSlot), 30);
             return;
         }
 
-        jumpToEntry(targetEntry);
+        jumpToEntry(targetEntry, targetSlot);
     }
 
     function updateFabState() {
         const entries = currentEntries();
         const idx = entries.findIndex((e) => e.question.id === AttemptState.current.questionId);
-        const atFirst = idx <= 0;
-        let atLast = idx === -1 || idx >= entries.length - 1;
+        const slot = AttemptState.currentSlot();
+        const atFirst = idx <= 0 && slot <= 0;
+        let atLast = idx === -1 || (idx >= entries.length - 1 && slot >= (entries[idx].slotCount || 1) - 1);
 
         // Speaking: chỉ mở câu sau khi câu hiện tại đã thu xong.
         if (skill === 'speaking' && !atLast && !speakingCanAdvance()) {
@@ -456,6 +467,23 @@ document.addEventListener('DOMContentLoaded', function () {
                 }
             });
     }
+
+    // Học viên bấm vào 1 chỗ trống -> số câu đó thành câu đang xem trên thanh điều hướng.
+    document.addEventListener('focusin', (e) => {
+        if (finished || !e.target.closest) return;
+        const field = e.target.closest('.exam-blank-input');
+        const card = field && field.closest('[id^="exam-q-"]');
+        if (!card) return;
+        const qid = card.id.slice('exam-q-'.length);
+        const entry = AttemptState.entries.find((en) => String(en.question.id) === qid);
+        if (!entry || (entry.slotCount || 1) < 2) return;
+        const slot = ExamLayout.slotTargets(entry.question.id).indexOf(field);
+        if (slot < 0 || slot >= entry.slotCount) return;
+        if (AttemptState.current.questionId === entry.question.id && AttemptState.currentSlot() === slot) return;
+        AttemptState.setCurrent(entry.question.id, slot);
+        ExamLayout.renderPartNav(switchPart, jumpToEntry);
+        updateFabState();
+    });
 
     if (ExamLayout.els.fabPrev) ExamLayout.els.fabPrev.addEventListener('click', () => goToQuestionOffset(-1));
     if (ExamLayout.els.fabNext) ExamLayout.els.fabNext.addEventListener('click', () => goToQuestionOffset(1));
