@@ -119,6 +119,103 @@
     color: #17663f;
 }
 
+/* Giáo viên đang chờ duyệt (đăng nhập khi chưa được duyệt) */
+.edtika-auth-alert--info {
+    border: 1px solid rgba(81, 29, 153, 0.25);
+    background: rgba(81, 29, 153, 0.07);
+    color: #3f1580;
+}
+
+/* ---------- Pane "Đã gửi đơn đăng ký giáo viên" ---------- */
+.edtika-auth-pending {
+    padding: 12px 0 4px;
+    text-align: center;
+}
+
+.edtika-auth-pending__icon {
+    width: 76px;
+    height: 76px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: #efe7fb;
+    color: #511D99;
+}
+
+.edtika-auth-pending__title {
+    margin: 0 0 12px;
+    font-size: 30px;
+    line-height: 1.2;
+    font-weight: 900;
+    color: #15151d;
+}
+
+.edtika-auth-pending__text {
+    margin: 0 auto 18px;
+    max-width: 380px;
+    font-size: 15px;
+    line-height: 1.6;
+    color: #4a4658;
+}
+
+.edtika-auth-pending__steps {
+    margin: 0 0 24px;
+    padding: 16px 18px;
+    list-style: none;
+    border-radius: 16px;
+    background: #f6f3fc;
+    text-align: left;
+    font-size: 14px;
+    line-height: 1.5;
+    color: #3a3745;
+}
+
+.edtika-auth-pending__steps li + li {
+    margin-top: 10px;
+}
+
+.edtika-auth-pending__steps li {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+}
+
+.edtika-auth-pending__steps b {
+    flex: 0 0 auto;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: #511D99;
+    color: #fff;
+    font-size: 12px;
+}
+
+.edtika-auth-pending__steps li.is-done b {
+    background: #1e8c5a;
+}
+
+.edtika-auth-pending__email {
+    display: inline-block; /* xuống dòng nguyên khối, không cắt giữa địa chỉ email */
+    max-width: 100%;
+    color: #511D99;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.edtika-auth-pending__back {
+    display: block;
+    margin: 14px auto 0;
+    border: 0;
+    background: none;
+    color: #511D99;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
 /* ---------- Nút đang gửi request ---------- */
 .edtika-auth-submit {
     position: relative;

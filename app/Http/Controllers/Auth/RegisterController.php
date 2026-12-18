@@ -10,6 +10,7 @@ use App\Models\Reward;
 use App\Models\RewardAccounting;
 use App\Models\Role;
 use App\Models\UserMeta;
+use App\Notifications\TeacherRegistrationStatus;
 use App\User;
 use Illuminate\Auth\Events\Registered;
 use Illuminate\Foundation\Auth\RegistersUsers;
@@ -97,10 +98,13 @@ class RegisterController extends Controller
             $data['mobile'] = ltrim($data['country_code'], '+') . ltrim($data['mobile'], '0');
         }
 
+        // Giáo viên luôn cần email: đơn được duyệt / từ chối đều báo qua email
+        $isTeacher = ($data['account_type'] ?? null) === Role::$teacher;
+
         $rules = [
             'country_code' => ($registerMethod == 'mobile') ? 'required' : 'nullable',
             'mobile' => (($registerMethod == 'mobile') ? 'required' : 'nullable') . '|numeric|unique:users',
-            'email' => (($registerMethod == 'email') ? 'required' : 'nullable') . '|email|max:255|unique:users',
+            'email' => (($registerMethod == 'email' || $isTeacher) ? 'required' : 'nullable') . '|email|max:255|unique:users',
             'term' => 'required',
             'full_name' => 'required|string|min:3',
             'password' => 'required|string|min:6|confirmed',
@@ -147,20 +151,19 @@ class RegisterController extends Controller
 
         $roleName = Role::$user;
         $roleId = Role::getUserRoleId();
+        $teacherApprovalStatus = null;
 
-        if (!empty($data['account_type'])) {
-            if ($data['account_type'] == Role::$teacher) {
-                $roleName = Role::$teacher;
-                $roleId = Role::getTeacherRoleId();
-            } else if ($data['account_type'] == Role::$teacher) {
-                $roleName = Role::$teacher;
-                $roleId = Role::getOrganizationRoleId();
-            }
+        if (!empty($data['account_type']) && $data['account_type'] == Role::$teacher) {
+            // Giáo viên tự đăng ký phải chờ Manager / CEO duyệt mới đăng nhập được
+            $roleName = Role::$teacher;
+            $roleId = Role::getTeacherRoleId();
+            $teacherApprovalStatus = User::TEACHER_APPROVAL_PENDING;
         }
 
         $user = User::create([
             'role_name' => $roleName,
             'role_id' => $roleId,
+            'teacher_approval_status' => $teacherApprovalStatus,
             'mobile' => $data['mobile'] ?? null,
             'email' => $data['email'] ?? null,
             'full_name' => $data['full_name'],
@@ -265,6 +268,11 @@ class RegisterController extends Controller
         ];
         sendNotification("new_registration", $notifyOptions, 1);
 
+        // Giáo viên: không gửi OTP, chuyển đơn cho Manager / CEO duyệt
+        if ($user->isPendingTeacherApproval()) {
+            return $this->teacherPendingResponse($request, $user);
+        }
+
         $registerMethod = getGeneralSettings('register_method') ?? 'mobile';
 
         $value = $request->get($registerMethod);
@@ -334,6 +342,34 @@ class RegisterController extends Controller
             }
             return redirect($this->redirectPath());
         }
+    }
+
+    /**
+     * Đăng ký giáo viên: gửi email "đang chờ duyệt" (không có OTP) và báo cho giao diện.
+     * Manager / CEO duyệt ở Admin > Duyệt giáo viên (TeacherApprovalController).
+     */
+    private function teacherPendingResponse(Request $request, User $user)
+    {
+        TeacherRegistrationStatus::sendTo($user, TeacherRegistrationStatus::PENDING);
+
+        $isEnglish = mb_strtolower(app()->getLocale()) === 'en';
+        $message = $isEnglish
+            ? 'Your teacher registration has been sent. Our managers will review it and notify you by email once your account is approved.'
+            : 'Đơn đăng ký giáo viên đã được gửi. Ban quản lý sẽ xem xét và gửi email thông báo cho bạn ngay khi tài khoản được duyệt.';
+
+        if ($request->wantsJson()) {
+            return response()->json([
+                'status' => 'teacher_pending',
+                'email' => $user->email,
+                'message' => $message,
+            ], 201);
+        }
+
+        return redirect('/')->with('toast', [
+            'title' => $isEnglish ? 'Registration received' : 'Đã gửi đơn đăng ký',
+            'msg' => $message,
+            'status' => 'success',
+        ]);
     }
 }
 

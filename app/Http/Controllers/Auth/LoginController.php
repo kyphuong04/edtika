@@ -193,6 +193,27 @@ class LoginController extends Controller
         ]);
     }
 
+    protected function sendTeacherPendingResponse(Request $request)
+    {
+        $isEnglish = mb_strtolower(app()->getLocale()) === 'en';
+        $message = $isEnglish
+            ? 'Your teacher account is awaiting approval. We will email you as soon as it is approved.'
+            : 'Tài khoản giáo viên của bạn đang chờ Ban quản lý duyệt. Bạn sẽ nhận email thông báo ngay khi tài khoản được duyệt.';
+
+        if ($request->wantsJson()) {
+            return response()->json([
+                'status' => 'teacher_pending',
+                'message' => $message,
+            ], 403);
+        }
+
+        return redirect('/')->with(['toast' => [
+            'title' => $isEnglish ? 'Awaiting approval' : 'Đang chờ duyệt',
+            'msg' => $message,
+            'status' => 'error',
+        ]]);
+    }
+
     protected function sendNotActiveResponse($user)
     {
         $toastData = [
@@ -243,6 +264,15 @@ class LoginController extends Controller
                     'ban_end_at' => null,
                 ]);
             }
+        }
+
+        // Giáo viên tự đăng ký đang chờ Manager / CEO duyệt: chặn đăng nhập, không gửi OTP
+        if ($user->isPendingTeacherApproval()) {
+            $this->guard()->logout();
+            $request->session()->flush();
+            $request->session()->regenerate();
+
+            return $this->sendTeacherPendingResponse($request);
         }
 
         if ($user->status != User::$active and !$verify) {

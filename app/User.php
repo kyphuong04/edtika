@@ -225,6 +225,35 @@ class User extends Authenticatable
         return $this->isManager() || $this->isCeo();
     }
 
+    /* ---------- Duyệt giáo viên tự đăng ký ---------- */
+
+    public const TEACHER_APPROVAL_PENDING = 'pending';
+    public const TEACHER_APPROVAL_APPROVED = 'approved';
+
+    /** Manager / CEO được duyệt hoặc từ chối đơn đăng ký giáo viên. */
+    public function canReviewTeacherRegistrations()
+    {
+        return $this->isManager() || $this->isCeo();
+    }
+
+    /** Giáo viên tự đăng ký và đang chờ Manager / CEO duyệt -> chưa được đăng nhập. */
+    public function isPendingTeacherApproval()
+    {
+        return $this->role_name === Role::$teacher
+            && $this->teacher_approval_status === self::TEACHER_APPROVAL_PENDING;
+    }
+
+    public function teacherReviewer()
+    {
+        return $this->belongsTo(self::class, 'teacher_reviewed_by', 'id');
+    }
+
+    public function scopePendingTeacherApproval($query)
+    {
+        return $query->where('role_name', Role::$teacher)
+            ->where('teacher_approval_status', self::TEACHER_APPROVAL_PENDING);
+    }
+
     /**
      * Tạo / sửa combo khóa học và bật tắt hiển thị ở trang /classes (Manager, CEO, Admin).
      */

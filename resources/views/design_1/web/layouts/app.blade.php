@@ -577,7 +577,7 @@
     </style>
 
     <link rel="stylesheet" href="/assets/design_1/css/overrides.css">
-    <link rel="stylesheet" href="/assets/design_1/css/edtika-auth-otp.css?v=1">
+    <link rel="stylesheet" href="/assets/design_1/css/edtika-auth-otp.css?v=2">
 
 </head>
 
@@ -1095,7 +1095,7 @@
         }
     })();
 </script>
-<script src="/assets/design_1/js/edtika-auth-otp.js?v=1"></script>
+<script src="/assets/design_1/js/edtika-auth-otp.js?v=2"></script>
 
 @if(empty($justMobileApp) and checkShowCookieSecurityDialog() and empty($dontShowCookieSecurity))
     @include('design_1.web.includes.cookie_security.cookie-security')

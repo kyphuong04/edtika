@@ -84,6 +84,14 @@ class LoginController extends Controller
 
         }
 
+        // Giáo viên tự đăng ký đang chờ Manager / CEO duyệt: không gửi OTP, không kích hoạt
+        if ($user->isPendingTeacherApproval()) {
+            auth('api')->logout();
+            return apiResponse2(0, 'teacher_pending_approval', mb_strtolower(app()->getLocale()) === 'en'
+                ? 'Your teacher account is awaiting approval. We will email you once it is approved.'
+                : 'Tài khoản giáo viên đang chờ Ban quản lý duyệt. Bạn sẽ nhận email khi tài khoản được duyệt.');
+        }
+
         if ($user->status != User::$active and !$verify) {
             // auth('api')->logout();
             auth('api')->logout();

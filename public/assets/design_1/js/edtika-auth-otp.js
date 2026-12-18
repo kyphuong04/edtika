@@ -26,7 +26,14 @@
         verified: 'Verified successfully! Redirecting…',
         resent: 'A new verification code has been sent to your email.',
         resendFailed: 'Could not resend the code. Please register or log in again.',
-        notVerified: 'Your account has not been verified yet. We have sent a new code to your email.'
+        notVerified: 'Your account has not been verified yet. We have sent a new code to your email.',
+        teacherTitle: 'Registration sent!',
+        teacherText: 'Our managers will review your teacher registration. You will be notified by email at',
+        teacherStep1: 'Registration received',
+        teacherStep2: 'Managers review your registration',
+        teacherStep3: 'You receive an approval email and can sign in',
+        teacherClose: 'Got it',
+        teacherBack: 'Back to sign in'
     } : {
         generic: 'Đã có lỗi xảy ra. Vui lòng thử lại.',
         network: 'Không thể kết nối tới máy chủ. Vui lòng kiểm tra mạng và thử lại.',
@@ -36,7 +43,14 @@
         verified: 'Xác minh thành công! Đang chuyển hướng…',
         resent: 'Mã xác minh mới đã được gửi tới email của bạn.',
         resendFailed: 'Không thể gửi lại mã. Vui lòng đăng ký hoặc đăng nhập lại.',
-        notVerified: 'Tài khoản chưa được xác minh. Mã xác minh mới đã được gửi tới email của bạn.'
+        notVerified: 'Tài khoản chưa được xác minh. Mã xác minh mới đã được gửi tới email của bạn.',
+        teacherTitle: 'Đã gửi đơn đăng ký!',
+        teacherText: 'Ban quản lý sẽ xem xét đơn đăng ký giáo viên của bạn. Kết quả sẽ được gửi qua email',
+        teacherStep1: 'Đã nhận đơn đăng ký',
+        teacherStep2: 'Ban quản lý đang duyệt',
+        teacherStep3: 'Nhận email xác nhận và đăng nhập',
+        teacherClose: 'Đã hiểu',
+        teacherBack: 'Quay lại đăng nhập'
     };
 
     /* ------------------------------------------------------------------ */
@@ -452,6 +466,68 @@
     /* ------------------------------------------------------------------ */
     /* Submit từng loại form                                               */
     /* ------------------------------------------------------------------ */
+    /* ------------------------------------------------------------------ */
+    /* Giáo viên đăng ký: không có OTP, chờ Manager / CEO duyệt            */
+    /* ------------------------------------------------------------------ */
+    function openTeacherPendingPane(modal, data) {
+        var side = modal && modal.querySelector('.edtika-auth-modal__form-side');
+
+        if (!side) {
+            window.alert(data.message || T.teacherTitle); // trang không có modal
+            return;
+        }
+
+        var pane = side.querySelector('[data-auth-pane="teacher-pending"]');
+
+        if (!pane) {
+            pane = document.createElement('div');
+            pane.className = 'edtika-auth-pane';
+            pane.setAttribute('data-auth-pane', 'teacher-pending');
+            pane.innerHTML =
+                '<div class="edtika-auth-pending" role="status" aria-live="polite">' +
+                    '<div class="edtika-auth-pending__icon" aria-hidden="true">' +
+                        '<svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
+                            '<path d="M4 4h16v16H4z" opacity="0"/><path d="M22 6l-10 7L2 6"/><rect x="2" y="4" width="20" height="16" rx="3"/>' +
+                        '</svg>' +
+                    '</div>' +
+                    '<h3 class="edtika-auth-pending__title"></h3>' +
+                    '<p class="edtika-auth-pending__text"><span data-pending-text></span> <span class="edtika-auth-pending__email" data-pending-email></span>.</p>' +
+                    '<ol class="edtika-auth-pending__steps">' +
+                        '<li class="is-done"><b>&#10003;</b><span data-pending-step1></span></li>' +
+                        '<li><b>2</b><span data-pending-step2></span></li>' +
+                        '<li><b>3</b><span data-pending-step3></span></li>' +
+                    '</ol>' +
+                    '<button type="button" class="edtika-auth-submit" data-pending-close></button>' +
+                    '<button type="button" class="edtika-auth-pending__back" data-pending-back></button>' +
+                '</div>';
+            side.appendChild(pane);
+
+            pane.querySelector('[data-pending-close]').addEventListener('click', function () {
+                var closeBtn = modal.querySelector('.edtika-auth-modal__close');
+                showPane(modal, 'login');
+                if (closeBtn) {
+                    closeBtn.click();
+                }
+            });
+
+            pane.querySelector('[data-pending-back]').addEventListener('click', function () {
+                showPane(modal, 'login');
+            });
+        }
+
+        pane.querySelector('.edtika-auth-pending__title').textContent = T.teacherTitle;
+        pane.querySelector('[data-pending-text]').textContent = T.teacherText;
+        pane.querySelector('[data-pending-email]').textContent = data.email || '';
+        pane.querySelector('[data-pending-step1]').textContent = T.teacherStep1;
+        pane.querySelector('[data-pending-step2]').textContent = T.teacherStep2;
+        pane.querySelector('[data-pending-step3]').textContent = T.teacherStep3;
+        pane.querySelector('[data-pending-close]').textContent = T.teacherClose;
+        pane.querySelector('[data-pending-back]').textContent = T.teacherBack;
+
+        storeClear(); // không còn chờ OTP nào
+        showPane(modal, 'teacher-pending');
+    }
+
     function submitAuthForm(form, kind) {
         var modal = getModal(form);
 
@@ -470,6 +546,19 @@
                     fresh: true,
                     message: kind === 'login' ? T.notVerified : ''
                 });
+                return;
+            }
+
+            if (json.status === 'teacher_pending') {
+                setLoading(form, false);
+
+                if (kind === 'register' && res.ok) {
+                    form.reset();
+                    openTeacherPendingPane(modal, json);
+                } else {
+                    // Đăng nhập khi tài khoản giáo viên chưa được duyệt
+                    showAlert(form, json.message || T.generic, 'info');
+                }
                 return;
             }
 

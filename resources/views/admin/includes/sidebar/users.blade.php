@@ -1,4 +1,17 @@
-@if($authUser->can('admin_users') or
+@php
+    $canReviewTeachers = method_exists($authUser, 'canReviewTeacherRegistrations') && $authUser->canReviewTeacherRegistrations();
+    $pendingTeacherCount = 0;
+    if ($canReviewTeachers) {
+        try {
+            $pendingTeacherCount = \App\User::query()->pendingTeacherApproval()->count();
+        } catch (\Throwable $e) {
+            $pendingTeacherCount = 0; // chưa chạy migration
+        }
+    }
+@endphp
+
+@if($canReviewTeachers or
+                $authUser->can('admin_users') or
                 $authUser->can('admin_roles') or
                 $authUser->can('admin_users_not_access_content') or
                 $authUser->can('admin_group') or
@@ -9,6 +22,20 @@
                 $authUser->can('admin_user_ip_restriction')
             )
     <li class="menu-header">{{ trans('panel.users') }}</li>
+@endif
+
+@if($canReviewTeachers)
+    <li class="{{ request()->is(getAdminPanelUrl('/teacher-approvals*', false)) ? 'active' : '' }}">
+        <a class="nav-link" href="{{ getAdminPanelUrl('/teacher-approvals') }}">
+            <x-iconsax-bul-user-tick class="icons" width="24px" height="24px"/>
+            <span>Duyệt giáo viên</span>
+            @if($pendingTeacherCount > 0)
+                {{-- Dùng <b> thay vì <span>: CSS sidebar gán width:100% cho mọi span trong link (sẽ kéo giãn badge, che chữ) --}}
+                <b class="badge badge-warning ta-sidebar-count" title="{{ $pendingTeacherCount }} đơn đang chờ duyệt"
+                   style="width:auto; flex:0 0 auto; margin-left:auto; min-width:22px; padding:3px 7px; font-size:11px; line-height:16px; border-radius:999px; text-align:center; color:#3a2a00;">{{ $pendingTeacherCount > 99 ? '99+' : $pendingTeacherCount }}</b>
+            @endif
+        </a>
+    </li>
 @endif
 
 @can('admin_users')

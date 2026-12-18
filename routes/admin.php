@@ -1347,6 +1347,17 @@ Route::group(['prefix' => $prefix, 'namespace' => 'Admin', 'middleware' => ['web
             Route::post('/{id}/delete', 'BundleComboController@destroy')->where('id', '[0-9]+')->name('admin.bundle_combos.delete');
         });
 
+        // Duyệt tài khoản giáo viên tự đăng ký (Manager / CEO)
+        Route::group(['prefix' => 'teacher-approvals'], function () {
+            Route::get('/', 'TeacherApprovalController@index')->name('admin.teacher_approvals.index');
+            Route::post('/{id}/approve', 'TeacherApprovalController@approve')
+                ->where('id', '[0-9]+')
+                ->name('admin.teacher_approvals.approve');
+            Route::post('/{id}/reject', 'TeacherApprovalController@reject')
+                ->where('id', '[0-9]+')
+                ->name('admin.teacher_approvals.reject');
+        });
+
         // Ảnh slider modal Đăng nhập / Đăng ký (Manager / CEO)
         Route::group(['prefix' => 'auth-modal-slides'], function () {
             Route::get('/', 'AuthModalSlideController@index')->name('admin.auth_modal_slides.index');
