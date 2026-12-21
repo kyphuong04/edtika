@@ -40,7 +40,7 @@
     </p>
 
     <!-- <a href="{{ route('placement.request_login') }}" class="pt-finished-btn">
-        <i class="fas fa-sign-in-alt mr-2"></i>Đăng nhập để xem kết quả
+        <i class="fas fa-sign-in-alt mr-8"></i>Đăng nhập để xem kết quả
     </a>
 
     <span class="pt-finished-secondary">
@@ -49,7 +49,7 @@
     </span> -->
 
     <a href="#" class="pt-finished-btn" data-open-auth-modal="true">
-        <i class="fas fa-sign-in-alt mr-2"></i>Đăng nhập để xem kết quả
+        <i class="fas fa-sign-in-alt mr-8"></i>Đăng nhập để xem kết quả
     </a>
 
     <span class="pt-finished-secondary">

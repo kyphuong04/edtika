@@ -2,7 +2,7 @@
      $psg: 1 phần tử của PlacementTest::reading_passages (position, instruction, word_bank, content). --}}
 <div class="prs-passage">
     <div class="prs-passage__head">
-        <span class="prs-passage__label"><i class="fas fa-book-open mr-1"></i>Đoạn văn đọc</span>
+        <span class="prs-passage__label"><i class="fas fa-book-open mr-8"></i>Đoạn văn đọc</span>
         @if(!empty($psg['instruction']))
             <div class="prs-passage__instruction">{{ $psg['instruction'] }}</div>
         @endif

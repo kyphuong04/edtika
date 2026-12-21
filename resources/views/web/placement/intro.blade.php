@@ -76,7 +76,10 @@ html body.bg-gray {
     padding: 8px 24px 16px;
     display: flex;
     align-items: center;
-    overflow: hidden;
+    /* visible: vòng hào quang của ảnh robot rộng hơn cột (tới 124%) và được phép
+       tràn ra lề trang. Để hidden thì khi thu nhỏ trình duyệt (khung chạm mức 1400px)
+       mép phải vòng tròn bị cắt. html/body đã overflow-x: hidden nên không sinh thanh cuộn ngang. */
+    overflow: visible;
 }
 
 /* ── LAYOUT CHÍNH ── */

@@ -43,6 +43,8 @@
     color: var(--prs-text);
 }
 .prs-page *, .prs-modal * { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+#prsSpeakingSection { scroll-margin-top: 16px; }
 
 .prs-topbar {
     display: flex; align-items: center; justify-content: space-between;
@@ -67,42 +69,103 @@
 }
 
 /* ── 1. Chứng chỉ ───────────────────────────────────────────────── */
+/* Chứng chỉ chiếm trọn 1 màn hình (trừ thanh trên cùng); các phần khác chỉ hiện khi
+   cuộn xuống. Cỡ chữ / khoảng cách bên trong co giãn theo chiều cao màn hình (vh)
+   để luôn cân đối dù màn hình cao hay thấp. */
 .prs-cert {
+    --prs-cert-offset: 96px;            /* thanh EDTIKA trên cùng + khoảng hở dưới */
     position: relative; overflow: hidden;
-    display: grid; grid-template-columns: 1fr 300px; gap: 24px; align-items: center;
-    padding: 32px 40px;
+    display: grid; grid-template-columns: minmax(0, 1fr) min(clamp(260px, 46vh, 430px), 41%);
+    gap: clamp(24px, 4vw, 64px); align-items: center;
+    min-height: clamp(520px, calc(100vh - var(--prs-cert-offset)), 940px);
+    min-height: clamp(520px, calc(100svh - var(--prs-cert-offset)), 940px);
+    padding: clamp(40px, 7vh, 84px) clamp(32px, 4vw, 64px) clamp(56px, 9vh, 96px);
     background:
         radial-gradient(circle at 85% 20%, rgba(124, 58, 237, .10), transparent 45%),
         radial-gradient(circle at 10% 110%, rgba(81, 29, 153, .06), transparent 40%),
         #fff;
 }
-.prs-cert__brand { font-size: 22px; font-weight: 900; color: var(--prs-primary); line-height: 1; }
-.prs-cert__kicker { margin-top: 6px; font-size: 13px; font-weight: 600; letter-spacing: 3px; color: var(--prs-accent); text-transform: uppercase; }
-.prs-cert__title { margin: 14px 0 2px; font-size: 64px; line-height: 1; font-weight: 900; color: var(--prs-primary-dark); letter-spacing: -1px; }
-.prs-cert__name { font-size: 28px; font-weight: 800; color: var(--prs-primary); margin-bottom: 14px; word-break: break-word; }
-.prs-cert__desc { font-size: 15px; color: var(--prs-muted); max-width: 380px; line-height: 1.5; margin-bottom: 16px; }
-.prs-cert__date-label { font-size: 13px; color: var(--prs-muted); }
-.prs-cert__date { font-size: 18px; font-weight: 800; color: var(--prs-primary); }
+/* Cột trái là container: cỡ chữ "Certificate" bị chặn theo bề rộng cột (cqi)
+   nên không bao giờ tràn sang ô CEFR LEVEL bên phải. */
+.prs-cert__main { min-width: 0; container-type: inline-size; position: relative; z-index: 1; }
+.prs-cert__brand { font-size: clamp(24px, 3.4vh, 36px); font-weight: 900; color: var(--prs-primary); line-height: 1; letter-spacing: -.5px; }
+.prs-cert__kicker {
+    margin-top: clamp(10px, 1.8vh, 18px);
+    font-size: min(clamp(14px, 2.5vh, 26px), 4.4cqi); font-weight: 400; letter-spacing: .28em;
+    color: var(--prs-primary); text-transform: uppercase; white-space: nowrap;
+}
+.prs-cert__title {
+    margin: clamp(4px, 1vh, 12px) 0 clamp(8px, 1.6vh, 16px);
+    font-size: min(clamp(64px, 13vh, 132px), 17cqi);
+    line-height: 1.05; font-weight: 900; color: var(--prs-primary); letter-spacing: -.02em; white-space: nowrap;
+}
+.prs-cert__name {
+    position: relative; display: inline-block;
+    font-size: min(clamp(28px, 5vh, 48px), 9cqi); line-height: 1.2; font-weight: 800; color: var(--prs-primary);
+    padding-bottom: clamp(10px, 1.6vh, 16px); margin-bottom: clamp(16px, 2.8vh, 30px); word-break: break-word;
+}
+.prs-cert__name::after {
+    content: ""; position: absolute; left: 0; bottom: 0;
+    width: clamp(120px, 18vh, 190px); max-width: 100%; height: 3px; border-radius: 3px;
+    background: linear-gradient(90deg, var(--prs-primary), rgba(124, 58, 237, .55));
+}
+.prs-cert__desc { font-size: clamp(16px, 2.6vh, 24px); color: var(--prs-text); max-width: 640px; line-height: 1.4; margin-bottom: clamp(22px, 4.4vh, 48px); }
+.prs-cert__date-wrap { display: flex; align-items: center; gap: clamp(14px, 2.2vh, 24px); }
+.prs-cert__date-icon {
+    flex: 0 0 auto; width: clamp(56px, 8.4vh, 80px); height: clamp(56px, 8.4vh, 80px); border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    background: #efe7ff; color: var(--prs-primary); font-size: clamp(22px, 3.2vh, 32px);
+}
+.prs-cert__date-label { font-size: clamp(15px, 2.2vh, 21px); color: var(--prs-text); line-height: 1.2; }
+.prs-cert__date { font-size: clamp(18px, 2.7vh, 26px); font-weight: 800; color: var(--prs-primary); margin-top: 2px; line-height: 1.2; }
 
+/* Ô CEFR LEVEL — hiệu ứng kính mờ như mẫu */
 .prs-level {
-    position: relative; z-index: 1;
-    width: 100%; aspect-ratio: 1 / 1; max-width: 280px; justify-self: end;
-    border-radius: 34px;
-    background: linear-gradient(150deg, #f3ecff 0%, #e2d2ff 55%, #cdb5ff 100%);
-    border: 3px solid rgba(255, 255, 255, .85);
-    box-shadow: 0 18px 40px rgba(124, 58, 237, .25), inset 0 2px 18px rgba(255, 255, 255, .9);
+    position: relative; z-index: 1; overflow: hidden; isolation: isolate;
+    width: 100%; aspect-ratio: 1 / 1; justify-self: end;
+    border-radius: clamp(30px, 5vh, 48px);
+    background: linear-gradient(160deg, #fbf8ff 0%, #ece2ff 48%, #ddccff 100%);
+    border: 1px solid rgba(124, 58, 237, .32);
+    box-shadow:
+        0 22px 50px rgba(124, 58, 237, .16),
+        inset 0 0 0 clamp(5px, .9vh, 9px) rgba(255, 255, 255, .55),
+        inset 0 -24px 48px rgba(167, 139, 250, .25);
     display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
-    padding: 20px;
+    padding: clamp(18px, 3vh, 32px);
 }
-.prs-level__label { font-size: 17px; font-weight: 600; letter-spacing: 1.5px; color: var(--prs-primary); }
-.prs-level__value { font-size: 120px; line-height: 1; font-weight: 900; color: var(--prs-primary); letter-spacing: -3px; margin: 4px 0 10px; }
-.prs-level__value--long { font-size: 96px; }
+.prs-level::before {                     /* vệt sáng chéo */
+    content: ""; position: absolute; inset: -20%; z-index: -1; pointer-events: none;
+    background: linear-gradient(120deg, transparent 38%, rgba(255, 255, 255, .55) 48%, transparent 60%);
+}
+.prs-level__label { font-size: clamp(17px, 2.8vh, 30px); font-weight: 800; letter-spacing: .1em; color: var(--prs-primary); }
+.prs-level__label span { color: #a68bcf; }
+.prs-level__value {
+    font-size: clamp(120px, 23vh, 220px); line-height: 1; font-weight: 900; letter-spacing: -.03em;
+    margin: clamp(2px, .6vh, 8px) 0 clamp(8px, 1.4vh, 16px);
+    color: var(--prs-primary);
+    background: linear-gradient(135deg, #cdb8f2 0%, #7b4bc0 22%, #5b2a8f 45%, #4a1c80 100%);
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+}
+.prs-level__value--long { font-size: clamp(96px, 17vh, 160px); }
 .prs-level__pill {
-    white-space: nowrap;
-    background: rgba(255, 255, 255, .7); border: 1px solid rgba(124, 58, 237, .25);
-    color: var(--prs-primary); font-weight: 700; font-size: 16px;
-    padding: 6px 20px; border-radius: 999px;
+    white-space: nowrap; max-width: 100%;
+    background: linear-gradient(180deg, rgba(255, 255, 255, .75), rgba(237, 228, 255, .6));
+    border: 2px solid rgba(255, 255, 255, .95);
+    box-shadow: 0 0 0 1px rgba(124, 58, 237, .25), 0 6px 16px rgba(124, 58, 237, .12);
+    color: var(--prs-primary); font-weight: 800; font-size: clamp(16px, 2.8vh, 30px);
+    padding: clamp(5px, .9vh, 10px) clamp(20px, 3.4vh, 36px); border-radius: 999px;
 }
+
+/* Gợi ý cuộn xuống (các phần khác nằm dưới màn hình đầu tiên) */
+.prs-cert__scroll {
+    position: absolute; left: 50%; bottom: clamp(14px, 2.4vh, 24px); transform: translateX(-50%); z-index: 2;
+    display: inline-flex; flex-direction: column; align-items: center; gap: 4px;
+    font-size: 12.5px; font-weight: 600; color: var(--prs-muted) !important; text-decoration: none !important; white-space: nowrap;
+}
+.prs-cert__scroll i { color: var(--prs-primary); animation: prsNudge 1.6s ease-in-out infinite; }
+.prs-cert__scroll:hover { color: var(--prs-primary) !important; }
+@keyframes prsNudge { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(5px); } }
+@media (prefers-reduced-motion: reduce) { .prs-cert__scroll i { animation: none; } }
 .prs-spark { position: absolute; color: var(--prs-primary); pointer-events: none; }
 .prs-dot { position: absolute; border-radius: 50%; pointer-events: none; }
 
@@ -402,10 +465,10 @@ body.prs-modal-open { overflow: hidden; }
 
 /* ── Responsive ─────────────────────────────────────────────────── */
 @media (max-width: 991px) {
-    .prs-cert { grid-template-columns: 1fr 240px; padding: 28px; }
-    .prs-cert__title { font-size: 52px; }
-    .prs-level__value { font-size: 96px; }
-    .prs-level__value--long { font-size: 76px; }
+    .prs-cert { grid-template-columns: minmax(0, 1fr) clamp(220px, 34vh, 300px); padding-left: 32px; padding-right: 32px; }
+    .prs-level__value { font-size: clamp(96px, 15vh, 140px); }
+    .prs-level__value--long { font-size: clamp(76px, 12vh, 110px); }
+    .prs-level__pill { font-size: clamp(15px, 2.2vh, 20px); }
     .prs-consult { grid-template-columns: 1fr; }
     .prs-consult__aside { order: -1; border-left: none; margin: 0; padding: 8px 6px 16px; }
     .prs-consult__aside h3 { font-size: 24px; }
@@ -415,11 +478,20 @@ body.prs-modal-open { overflow: hidden; }
 }
 @media (max-width: 767px) {
     .prs-wrap { padding: 8px 14px 48px; }
-    .prs-cert { grid-template-columns: 1fr; padding: 24px 20px; text-align: center; }
+    .prs-cert {
+        --prs-cert-offset: 76px;
+        grid-template-columns: 1fr; gap: clamp(18px, 3vh, 28px); align-content: center;
+        padding: 28px 20px 64px; text-align: center;
+    }
     .prs-cert__desc { margin-left: auto; margin-right: auto; }
-    .prs-cert__title { font-size: 44px; }
-    .prs-cert__name { font-size: 24px; }
-    .prs-level { justify-self: center; max-width: 230px; }
+    .prs-cert__date-wrap { justify-content: center; text-align: left; }
+    .prs-cert__title { margin-top: 10px; }
+    .prs-cert__name::after { left: 50%; transform: translateX(-50%); }
+    .prs-cert__desc { font-size: 16px; margin-bottom: 18px; }
+    .prs-cert__date-icon { width: 52px; height: 52px; font-size: 20px; }
+    .prs-level { justify-self: center; max-width: clamp(200px, 30vh, 260px); }
+    .prs-level__value { font-size: clamp(84px, 12vh, 110px); }
+    .prs-level__value--long { font-size: clamp(68px, 10vh, 90px); }
     .prs-level__pill { font-size: 14px; padding: 5px 14px; }
     .prs-cert .prs-spark, .prs-cert .prs-dot { display: none; }
     .prs-speaking { padding: 18px; }
@@ -454,14 +526,14 @@ body.prs-modal-open { overflow: hidden; }
 <div class="prs-page">
     <div class="prs-topbar">
         <a href="/" class="prs-topbar__brand">EDTIKA</a>
-        <a href="/" class="prs-topbar__back"><i class="fas fa-arrow-left mr-1"></i>Về trang chủ</a>
+        <a href="/" class="prs-topbar__back"><i class="fas fa-arrow-left mr-8"></i>Về trang chủ</a>
     </div>
 
     <div class="prs-wrap">
 
         @if($isDemoData)
             <div class="prs-demo-note">
-                <i class="fas fa-flask mr-1"></i>
+                <i class="fas fa-flask mr-8"></i>
                 <strong>Bản xem trước giao diện.</strong> Bạn chưa có kết quả Placement Test thật trong hệ thống —
                 đây là dữ liệu mẫu để xem giao diện.
             </div>
@@ -477,27 +549,34 @@ body.prs-modal-open { overflow: hidden; }
             <span class="prs-dot" style="top:44%;right:12px;width:9px;height:9px;border:2px solid #511D99;"></span>
             <span class="prs-dot" style="bottom:38%;right:33%;width:6px;height:6px;background:#511D99;"></span>
 
-            <div>
+            <div class="prs-cert__main">
                 <div class="prs-cert__brand">EDTIKA</div>
                 <div class="prs-cert__kicker">IELTS Placement Test</div>
                 <h1 class="prs-cert__title">Certificate</h1>
                 <div class="prs-cert__name">{{ $studentName }}</div>
                 <p class="prs-cert__desc">has completed the Edtika IELTS Placement Test and achieved the following result.</p>
-                <div class="prs-cert__date-label">Completion date</div>
-                <div class="prs-cert__date">{{ $completedAt ? $completedAt->format('d M, Y') : '—' }}</div>
+                <div class="prs-cert__date-wrap">
+                    <span class="prs-cert__date-icon"><i class="far fa-calendar-alt" aria-hidden="true"></i></span>
+                    <div>
+                        <div class="prs-cert__date-label">Completion date</div>
+                        <div class="prs-cert__date">{{ $completedAt ? $completedAt->format('d M, Y') : '—' }}</div>
+                    </div>
+                </div>
             </div>
 
             <div class="prs-level">
-                <div class="prs-level__label">CEFR LEVEL</div>
+                <div class="prs-level__label"><span>CEFR</span> LEVEL</div>
                 <div class="prs-level__value {{ mb_strlen((string) $attempt->final_level) > 2 ? 'prs-level__value--long' : '' }}">{{ $attempt->final_level ?: '—' }}</div>
                 @if($levelLabel)
                     <div class="prs-level__pill">{{ $levelLabel }}</div>
                 @endif
             </div>
+
+            <a href="#prsSpeakingSection" class="prs-cert__scroll">Xem chi tiết kết quả<i class="fas fa-chevron-down"></i></a>
         </section>
 
         {{-- ═══ 2. Speaking + nút xem đáp án ═══ --}}
-        <section class="prs-card prs-speaking">
+        <section class="prs-card prs-speaking" id="prsSpeakingSection">
             <div class="prs-speaking__icon" aria-hidden="true">
                 <i class="fas fa-headset"></i>
                 <span class="prs-speaking__icon-badge"><i class="fas {{ $hasRecording ? 'fa-check' : 'fa-microphone' }}"></i></span>
@@ -615,7 +694,7 @@ body.prs-modal-open { overflow: hidden; }
                     <h2 class="prs-courses__title">Khóa học dành riêng cho bạn</h2>
                     <p class="prs-courses__sub">Từ kết quả bài thi đã hoàn thành, Edtika thiết kế riêng định hướng học tập giúp bạn tối ưu thời gian và bứt phá band điểm.</p>
                 </div>
-                <a href="/classes" class="prs-courses__all">Xem tất cả khóa học <i class="fas fa-arrow-right ml-1"></i></a>
+                <a href="/classes" class="prs-courses__all">Xem tất cả khóa học <i class="fas fa-arrow-right ml-8"></i></a>
             </div>
 
             <div class="prs-courses__grid">
@@ -623,7 +702,7 @@ body.prs-modal-open { overflow: hidden; }
                     @php $isRecommended = $recommendedCourse === $course['key']; @endphp
                     <article class="prs-course {{ $isRecommended ? 'is-recommended' : '' }}">
                         @if($isRecommended)
-                            <span class="prs-course__badge"><i class="fas fa-star mr-1"></i>Phù hợp với bạn</span>
+                            <span class="prs-course__badge"><i class="fas fa-star mr-8"></i>Phù hợp với bạn</span>
                         @endif
                         <div class="prs-course__top">
                             <div class="prs-course__icon" aria-hidden="true"><i class="fas {{ $course['icon'] }}"></i></div>
@@ -666,7 +745,7 @@ body.prs-modal-open { overflow: hidden; }
                 <div class="prs-speak__head">
                     <span class="prs-speak__label"><i class="fas fa-microphone"></i>Bài nói Speaking của bạn</span>
                     @if(!empty($speakingPrompt))
-                        <span class="prs-speak__prompt" title="{{ $speakingPrompt }}">· Đề: <strong>{{ $speakingPrompt }}</strong></span>
+                        <span class="prs-speak__prompt" title="{{ $speakingPrompt }}"><strong>{{ $speakingPrompt }}</strong></span>
                     @endif
                 </div>
                 @if(!empty($speakingAudioUrl))
@@ -753,13 +832,13 @@ body.prs-modal-open { overflow: hidden; }
                                     @php if (!empty($q['audio_clip_id'])) { $clipFirstNo[$q['audio_clip_id']] = $idx + 1; } @endphp
                                 @elseif(!empty($q['audio_clip_id']) && isset($clipFirstNo[$q['audio_clip_id']]))
                                     {{-- Câu dùng chung audio với câu phía trên (VD câu 10 trong nhóm 9–10) --}}
-                                    <div class="prs-q__audio-note"><i class="fas fa-headphones mr-1"></i>Dùng chung audio với câu {{ $clipFirstNo[$q['audio_clip_id']] }} ở phía trên.</div>
+                                    <div class="prs-q__audio-note"><i class="fas fa-headphones mr-8"></i>Dùng chung audio với câu {{ $clipFirstNo[$q['audio_clip_id']] }} ở phía trên.</div>
                                 @endif
 
                                 @if($q['type'] === 'multiple_choice')
                                     <div class="prs-q__text pt-rich">{!! ptRichText($q['question_text']) !!}</div>
                                     @if($isBlank)
-                                        <div class="prs-no-answer"><i class="fas fa-exclamation-circle mr-1"></i>Bạn không trả lời câu này.</div>
+                                        <div class="prs-no-answer"><i class="fas fa-exclamation-circle mr-8"></i>Bạn không trả lời câu này.</div>
                                     @endif
                                     @foreach($q['options'] as $oi => $option)
                                         @php $isGiven = !$isBlank && $givenScalar === trim((string) $option); @endphp
@@ -774,7 +853,7 @@ body.prs-modal-open { overflow: hidden; }
                                 @elseif($q['type'] === 'listening_image_choice')
                                     <div class="prs-q__text pt-rich">{!! ptRichText($q['question_text']) !!}</div>
                                     @if($isBlank)
-                                        <div class="prs-no-answer"><i class="fas fa-exclamation-circle mr-1"></i>Bạn không trả lời câu này.</div>
+                                        <div class="prs-no-answer"><i class="fas fa-exclamation-circle mr-8"></i>Bạn không trả lời câu này.</div>
                                     @endif
                                     <div class="prs-img-grid">
                                         @foreach($q['image_options'] as $imgOpt)
@@ -791,7 +870,7 @@ body.prs-modal-open { overflow: hidden; }
                                 @elseif($q['type'] === 'error_correction')
                                     <div class="prs-q__text pt-rich">{!! ptRichText($q['question_text']) !!}</div>
                                     @if($isBlank)
-                                        <div class="prs-no-answer"><i class="fas fa-exclamation-circle mr-1"></i>Bạn không trả lời câu này.</div>
+                                        <div class="prs-no-answer"><i class="fas fa-exclamation-circle mr-8"></i>Bạn không trả lời câu này.</div>
                                     @else
                                         <div class="prs-given {{ $isCorrect ? 'is-right' : 'is-wrong' }}">Bạn trả lời: <strong>{{ $givenScalar }}</strong></div>
                                     @endif

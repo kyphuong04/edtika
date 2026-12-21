@@ -240,7 +240,7 @@
     </div>
 
     @if(!empty($notice))
-        <div class="pt-notice" role="status"><i class="fas fa-info-circle mr-2"></i>{{ $notice }}</div>
+        <div class="pt-notice" role="status"><i class="fas fa-info-circle mr-8"></i>{{ $notice }}</div>
     @endif
 
     @php
@@ -258,7 +258,7 @@
                 @php $psg = $passages[$index + 1]; @endphp
                 <div class="pt-passage-card">
                     <div class="pt-passage-head">
-                        <h5><i class="fas fa-book-open mr-2"></i>Đoạn văn đọc</h5>
+                        <h5><i class="fas fa-book-open mr-8"></i>Đoạn văn đọc</h5>
 
                         @if(!empty($psg['instruction']))
                             <div class="pt-passage-instruction">{{ $psg['instruction'] }}</div>
@@ -282,7 +282,7 @@
                 <div class="pt-audio-group">
                     <div class="pt-audio-group-head">
                         <div class="pt-audio-group-label">
-                            <i class="fas fa-headphones mr-1"></i>Audio cho câu {{ $q['audio_group_range'] ?? ($index + 1) }}
+                            <i class="fas fa-headphones mr-8"></i>Audio cho câu {{ $q['audio_group_range'] ?? ($index + 1) }}
                         </div>
 
                         @if(!empty($q['audio_group_instruction']))
@@ -372,7 +372,7 @@
             @php $psgLast = $passages[count($questions) + 1]; @endphp
             <div class="pt-passage-card">
                 <div class="pt-passage-head">
-                    <h5><i class="fas fa-book-open mr-2"></i>Đoạn văn đọc</h5>
+                    <h5><i class="fas fa-book-open mr-8"></i>Đoạn văn đọc</h5>
 
                     @if(!empty($psgLast['instruction']))
                         <div class="pt-passage-instruction">{{ $psgLast['instruction'] }}</div>
@@ -394,7 +394,7 @@
         <div class="pt-submit-error" id="ptSubmitError" role="alert" hidden></div>
         <div class="pt-submit-actions">
             <button type="submit" class="pt-submit-btn" id="ptSubmitBtn">
-                <i class="fas fa-check mr-2"></i>Nộp bài đề này
+                <i class="fas fa-check mr-8"></i>Nộp bài đề này
             </button>
         </div>
     </form>
@@ -474,7 +474,7 @@
             errorBox.textContent = msg;
             errorBox.hidden = false;
             submitBtn.disabled = false;
-            submitBtn.innerHTML = '<i class="fas fa-redo mr-2"></i>Thử nộp lại';
+            submitBtn.innerHTML = '<i class="fas fa-redo mr-8"></i>Thử nộp lại';
             PT.submitting = false;
         }
 
@@ -509,8 +509,8 @@
             clearInterval(timer);
             errorBox.hidden = true;
             setBusy(isAuto
-                ? '<i class="fas fa-hourglass-end mr-2"></i>Hết giờ, đang tự nộp bài...'
-                : '<i class="fas fa-spinner fa-spin mr-2"></i>Đang nộp bài...');
+                ? '<i class="fas fa-hourglass-end mr-8"></i>Hết giờ, đang tự nộp bài...'
+                : '<i class="fas fa-spinner fa-spin mr-8"></i>Đang nộp bài...');
 
             send(false).catch(function () {
                 // Mất mạng: thử lại sau vài giây (tối đa 3 lần) trước khi báo lỗi —

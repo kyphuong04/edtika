@@ -76,11 +76,6 @@ function rvListening() {
 }
 const RV_NUMBER_WORDS = ['ZERO', 'ONE', 'TWO', 'THREE', 'FOUR', 'FIVE', 'SIX', 'SEVEN', 'EIGHT', 'NINE', 'TEN'];
 
-/** Chữ cái A, B, C… theo vị trí (0 -> A). */
-function rvLetter(index) {
-    return String.fromCharCode(65 + index);
-}
-
 function rvNorm(value) {
     return String(value == null ? '' : value).trim().toLowerCase();
 }
@@ -1314,6 +1309,8 @@ const ReviewMatching = {
                    trống -> [Chưa trả lời] → [đáp án ✔]
    Viên đáp án đặt đúng chỗ ___ nếu câu có, không thì ở cuối câu. Ô [[Q]]
    trong bài đọc (nếu đề gắn) đổi thành [số] [viên đáp án] [💡] ngay tại chỗ.
+   "List of Endings" -> kho đáp án dạng viên như Drag & Drop: ending đúng của
+   các câu in đậm viền tím, ending gây nhiễu mờ đi (decoratePools).
    ===================================================================== */
 const ReviewEndings = {
     applies(entry) {
@@ -1367,6 +1364,42 @@ const ReviewEndings = {
             + ({ correct: 'đúng', incorrect: 'sai', empty: 'chưa trả lời' }[st]) + '.';
         wrap.appendChild(sr);
         return wrap;
+    },
+
+    /** Thay "List of Endings" của từng nhóm bằng kho đáp án dạng viên (như Drag & Drop). */
+    decoratePools(partEntries) {
+        const byQid = {};
+        partEntries.filter((e) => this.applies(e)).forEach((e) => { byQid[String(e.question.id)] = e; });
+        if (!Object.keys(byQid).length) return;
+
+        document.querySelectorAll('.rvx-group--se').forEach((holder) => {
+            const groupEntries = (holder.__questionIds || []).map((id) => byQid[id]).filter(Boolean);
+            const pool = holder.querySelector('.exam-match-pool');
+            if (!pool || !groupEntries.length) return;
+
+            const options = groupEntries[0].question.options || {};
+            const keys = new Set();
+            groupEntries.forEach((e) => {
+                ReviewData.slotsOf(e.question.id).forEach((slot) => {
+                    (slot.accepted || []).forEach((a) => keys.add(ReviewMatching.matchKey(options, a) || String(a).trim()));
+                });
+            });
+
+            const bank = document.createElement('div');
+            bank.className = 'rvx-dd-bank rvx-se-bank';
+            bank.setAttribute('aria-label', 'Danh sách ending');
+            pool.querySelectorAll('.exam-match-chip').forEach((chip) => {
+                const key = chip.dataset.value;
+                const item = document.createElement('span');
+                item.className = 'rvx-dd-bank-chip' + (keys.has(key) ? ' is-key' : '');
+                item.textContent = this.label(options, key);
+                item.title = key + ' – ' + this.label(options, key);
+                bank.appendChild(item);
+            });
+            // Đặt dưới các câu hỏi như Drag & Drop.
+            pool.remove();
+            holder.appendChild(bank);
+        });
     },
 
     pill(options, key, tone) {
@@ -1520,13 +1553,8 @@ const ReviewMatrix = {
         const table = row.closest('table');
         if (table) table.classList.add('rvx-mx');
 
-        // Listening đã có tab "Answer Help" ở mép phải -> không thêm cột bóng đèn.
-        if (listening) {
-            if (table) table.classList.add('rvx-mx--listening');
-            const head = table && table.querySelector('.exam-matrix-statement-head');
-            if (head) head.textContent = '';
-            return;
-        }
+        // Bóng đèn ở cột cuối hàng (cả Reading lẫn Listening).
+        if (listening && table) table.classList.add('rvx-mx--listening');
 
         const helpTd = document.createElement('td');
         helpTd.className = 'rvx-mx-help';
@@ -1541,7 +1569,7 @@ const ReviewMatrix = {
             th.innerHTML = '<span class="rvx-sr-only">Answer Help</span>';
             headRow.appendChild(th);
             const stHead = headRow.querySelector('.exam-matrix-statement-head');
-            if (stHead) stHead.textContent = 'Statement';
+            if (stHead) stHead.textContent = listening ? '' : 'Statement';
             table.classList.add('rvx-mx');
         }
     },
@@ -1662,16 +1690,16 @@ const ReviewListenSheet = {
    Áp dụng cho cả Reading lẫn Listening. Mỗi chỗ trống = 1 hàng:
 
    Chỗ trống ở CUỐI câu (kiểu bảng):
-     [số]  [câu văn………………]   [B – Annetta        ✖]  [💡]
-                                [→ A – Charlotte    ✔]
+     [số]  [câu văn………………]   [Annetta            ✖]  [💡]
+                                [→ Charlotte        ✔]
    Chỗ trống ở ĐẦU / GIỮA câu (kiểu "in line": đáp án nằm đúng chỗ trống):
      [số]  [chữ trước] [use a cheaper material ✖] [chữ sau]          [💡]
                        [→ get help from …      ✔]
 
    Nhiều chỗ trống trên cùng 1 dòng: câu văn in ở hàng đầu, chỗ trống đánh
    (số câu), các hàng sau chỉ còn đáp án (kiểu bảng).
-   Đáp án có chữ cái A, B, C… theo thứ tự kho đáp án; kho đáp án hiện thành
-   "List of options" (vòng tím + nội dung) ở dưới. Listening: vòng số không có
+   Kho đáp án ở dưới hiện dạng viên (giống trang làm bài): đáp án đúng của câu
+   in đậm viền tím, các lựa chọn gây nhiễu mờ đi. Listening: vòng số không có
    nút ▶ — nghe đoạn trích dẫn trong sidebar.
    ===================================================================== */
 const ReviewDragDrop = {
@@ -1691,14 +1719,6 @@ const ReviewDragDrop = {
         return [];
     },
 
-    /** Chữ cái A, B, C… của 1 đáp án theo thứ tự kho; không có trong kho -> ''. */
-    letterOf(entry, text) {
-        const key = this.norm(text);
-        if (!key) return '';
-        const i = this.optionsOf(entry).findIndex((o) => this.norm(o) === key);
-        return i >= 0 ? rvLetter(i) : '';
-    },
-
     answerRow(entry, text, tone, isKey) {
         const row = document.createElement('span');
         row.className = 'rvx-dd-answer is-' + tone + (isKey ? ' is-key' : '');
@@ -1706,14 +1726,6 @@ const ReviewDragDrop = {
         const t = document.createElement('span');
         t.className = 'rvx-dd-answer-text';
         if (isKey) t.appendChild(document.createTextNode('→ '));
-        const letter = this.letterOf(entry, String(text).split(' / ')[0]);
-        if (letter) {
-            const b = document.createElement('b');
-            b.className = 'rvx-dd-letter';
-            b.textContent = letter;
-            t.appendChild(b);
-            t.appendChild(document.createTextNode(' – '));
-        }
         t.appendChild(document.createTextNode(text));
 
         const icon = document.createElement('span');
@@ -1802,34 +1814,29 @@ const ReviewDragDrop = {
         return col;
     },
 
-    /** "List of options": vòng tím chữ cái + nội dung, thay cho kho đáp án dạng viên. */
-    optionListEl(entry) {
+    /**
+     * Kho đáp án dạng viên (như trang làm bài): đáp án đúng của câu in đậm viền
+     * tím, các lựa chọn còn lại (gây nhiễu) mờ đi.
+     */
+    optionBankEl(entry) {
         const opts = this.optionsOf(entry);
         if (!opts.length) return null;
 
-        const wrap = document.createElement('div');
-        wrap.className = 'rvx-dd-options';
-        const title = document.createElement('div');
-        title.className = 'rvx-dd-options-title';
-        title.textContent = 'List of options';
-        wrap.appendChild(title);
-
-        const list = document.createElement('ol');
-        list.className = 'rvx-dd-options-list';
-        opts.forEach((o, i) => {
-            const li = document.createElement('li');
-            const key = document.createElement('span');
-            key.className = 'rvx-dd-options-key';
-            key.textContent = rvLetter(i);
-            const txt = document.createElement('span');
-            txt.className = 'rvx-dd-options-text';
-            txt.textContent = o;
-            li.appendChild(key);
-            li.appendChild(txt);
-            list.appendChild(li);
+        const keys = new Set();
+        ReviewData.slotsOf(entry.question.id).forEach((slot) => {
+            ReviewCompletion.acceptedOf(slot).forEach((a) => keys.add(this.norm(a)));
         });
-        wrap.appendChild(list);
-        return wrap;
+
+        const bank = document.createElement('div');
+        bank.className = 'rvx-dd-bank';
+        bank.setAttribute('aria-label', 'Danh sách đáp án');
+        opts.forEach((o) => {
+            const chip = document.createElement('span');
+            chip.className = 'rvx-dd-bank-chip' + (keys.has(this.norm(o)) ? ' is-key' : '');
+            chip.textContent = o;
+            bank.appendChild(chip);
+        });
+        return bank;
     },
 
     decorate(entry) {
@@ -1916,9 +1923,9 @@ const ReviewDragDrop = {
         text.replaceWith(list);
         card.querySelectorAll('.exam-question-number, .attempt-save-indicator').forEach((el) => el.remove());
 
-        // Kho đáp án dạng viên -> "List of options" có chữ cái.
+        // Kho đáp án dạng viên: đáp án đúng nổi bật, lựa chọn gây nhiễu mờ đi.
         const bank = card.querySelector('.exam-dd-bank-wrap');
-        const options = this.optionListEl(entry);
+        const options = this.optionBankEl(entry);
         if (bank && options) bank.replaceWith(options);
         else if (options) card.appendChild(options);
         else card.querySelectorAll('.exam-dd-chip').forEach((chip) => chip.classList.remove('used', 'active-pick'));
@@ -2262,14 +2269,9 @@ const AnswerHelp = {
 
     /**
      * Mã + nội dung của 1 đáp án: "B. coastline" -> { code: "B", text: "coastline" }.
-     * Drag & Drop: gắn chữ cái A, B, C… theo thứ tự kho đáp án (khớp thẻ câu hỏi).
      */
     splitLabel(entry, label) {
         const raw = String(label == null ? '' : label).trim();
-        if (ReviewDragDrop.applies(entry)) {
-            const letter = ReviewDragDrop.letterOf(entry, raw.split(' / ')[0]);
-            return { code: letter, text: raw };
-        }
         // Chỉ tách mã ở dạng có danh sách phương án (MCQ, Matching, Labeling A–K) — đáp án
         // điền từ như "St. Mary's" giữ nguyên.
         const coded = ReviewMcq.isMcq(entry) || ReviewMatching.applies(entry) || ReviewEndings.applies(entry) || ReviewMatrix.applies(entry);
@@ -3476,6 +3478,7 @@ document.addEventListener('DOMContentLoaded', function () {
             else ReviewMarker.decorateEntry(entry);
         });
         ReviewMarker.flushLooseExplanations(els.questions);
+        ReviewEndings.decoratePools(partEntries);
 
         // Dạng chưa có giao diện chữa riêng (VD Matching ở Listening): vẫn có bóng đèn mở sidebar.
         partEntries.forEach((entry) => {
