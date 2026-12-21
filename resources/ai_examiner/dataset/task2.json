@@ -1,0 +1,2691 @@
+[
+ {
+  "essay_id": "MAU-T2-01",
+  "task": 2,
+  "task_type": "Opinion (Agree/Disagree)",
+  "topic": "Truyền thông & tin tức",
+  "prompt": "Some people think the news has no connection to people’s lives, so then it is a waste of time to read the news in the newspaper and watch television news programs. To what extent do you agree or disagree?",
+  "chart": null,
+  "essay": "Many citizens believe that the news and people’s lives are separate, so spending too much time on the newspaper and watching current affairs on television is a waste of time. From my perspective, I strongly disagree with this statement\n\nNewspapers and current news on television programs provide urgent situations around dwellers’ lives. Unexpected events and disasters can cause widespread damage to lives, priorities and the environment, especially human life. These media can give people a warning to deal with these changes, prepare for the most risky ones and raise people’s awareness about the dangers of these events. For example, when an earthquake happens in Japan, the news provides immediate warning. This allows drivers to stop driving, find shelter and evacuate safely, reducing the risk of injuries and deaths.\n\nNewspapers and the news on television programs are more reliable than other media, because of government control. Almost all the content, provided by authorities, originates from authentic videos and pictures by journalists and real indicators. This news can be a trustworthy source for people to double-check the information posted on social media, so that dwellers can be misled by any wrong information and distinguish between right and wrong effectively.\n\nIn conclusion, the news provided by newspapers and television programs sticks with people’s lives, so people need to update information from these media more frequently. This ensures the safety of human life and enhances the citizens’ awareness.",
+  "word_count": 229,
+  "overall_band": 6.0,
+  "criteria": {
+   "TR_TA": {
+    "band": 5.0,
+    "comment": {
+     "KL": "Em trả lời đúng câu hỏi và giữ một lập trường, nhưng bài thiếu 16 từ và một ý chưa có ví dụ.",
+     "ĐM": "Ví dụ động đất ở Nhật Bản có người, hành động và kết quả: “find shelter and evacuate safely, reducing the risk of injuries and deaths”.",
+     "HC": "Introduction thêm “too much” làm đổi ý của đề; Body 2 chưa có ví dụ chứng minh báo chí đáng tin hơn mạng xã hội.",
+     "CT": "Viết lại câu đầu Introduction, rồi thêm một câu For instance ở Body 2."
+    },
+    "sub_comments": {
+     "TR1": "Bài đủ Introduction, hai Body và Conclusion, không gạch đầu dòng. Bài có 234 từ, thiếu 16 từ so với 250 từ. Sau khi bỏ 5 từ chép đề, còn 229 từ, dưới mốc 240 từ nên TR bị trừ 1 band. Bài trả lời đúng câu hỏi “To what extent…”: em phản đối hoàn toàn và cả hai Body đều nêu lý do.",
+     "TR2": "Lập trường rõ ngay ở Introduction: “I strongly disagree with this statement”. Conclusion giữ cùng lập trường và thêm một lời khuyên: “people need to update information from these media more frequently”. Cả hai Body dẫn về lập trường, nhưng bài không nhắc ý kiến trái chiều lần nào.",
+     "TR3": "Body 1 phát triển đủ: sự kiện gây thiệt hại, báo chí cảnh báo, ví dụ động đất, kết quả giảm thương vong. Body 2 nêu ý “báo chí đáng tin hơn mạng xã hội” nhưng chưa có ví dụ chứng minh. Body 2 chưa giải thích vì sao có sự kiểm soát của chính phủ thì tin tức đáng tin hơn. Không có khẳng định tuyệt đối và không có câu lặp ý.",
+     "TR4": "Hai Body đều bám đề: tin tức giúp người dân tránh nguy hiểm và có nguồn tin đáng tin cậy. Câu đầu Introduction thêm “too much” nên đổi nghĩa ý của đề. Vì vậy, em đang phản đối ý “dành quá nhiều thời gian”, không phải ý “đọc báo là phí thời gian”."
+    },
+    "sub_levels": {
+     "TR_TA1": "proficient",
+     "TR_TA2": "competent",
+     "TR_TA3": "average",
+     "TR_TA4": "average"
+    }
+   },
+   "CC": {
+    "band": 7.0,
+    "comment": {
+     "KL": "Em sắp xếp bài rõ ràng; chỉ cần đánh dấu quan hệ ở 2 chỗ chuyển câu.",
+     "ĐM": "Body 1 đi đúng thứ tự ý chính, giải thích, ví dụ, kết quả; từ nối không bị lạm dụng.",
+     "HC": "Câu 2 của Body 1 và câu 2 của Body 2 không có từ nối, nên người đọc không biết đó là lý do hay ví dụ.",
+     "CT": "Thêm “This is because” vào câu 2 Body 1 và “In particular” vào câu 2 Body 2."
+    },
+    "sub_comments": {
+     "CC1": "Bài có 4 đoạn: Introduction, hai Body và Conclusion; mỗi đoạn làm đúng một việc. Câu đầu Body 1 và Body 2 nói rõ ý chính của đoạn.",
+     "CC2": "Hai Body đi theo thứ tự ý chính, giải thích, ví dụ, kết quả. Không có câu đặt sai chỗ hay nhảy ý.",
+     "CC3": "Các từ nối dùng đúng quan hệ: so, For example, because of, so that, In conclusion. Chỉ 2/12 câu mở bằng từ nối, nên cách nối không máy móc. Trong câu, em dùng được 4 cách nối: when, because of, so that, these + danh từ. Có 2 chỗ hai câu đặt cạnh nhau mà không có từ nối, người đọc phải đoán quan hệ.",
+     "CC4": "Em dùng được 4 cách chỉ đối tượng: this, these + danh từ (these media, this news), ones, và gọi bằng từ khác (current affairs). Có 1 chỗ gọi lại đối tượng bằng danh từ không khớp: “these changes” chỉ “unexpected events and disasters”. Không có chỗ lặp nguyên danh từ ở câu liền nhau."
+    },
+    "sub_levels": {
+     "CC1": "proficient",
+     "CC2": "proficient",
+     "CC3": "competent",
+     "CC4": "proficient"
+    }
+   },
+   "LR": {
+    "band": 6.0,
+    "comment": {
+     "KL": "Vốn từ chủ đề rộng, nhưng một số từ chọn sai nghĩa nên người đọc phải đoán.",
+     "ĐM": "Cụm chủ đề dùng đúng: widespread damage, find shelter, evacuate safely, trustworthy source, distinguish between right and wrong.",
+     "HC": "“priorities”, “indicators”, “dwellers”, “sticks with” sai nghĩa; “provide urgent situations” ghép không tự nhiên.",
+     "CT": "Tra lại nghĩa 4 từ trên và thay bằng property, data, people, is connected to."
+    },
+    "sub_comments": {
+     "LR1": "Vốn từ chủ đề đủ ở cả hai Body: widespread damage, immediate warning, evacuate safely, government control, trustworthy source. Không có từ nào bị lặp quá mức; từ khóa có cách gọi khác: news → current affairs, these media. Mở bài còn giữ cụm “is a waste of time” chép từ đề.",
+     "LR2": "Có 4 từ sai nghĩa: dwellers (people), priorities (property), indicators (data), sticks with (is connected to). “Priorities” làm người đọc phải đoán ý; các từ còn lại vẫn hiểu được qua ngữ cảnh. Không dùng từ chung chung hay văn nói.",
+     "LR3": "Nhiều cụm kết hợp tự nhiên: cause widespread damage, raise awareness, find shelter, reduce the risk of. Có 3 cụm ghép không tự nhiên: provide urgent situations, give a warning to deal with, update information from.",
+     "LR4": "Không có lỗi chính tả hay dạng từ. Tuy vậy, tổng lỗi từ vựng của bài (4 từ sai nghĩa và 3 cụm ghép sai) là 7 lỗi trên 229 từ, khoảng 3 lỗi trên 100 từ. Mức này làm LR tối đa Band 6."
+    },
+    "sub_levels": {
+     "LR1": "competent",
+     "LR2": "average",
+     "LR3": "competent",
+     "LR4": "average"
+    }
+   },
+   "GRA": {
+    "band": 6.0,
+    "comment": {
+     "KL": "Em dùng câu phức thường xuyên và phần lớn đúng; 33% số câu còn lỗi.",
+     "ĐM": "Cấu trúc rút gọn dùng đúng: “reducing the risk of injuries and deaths”, “the information posted on social media”.",
+     "HC": "Câu “so that dwellers can be misled” thiếu “not” nên nói ngược ý; 2 câu thiếu dấu chấm.",
+     "CT": "Sửa câu thiếu “not” trước, rồi soát dấu chấm cuối mỗi đoạn."
+    },
+    "sub_comments": {
+     "GRA1": "8/12 câu (67%) không có lỗi ngữ pháp và dấu câu. Lỗi gồm: thiếu dấu chấm (2 câu), các vế không cùng dạng, thiếu “not”, thừa “the”. Không có loại lỗi nào lặp từ 3 lần.",
+     "GRA2": "Bài có câu đơn, câu ghép và câu phức. 3 loại cấu trúc dùng đúng: mệnh đề danh từ (believe that…), rút gọn (reducing…, provided by…), so sánh (more reliable than). Chưa có câu nhượng bộ, điều kiện hay mệnh đề bổ nghĩa (which, who).",
+     "GRA3": "6/12 câu (50%) là câu phức. 5/6 câu phức không có lỗi; chỉ câu “so that … can be misled” thiếu “not”. Câu phức có ở cả hai Body.",
+     "GRA4": "Mức Moderate: câu thiếu “not” nói ngược ý, phần sau câu mới cho thấy ý thật. Các lỗi còn lại là lỗi nhỏ, không làm đổi nghĩa. Lỗi rải rác, không dồn ở một chỗ."
+    },
+    "sub_levels": {
+     "GRA1": "average",
+     "GRA2": "competent",
+     "GRA3": "proficient",
+     "GRA4": "average"
+    }
+   }
+  },
+  "errors": [
+   {
+    "sub_code": "TR4",
+    "severity": "Moderate",
+    "anchor": "spending too much time on the newspaper",
+    "correction": "reading newspapers and watching",
+    "explanation": "Đề nói đọc báo và xem thời sự là phí thời gian. Câu này thêm “too much”, thành ý “dành quá nhiều thời gian thì phí”. Ý đó nhẹ hơn đề nên em phản đối một ý khác với đề. Viết lại đề giữ đúng mức độ của nhận định, không thêm từ chỉ mức độ."
+   },
+   {
+    "sub_code": "LR1",
+    "severity": "Minor",
+    "anchor": "is a waste of time",
+    "correction": "is pointless",
+    "explanation": "Cụm “is a waste of time” chép nguyên văn từ đề. Giám khảo không đánh giá được vốn từ riêng của em ở chỗ này. Viết lại từng cụm của đề bằng từ khác cùng nghĩa."
+   },
+   {
+    "sub_code": "GRA1",
+    "severity": "Minor",
+    "anchor": "I strongly disagree with this statement",
+    "correction": "I strongly disagree with this view.",
+    "explanation": "Câu lập trường thiếu dấu chấm cuối câu. Kết bài cũng thiếu dấu chấm ở câu cuối. Soát dấu chấm ở câu cuối mỗi đoạn trước khi nộp."
+   },
+   {
+    "sub_code": "LR3",
+    "severity": "Minor",
+    "anchor": "provide urgent situations",
+    "correction": "report urgent situations",
+    "explanation": "“Provide” không đi với “situations”. Báo chí đưa tin về tình huống, nên động từ tự nhiên là report. Học động từ đi với news: report, cover, warn about."
+   },
+   {
+    "sub_code": "LR2",
+    "severity": "Minor",
+    "anchor": "around dwellers’ lives",
+    "correction": "in people’s lives",
+    "explanation": "“Dwellers” thường đi với nơi ở cụ thể (city dwellers). Đứng một mình, từ này không chỉ “mọi người” như em muốn nói. Câu “so that dwellers can be misled” ở Body 2 cũng dùng từ này. Chỉ dùng dwellers kèm nơi ở; nói chung về mọi người thì dùng people, citizens."
+   },
+   {
+    "sub_code": "CC3",
+    "severity": "Minor",
+    "anchor": "Unexpected events and disasters can cause",
+    "correction": "This is because unexpected events and disasters can cause",
+    "explanation": "Câu này giải thích vì sao tin tức khẩn cấp quan trọng, nhưng không có từ nối. Người đọc phải đoán đây là lý do hay ví dụ. Khi câu sau giải thích câu trước, mở câu bằng This is because."
+   },
+   {
+    "sub_code": "LR2",
+    "severity": "Moderate",
+    "anchor": "priorities",
+    "correction": "property",
+    "explanation": "“Priorities” là những việc ưu tiên. Ý em là tài sản bị thiệt hại, nên người đọc phải đoán từ đúng là property. Kiểm tra nghĩa của từ trong từ điển khi hai từ có cách viết gần nhau."
+   },
+   {
+    "sub_code": "LR3",
+    "severity": "Minor",
+    "anchor": "give people a warning to deal with",
+    "correction": "warn people about",
+    "explanation": "Cụm “give a warning to deal with” dịch từng từ nên không tự nhiên. Cách nói tự nhiên là warn people about. Dùng warn somebody about something."
+   },
+   {
+    "sub_code": "CC4",
+    "severity": "Minor",
+    "anchor": "these changes",
+    "correction": "these disasters",
+    "explanation": "Câu trước nói “unexpected events and disasters”, nhưng câu này gọi lại bằng “changes”. Người đọc phải dừng lại để hiểu “changes” chỉ gì. Gọi lại đối tượng bằng this/these + danh từ cùng nghĩa với danh từ ở câu trước."
+   },
+   {
+    "sub_code": "GRA1",
+    "severity": "Minor",
+    "anchor": "prepare for the most risky ones",
+    "correction": "help them prepare for the most dangerous ones",
+    "explanation": "Câu có ba vế: give…, prepare…, raise…. Vế “prepare” đọc như báo chí tự chuẩn bị, trong khi ý em là giúp người dân chuẩn bị. Các vế nối bằng and phải cùng chủ ngữ và cùng dạng; thêm help them khi chủ ngữ đổi."
+   },
+   {
+    "sub_code": "TR3",
+    "severity": "Moderate",
+    "anchor": "because of government control",
+    "correction": "because of government control. … For instance, during the COVID-19 pandemic, official news channels reported infection figures from health authorities, while many social media posts spread false cures.",
+    "explanation": "Ý “báo chí đáng tin hơn mạng xã hội” chưa có ví dụ chứng minh. Bài cũng chưa nói vì sao có kiểm soát thì tin tức đáng tin hơn. Sau câu giải thích, thêm một câu For instance nêu một trường hợp cụ thể."
+   },
+   {
+    "sub_code": "CC3",
+    "severity": "Minor",
+    "anchor": "Almost all the content",
+    "correction": "In particular, almost all the content",
+    "explanation": "Câu này nói rõ hơn ý “government control”, nhưng không có từ nối. Người đọc phải đoán đây là lý do hay ví dụ. Khi câu sau làm rõ câu trước, mở câu bằng In particular."
+   },
+   {
+    "sub_code": "LR2",
+    "severity": "Minor",
+    "anchor": "and real indicators",
+    "correction": "and real data",
+    "explanation": "“Indicators” là chỉ số đo lường. Ý em là số liệu thật, nên từ đúng là data. Chọn từ theo đúng thứ em muốn nói: số liệu là data, figures."
+   },
+   {
+    "sub_code": "GRA1",
+    "severity": "Moderate",
+    "anchor": "so that dwellers can be misled",
+    "correction": "so that they will not be misled",
+    "explanation": "Câu thiếu “not”, nên nói ngược ý: người dân bị đánh lừa. Phần sau câu (“distinguish between right and wrong”) cho thấy ý em là không bị đánh lừa. Đọc lại câu có so that và tự hỏi: câu đang nói điều em muốn, hay điều ngược lại?"
+   },
+   {
+    "sub_code": "LR2",
+    "severity": "Minor",
+    "anchor": "sticks with people’s lives",
+    "correction": "is closely connected to people’s lives",
+    "explanation": "“Stick with” nghĩa là gắn bó, trung thành với ai. Ý em là tin tức liên quan chặt chẽ với đời sống. Dùng is closely connected to hoặc is relevant to."
+   },
+   {
+    "sub_code": "LR3",
+    "severity": "Minor",
+    "anchor": "update information from these media",
+    "correction": "keep up to date with these media",
+    "explanation": "“Update information” nghĩa là sửa thông tin cho mới. Ý em là cập nhật tin tức, cách nói tự nhiên là keep up to date with. Dùng keep up to date with / follow the news."
+   },
+   {
+    "sub_code": "GRA1",
+    "severity": "Minor",
+    "anchor": "the citizens’ awareness",
+    "correction": "citizens’ awareness.",
+    "explanation": "Danh từ chung chỉ mọi người dân không cần “the”. Câu cũng thiếu dấu chấm cuối bài. Danh từ số nhiều nói chung không dùng the."
+   }
+  ],
+  "error_count": 17,
+  "priority_criterion": "TR_TA",
+  "priority_sub": "TR_TA4",
+  "priority_override": null,
+  "split": null
+ },
+ {
+  "essay_id": "HV2",
+  "task": 2,
+  "task_type": "Advantages/Disadvantages",
+  "topic": "Thực phẩm & siêu thị",
+  "prompt": "In many countries nowadays, consumers can go to a supermarket and buy food produced all over the world. Do you think this is a positive or negative development?",
+  "chart": null,
+  "essay": "Thanks to the global integration, people nowadays can purchase international food simply by going to local supermarkets. From my viewpoint, I consider this a positive development because of the influences on cuisine knowledge.\n\nTo begin with, the fact that retailers import food and sell it at domestic supermarkets brings many upsides for individuals and nations. This stems from the fact that certain types of vegetables require distinctive climates to cultivate, which makes them become exotic in some countries. By importing them, not only do countries raise incomes but also local customers have chances to try exotic food without paying for flights. This, combined with the food quality scale which has been guaranteed through validating procedures of supermarkets, enables consumers to broaden their horizons in terms of culinary taste with least worries. For instance, some people admitted that they had more opportunities to acquire diverse culinary knowledge since their local stores sold imported vegetables. Food was fresh and high-quality thanks to validation processes, reducing their fear of dissatisfaction. As a result, domestically buying food produced all over the world brings benefits for both countries and people.\n\nHowever, some hold a contrasting viewpoint: they are worried that the taste of food might be affected due to long flights and unsuitable storage on planes, resulting in dissatisfied points of view of consumers. Although I concede that up to a certain extent, I do not totally agree with it because of professional procedures before officially selling vegetables. According to experts, to maintain the exact taste, food is stored in specialised containers during flights. Then, after reaching destinations, expertise people are required to check the quality of them and eliminate the rotten or spoiled ones before putting them on display. This, combined with designed storage, allows consumers to gain insights into culinary cultures with least negative experience.\n\nIn conclusion, these days, people can arrive at domestic supermarkets and purchase food produced all over the world without taking international flights. From my perspective, since this provides people with economical opportunities to explore more about different countries’ cuisine, it is a positive development.",
+  "word_count": 336,
+  "overall_band": 6.0,
+  "criteria": {
+   "TR_TA": {
+    "band": 6.0,
+    "comment": {
+     "KL": "Em trả lời đúng câu hỏi và giữ lập trường “positive” nhất quán, nhưng ý “quốc gia có lợi” ở Body 1 chưa được giải thích.",
+     "ĐM": "Lập trường nêu ở Introduction và nhắc lại ở Conclusion kèm lý do; Body 2 nhượng bộ rồi phản bác nỗi lo về chất lượng bằng quy trình bảo quản và kiểm tra.",
+     "HC": "Vế “not only do countries raise incomes” chỉ là một khẳng định; ví dụ “some people admitted…” và dẫn chứng “According to experts…” chưa nói rõ ai, ở đâu.",
+     "CT": "Viết thêm một câu giải thích nước nào có lợi và lợi bằng cách nào, rồi thay “some people” bằng người và nơi cụ thể."
+    },
+    "sub_comments": {
+     "TR1": "Bài có Introduction, hai Body và Conclusion, 346 từ, trả lời trực tiếp câu hỏi positive or negative.",
+     "TR2": "Lập trường “positive development” rõ ở Introduction và Conclusion; Body 2 nêu ý kiến trái chiều rồi phản bác nên lập trường nhất quán.",
+     "TR3": "Body 1 có chuỗi khí hậu → nhập khẩu → người dân được thử món mới, nhưng ý về quốc gia chưa được giải thích. Ví dụ và dẫn chứng còn chung chung.",
+     "TR4": "Các ý đều bám đề về thực phẩm nhập khẩu ở siêu thị; Body 2 xét điều kiện bảo quản để việc này là tích cực."
+    },
+    "sub_levels": {
+     "TR_TA1": "proficient",
+     "TR_TA2": "proficient",
+     "TR_TA3": "average",
+     "TR_TA4": "proficient"
+    }
+   },
+   "CC": {
+    "band": 7.0,
+    "comment": {
+     "KL": "Bài chia đoạn rõ và mạch ý hợp lý, nhưng có 2 chỗ chỉ đối tượng chưa rõ.",
+     "ĐM": "Mỗi đoạn một chức năng; Body 2 đi theo thứ tự nỗi lo → nhượng bộ → phản bác; dùng đúng which, since, although, not only … but also.",
+     "HC": "6/16 câu mở bằng từ nối; “concede that” và “the quality of them” chưa rõ chỉ gì; câu “This stems from the fact that…” chưa nối đúng với câu trước.",
+     "CT": "Bỏ bớt từ nối đầu câu ở những câu đã rõ quan hệ, rồi thay “that”, “them” bằng this point, its quality."
+    },
+    "sub_comments": {
+     "CC1": "Bài có bốn đoạn, mỗi đoạn một chức năng, câu đầu hai Body nói rõ ý chính.",
+     "CC2": "Thứ tự ý trong hai Body hợp lý. Một chỗ chuyển ý chưa liền: câu “This stems from the fact that…” giải thích vì sao phải nhập khẩu, không phải vì sao có lợi.",
+     "CC3": "Từ nối đúng quan hệ và có nhiều cách nối trong câu (which, since, although, resulting in); 6/16 câu mở bằng từ nối, hơi nhiều ở Body 1.",
+     "CC4": "Đại từ dùng đúng ở hầu hết các câu, nhưng “concede that” và “the quality of them” chưa rõ đối tượng; chưa dùng this + danh từ."
+    },
+    "sub_levels": {
+     "CC1": "proficient",
+     "CC2": "proficient",
+     "CC3": "proficient",
+     "CC4": "competent"
+    }
+   },
+   "LR": {
+    "band": 6.0,
+    "comment": {
+     "KL": "Vốn từ chủ đề rộng, nhưng một số từ chọn chưa đúng nghĩa và nhiều cụm kết hợp chưa tự nhiên.",
+     "ĐM": "Dùng đúng exotic food, broaden their horizons, specialised containers, eliminate the rotten or spoiled ones, gain insights into culinary cultures.",
+     "HC": "“food quality scale”, “validating procedures”, “admitted”, “economical opportunities” chưa đúng nghĩa; cụm “food produced all over the world” chép từ đề ở Body 1 và Conclusion.",
+     "CT": "Thay các từ sai nghĩa trước (scale → quality, economical → affordable), rồi viết lại cụm của đề bằng từ khác (imported food)."
+    },
+    "sub_comments": {
+     "LR1": "Có nhiều cụm chủ đề dùng đúng ở cả hai Body, nhưng “people” lặp 5 lần và cụm “food produced all over the world” chép từ đề ở hai đoạn.",
+     "LR2": "Có 4 từ chọn chưa đúng nghĩa (food quality scale, validating, admitted, economical); không có từ chung chung hay văn nói.",
+     "LR3": "Một số cụm dùng tự nhiên, nhưng có 5 cụm kết hợp chưa tự nhiên (cuisine knowledge, dissatisfied points of view, up to a certain extent, exact taste, designed storage).",
+     "LR4": "Chỉ có 1 lỗi dạng từ (expertise people), chính tả đúng. Tổng lỗi từ vựng khoảng 3 lỗi trên 100 từ nên tiêu chí dừng ở Average."
+    },
+    "sub_levels": {
+     "LR1": "average",
+     "LR2": "average",
+     "LR3": "average",
+     "LR4": "average"
+    }
+   },
+   "GRA": {
+    "band": 6.0,
+    "comment": {
+     "KL": "Em dùng nhiều câu phức và cấu trúc đa dạng, nhưng 7/16 câu còn lỗi.",
+     "ĐM": "Câu phức chiếm 11/16 câu (69%); dùng đúng mệnh đề danh từ, “since”, cụm rút gọn (“reducing…”, “resulting in…”) và câu bị động.",
+     "HC": "Hai cụm đầu câu không cùng chủ ngữ với mệnh đề chính (“before officially selling vegetables”, “after reaching destinations”); “least” dùng sai ở hai câu.",
+     "CT": "Sửa trước câu “after reaching destinations…” → “after the food reaches its destination”, rồi soát least/fewer và a/the."
+    },
+    "sub_comments": {
+     "GRA1": "9/16 câu (56%) không có lỗi ngữ pháp; lỗi tập trung ở cụm đầu câu không cùng chủ ngữ, least/fewer và a/the.",
+     "GRA2": "Bài dùng đúng mệnh đề danh từ, mệnh đề nguyên nhân, cụm rút gọn và câu bị động. Đảo ngữ, mệnh đề quan hệ và nhượng bộ có dùng nhưng nằm trong câu còn lỗi.",
+     "GRA3": "11/16 câu (69%) là câu phức, có ở cả hai Body, nhưng chỉ 6/11 câu phức không có lỗi.",
+     "GRA4": "Mức Moderate: câu “after reaching destinations, expertise people…” phải đổi cấu trúc mệnh đề mới đúng ý; các lỗi còn lại nhỏ, không đổi nghĩa."
+    },
+    "sub_levels": {
+     "GRA1": "average",
+     "GRA2": "competent",
+     "GRA3": "average",
+     "GRA4": "average"
+    }
+   }
+  },
+  "errors": [
+   {
+    "sub_code": "GRA1",
+    "severity": "Minor",
+    "anchor": "Thanks to the global integration",
+    "correction": "Thanks to globalisation",
+    "explanation": "Danh từ chỉ hiện tượng chung không cần “the”. “Global integration” cũng ít dùng; cách gọi quen thuộc là globalisation. Danh từ trừu tượng nói chung không dùng the."
+   },
+   {
+    "sub_code": "LR3",
+    "severity": "Minor",
+    "anchor": "the influences on cuisine knowledge",
+    "correction": "its positive impact on culinary knowledge",
+    "explanation": "“Cuisine knowledge” không phải cách kết hợp tự nhiên, và “influences” không cho biết ảnh hưởng tốt hay xấu. Dùng tính từ culinary trước knowledge và nói rõ hướng tác động."
+   },
+   {
+    "sub_code": "CC2",
+    "severity": "Minor",
+    "anchor": "This stems from the fact that",
+    "correction": "This trade is necessary because",
+    "explanation": "Câu trước nói việc nhập khẩu có lợi; câu này lại giải thích vì sao phải nhập khẩu. Người đọc phải tự nối hai ý. Nói rõ câu sau giải thích điều gì ở câu trước."
+   },
+   {
+    "sub_code": "GRA1",
+    "severity": "Minor",
+    "anchor": "require distinctive climates to cultivate",
+    "correction": "can only be grown in specific climates",
+    "explanation": "Rau củ được trồng, nên động từ cần dạng bị động hoặc đổi cấu trúc. Khi chủ ngữ chịu tác động, dùng bị động: to be grown."
+   },
+   {
+    "sub_code": "GRA1",
+    "severity": "Minor",
+    "anchor": "makes them become exotic",
+    "correction": "makes them exotic",
+    "explanation": "Sau make + tân ngữ dùng tính từ trực tiếp, “become” thừa. make + somebody/something + tính từ."
+   },
+   {
+    "sub_code": "TR3",
+    "severity": "Moderate",
+    "anchor": "not only do countries raise incomes",
+    "correction": "not only do exporting countries earn more revenue from their farm products",
+    "explanation": "Ý “quốc gia có lợi” chỉ có một vế khẳng định, không giải thích. Nước nhập khẩu phải chi tiền, nên người đọc không thấy thu nhập tăng ở đâu. Nêu rõ nước nào có lợi và lợi bằng cách nào, rồi thêm một câu giải thích."
+   },
+   {
+    "sub_code": "GRA1",
+    "severity": "Minor",
+    "anchor": "have chances to try",
+    "correction": "have the chance to try",
+    "explanation": "Cụm cố định là “have the chance to”; câu thiếu “the” và dùng số nhiều. Học nguyên cụm: have the chance to do something."
+   },
+   {
+    "sub_code": "LR2",
+    "severity": "Moderate",
+    "anchor": "the food quality scale",
+    "correction": "the quality of the food",
+    "explanation": "“Scale” là thang đo. Người đọc phải đoán em muốn nói chất lượng hay tiêu chuẩn chất lượng. Chọn danh từ đúng thứ em muốn nói: quality, standards."
+   },
+   {
+    "sub_code": "LR2",
+    "severity": "Minor",
+    "anchor": "validating procedures of supermarkets",
+    "correction": "supermarkets’ quality-control procedures",
+    "explanation": "“Validate” dùng cho dữ liệu, giấy tờ, không dùng cho thực phẩm. Câu S8 “validation processes” lặp cùng lỗi. Với thực phẩm, dùng quality control, quality checks."
+   },
+   {
+    "sub_code": "GRA1",
+    "severity": "Minor",
+    "anchor": "with least worries",
+    "correction": "with fewer worries",
+    "explanation": "“Worries” là danh từ đếm được số nhiều nên so sánh dùng fewer. Danh từ đếm được dùng fewer, không đếm được dùng less."
+   },
+   {
+    "sub_code": "TR3",
+    "severity": "Minor",
+    "anchor": "some people",
+    "correction": "shoppers in my city, for example,",
+    "explanation": "Ví dụ không cho biết ai, ở đâu, nên chưa đủ sức chứng minh ý. Ví dụ nêu rõ người, nơi chốn hoặc con số."
+   },
+   {
+    "sub_code": "LR2",
+    "severity": "Minor",
+    "anchor": "admitted",
+    "correction": "said",
+    "explanation": "“Admit” là thừa nhận điều không hay. Ở đây người mua chỉ kể trải nghiệm tốt. Dùng say, report khi thuật lại ý kiến bình thường."
+   },
+   {
+    "sub_code": "LR1",
+    "severity": "Minor",
+    "anchor": "food produced all over the world",
+    "correction": "imported food",
+    "explanation": "Cụm này chép nguyên văn từ đề, xuất hiện ở Body 1 và Conclusion. Viết lại cụm của đề bằng từ khác."
+   },
+   {
+    "sub_code": "LR3",
+    "severity": "Minor",
+    "anchor": "dissatisfied points of view of consumers",
+    "correction": "consumer dissatisfaction",
+    "explanation": "Cụm dài và không tự nhiên; ý là người tiêu dùng không hài lòng. Dùng danh từ ghép gọn: consumer dissatisfaction."
+   },
+   {
+    "sub_code": "CC4",
+    "severity": "Minor",
+    "anchor": "concede that",
+    "correction": "concede this point",
+    "explanation": "“That” không rõ chỉ ý nào; người đọc dễ chờ một mệnh đề sau “concede that”. Sau this/that thêm danh từ chỉ rõ đối tượng."
+   },
+   {
+    "sub_code": "LR3",
+    "severity": "Minor",
+    "anchor": "up to a certain extent",
+    "correction": "to a certain extent",
+    "explanation": "Cụm cố định là “to a certain extent”; “up” thừa. Học nguyên cụm: to a certain extent."
+   },
+   {
+    "sub_code": "GRA1",
+    "severity": "Minor",
+    "anchor": "before officially selling vegetables",
+    "correction": "before vegetables are officially sold",
+    "explanation": "Chủ ngữ ngầm của “selling” không phải người bán mà là “procedures”, nên cụm đọc chưa đúng. Khi chủ ngữ không phải người làm, dùng bị động: before being sold."
+   },
+   {
+    "sub_code": "LR3",
+    "severity": "Minor",
+    "anchor": "maintain the exact taste",
+    "correction": "preserve the original flavour",
+    "explanation": "“Exact taste” không phải cách kết hợp tự nhiên khi nói giữ hương vị. Dùng maintain/preserve the original flavour."
+   },
+   {
+    "sub_code": "GRA1",
+    "severity": "Moderate",
+    "anchor": "after reaching destinations",
+    "correction": "after the food reaches its destination",
+    "explanation": "Chủ ngữ của câu là “expertise people”, nên cụm đọc như chuyên gia đến nơi. Ý em là thực phẩm đến nơi; phải đổi cấu trúc mệnh đề. Cụm -ing đầu câu phải cùng chủ ngữ với mệnh đề chính."
+   },
+   {
+    "sub_code": "LR4",
+    "severity": "Minor",
+    "anchor": "expertise people",
+    "correction": "specialists",
+    "explanation": "“Expertise” là danh từ chỉ chuyên môn, không đứng trước danh từ để chỉ người. Danh từ chỉ người: expert, specialist."
+   },
+   {
+    "sub_code": "CC4",
+    "severity": "Minor",
+    "anchor": "the quality of them",
+    "correction": "its quality",
+    "explanation": "“Food” không đếm được nên gọi lại bằng it/its, không dùng them. Đại từ phải hợp số ít, số nhiều với danh từ được nhắc."
+   },
+   {
+    "sub_code": "LR3",
+    "severity": "Minor",
+    "anchor": "with designed storage",
+    "correction": "with specially designed storage",
+    "explanation": "“Designed storage” thiếu trạng từ nên chưa tự nhiên. Dùng specially designed + danh từ."
+   },
+   {
+    "sub_code": "GRA1",
+    "severity": "Minor",
+    "anchor": "with least negative experience",
+    "correction": "with fewer negative experiences",
+    "explanation": "“Experience” ở đây đếm được, cần số nhiều, và so sánh dùng fewer. Danh từ đếm được dùng fewer và số nhiều."
+   },
+   {
+    "sub_code": "LR1",
+    "severity": "Minor",
+    "anchor": "this provides people",
+    "correction": "this gives shoppers",
+    "explanation": "“People” xuất hiện 5 lần trong bài mà chưa có cách gọi khác. Chuẩn bị 2-3 cách gọi: shoppers, consumers, local residents."
+   },
+   {
+    "sub_code": "LR2",
+    "severity": "Minor",
+    "anchor": "economical opportunities",
+    "correction": "affordable opportunities",
+    "explanation": "“Economical” là tiết kiệm (dùng cho vật, cách làm), không đi với opportunities. Ý em là cơ hội không tốn kém. Phân biệt economic (kinh tế), economical (tiết kiệm), affordable (vừa túi tiền)."
+   }
+  ],
+  "error_count": 25,
+  "priority_criterion": "TR_TA",
+  "priority_sub": "TR_TA3",
+  "priority_override": null,
+  "split": null
+ },
+ {
+  "essay_id": "HV39",
+  "task": 2,
+  "task_type": "Advantages/Disadvantages",
+  "topic": "Giáo dục & đời sống sinh viên",
+  "prompt": "Some university students live with their families while studying, but others prefer to move away from home. Do the benefits of moving out to attend university outweigh the disadvantages?",
+  "chart": null,
+  "essay": "Whether university students should reside with their families or live independently has become a subject of considerable debate. While relocating away from home undeniably entails financial and emotional pressures, I am convinced that the long-term rewards of personal development far outweigh these drawbacks.\n \n On the one hand, living away from family exposes students to several immediate pressures. Firstly, young adults must shoulder heavy financial burdens, such as paying rent, utility bills and daily living expenses. For example, students from modest backgrounds often work part-time jobs as waiters lr tutors to cover basic expenses, which can cause exhaustion ang lower their grades. Secondly, the absence of parental support often triggers lonliness and homesickness. If students fail to manage these stressors, such overwhelming pressure can harm their physical and mental well-being.\n \n On the other hand, the advantages of independent living are far more significant. Stepping out of their comfort zone forces students to acquire essential life skills that cannot be fully learn at home. For instance, a student living in a dormitory must budget their monthly allowance, cook meals and handle unexpected illnesses alone. In my view, with proper preparation, these daily obstacles act as a constructive challenges that build resilience and true maturity.\n \n In conclusion, although living away from home during university involves financial and psychology difficulties, its vital role in shaping self-reliant adults makes the benefits considerably greater.",
+  "word_count": 228,
+  "overall_band": 6.0,
+  "criteria": {
+   "TR_TA": {
+    "band": 5.0,
+    "comment": {
+     "KL": "Em trả lời đúng câu hỏi và nêu rõ lợi ích lớn hơn bất lợi, nhưng bài có 228 từ, thiếu 22 từ so với 250 từ, và ý “cô đơn” ở Body 1 chưa được giải thích.",
+     "ĐM": "Lập trường rõ từ Introduction đến Conclusion; ví dụ sinh viên đi làm thêm và sinh viên ở ký túc xá cụ thể, có kết quả.",
+     "HC": "Body 1 chỉ nêu “the absence of parental support often triggers lonliness” rồi chuyển sang một câu chung về sức khỏe; “build resilience and true maturity” ở Body 2 còn chung chung.",
+     "CT": "Thêm một câu giải thích vì sao thiếu cha mẹ lại gây cô đơn, rồi thêm một kết quả cụ thể sau khi ra trường cho Body 2; bài sẽ vượt 250 từ."
+    },
+    "sub_comments": {
+     "TR1": "Bài có Introduction, hai Body và Conclusion, trả lời đủ hai vế lợi và hại; bài có 228 từ, thiếu 22 từ so với 250 từ.",
+     "TR2": "Lập trường “far outweigh” rõ ở Introduction và nhắc lại ở Conclusion; Body 2 nối về các bất lợi ở Body 1 nên lập trường nhất quán.",
+     "TR3": "Ý tài chính ở Body 1 và ý kỹ năng sống ở Body 2 có giải thích và ví dụ cụ thể. Ý cô đơn chỉ được nêu, và các kết quả “well-being”, “resilience”, “maturity” còn chung chung.",
+     "TR4": "Mọi ý bám đúng đề; câu “with proper preparation…” nêu điều kiện để lợi ích lớn hơn bất lợi."
+    },
+    "sub_levels": {
+     "TR_TA1": "proficient",
+     "TR_TA2": "proficient",
+     "TR_TA3": "average",
+     "TR_TA4": "proficient"
+    }
+   },
+   "CC": {
+    "band": 7.0,
+    "comment": {
+     "KL": "Bài chia đoạn rõ và mạch ý hợp lý, nhưng hơn một nửa số câu mở bằng từ nối.",
+     "ĐM": "Hai Body đi theo thứ tự bất lợi → lợi ích; câu “with proper preparation, these daily obstacles act as constructive challenges” nối Body 2 về Body 1; dùng đúng while, which, if, although.",
+     "HC": "7/12 câu mở bằng từ nối (On the one hand, Firstly, For example, Secondly, On the other hand, For instance, In conclusion).",
+     "CT": "Bỏ Firstly, Secondly ở Body 1 và mở câu bằng chủ ngữ, rồi giữ các từ nối cho chỗ chuyển ý chính."
+    },
+    "sub_comments": {
+     "CC1": "Bài có bốn đoạn, mỗi đoạn một chức năng; câu đầu hai Body nói rõ ý chính.",
+     "CC2": "Thứ tự ý hợp lý, Body 2 nối lại bất lợi ở Body 1; không có chỗ nhảy ý.",
+     "CC3": "Từ nối đúng quan hệ và có nhiều cách nối trong câu, nhưng 7/12 câu mở bằng từ nối.",
+     "CC4": "Dùng đúng they/their, these + danh từ (these drawbacks, these stressors), such + danh từ và cách gọi khác (young adults); không có chỗ chỉ đối tượng chưa rõ."
+    },
+    "sub_levels": {
+     "CC1": "proficient",
+     "CC2": "proficient",
+     "CC3": "competent",
+     "CC4": "proficient"
+    }
+   },
+   "LR": {
+    "band": 6.0,
+    "comment": {
+     "KL": "Vốn từ chủ đề rộng và chọn từ chính xác, nhưng còn 4 lỗi chính tả và dạng từ.",
+     "ĐM": "Dùng đúng shoulder heavy financial burdens, modest backgrounds, triggers homesickness, comfort zone, build resilience, self-reliant adults.",
+     "HC": "“lr”, “ang”, “lonliness”, “psychology difficulties” sai chính tả hoặc dạng từ; câu mở “has become a subject of considerable debate” là câu theo khuôn.",
+     "CT": "Đọc lại từng từ ngắn trước khi nộp (lr → or, ang → and), rồi sửa dạng từ trước danh từ (psychology → psychological)."
+    },
+    "sub_comments": {
+     "LR1": "Vốn từ chủ đề rộng ở cả hai Body và không lặp từ, nhưng câu mở Introduction theo khuôn chung.",
+     "LR2": "Từ chọn đúng nghĩa và đúng văn phong học thuật; không có từ chung chung.",
+     "LR3": "Các cụm kết hợp tự nhiên: shoulder financial burdens, triggers homesickness, budget their monthly allowance.",
+     "LR4": "Có 4 lỗi chính tả và dạng từ (lr, ang, lonliness, psychology); người đọc vẫn hiểu."
+    },
+    "sub_levels": {
+     "LR1": "competent",
+     "LR2": "proficient",
+     "LR3": "proficient",
+     "LR4": "average"
+    }
+   },
+   "GRA": {
+    "band": 7.0,
+    "comment": {
+     "KL": "Em dùng nhiều loại câu phức chính xác; chỉ 2 câu còn lỗi nhỏ.",
+     "ĐM": "Dùng đúng mệnh đề danh từ (Whether…), nhượng bộ (While…, although…), mệnh đề quan hệ (which…), điều kiện (If…), cụm rút gọn và so sánh.",
+     "HC": "“cannot be fully learn” thiếu dạng V3 sau be; “a constructive challenges” dùng a với danh từ số nhiều.",
+     "CT": "Soát câu bị động (be + V3) trước, rồi soát a/an với danh từ số nhiều."
+    },
+    "sub_comments": {
+     "GRA1": "10/12 câu (83%) không có lỗi ngữ pháp; 2 lỗi nhỏ ở câu bị động và a/an.",
+     "GRA2": "Bài dùng đúng 6 loại cấu trúc: mệnh đề danh từ, nhượng bộ, mệnh đề quan hệ, điều kiện, cụm rút gọn, so sánh.",
+     "GRA3": "8/12 câu (67%) là câu phức, có ở cả hai Body; 6/8 câu phức không có lỗi.",
+     "GRA4": "Lỗi nhỏ và rải rác, không làm đổi nghĩa."
+    },
+    "sub_levels": {
+     "GRA1": "competent",
+     "GRA2": "proficient",
+     "GRA3": "competent",
+     "GRA4": "proficient"
+    }
+   }
+  },
+  "errors": [
+   {
+    "sub_code": "LR1",
+    "severity": "Minor",
+    "anchor": "has become a subject of considerable debate",
+    "correction": "Many students today must decide whether to stay with their families or move out when they start university",
+    "explanation": "Câu mở theo khuôn chung, dùng được cho nhiều đề nên chưa cho thấy vốn từ riêng; người đọc vẫn hiểu. Mở bằng một câu nêu thực tế của đề."
+   },
+   {
+    "sub_code": "CC3",
+    "severity": "Minor",
+    "anchor": "Firstly, young adults must shoulder",
+    "correction": "Young adults must shoulder",
+    "explanation": "7/12 câu mở bằng từ nối nên cách nối nghe máy móc; người đọc vẫn hiểu. Bỏ từ nối đầu câu ở những câu đã rõ quan hệ."
+   },
+   {
+    "sub_code": "LR4",
+    "severity": "Minor",
+    "anchor": "lr",
+    "correction": "or",
+    "explanation": "“lr” là lỗi gõ của “or”; nghĩa vẫn rõ. Đọc lại các từ ngắn trước khi nộp."
+   },
+   {
+    "sub_code": "LR4",
+    "severity": "Minor",
+    "anchor": "ang",
+    "correction": "and",
+    "explanation": "“ang” là lỗi gõ của “and”; nghĩa vẫn rõ. Đọc lại từng câu, chậm, trước khi nộp."
+   },
+   {
+    "sub_code": "TR3",
+    "severity": "Moderate",
+    "anchor": "the absence of parental support often triggers",
+    "correction": "the absence of parental support often triggers loneliness and homesickness. Without family members to talk to after a long day, many first-year students struggle to adapt to a new city",
+    "explanation": "Câu chỉ nêu kết quả, câu sau lại chuyển sang ý chung về sức khỏe; người đọc phải tự bổ sung vì sao thiếu cha mẹ lại gây cô đơn. Thêm một câu nêu cách thức ngay sau câu này."
+   },
+   {
+    "sub_code": "LR4",
+    "severity": "Minor",
+    "anchor": "lonliness",
+    "correction": "loneliness",
+    "explanation": "Thiếu chữ “e”; người đọc vẫn hiểu. Giữ nguyên “e” khi thêm -ness vào “lonely”."
+   },
+   {
+    "sub_code": "GRA1",
+    "severity": "Minor",
+    "anchor": "cannot be fully learn",
+    "correction": "cannot be fully learned",
+    "explanation": "Câu bị động cần động từ dạng V3 sau “be”; nghĩa vẫn rõ. Dùng be + V3."
+   },
+   {
+    "sub_code": "GRA1",
+    "severity": "Minor",
+    "anchor": "a constructive challenges",
+    "correction": "constructive challenges",
+    "explanation": "“a” không đi với danh từ số nhiều; nghĩa vẫn rõ. Bỏ “a” trước danh từ số nhiều."
+   },
+   {
+    "sub_code": "TR3",
+    "severity": "Minor",
+    "anchor": "build resilience and true maturity",
+    "correction": "build resilience and maturity, which later helps graduates adapt quickly to their first jobs",
+    "explanation": "“resilience” và “maturity” còn chung chung, chưa cho thấy lợi ích lâu dài. Thêm một kết quả cụ thể sau khi ra trường."
+   },
+   {
+    "sub_code": "LR4",
+    "severity": "Minor",
+    "anchor": "psychology difficulties",
+    "correction": "psychological difficulties",
+    "explanation": "Trước danh từ “difficulties” cần tính từ, cùng dạng với “financial”; nghĩa vẫn rõ. Dùng tính từ khi bổ nghĩa cho danh từ."
+   }
+  ],
+  "error_count": 10,
+  "priority_criterion": "TR_TA",
+  "priority_sub": "TR_TA3",
+  "priority_override": null,
+  "split": null
+ },
+ {
+  "essay_id": "HV40",
+  "task": 2,
+  "task_type": "Discussion (Both views)",
+  "topic": "Giáo dục & trẻ em",
+  "prompt": "Some people think that a sense of competition in children should be encouraged. Others believe that children who are taught to co-operate rather than compete become more useful adults. Discuss both these views and give your own opinion.",
+  "chart": null,
+  "essay": "It is often debated whether children should be encouraged to be competitive or taught to prioritize cooperation. While competition drives individual performance, I believe that fostering cooperation is ultimately more beneficial in shaping useful adults.\n \n On the one hand, competition acts as a strong motivator. In academics and sports, competing pushes children to work harder, build resilience, and handle both success and failure gracefully. This mindset prepares them for the modern job market, where professionals constantly compete for promotions and career growth.\n \n On the other hand, teaching children to cooperate creates more constructive and socially responsible adults. In reality, major achievements rarely happen in isolation, they rely heavily on teamwork,communication, and empathy. In my opinion, although healthy competition boosts personal ambition, cooperation is far more vital. Modern global challenges require collective problem-solving rather than individual rivalry, making collaborative people much more valuable to society.\n \n In conclusion, while competition builds personal drive and resilience, encouraging cooperation is more advantageous. Equipping children with teamwork skills ensures they grow into empathetic, adaptable, and useful adults.",
+  "word_count": 168,
+  "overall_band": 6.0,
+  "criteria": {
+   "TR_TA": {
+    "band": 4.0,
+    "comment": {
+     "KL": "Em bàn đủ hai quan điểm và nêu rõ ý kiến riêng, nhưng bài chỉ có 172 từ và cả bài chưa có ví dụ nào.",
+     "ĐM": "Lập trường ủng hộ hợp tác rõ ở Introduction, Body 2 và Conclusion; Body 1 có chuỗi cạnh tranh → nỗ lực → chuẩn bị cho thị trường việc làm.",
+     "HC": "Bài thiếu 78 từ so với 250 từ; Body 2 chỉ có các câu chung (“major achievements rarely happen in isolation”) mà không có trường hợp cụ thể.",
+     "CT": "Thêm một câu ví dụ cho mỗi Body (ai, làm gì, kết quả), rồi thêm một câu giải thích vì sao người biết hợp tác hữu ích hơn; bài sẽ đủ 250 từ."
+    },
+    "sub_comments": {
+     "TR1": "Bài bàn đủ hai quan điểm và nêu ý kiến riêng, có Introduction, hai Body và Conclusion; bài có 172 từ, thiếu 78 từ so với 250 từ.",
+     "TR2": "Ý kiến ủng hộ hợp tác rõ ở Introduction, có lý do ở Body 2 và được nhắc lại ở Conclusion.",
+     "TR3": "Body 1 có giải thích cạnh tranh giúp trẻ nỗ lực hơn. Hai Body đều chưa có ví dụ cụ thể, và Body 2 chủ yếu là các câu chung.",
+     "TR4": "Mọi ý bám đúng đề: cạnh tranh, hợp tác và việc trở thành người trưởng thành có ích."
+    },
+    "sub_levels": {
+     "TR_TA1": "proficient",
+     "TR_TA2": "proficient",
+     "TR_TA3": "developing",
+     "TR_TA4": "proficient"
+    }
+   },
+   "CC": {
+    "band": 6.0,
+    "comment": {
+     "KL": "Bài chia đoạn rõ và từ nối đúng quan hệ, nhưng cách chỉ đối tượng còn ít loại.",
+     "ĐM": "Câu đầu hai Body nói rõ ý chính; dùng đúng while, where, although, rather than, making… và “This mindset”.",
+     "HC": "Bài mới dùng đại từ, this + danh từ và vài cách gọi khác; các đoạn ngắn nên mạch lập luận chưa được triển khai.",
+     "CT": "Thêm such + danh từ hoặc the former/the latter khi nhắc lại hai quan điểm, rồi viết thêm câu nối trong mỗi Body."
+    },
+    "sub_comments": {
+     "CC1": "Bài có bốn đoạn, mỗi đoạn một chức năng; câu đầu hai Body nói rõ quan điểm của đoạn.",
+     "CC2": "Thứ tự ý hợp lý, từ quan điểm thứ nhất sang quan điểm thứ hai rồi ý kiến riêng; không có chỗ nhảy ý.",
+     "CC3": "Từ nối đúng quan hệ, không lạm dụng ở đầu câu, và có nhiều cách nối trong câu.",
+     "CC4": "Đại từ và “This mindset” dùng đúng, nhưng bài mới dùng 3 loại cách chỉ đối tượng."
+    },
+    "sub_levels": {
+     "CC1": "proficient",
+     "CC2": "proficient",
+     "CC3": "proficient",
+     "CC4": "competent"
+    }
+   },
+   "LR": {
+    "band": 7.0,
+    "comment": {
+     "KL": "Vốn từ chủ đề rộng và chính xác, nhưng câu mở Introduction theo khuôn và giữ cụm của đề.",
+     "ĐM": "Dùng đúng strong motivator, handle both success and failure gracefully, rely heavily on teamwork, collective problem-solving, individual rivalry.",
+     "HC": "Câu “It is often debated whether children should be encouraged…” vừa là câu theo khuôn vừa chép cụm “children should be encouraged” của đề.",
+     "CT": "Viết lại câu mở bằng từ của em (Parents and teachers disagree about whether…), giữ các cụm chủ đề đã dùng tốt."
+    },
+    "sub_comments": {
+     "LR1": "Vốn từ chủ đề rộng ở cả hai Body và không lặp từ, nhưng câu mở theo khuôn và giữ cụm của đề.",
+     "LR2": "Từ chọn đúng nghĩa và đúng văn phong học thuật.",
+     "LR3": "Các cụm kết hợp tự nhiên: drives individual performance, compete for promotions, boosts personal ambition.",
+     "LR4": "Không có lỗi chính tả hay dạng từ."
+    },
+    "sub_levels": {
+     "LR1": "competent",
+     "LR2": "proficient",
+     "LR3": "proficient",
+     "LR4": "proficient"
+    }
+   },
+   "GRA": {
+    "band": 8.0,
+    "comment": {
+     "KL": "Em dùng câu phức đa dạng và gần như không có lỗi ngữ pháp.",
+     "ĐM": "Dùng đúng mệnh đề danh từ, nhượng bộ (while, although), mệnh đề quan hệ (where…), cụm rút gọn (making…), so sánh và bị động.",
+     "HC": "Câu “…rarely happen in isolation, they rely heavily…” nối hai câu hoàn chỉnh bằng dấu phẩy; “teamwork,communication” thiếu khoảng trắng.",
+     "CT": "Tách hai câu hoàn chỉnh bằng dấu chấm hoặc dấu chấm phẩy, rồi soát khoảng trắng sau dấu phẩy."
+    },
+    "sub_comments": {
+     "GRA1": "10/11 câu (91%) không có lỗi ngữ pháp; câu còn lỗi nối hai câu hoàn chỉnh bằng dấu phẩy.",
+     "GRA2": "Bài dùng đúng 6 loại cấu trúc: mệnh đề danh từ, nhượng bộ, mệnh đề quan hệ, cụm rút gọn, so sánh, bị động.",
+     "GRA3": "7/11 câu (64%) là câu phức, và mọi câu phức đều đúng.",
+     "GRA4": "Chỉ có lỗi nhỏ, không ảnh hưởng việc hiểu."
+    },
+    "sub_levels": {
+     "GRA1": "proficient",
+     "GRA2": "proficient",
+     "GRA3": "proficient",
+     "GRA4": "proficient"
+    }
+   }
+  },
+  "errors": [
+   {
+    "sub_code": "LR1",
+    "severity": "Minor",
+    "anchor": "It is often debated whether children should be encouraged",
+    "correction": "Parents and teachers disagree about whether children should learn to compete",
+    "explanation": "Câu mở theo khuôn chung và giữ nguyên cụm “children should be encouraged” của đề; người đọc vẫn hiểu. Viết lại câu mở bằng từ của em."
+   },
+   {
+    "sub_code": "TR3",
+    "severity": "Moderate",
+    "anchor": "In academics and sports",
+    "correction": "In academics and sports … For example, students preparing for a national maths contest often study extra hours each week and learn to accept defeat calmly",
+    "explanation": "Ý “cạnh tranh tạo động lực” chưa có ví dụ cụ thể; người đọc phải tự hình dung trường hợp. Thêm một câu ví dụ nêu ai, làm gì, kết quả ra sao."
+   },
+   {
+    "sub_code": "TR3",
+    "severity": "Moderate",
+    "anchor": "major achievements rarely happen",
+    "correction": "major achievements rarely happen … For example, vaccines are usually developed by large teams of scientists from different countries",
+    "explanation": "Câu chỉ là nhận định chung, chưa có trường hợp chứng minh việc hợp tác tạo ra người trưởng thành có ích. Thêm một ví dụ cụ thể sau câu này."
+   },
+   {
+    "sub_code": "GRA1",
+    "severity": "Minor",
+    "anchor": "in isolation, they rely",
+    "correction": "in isolation; they rely",
+    "explanation": "Hai câu hoàn chỉnh được nối bằng dấu phẩy; nghĩa vẫn rõ. Dùng dấu chấm, dấu chấm phẩy hoặc từ nối giữa hai câu hoàn chỉnh."
+   },
+   {
+    "sub_code": "GRA1",
+    "severity": "Minor",
+    "anchor": "teamwork,communication",
+    "correction": "teamwork, communication",
+    "explanation": "Thiếu khoảng trắng sau dấu phẩy; nghĩa vẫn rõ. Luôn để một khoảng trắng sau dấu phẩy."
+   },
+   {
+    "sub_code": "TR3",
+    "severity": "Minor",
+    "anchor": "cooperation is far more vital",
+    "correction": "cooperation is far more vital because most jobs today depend on working with others",
+    "explanation": "Câu nhắc lại ý của câu chủ đề mà chưa thêm thông tin mới. Thêm lý do ngay trong câu."
+   }
+  ],
+  "error_count": 6,
+  "priority_criterion": "TR_TA",
+  "priority_sub": "TR_TA3",
+  "priority_override": null,
+  "split": null
+ },
+ {
+  "essay_id": "HV38",
+  "task": 2,
+  "task_type": "Advantages/Disadvantages",
+  "topic": "Giáo dục & đời sống sinh viên",
+  "prompt": "Some university students live with their families while studying, but others prefer to move away from home. Do the benefits of moving out to attend university outweigh the disadvantages?",
+  "chart": null,
+  "essay": "While some university students choose to live with their families, others decide to move away from home during their studies. In my opinion, living away from family is wholly beneficial, as it equips young adults with essential life skills and fosters the social maturity needed for their future.\n \n First and foremost, living independently equips students with vital survival and practical skills. When living under their parents' roof, students often rely on family members for daily routines such as cooking, cleaning, and managing expenses. Once they move out, however, they must take full responsibility for their own lives. They learn how to budget their monthly allowance, prepare meals, and solve unexpected household problems without parental help. Mastering these everyday responsibilities eliminates their dependence on family and prepares them thoroughly for adulthood.\n \n Furthermore, moving away from home accelerates emotional maturity and social adaptability. Living in dormitories or shared apartments brings students into daily contact with peers from diverse backgrounds. Navigating shared living spaces naturally requires effective communication, compromise, and teamwork. Through these interactions, students build greater self-confidence and resilience, which directly enhances their readiness for collaborative workplaces and future career success.\n \n In conclusion, living away from family at university is entirely advantageous. By building practical life skills and fostering social maturity, independent living serves as a crucial foundation for long-term success.",
+  "word_count": 210,
+  "overall_band": 6.0,
+  "criteria": {
+   "TR_TA": {
+    "band": 5.0,
+    "comment": {
+     "KL": "Em giải thích rõ hai lợi ích của việc sống xa nhà, nhưng bài không nhắc tới bất lợi nên chưa trả lời câu hỏi “outweigh”.",
+     "ĐM": "Body 1 có chuỗi trước khi ra ở riêng → sau khi ra ở riêng → học được kỹ năng → sẵn sàng trưởng thành; Body 2 có chuỗi sống chung → giao tiếp → tự tin → sẵn sàng cho công việc.",
+     "HC": "Bài có 219 từ, thiếu 31 từ so với 250 từ; lập trường “wholly beneficial” và “entirely advantageous” bỏ qua mọi bất lợi; Body 2 chưa có ví dụ cụ thể.",
+     "CT": "Viết thêm một đoạn ngắn nêu 1-2 bất lợi (chi phí, cô đơn) rồi giải thích vì sao lợi ích vẫn lớn hơn, sau đó đổi câu lập trường thành “the benefits clearly outweigh the drawbacks”."
+    },
+    "sub_comments": {
+     "TR1": "Bài có Introduction, hai Body và Conclusion, nhưng chỉ bàn lợi ích; phần bất lợi mà đề yêu cầu cân nhắc không xuất hiện. Bài có 219 từ, thiếu 31 từ so với 250 từ.",
+     "TR2": "Lập trường ủng hộ việc ra ở riêng nhất quán từ đầu đến cuối, nhưng “wholly beneficial” chưa trả lời câu hỏi lợi có lớn hơn hại hay không.",
+     "TR3": "Hai lợi ích đều có giải thích từng bước và kết quả. Body 2 chưa có ví dụ cụ thể, và “wholly”, “entirely” là khẳng định tuyệt đối không có căn cứ.",
+     "TR4": "Các ý bám đúng chủ đề sinh viên sống xa nhà khi học đại học."
+    },
+    "sub_levels": {
+     "TR_TA1": "developing",
+     "TR_TA2": "developing",
+     "TR_TA3": "average",
+     "TR_TA4": "proficient"
+    }
+   },
+   "CC": {
+    "band": 6.0,
+    "comment": {
+     "KL": "Bài chia đoạn rõ, mạch ý mỗi Body đi từng bước và từ nối dùng vừa đủ.",
+     "ĐM": "Câu đầu hai Body nói rõ ý chính; dùng đúng however, while, once, which và these + danh từ (these everyday responsibilities, these interactions).",
+     "HC": "Cách chỉ đối tượng mới có đại từ, these + danh từ và vài cách gọi khác (young adults, independent living).",
+     "CT": "Thêm such + danh từ hoặc this + danh từ khi tóm lại ý của câu trước, ví dụ “This independence…”."
+    },
+    "sub_comments": {
+     "CC1": "Bài có bốn đoạn, mỗi đoạn một chức năng; câu đầu hai Body nói rõ ý chính.",
+     "CC2": "Thứ tự ý trong hai Body hợp lý, từ tình huống trước đến kết quả sau; không có chỗ nhảy ý.",
+     "CC3": "Từ nối đúng quan hệ, dùng vừa đủ ở đầu câu và có nhiều cách nối trong câu.",
+     "CC4": "Đại từ và these + danh từ dùng đúng, nhưng bài mới dùng 3 loại cách chỉ đối tượng."
+    },
+    "sub_levels": {
+     "CC1": "proficient",
+     "CC2": "proficient",
+     "CC3": "proficient",
+     "CC4": "competent"
+    }
+   },
+   "LR": {
+    "band": 7.0,
+    "comment": {
+     "KL": "Vốn từ chủ đề rộng và chính xác, nhưng Introduction giữ cụm của đề và “skills” lặp lại nhiều.",
+     "ĐM": "Dùng đúng under their parents’ roof, budget their monthly allowance, accelerates emotional maturity, social adaptability, collaborative workplaces.",
+     "HC": "“live with their families” và “move away from home” chép từ đề; “skills” xuất hiện 4 lần mà chưa có cách gọi khác.",
+     "CT": "Viết lại cụm của đề ở Introduction bằng từ khác (stay in their family homes), rồi thay một vài lần “skills” bằng abilities, know-how."
+    },
+    "sub_comments": {
+     "LR1": "Vốn từ chủ đề rộng ở cả hai Body, nhưng Introduction giữ cụm của đề và “skills” lặp 4 lần.",
+     "LR2": "Từ chọn đúng nghĩa và đúng văn phong học thuật.",
+     "LR3": "Các cụm kết hợp tự nhiên: take full responsibility, solve unexpected household problems, daily contact with peers.",
+     "LR4": "Không có lỗi chính tả hay dạng từ."
+    },
+    "sub_levels": {
+     "LR1": "competent",
+     "LR2": "proficient",
+     "LR3": "proficient",
+     "LR4": "proficient"
+    }
+   },
+   "GRA": {
+    "band": 6.0,
+    "comment": {
+     "KL": "Bài không có lỗi ngữ pháp, nhưng câu phức chỉ chiếm 5/13 câu.",
+     "ĐM": "Dùng đúng mệnh đề nhượng bộ (While…), nguyên nhân (as…), mệnh đề thời gian rút gọn (When living…), mệnh đề quan hệ (which…) và so sánh.",
+     "HC": "Nhiều câu dùng cùng khuôn chủ ngữ là cụm -ing (Mastering…, Living…, Navigating…) và không có mệnh đề phụ.",
+     "CT": "Nối một số câu liền nhau bằng because, which hoặc although, chỉ dùng cấu trúc em chắc chắn đúng."
+    },
+    "sub_comments": {
+     "GRA1": "Cả 13 câu đều không có lỗi ngữ pháp và dấu câu.",
+     "GRA2": "Bài dùng đúng 5 loại cấu trúc: nhượng bộ, nguyên nhân, mệnh đề thời gian rút gọn, mệnh đề quan hệ, so sánh.",
+     "GRA3": "Câu phức chỉ chiếm 5/13 câu (38%), dù cả 5 câu đều đúng.",
+     "GRA4": "Không có lỗi ngữ pháp ảnh hưởng việc hiểu."
+    },
+    "sub_levels": {
+     "GRA1": "proficient",
+     "GRA2": "proficient",
+     "GRA3": "average",
+     "GRA4": "proficient"
+    }
+   }
+  },
+  "errors": [
+   {
+    "sub_code": "LR1",
+    "severity": "Minor",
+    "anchor": "live with their families",
+    "correction": "stay in their family homes",
+    "explanation": "Cụm “live with their families” và “move away from home” chép nguyên văn từ đề; người đọc vẫn hiểu. Viết lại cụm của đề bằng từ khác."
+   },
+   {
+    "sub_code": "TR2",
+    "severity": "Moderate",
+    "anchor": "is wholly beneficial",
+    "correction": "brings benefits that clearly outweigh its drawbacks",
+    "explanation": "Đề hỏi lợi có lớn hơn hại không, nhưng câu lập trường nói việc này hoàn toàn có lợi; người đọc không thấy phần so sánh. Trả lời đúng dạng câu hỏi của đề trong câu lập trường."
+   },
+   {
+    "sub_code": "TR1",
+    "severity": "Moderate",
+    "anchor": "as it equips young adults with essential life skills",
+    "correction": "as, despite higher costs and some loneliness at first, it equips young adults with essential life skills",
+    "explanation": "Cả bài không nhắc tới bất lợi nào, nên phần “disadvantages” của đề bị bỏ sót. Nêu ngắn gọn bất lợi rồi giải thích vì sao lợi ích vẫn lớn hơn."
+   },
+   {
+    "sub_code": "TR3",
+    "severity": "Moderate",
+    "anchor": "Living in dormitories or shared apartments",
+    "correction": "Living in dormitories or shared apartments … For example, a student sharing a flat with classmates from other provinces must agree on cleaning schedules and shared bills",
+    "explanation": "Ý “sống chung giúp trưởng thành” chưa có ví dụ cụ thể; người đọc phải tự hình dung. Thêm một câu ví dụ nêu ai, làm gì, kết quả ra sao."
+   },
+   {
+    "sub_code": "TR3",
+    "severity": "Minor",
+    "anchor": "entirely advantageous",
+    "correction": "far more beneficial than harmful",
+    "explanation": "“entirely” là khẳng định tuyệt đối, cùng với “wholly” ở Introduction; người đọc dễ thấy thiếu căn cứ. Dùng từ có mức độ như far more, mostly."
+   },
+   {
+    "sub_code": "LR1",
+    "severity": "Minor",
+    "anchor": "practical life skills",
+    "correction": "practical abilities",
+    "explanation": "“skills” xuất hiện 4 lần mà chưa có cách gọi khác; người đọc vẫn hiểu. Chuẩn bị 2-3 cách gọi: abilities, know-how, competence."
+   }
+  ],
+  "error_count": 6,
+  "priority_criterion": "TR_TA",
+  "priority_sub": "TR_TA1",
+  "priority_override": null,
+  "split": null
+ },
+ {
+  "essay_id": "HV34",
+  "task": 2,
+  "task_type": "Opinion (Agree/Disagree)",
+  "topic": "Thuế & trách nhiệm công dân",
+  "prompt": "People believe that they should be able to keep all the money they earn and should not pay tax to the state. To what extent do you agree or disagree?",
+  "chart": null,
+  "essay": "Some people believe that it better if they can keep all their income without pay tax to the government. Nevertheless, I think that pay tax is resident’s responsibility and their tax can be used for improve facilities and also their life.\n \n Taxes play a vital role in improve public service and citizens are required to pay taxes. Although, people want to keep all their money is reasonable. However, tax evasion is a wrong decision. Taxes is a source of investment for government budget, which can reduce inequality society, via use tax of person has well-paid job, supporting charity organizes or help citizens in disaster-stricken areas.\n \n Additionally, through taxes, nations can boost investment in infrastructure and facilities such as improve education, health systems for residents. Moreover, tax revenue can help necessary services more accessible for residents. As a result, quality of citizen’s life can be improved, since level of crime can also reduce. For example, government use tax for build schools in rural areas, and no tuition fees, helping children in remote places can be educated and improved their awareness.\n \n In conclusion, tax revenue plays crucial role in ensure residents life via invest in public facilities and help citizens can be able to approach society service, via taxes nations can develop more sustainable and prosperous. Therefore, paying taxes is the responsibility of every citizen.",
+  "word_count": 219,
+  "overall_band": 5.5,
+  "criteria": {
+   "TR_TA": {
+    "band": 5.0,
+    "comment": {
+     "KL": "Em trả lời đúng câu hỏi và giữ lập trường ủng hộ việc đóng thuế, nhưng bài có 223 từ, thiếu 27 từ so với 250 từ, và Body 1 chưa có ví dụ.",
+     "ĐM": "Lập trường nhất quán từ Introduction đến Conclusion; Body 2 có ví dụ xây trường ở vùng nông thôn và miễn học phí.",
+     "HC": "Ý “thuế giúp giảm bất bình đẳng” ở Body 1 chưa có ví dụ; câu “since level of crime can also reduce” chưa giải thích vì sao tội phạm giảm; “tax evasion is a wrong decision” chưa có lý do.",
+     "CT": "Thêm một ví dụ cụ thể cho Body 1 và một câu giải thích vì sao dịch vụ công tốt hơn làm giảm tội phạm; bài sẽ đủ 250 từ."
+    },
+    "sub_comments": {
+     "TR1": "Bài có Introduction, hai Body và Conclusion, trả lời đúng câu hỏi; bài có 223 từ, thiếu 27 từ so với 250 từ.",
+     "TR2": "Lập trường ủng hộ đóng thuế nhất quán; ý kiến trái chiều được thừa nhận nhưng câu phản bác “tax evasion is a wrong decision” chưa có lý do.",
+     "TR3": "Body 2 có giải thích và ví dụ cụ thể. Body 1 chưa có ví dụ, và câu về tội phạm ở Body 2 chưa có bước giải thích.",
+     "TR4": "Các ý bám đúng đề về việc đóng thuế và lợi ích của thuế."
+    },
+    "sub_levels": {
+     "TR_TA1": "proficient",
+     "TR_TA2": "proficient",
+     "TR_TA3": "average",
+     "TR_TA4": "proficient"
+    }
+   },
+   "CC": {
+    "band": 6.0,
+    "comment": {
+     "KL": "Bài chia 4 đoạn, nhưng câu chủ đề Body 1 chưa khớp nội dung đoạn và hơn một nửa số câu mở bằng từ nối.",
+     "ĐM": "Body 2 đi theo thứ tự đầu tư → dịch vụ dễ tiếp cận → chất lượng sống → ví dụ; dùng đúng which, since, such as.",
+     "HC": "Câu đầu Body 1 nói về dịch vụ công nhưng đoạn bàn bất bình đẳng; ý nhượng bộ “Although, people want…” chen giữa đoạn; 9/12 câu mở bằng từ nối.",
+     "CT": "Viết lại câu đầu Body 1 cho đúng ý của đoạn, chuyển câu nhượng bộ lên đầu đoạn, rồi bỏ bớt Moreover, Additionally ở đầu câu."
+    },
+    "sub_comments": {
+     "CC1": "Bài có bốn đoạn, nhưng câu đầu Body 1 nói về dịch vụ công trong khi đoạn chủ yếu bàn bất bình đẳng, trùng với ý Body 2.",
+     "CC2": "Body 2 đi theo thứ tự hợp lý. Ở Body 1, câu nhượng bộ chen giữa đoạn và câu về bất bình đẳng xuất hiện sau câu về trốn thuế nên mạch ý bị ngắt.",
+     "CC3": "Từ nối chủ yếu đúng quan hệ, nhưng 9/12 câu mở bằng từ nối và cách nối trong câu còn ít loại.",
+     "CC4": "Đại từ dùng đúng ở hầu hết các câu, nhưng “resident’s responsibility and their tax” lệch số ít số nhiều; bài mới dùng đại từ và cách gọi khác (government → state)."
+    },
+    "sub_levels": {
+     "CC1": "average",
+     "CC2": "competent",
+     "CC3": "average",
+     "CC4": "competent"
+    }
+   },
+   "LR": {
+    "band": 6.0,
+    "comment": {
+     "KL": "Vốn từ chủ đề đủ dùng, nhưng một số từ dùng sai nghĩa và sai dạng từ, khoảng 3.7 lỗi trên 100 từ.",
+     "ĐM": "Dùng đúng play a vital role, tax evasion, disaster-stricken areas, boost investment in infrastructure, remote places.",
+     "HC": "“approach society service”, “ensure residents life”, “level of crime can also reduce” chưa đúng nghĩa; “inequality society”, “charity organizes” sai dạng từ; “improve” lặp 5 lần.",
+     "CT": "Sửa dạng từ trước (social inequality, charity organizations, social services), rồi thay từ sai nghĩa (approach → access, reduce → fall)."
+    },
+    "sub_comments": {
+     "LR1": "Vốn từ chủ đề đủ ở cả hai Body, nhưng “improve” lặp 5 lần và Introduction giữ cụm “pay tax to the” của đề.",
+     "LR2": "Có 3 từ chọn chưa đúng nghĩa (approach, ensure, reduce dùng không có tân ngữ).",
+     "LR3": "Có 2 cụm kết hợp chưa tự nhiên (source of investment for government budget, improved their awareness).",
+     "LR4": "Có 3 lỗi dạng từ (inequality society, charity organizes, society service); tổng lỗi từ vựng khoảng 3.7 lỗi trên 100 từ nên tiêu chí dừng ở Average."
+    },
+    "sub_levels": {
+     "LR1": "competent",
+     "LR2": "competent",
+     "LR3": "competent",
+     "LR4": "average"
+    }
+   },
+   "GRA": {
+    "band": 5.0,
+    "comment": {
+     "KL": "Em dùng được một số câu phức, nhưng 10/12 câu còn lỗi ngữ pháp và có câu không đọc được ý.",
+     "ĐM": "Câu “Therefore, paying taxes is the responsibility of every citizen.” và “However, tax evasion is a wrong decision.” đúng ngữ pháp.",
+     "HC": "Sau giới từ và “to” dùng động từ nguyên mẫu (in improve, for build, via invest) lặp nhiều lần; câu “via use tax of person has well-paid job…” không xác định được cấu trúc.",
+     "CT": "Sửa câu “via use tax of person has well-paid job…” trước, rồi soát lượt 1 động từ sau giới từ (in improving, to build), lượt 2 a/the trước danh từ."
+    },
+    "sub_comments": {
+     "GRA1": "Chỉ 2/12 câu (17%) không có lỗi ngữ pháp; lỗi động từ sau giới từ và thiếu a/the lặp lại nhiều lần.",
+     "GRA2": "Bài có thử mệnh đề quan hệ, nhượng bộ, nguyên nhân và cụm -ing, nhưng các câu này đều còn lỗi.",
+     "GRA3": "5/12 câu (42%) là câu phức, nhưng không câu phức nào hoàn toàn đúng.",
+     "GRA4": "Mức Moderate: câu “via use tax of person has well-paid job…” không xác định được cấu trúc, và một số câu phải đọc lại mới hiểu."
+    },
+    "sub_levels": {
+     "GRA1": "developing",
+     "GRA2": "developing",
+     "GRA3": "developing",
+     "GRA4": "average"
+    }
+   }
+  },
+  "errors": [
+   {
+    "sub_code": "GRA1",
+    "severity": "Minor",
+    "anchor": "it better if",
+    "correction": "it is better if",
+    "explanation": "Câu thiếu động từ “is”; nghĩa vẫn rõ. Mỗi mệnh đề cần một động từ chính."
+   },
+   {
+    "sub_code": "GRA1",
+    "severity": "Minor",
+    "anchor": "without pay tax",
+    "correction": "without paying tax",
+    "explanation": "Sau giới từ “without” dùng động từ dạng -ing; nghĩa vẫn rõ. Cụm “pay tax to the” cũng chép từ đề. Sau giới từ dùng V-ing."
+   },
+   {
+    "sub_code": "GRA1",
+    "severity": "Minor",
+    "anchor": "pay tax is resident’s responsibility",
+    "correction": "paying tax is every resident’s responsibility",
+    "explanation": "Chủ ngữ là hành động nên cần dạng -ing; “resident’s” số ít không hợp với “their” phía sau. Dùng V-ing làm chủ ngữ."
+   },
+   {
+    "sub_code": "GRA1",
+    "severity": "Minor",
+    "anchor": "used for improve facilities",
+    "correction": "used to improve facilities",
+    "explanation": "“be used for” cần V-ing, “be used to” cần động từ nguyên mẫu; nghĩa vẫn rõ. Dùng be used to + động từ nguyên mẫu."
+   },
+   {
+    "sub_code": "CC1",
+    "severity": "Moderate",
+    "anchor": "Taxes play a vital role",
+    "correction": "Taxes help to reduce inequality in society",
+    "explanation": "Câu đầu Body 1 nói về dịch vụ công, nhưng đoạn chủ yếu bàn bất bình đẳng, trùng với ý Body 2; người đọc phải đọc hết đoạn mới biết ý chính. Viết câu chủ đề đúng với nội dung đoạn."
+   },
+   {
+    "sub_code": "GRA1",
+    "severity": "Minor",
+    "anchor": "in improve public service",
+    "correction": "in improving public services",
+    "explanation": "Sau giới từ “in” dùng V-ing; nghĩa vẫn rõ. Sau giới từ dùng V-ing."
+   },
+   {
+    "sub_code": "GRA1",
+    "severity": "Moderate",
+    "anchor": "Although, people want to keep all their money is reasonable.",
+    "correction": "Although it is understandable that people want to keep all their money,",
+    "explanation": "Câu không có mệnh đề chính, chủ ngữ và động từ không khớp nhau; người đọc phải đọc lại. Mệnh đề “although” phải đi kèm một mệnh đề chính."
+   },
+   {
+    "sub_code": "TR2",
+    "severity": "Minor",
+    "anchor": "tax evasion is a wrong decision",
+    "correction": "tax evasion is wrong because it shifts the burden onto honest taxpayers",
+    "explanation": "Câu phản bác chỉ khẳng định mà không có lý do, nên ý kiến trái chiều chưa thật sự bị bác bỏ. Thêm lý do ngay trong câu phản bác."
+   },
+   {
+    "sub_code": "GRA1",
+    "severity": "Minor",
+    "anchor": "Taxes is",
+    "correction": "Taxes are",
+    "explanation": "Chủ ngữ số nhiều cần động từ số nhiều; nghĩa vẫn rõ. Chia động từ theo chủ ngữ."
+   },
+   {
+    "sub_code": "LR3",
+    "severity": "Minor",
+    "anchor": "a source of investment for government budget",
+    "correction": "the main source of revenue for the government",
+    "explanation": "“source of investment for government budget” ghép chưa tự nhiên; ý là nguồn thu của ngân sách. Dùng source of revenue."
+   },
+   {
+    "sub_code": "LR4",
+    "severity": "Minor",
+    "anchor": "inequality society",
+    "correction": "social inequality",
+    "explanation": "Sai dạng từ: hai danh từ đứng cạnh nhau không tạo nghĩa “bất bình đẳng xã hội”; người đọc vẫn đoán được. Dùng tính từ social trước danh từ inequality."
+   },
+   {
+    "sub_code": "GRA1",
+    "severity": "Severe",
+    "anchor": "via use tax of person has well-paid job",
+    "correction": "by taxing people with well-paid jobs",
+    "explanation": "Cụm không có cấu trúc rõ: không xác định được ai làm gì; người đọc phải đoán ý. Viết lại thành một cụm hoàn chỉnh: by + V-ing + tân ngữ."
+   },
+   {
+    "sub_code": "LR4",
+    "severity": "Minor",
+    "anchor": "charity organizes",
+    "correction": "charity organizations",
+    "explanation": "“organizes” là động từ, ở đây cần danh từ; người đọc vẫn hiểu. Dùng danh từ organization."
+   },
+   {
+    "sub_code": "TR3",
+    "severity": "Moderate",
+    "anchor": "help citizens in disaster-stricken areas",
+    "correction": "help citizens in disaster-stricken areas. For example, tax money can fund free healthcare for low-income families",
+    "explanation": "Ý “thuế giúp giảm bất bình đẳng” chưa có ví dụ cụ thể; người đọc phải tự hình dung. Thêm một câu ví dụ nêu ai được hỗ trợ và hỗ trợ ra sao."
+   },
+   {
+    "sub_code": "GRA1",
+    "severity": "Minor",
+    "anchor": "such as improve education, health systems",
+    "correction": "such as education and health systems",
+    "explanation": "Sau “such as” liệt kê danh từ, “improve” thừa; nghĩa vẫn rõ. Các vế liệt kê phải cùng dạng."
+   },
+   {
+    "sub_code": "GRA1",
+    "severity": "Minor",
+    "anchor": "help necessary services more accessible",
+    "correction": "make necessary services more accessible",
+    "explanation": "Cấu trúc đúng là make + tân ngữ + tính từ; nghĩa vẫn rõ. Dùng make something + tính từ."
+   },
+   {
+    "sub_code": "TR3",
+    "severity": "Moderate",
+    "anchor": "As a result",
+    "correction": "As a result … Better schools and jobs also give young people fewer reasons to turn to crime",
+    "explanation": "Câu nói tội phạm giảm nhưng không có bước giải thích vì sao; người đọc phải tự bổ sung. Thêm một câu nêu cách thức giữa nguyên nhân và kết quả."
+   },
+   {
+    "sub_code": "GRA1",
+    "severity": "Minor",
+    "anchor": "quality of citizen’s life",
+    "correction": "the quality of citizens’ lives",
+    "explanation": "Thiếu “the” và dùng số ít; nghĩa vẫn rõ. Thêm the trước danh từ xác định."
+   },
+   {
+    "sub_code": "LR2",
+    "severity": "Minor",
+    "anchor": "level of crime can also reduce",
+    "correction": "the crime rate can also fall",
+    "explanation": "“reduce” cần tân ngữ; khi không có tân ngữ dùng fall hoặc decrease. Dùng fall/decrease khi chủ ngữ tự giảm."
+   },
+   {
+    "sub_code": "GRA1",
+    "severity": "Minor",
+    "anchor": "government use tax for build schools",
+    "correction": "the government uses tax to build schools",
+    "explanation": "Thiếu “the”, động từ chưa chia theo chủ ngữ số ít và sau “for” dùng sai dạng; nghĩa vẫn rõ. Soát chủ ngữ – động từ và dạng động từ sau giới từ."
+   },
+   {
+    "sub_code": "GRA1",
+    "severity": "Moderate",
+    "anchor": "helping children in remote places can be educated",
+    "correction": "helping children in remote places to receive an education",
+    "explanation": "Sau “helping” không thể có thêm “can be”; người đọc phải đọc lại. Dùng help + somebody + (to) + động từ nguyên mẫu."
+   },
+   {
+    "sub_code": "LR3",
+    "severity": "Minor",
+    "anchor": "improved their awareness",
+    "correction": "raise their awareness",
+    "explanation": "Cách kết hợp tự nhiên là raise awareness; nghĩa vẫn rõ. Dùng raise awareness."
+   },
+   {
+    "sub_code": "GRA1",
+    "severity": "Minor",
+    "anchor": "plays crucial role in",
+    "correction": "plays a crucial role in",
+    "explanation": "Thiếu “a” trong cụm cố định; nghĩa vẫn rõ. Học nguyên cụm: play a crucial role in."
+   },
+   {
+    "sub_code": "LR2",
+    "severity": "Minor",
+    "anchor": "ensure residents life",
+    "correction": "improving residents’ lives",
+    "explanation": "“ensure” (bảo đảm) chưa đúng ý “nâng cao đời sống”; người đọc vẫn hiểu. Chọn động từ đúng ý: improve."
+   },
+   {
+    "sub_code": "GRA1",
+    "severity": "Moderate",
+    "anchor": "help citizens can be able to",
+    "correction": "help citizens",
+    "explanation": "Sau “help citizens” không thêm “can be able to”; câu có hai cấu trúc chồng lên nhau nên phải đọc lại. Dùng help + somebody + động từ nguyên mẫu."
+   },
+   {
+    "sub_code": "LR2",
+    "severity": "Minor",
+    "anchor": "approach",
+    "correction": "access",
+    "explanation": "“approach” là tiến lại gần; ý là tiếp cận dịch vụ. Dùng access."
+   },
+   {
+    "sub_code": "LR4",
+    "severity": "Minor",
+    "anchor": "society service",
+    "correction": "social services",
+    "explanation": "Trước danh từ cần tính từ social; nghĩa vẫn rõ. Dùng tính từ trước danh từ."
+   },
+   {
+    "sub_code": "CC3",
+    "severity": "Minor",
+    "anchor": ", via taxes nations can develop",
+    "correction": ". In this way, nations can become",
+    "explanation": "“via” là giới từ, không dùng để nối hai mệnh đề; người đọc phải đọc lại. Dùng In this way hoặc As a result để nối kết quả."
+   }
+  ],
+  "error_count": 28,
+  "priority_criterion": "TR_TA",
+  "priority_sub": "TR_TA3",
+  "priority_override": null,
+  "split": null
+ },
+ {
+  "essay_id": "HV33",
+  "task": 2,
+  "task_type": "Discussion (Both views)",
+  "topic": "Tội phạm & hình phạt",
+  "prompt": "Some people think that the best way to reduce crime is to give longer prison sentences. Others, however, believe there are better alternative ways of reducing crime. Discuss both views and give your opinion.",
+  "chart": null,
+  "essay": "While some people suggest that the best way to prevent people from committing crimes is giving longer prison sentences, others argue that there are some other alternative ways. This essay will discuss both views before showing that I agree with the latter.\n \n It is understandable why some people support the idea that giving longer prison sentences is the best way to reduce crimes. One major reason is that by introducing this strict punishment, the governments can discourage people from breaking the law. Since some people may fear a long time in prison, they are less likely to commit crime. For instance, someone who has a thought of being criminal may consider the effects of longer prison sentences and finally do not commit crime. Nonetheless, longer prison sentences may just be effective for some certain situations and even can put a heavy burden on prisons, which is because there are more criminals in prisons for a longer time.\n \n I agree with those who claim that there are some better ways to reduce crimes. The first solution is reducing poverty and unemployment, which are the root causes of crimes. By providing financial support and social welfare, the governments can allow people to live with a stronger financial background. If there are fewer people living under the poverty line, the crime rates may decrease. Additionally, authorities should provide educational rehabilitation through vocational training programs. These courses allow criminals to have their own skills, providing more job opportunities for them when they finish their prison sentences. As a result, these criminals can look for legally jobs, which prevent them from reoffending. For instance, if a former prisoner could not find his own job due to lack of skills and experience, he tend to reoffend because of his financial problems.\n \n In conclusion, despite the valid reasons for the idea that longer prison sentence is the best way to reduce crime rates, I maintain that there are more suitable ways such as reducing poverty and unemployment and providing educational rehabilitation.",
+  "word_count": 314,
+  "overall_band": 6.0,
+  "criteria": {
+   "TR_TA": {
+    "band": 6.0,
+    "comment": {
+     "KL": "Em bàn đủ hai quan điểm, nêu rõ ý kiến và giải thích từng bước, nhưng ý giảm nghèo chưa có ví dụ và hai ví dụ còn là tình huống giả định chung.",
+     "ĐM": "Body 1 có chuỗi án dài → người dân sợ → ít phạm tội, rồi nêu giới hạn; Body 2 có hai giải pháp, mỗi giải pháp có cách thức và kết quả.",
+     "HC": "Ý “giảm nghèo và thất nghiệp sẽ giảm tội phạm” chưa có ví dụ; ví dụ “someone who has a thought of being criminal…” và “if a former prisoner…” chưa nêu người, nơi chốn cụ thể.",
+     "CT": "Thêm một ví dụ cụ thể cho ý giảm nghèo (một chương trình trợ cấp, một con số), rồi thay hai tình huống giả định bằng trường hợp có thật."
+    },
+    "sub_comments": {
+     "TR1": "Bài bàn đủ hai quan điểm và nêu ý kiến riêng, có Introduction, hai Body và Conclusion, 334 từ.",
+     "TR2": "Ý kiến “I agree with the latter” rõ ở Introduction, có lý do ở Body 2 và nhắc lại ở Conclusion.",
+     "TR3": "Các ý có giải thích từng bước tới kết quả. Ý giảm nghèo chưa có ví dụ, và hai ví dụ còn là tình huống giả định chung.",
+     "TR4": "Mọi ý bám đúng đề; Body 1 nêu giới hạn của án tù dài."
+    },
+    "sub_levels": {
+     "TR_TA1": "proficient",
+     "TR_TA2": "proficient",
+     "TR_TA3": "average",
+     "TR_TA4": "proficient"
+    }
+   },
+   "CC": {
+    "band": 7.0,
+    "comment": {
+     "KL": "Bài chia đoạn rõ, mạch lập luận đi từng bước và cách nối câu đa dạng.",
+     "ĐM": "Câu chủ đề hai Body rõ; dùng đúng Nonetheless, Additionally, As a result, since, which, if, despite, the latter và these + danh từ (these courses, these criminals).",
+     "HC": "6/16 câu mở bằng từ nối, trong đó “For instance” dùng hai lần.",
+     "CT": "Bỏ bớt từ nối ở đầu câu đã rõ quan hệ và đổi một “For instance” thành cách mở khác."
+    },
+    "sub_comments": {
+     "CC1": "Bài có bốn đoạn, mỗi đoạn một chức năng; câu đầu hai Body nói rõ quan điểm của đoạn.",
+     "CC2": "Thứ tự ý hợp lý: lý do → cách thức → ví dụ → giới hạn ở Body 1, giải pháp 1 → giải pháp 2 ở Body 2.",
+     "CC3": "Từ nối đúng quan hệ và có nhiều cách nối trong câu, nhưng 6/16 câu mở bằng từ nối.",
+     "CC4": "Dùng đúng đại từ, this/these + danh từ, the latter và cách gọi khác (vocational training programs → these courses); không có chỗ chỉ đối tượng chưa rõ."
+    },
+    "sub_levels": {
+     "CC1": "proficient",
+     "CC2": "proficient",
+     "CC3": "proficient",
+     "CC4": "proficient"
+    }
+   },
+   "LR": {
+    "band": 6.0,
+    "comment": {
+     "KL": "Vốn từ chủ đề rộng, nhưng bài dựa nhiều vào câu theo khuôn và cụm của đề, “people” lặp nhiều lần.",
+     "ĐM": "Dùng đúng discourage people from breaking the law, root causes, social welfare, poverty line, educational rehabilitation, vocational training programs, reoffending.",
+     "HC": "“It is understandable why…”, “This essay will discuss both views…” là câu theo khuôn; “the best way to reduce crime” chép từ đề ở ba đoạn; “people” xuất hiện 7 lần.",
+     "CT": "Viết lại câu mở và câu chủ đề Body 1 bằng ý của em, rồi thay cụm của đề bằng cách nói khác (the most effective way to cut crime)."
+    },
+    "sub_comments": {
+     "LR1": "Vốn từ chủ đề rộng ở cả hai Body, nhưng có 2 câu theo khuôn, cụm “the best way to reduce crime” chép từ đề ở ba đoạn và “people” lặp 7 lần.",
+     "LR2": "Hầu hết từ chọn đúng nghĩa; “a stronger financial background” chưa đúng ý điều kiện tài chính.",
+     "LR3": "Một số cụm kết hợp chưa tự nhiên (has a thought of being criminal, some certain situations, have their own skills).",
+     "LR4": "Chỉ có 1 lỗi dạng từ (legally jobs); không có lỗi chính tả."
+    },
+    "sub_levels": {
+     "LR1": "average",
+     "LR2": "proficient",
+     "LR3": "competent",
+     "LR4": "proficient"
+    }
+   },
+   "GRA": {
+    "band": 6.0,
+    "comment": {
+     "KL": "Em dùng nhiều loại câu phức đúng, nhưng 5/16 câu còn lỗi, chủ yếu ở chia động từ.",
+     "ĐM": "Dùng đúng mệnh đề nhượng bộ (While…), nguyên nhân (Since…), mệnh đề quan hệ (who, which), điều kiện (If…), cụm rút gọn (providing…) và so sánh.",
+     "HC": "Động từ chưa chia theo chủ ngữ ở 3 câu (do not, prevent, tend); “even can put” sai trật tự từ.",
+     "CT": "Soát chủ ngữ – động từ ở từng mệnh đề trước, rồi soát vị trí trạng từ trước động từ chính (can even)."
+    },
+    "sub_comments": {
+     "GRA1": "11/16 câu (69%) không có lỗi ngữ pháp; lỗi chia động từ theo chủ ngữ lặp 3 lần.",
+     "GRA2": "Bài dùng đúng 7 loại cấu trúc: nhượng bộ, mệnh đề danh từ, nguyên nhân, mệnh đề quan hệ, điều kiện, cụm rút gọn, so sánh.",
+     "GRA3": "14/16 câu (87%) là câu phức, nhưng chỉ 9/14 câu phức không có lỗi.",
+     "GRA4": "Mức Moderate: lỗi chia động từ lặp 3 lần; các lỗi còn lại nhỏ, không làm đổi nghĩa."
+    },
+    "sub_levels": {
+     "GRA1": "average",
+     "GRA2": "proficient",
+     "GRA3": "average",
+     "GRA4": "average"
+    }
+   }
+  },
+  "errors": [
+   {
+    "sub_code": "LR1",
+    "severity": "Minor",
+    "anchor": "that the best way to",
+    "correction": "that the most effective way to",
+    "explanation": "Cụm “the best way to” chép nguyên văn từ đề, lặp lại ở Body 1 và Conclusion; người đọc vẫn hiểu. Viết lại cụm của đề bằng từ khác."
+   },
+   {
+    "sub_code": "LR1",
+    "severity": "Minor",
+    "anchor": "This essay will discuss both views before showing that",
+    "correction": "Although harsher sentences may deter some offenders, I believe that",
+    "explanation": "Câu theo khuôn chung, dùng được cho mọi đề Discussion nên chưa cho thấy ý riêng; người đọc vẫn hiểu. Nêu thẳng ý kiến kèm lý do ngắn."
+   },
+   {
+    "sub_code": "LR1",
+    "severity": "Minor",
+    "anchor": "It is understandable why some people support the idea that",
+    "correction": "Supporters of tougher punishment argue that",
+    "explanation": "Câu mở Body 1 theo khuôn và giữ cụm “the best way to reduce crimes” của đề; người đọc vẫn hiểu. Mở đoạn bằng chủ ngữ cụ thể và từ của em."
+   },
+   {
+    "sub_code": "LR3",
+    "severity": "Minor",
+    "anchor": "has a thought of being criminal",
+    "correction": "is thinking of committing a crime",
+    "explanation": "Cụm dịch từng từ nên không tự nhiên; nghĩa vẫn rõ. Dùng think of + V-ing."
+   },
+   {
+    "sub_code": "GRA1",
+    "severity": "Minor",
+    "anchor": "finally do not commit crime",
+    "correction": "finally decides not to commit a crime",
+    "explanation": "Chủ ngữ “someone” số ít cần động từ số ít; nghĩa vẫn rõ. Chia động từ theo chủ ngữ."
+   },
+   {
+    "sub_code": "LR3",
+    "severity": "Minor",
+    "anchor": "some certain situations",
+    "correction": "certain situations",
+    "explanation": "“some” và “certain” cùng nghĩa nên thừa một từ; nghĩa vẫn rõ. Chỉ dùng một từ chỉ số lượng."
+   },
+   {
+    "sub_code": "GRA1",
+    "severity": "Minor",
+    "anchor": "even can put",
+    "correction": "can even put",
+    "explanation": "Trạng từ “even” đứng sau động từ khuyết thiếu; nghĩa vẫn rõ. Đặt even giữa can và động từ chính."
+   },
+   {
+    "sub_code": "LR2",
+    "severity": "Minor",
+    "anchor": "a stronger financial background",
+    "correction": "greater financial security",
+    "explanation": "“financial background” là xuất thân, hoàn cảnh gia đình, không phải điều kiện tài chính hiện tại; người đọc vẫn đoán được. Dùng financial security, financial stability."
+   },
+   {
+    "sub_code": "LR1",
+    "severity": "Minor",
+    "anchor": "fewer people living",
+    "correction": "fewer households living",
+    "explanation": "“people” xuất hiện 7 lần trong bài mà chưa có cách gọi khác; người đọc vẫn hiểu. Chuẩn bị 2-3 cách gọi: citizens, residents, households."
+   },
+   {
+    "sub_code": "TR3",
+    "severity": "Moderate",
+    "anchor": "the crime rates may decrease",
+    "correction": "the crime rates may decrease. For example, a city that offers job training to unemployed young people often sees fewer thefts in the following years",
+    "explanation": "Ý “giảm nghèo sẽ giảm tội phạm” chưa có ví dụ; người đọc vẫn có thể hỏi “thật không?”. Thêm một ví dụ cụ thể nêu nơi, việc làm và kết quả."
+   },
+   {
+    "sub_code": "LR3",
+    "severity": "Minor",
+    "anchor": "have their own skills",
+    "correction": "acquire practical skills",
+    "explanation": "“have their own skills” chưa tự nhiên khi nói về việc học nghề; nghĩa vẫn rõ. Dùng acquire/gain skills."
+   },
+   {
+    "sub_code": "LR4",
+    "severity": "Minor",
+    "anchor": "legally jobs",
+    "correction": "legal jobs",
+    "explanation": "Trước danh từ cần tính từ “legal”, không dùng trạng từ “legally”; nghĩa vẫn rõ. Dùng tính từ khi bổ nghĩa cho danh từ."
+   },
+   {
+    "sub_code": "GRA1",
+    "severity": "Minor",
+    "anchor": "which prevent them",
+    "correction": "which prevents them",
+    "explanation": "“which” thay cho cả mệnh đề trước nên động từ chia số ít; nghĩa vẫn rõ. Chia động từ theo chủ ngữ."
+   },
+   {
+    "sub_code": "GRA1",
+    "severity": "Minor",
+    "anchor": "he tend to reoffend",
+    "correction": "he is likely to reoffend",
+    "explanation": "Chủ ngữ “he” cần động từ số ít, và thì phải hợp với “could not” phía trước; nghĩa vẫn rõ. Chia động từ theo chủ ngữ và giữ thì thống nhất."
+   },
+   {
+    "sub_code": "GRA1",
+    "severity": "Minor",
+    "anchor": "longer prison sentence is",
+    "correction": "longer prison sentences are",
+    "explanation": "Ý nói chung về án tù nên dùng số nhiều; nghĩa vẫn rõ. Danh từ đếm được nói chung dùng số nhiều."
+   }
+  ],
+  "error_count": 15,
+  "priority_criterion": "TR_TA",
+  "priority_sub": "TR_TA3",
+  "priority_override": null,
+  "split": null
+ },
+ {
+  "essay_id": "HV16",
+  "task": 2,
+  "task_type": "Discussion (Both views)",
+  "topic": "Toàn cầu hóa & bản sắc dân tộc",
+  "prompt": "Some people say that the increasing business and cultural contact between countries is a positive development, while others think that many countries will lose their national identities as a result. Discuss both views and give your opinion.",
+  "chart": null,
+  "essay": "Globalization in culture and business has become ubiquitous in contemporary society. Some individuals believe that this phenomenon brings about adverse impacts on national identities, while others argue that it is beneficial to countries' development. From my perspective, although the former opinion is undeniable, the latter outlook is predominant.\n \n There are several reasons for the loss of national identities caused by international collaboration in business and culture. Firstly, when a country excessively promotes cultural intermingling and transnational commerce, the foreign flow of information using communications could highly manipulate the local customer's buying behaviors. These consumers would purchase foreign commodities rather than domestic parity products, and as a result, local businesses that represent a country's image, possibly disappear. Another reason is that the presence of affluent nations in others could lead to a trend that citizens prefer international languages, which is advantageous for their career path, to dialects or their mother tongues. Recently in Vietnam, globalization has influenced parent's mindset to choose international schools, where their children are taught totally in English. The implication of this is that although they are experts in English, they are illiterate in their mother tongues.\n \n However, this situation is largely a helpful development. To clarify, the business exchange considerably boosts commodity circulation among nations and therefore facilitates the participating countries' economic development. This leads to situations where countries may have golden opportunities to introduce their domestic specialties to the world and enhance their countries' image. Another positive point to make is that cultural contacts encourage the diversity of culture. This variety could diminish the cultural prejudices against each other and tolerate differences among them, hence an egalitarian society, where national identities could be developed, may be formed.\n \n In conclusion, the drawbacks of globalization in business and culture are irrefutable because they probably deteriorate or even eliminate a country's identity. I am more inclined to the belief that the advantages of it are dominant because of economic and cultural opportunities that could innovate the national status of a country.",
+  "word_count": 332,
+  "overall_band": 6.0,
+  "criteria": {
+   "TR_TA": {
+    "band": 6.0,
+    "comment": {
+     "KL": "Em bàn đủ hai quan điểm và nêu rõ ý kiến nghiêng về phía tích cực, nhưng Body 2 chưa có ví dụ nào và có khẳng định tuyệt đối.",
+     "ĐM": "Body 1 có ví dụ cụ thể về trường quốc tế ở Việt Nam; mỗi ý đều có chuỗi nguyên nhân → kết quả.",
+     "HC": "Hai lợi ích ở Body 2 (kinh tế, đa dạng văn hóa) chưa có ví dụ; “they are illiterate in their mother tongues” và “irrefutable” là khẳng định tuyệt đối; bước “egalitarian society, where national identities could be developed” chưa được giải thích.",
+     "CT": "Thêm một ví dụ cụ thể cho mỗi lợi ích ở Body 2, rồi đổi các khẳng định tuyệt đối thành cách nói có mức độ (many, often)."
+    },
+    "sub_comments": {
+     "TR1": "Bài bàn đủ hai quan điểm và nêu ý kiến riêng, có Introduction, hai Body và Conclusion, 332 từ.",
+     "TR2": "Ý kiến “the latter outlook is predominant” rõ ở Introduction, có lý do ở Body 2 và nhắc lại ở Conclusion.",
+     "TR3": "Các ý có chuỗi nguyên nhân → kết quả và Body 1 có ví dụ ở Việt Nam. Body 2 chưa có ví dụ, và có 2 khẳng định tuyệt đối không có căn cứ.",
+     "TR4": "Các ý bám đúng đề về giao thương, văn hóa và bản sắc dân tộc."
+    },
+    "sub_levels": {
+     "TR_TA1": "proficient",
+     "TR_TA2": "proficient",
+     "TR_TA3": "average",
+     "TR_TA4": "proficient"
+    }
+   },
+   "CC": {
+    "band": 7.0,
+    "comment": {
+     "KL": "Bài chia đoạn rõ, mạch ý đi từng bước và cách nối câu đa dạng.",
+     "ĐM": "Dùng đúng the former, the latter, these consumers, this phenomenon, this variety, although, where, therefore, hence.",
+     "HC": "Một số câu mở bằng cụm nối dài (“Another reason is that…”, “Another positive point to make is that…”); “each other … among them” chưa rõ chỉ ai.",
+     "CT": "Rút gọn cụm mở câu (Another reason is that… → Moreover,), rồi gọi tên đối tượng thay cho “them” khi câu có nhiều danh từ số nhiều."
+    },
+    "sub_comments": {
+     "CC1": "Bài có bốn đoạn, mỗi đoạn một chức năng; câu đầu hai Body nói rõ quan điểm của đoạn.",
+     "CC2": "Thứ tự ý hợp lý: lý do 1 → lý do 2 → ví dụ ở Body 1, lợi ích kinh tế → lợi ích văn hóa ở Body 2.",
+     "CC3": "Từ nối đúng quan hệ và có nhiều cách nối trong câu; một số câu mở bằng cụm nối dài.",
+     "CC4": "Dùng đúng the former/the latter, this/these + danh từ và cách gọi khác; “each other … among them” chưa rõ đối tượng."
+    },
+    "sub_levels": {
+     "CC1": "proficient",
+     "CC2": "proficient",
+     "CC3": "proficient",
+     "CC4": "proficient"
+    }
+   },
+   "LR": {
+    "band": 6.0,
+    "comment": {
+     "KL": "Vốn từ chủ đề rộng, nhưng một số từ chọn chưa đúng nghĩa và một số cụm kết hợp chưa tự nhiên.",
+     "ĐM": "Dùng đúng transnational commerce, mother tongues, golden opportunities, domestic specialties, cultural prejudices, egalitarian society.",
+     "HC": "“parity products”, “deteriorate … identity”, “innovate the national status”, “tolerate differences” chưa đúng nghĩa; “highly manipulate”, “encourage the diversity of culture” ghép chưa tự nhiên.",
+     "CT": "Thay các từ sai nghĩa trước (deteriorate → weaken, innovate → raise), rồi học các cụm đúng: strongly influence, promote cultural diversity."
+    },
+    "sub_comments": {
+     "LR1": "Vốn từ chủ đề rộng ở cả hai Body và không lặp từ, nhưng câu mở Introduction theo khuôn.",
+     "LR2": "Có 4 từ chọn chưa đúng nghĩa (parity, tolerate, deteriorate, innovate).",
+     "LR3": "Có 4 cụm kết hợp chưa tự nhiên (flow of information using communications, highly manipulate, presence of affluent nations in others, encourage the diversity of culture).",
+     "LR4": "Không có lỗi chính tả hay dạng từ, nhưng 3 từ sai nghĩa làm người đọc phải đoán nên tiêu chí dừng ở Average."
+    },
+    "sub_levels": {
+     "LR1": "competent",
+     "LR2": "average",
+     "LR3": "average",
+     "LR4": "average"
+    }
+   },
+   "GRA": {
+    "band": 6.0,
+    "comment": {
+     "KL": "Em dùng nhiều câu phức đa dạng, nhưng 5/16 câu còn lỗi nhỏ.",
+     "ĐM": "Dùng đúng mệnh đề nhượng bộ (although…), mệnh đề quan hệ (where…), nguyên nhân (because…), kết quả (therefore) và mệnh đề danh từ.",
+     "HC": "Sở hữu cách sai ở “customer’s”, “parent’s”; “a trend that citizens prefer” thiếu giới từ; “hence” đứng trước cả một mệnh đề.",
+     "CT": "Soát sở hữu cách số nhiều (parents’) trước, rồi soát mệnh đề quan hệ cần giới từ (in which)."
+    },
+    "sub_comments": {
+     "GRA1": "11/16 câu (69%) không có lỗi ngữ pháp; lỗi ở sở hữu cách, mệnh đề quan hệ và cách nối mệnh đề.",
+     "GRA2": "Bài dùng đúng 5 loại cấu trúc: mệnh đề danh từ, nhượng bộ, mệnh đề quan hệ, nguyên nhân – kết quả, so sánh.",
+     "GRA3": "13/16 câu (81%) là câu phức, nhưng chỉ 8/13 câu phức không có lỗi.",
+     "GRA4": "Các lỗi đều nhỏ và rải rác, người đọc vẫn hiểu."
+    },
+    "sub_levels": {
+     "GRA1": "average",
+     "GRA2": "proficient",
+     "GRA3": "average",
+     "GRA4": "competent"
+    }
+   }
+  },
+  "errors": [
+   {
+    "sub_code": "LR1",
+    "severity": "Minor",
+    "anchor": "has become ubiquitous in contemporary society",
+    "correction": "Business and cultural ties between countries are growing quickly",
+    "explanation": "Câu mở theo khuôn chung, dùng được cho nhiều đề; người đọc vẫn hiểu. Mở bằng một câu nêu thẳng nội dung của đề."
+   },
+   {
+    "sub_code": "LR3",
+    "severity": "Minor",
+    "anchor": "the foreign flow of information using communications",
+    "correction": "foreign media and advertising",
+    "explanation": "Cụm dịch từng từ nên không tự nhiên; người đọc vẫn đoán được. Gọi đúng tên nguồn thông tin: media, advertising."
+   },
+   {
+    "sub_code": "LR3",
+    "severity": "Minor",
+    "anchor": "could highly manipulate",
+    "correction": "could strongly influence",
+    "explanation": "“highly” không đi với “manipulate”; nghĩa vẫn rõ. Dùng strongly influence."
+   },
+   {
+    "sub_code": "GRA1",
+    "severity": "Minor",
+    "anchor": "the local customer's buying behaviors",
+    "correction": "local customers' buying habits",
+    "explanation": "Ý nói chung về người tiêu dùng nên cần sở hữu cách số nhiều; nghĩa vẫn rõ. Danh từ số nhiều thêm dấu ' sau s."
+   },
+   {
+    "sub_code": "LR2",
+    "severity": "Moderate",
+    "anchor": "domestic parity products",
+    "correction": "similar local products",
+    "explanation": "“parity” là sự ngang bằng, không chỉ sản phẩm; người đọc phải đoán ý. Chọn từ đúng nghĩa: similar, equivalent."
+   },
+   {
+    "sub_code": "GRA1",
+    "severity": "Minor",
+    "anchor": "image, possibly disappear",
+    "correction": "image may disappear",
+    "explanation": "Câu thiếu động từ khuyết thiếu và có dấu phẩy tách chủ ngữ với động từ; nghĩa vẫn rõ. Không đặt dấu phẩy giữa chủ ngữ và động từ."
+   },
+   {
+    "sub_code": "LR3",
+    "severity": "Minor",
+    "anchor": "the presence of affluent nations in others",
+    "correction": "the influence of wealthy nations on other countries",
+    "explanation": "Cụm ghép chưa tự nhiên; nghĩa vẫn đoán được. Dùng the influence of … on …."
+   },
+   {
+    "sub_code": "GRA1",
+    "severity": "Minor",
+    "anchor": "a trend that citizens prefer",
+    "correction": "a trend in which citizens prefer",
+    "explanation": "Mệnh đề quan hệ cần giới từ vì “trend” không làm tân ngữ của “prefer”; nghĩa vẫn rõ. Dùng in which khi danh từ chỉ tình huống."
+   },
+   {
+    "sub_code": "GRA1",
+    "severity": "Minor",
+    "anchor": "influenced parent's mindset to choose",
+    "correction": "encouraged parents to choose",
+    "explanation": "Sở hữu cách số ít chưa đúng ý, và cấu trúc “influence mindset to do” chưa đúng; nghĩa vẫn rõ. Dùng encourage + somebody + to V."
+   },
+   {
+    "sub_code": "TR3",
+    "severity": "Minor",
+    "anchor": "they are illiterate in their mother tongues",
+    "correction": "many of them read and write poorly in their mother tongue",
+    "explanation": "Khẳng định tuyệt đối không có căn cứ; người đọc dễ thấy phóng đại. Dùng từ có mức độ như many, often."
+   },
+   {
+    "sub_code": "TR3",
+    "severity": "Moderate",
+    "anchor": "boosts commodity circulation among nations",
+    "correction": "boosts trade among nations. For example, Vietnamese coffee is now sold in many countries, which brings income to local farmers",
+    "explanation": "Lợi ích kinh tế chỉ có giải thích chung, chưa có ví dụ; người đọc vẫn có thể hỏi “thật không?”. Thêm một ví dụ cụ thể sau câu giải thích."
+   },
+   {
+    "sub_code": "CC4",
+    "severity": "Minor",
+    "anchor": "enhance their countries' image",
+    "correction": "enhance their image",
+    "explanation": "“countries” vừa là chủ ngữ của câu nên lặp lại không cần thiết; nghĩa vẫn rõ. Dùng their khi đối tượng đã rõ."
+   },
+   {
+    "sub_code": "LR3",
+    "severity": "Minor",
+    "anchor": "encourage the diversity of culture",
+    "correction": "promote cultural diversity",
+    "explanation": "Cụm ghép chưa tự nhiên; nghĩa vẫn rõ. Dùng promote cultural diversity."
+   },
+   {
+    "sub_code": "LR2",
+    "severity": "Minor",
+    "anchor": "tolerate differences among them",
+    "correction": "encourage people to accept their differences",
+    "explanation": "Chủ ngữ “this variety” không thể “tolerate”; người đọc vẫn đoán được. Chọn động từ hợp với chủ ngữ."
+   },
+   {
+    "sub_code": "GRA1",
+    "severity": "Minor",
+    "anchor": "hence an egalitarian society",
+    "correction": "and, as a result, a more equal society",
+    "explanation": "“hence” không nối trực tiếp một mệnh đề có động từ; người đọc phải đọc lại. Dùng and as a result trước mệnh đề."
+   },
+   {
+    "sub_code": "TR3",
+    "severity": "Moderate",
+    "anchor": "where national identities could be developed",
+    "correction": "where people feel proud to share their own traditions",
+    "explanation": "Câu chưa giải thích vì sao xã hội bình đẳng lại giúp phát triển bản sắc dân tộc; người đọc phải tự bổ sung. Nêu cách thức ngay trong câu."
+   },
+   {
+    "sub_code": "TR3",
+    "severity": "Minor",
+    "anchor": "are irrefutable",
+    "correction": "are real",
+    "explanation": "“irrefutable” là khẳng định tuyệt đối; người đọc dễ thấy thiếu căn cứ. Dùng từ có mức độ."
+   },
+   {
+    "sub_code": "LR2",
+    "severity": "Moderate",
+    "anchor": "deteriorate",
+    "correction": "weaken",
+    "explanation": "“deteriorate” không có tân ngữ; người đọc phải đoán ý. Dùng weaken, erode khi có tân ngữ."
+   },
+   {
+    "sub_code": "LR2",
+    "severity": "Moderate",
+    "anchor": "innovate the national status",
+    "correction": "raise the international profile",
+    "explanation": "“innovate” là đổi mới, không đi với “status”; người đọc phải đoán ý. Chọn động từ đúng ý: raise, improve."
+   }
+  ],
+  "error_count": 19,
+  "priority_criterion": "TR_TA",
+  "priority_sub": "TR_TA3",
+  "priority_override": null,
+  "split": null
+ },
+ {
+  "essay_id": "HV17",
+  "task": 2,
+  "task_type": "Problem-Solution",
+  "topic": "Xã hội & mạng xã hội",
+  "prompt": "Many people say that today there is a general increase in antisocial behavior and lack of respect for others. What might have caused this situation, and what can be done to improve it?",
+  "chart": null,
+  "essay": "Societally inappropriate manners and mutual disrespect are becoming more and more ubiquitous in contemporary society, possibly caused by the toxicity of social networks. To tackle this problem, authorities and platform developers should cooperate to regulate the standard of behaviour on these sites.\n \n Firstly, the rise of antisocial behaviour and a lack of mutual respect for others are said to originate from detrimental content on social platforms. Numerous sites, such as Facebook or TikTok, are places where individuals can freely convey their statuses and share videos, which is not always user-friendly and legitimate. For example, several pieces of information and clips on Facebook, the most popular social network in Vietnam, can contain personal abuse or even sexual harassment, which can influence the way users react to these detrimental experiences, gradually forming aggressive and unethical behaviour both online and offline. This leads to a situation where people may have more disrespectful behaviour towards each other and even commit crimes or violations.\n \n To resolve the issues, collaboration between governments and platform providers is essential. On the one hand, authorities should strictly manage social media or websites in implementing the regulation and community guidelines. Specifically, content relating to personal offences or regional discrimination should be punished suitably as a precedent to deter users from offending. On the other hand, platform developers need to censor and filter the content on their sites more efficiently and innovate the report feature to create a healthy cyberspace for their customers. With the combined effort of both authorities and developers, internet users may not be poisoned by the adverse aspects of social platforms, so that the growth of disrespectful and antisocial manners can be curbed.\n \n In conclusion, toxic online content is believed to increase inappropriate behaviour among the population. However, this problem can be solved with cooperation between governments and providers to purify cyberspace.",
+  "word_count": 305,
+  "overall_band": 7.0,
+  "criteria": {
+   "TR_TA": {
+    "band": 8.0,
+    "comment": {
+     "KL": "Em trả lời đủ hai phần của đề (nguyên nhân và giải pháp), mỗi phần được giải thích tới kết quả.",
+     "ĐM": "Body 1 có chuỗi nội dung độc hại → người dùng tiếp xúc → hành vi hung hăng → thiếu tôn trọng, kèm ví dụ Facebook ở Việt Nam; Body 2 có hai giải pháp, mỗi giải pháp nêu rõ ai làm gì.",
+     "HC": "Bước “can influence the way users react to these detrimental experiences” chưa nói rõ vì sao xem nội dung xấu lại thay đổi cách cư xử.",
+     "CT": "Thêm một câu giải thích cách thức ở Body 1 (người dùng thấy lời xúc phạm mỗi ngày nên coi đó là bình thường)."
+    },
+    "sub_comments": {
+     "TR1": "Bài trả lời đủ hai phần nguyên nhân và giải pháp, có Introduction, hai Body và Conclusion, 305 từ.",
+     "TR2": "Introduction nêu rõ nguyên nhân và hướng giải pháp; hai Body đi đúng hướng đó.",
+     "TR3": "Nguyên nhân và hai giải pháp đều có giải thích tới kết quả; Body 1 có ví dụ Facebook ở Việt Nam. Một bước giải thích về cách người dùng thay đổi hành vi còn chung.",
+     "TR4": "Mọi ý bám đúng đề về hành vi thiếu tôn trọng và cách cải thiện."
+    },
+    "sub_levels": {
+     "TR_TA1": "proficient",
+     "TR_TA2": "proficient",
+     "TR_TA3": "proficient",
+     "TR_TA4": "proficient"
+    }
+   },
+   "CC": {
+    "band": 7.0,
+    "comment": {
+     "KL": "Bài chia đoạn rõ và mạch ý hợp lý, nhưng một số từ nối chưa đúng quan hệ và dùng nhiều ở đầu câu.",
+     "ĐM": "Câu đầu hai Body nói rõ ý chính; dùng đúng Specifically, For example, where, which, so that và these + danh từ (these sites, these detrimental experiences).",
+     "HC": "“Firstly” dùng khi chỉ có một nguyên nhân; “On the one hand… On the other hand” dùng cho hai giải pháp bổ sung, không đối lập; 7/13 câu mở bằng từ nối.",
+     "CT": "Bỏ “Firstly” và thay cặp “On the one hand / On the other hand” bằng First / Second, rồi bỏ bớt từ nối đầu câu đã rõ quan hệ."
+    },
+    "sub_comments": {
+     "CC1": "Bài có bốn đoạn, mỗi đoạn một chức năng; câu đầu hai Body nói rõ ý chính.",
+     "CC2": "Thứ tự ý hợp lý: nguyên nhân → ví dụ → hệ quả ở Body 1, giải pháp 1 → giải pháp 2 → kết quả ở Body 2.",
+     "CC3": "Từ nối dùng đúng ở hầu hết các câu, nhưng “Firstly” và cặp “On the one hand / On the other hand” chưa đúng quan hệ; 7/13 câu mở bằng từ nối.",
+     "CC4": "Dùng đúng their, this/these + danh từ và cách gọi khác (social networks → social platforms, cyberspace), nhưng “which is” ở Body 1 chưa rõ chỉ “sites” hay việc chia sẻ."
+    },
+    "sub_levels": {
+     "CC1": "proficient",
+     "CC2": "proficient",
+     "CC3": "competent",
+     "CC4": "competent"
+    }
+   },
+   "LR": {
+    "band": 7.0,
+    "comment": {
+     "KL": "Vốn từ chủ đề rộng, nhưng câu mở theo khuôn và một số cụm kết hợp chưa tự nhiên.",
+     "ĐM": "Dùng đúng personal abuse, sexual harassment, regional discrimination, deter users from offending, censor and filter, curbed.",
+     "HC": "“user-friendly”, “innovate the report feature” chưa đúng nghĩa; “convey their statuses”, “punished suitably” chưa tự nhiên; câu mở “more and more ubiquitous in contemporary society” theo khuôn.",
+     "CT": "Thay từ sai nghĩa trước (user-friendly → appropriate, innovate → improve), rồi học cụm đúng: post updates, punished appropriately."
+    },
+    "sub_comments": {
+     "LR1": "Vốn từ chủ đề rộng ở cả hai Body, nhưng câu mở Introduction theo khuôn.",
+     "LR2": "Hầu hết từ chọn đúng nghĩa; “user-friendly” và “innovate” chưa đúng ý.",
+     "LR3": "Có 3 cụm kết hợp chưa tự nhiên (convey their statuses, have more disrespectful behaviour, punished suitably).",
+     "LR4": "Có 1 lỗi dạng từ (Societally); chính tả đúng và nhất quán kiểu Anh."
+    },
+    "sub_levels": {
+     "LR1": "competent",
+     "LR2": "competent",
+     "LR3": "competent",
+     "LR4": "proficient"
+    }
+   },
+   "GRA": {
+    "band": 7.0,
+    "comment": {
+     "KL": "Em dùng câu phức và câu bị động chính xác; chỉ 2 câu còn lỗi nhỏ.",
+     "ĐM": "Dùng đúng câu bị động (are said to…, should be punished), mệnh đề quan hệ (where…), cụm rút gọn (forming…, relating to…), so that và so sánh nhất.",
+     "HC": "“which is not always user-friendly” chia số ít trong khi chỉ “sites”; “in implementing the regulation” dùng sai giới từ.",
+     "CT": "Soát động từ sau which theo danh từ được chỉ trước, rồi dùng by + V-ing khi nói cách thực hiện."
+    },
+    "sub_comments": {
+     "GRA1": "11/13 câu (85%) không có lỗi ngữ pháp; 2 lỗi nhỏ ở chia động từ sau which và giới từ.",
+     "GRA2": "Bài dùng đúng 5 loại cấu trúc: cụm rút gọn, mệnh đề quan hệ, bị động, so that, so sánh.",
+     "GRA3": "6/13 câu (46%) là câu phức; 5/6 câu phức không có lỗi.",
+     "GRA4": "Lỗi nhỏ và rải rác, không ảnh hưởng việc hiểu."
+    },
+    "sub_levels": {
+     "GRA1": "competent",
+     "GRA2": "proficient",
+     "GRA3": "competent",
+     "GRA4": "proficient"
+    }
+   }
+  },
+  "errors": [
+   {
+    "sub_code": "LR4",
+    "severity": "Minor",
+    "anchor": "Societally inappropriate manners",
+    "correction": "Socially inappropriate behaviour",
+    "explanation": "Sai dạng từ: trạng từ đúng là “socially”; người đọc vẫn hiểu. Dùng socially trước tính từ."
+   },
+   {
+    "sub_code": "LR1",
+    "severity": "Minor",
+    "anchor": "are becoming more and more ubiquitous in contemporary society",
+    "correction": "are becoming increasingly common",
+    "explanation": "Cụm theo khuôn chung, dùng được cho nhiều đề; người đọc vẫn hiểu. Mở bằng câu nêu thẳng nội dung của đề."
+   },
+   {
+    "sub_code": "CC3",
+    "severity": "Minor",
+    "anchor": "Firstly, the rise",
+    "correction": "The rise",
+    "explanation": "“Firstly” báo hiệu còn nguyên nhân thứ hai nhưng bài chỉ nêu một nguyên nhân; người đọc chờ ý tiếp theo. Chỉ dùng Firstly khi có Secondly."
+   },
+   {
+    "sub_code": "LR3",
+    "severity": "Minor",
+    "anchor": "convey their statuses",
+    "correction": "post updates",
+    "explanation": "“convey statuses” không phải cách nói tự nhiên khi đăng bài trên mạng; nghĩa vẫn rõ. Dùng post updates, post content."
+   },
+   {
+    "sub_code": "GRA1",
+    "severity": "Minor",
+    "anchor": "which is not always",
+    "correction": "and this content is not always",
+    "explanation": "“which is” chia số ít trong khi danh từ đứng trước là “sites”, nên người đọc không rõ “which” chỉ gì. Gọi tên đối tượng khi mệnh đề quan hệ đứng xa danh từ."
+   },
+   {
+    "sub_code": "LR2",
+    "severity": "Minor",
+    "anchor": "user-friendly",
+    "correction": "appropriate",
+    "explanation": "“user-friendly” là dễ sử dụng, không mang nghĩa phù hợp hay an toàn; người đọc vẫn đoán được. Chọn từ đúng ý: appropriate, safe."
+   },
+   {
+    "sub_code": "TR3",
+    "severity": "Minor",
+    "anchor": "can influence the way users react to these detrimental experiences",
+    "correction": "can make users treat insults as normal after seeing them every day",
+    "explanation": "Bước giải thích còn chung, chưa nói rõ vì sao xem nội dung xấu lại làm người dùng cư xử hung hăng. Nêu cách thức cụ thể."
+   },
+   {
+    "sub_code": "LR3",
+    "severity": "Minor",
+    "anchor": "have more disrespectful behaviour",
+    "correction": "behave more disrespectfully",
+    "explanation": "“have behaviour” không tự nhiên; nghĩa vẫn rõ. Dùng động từ behave + trạng từ."
+   },
+   {
+    "sub_code": "CC3",
+    "severity": "Minor",
+    "anchor": "On the one hand, authorities",
+    "correction": "First, authorities",
+    "explanation": "“On the one hand” dùng cho hai ý đối lập, còn hai giải pháp ở đây bổ sung cho nhau; nghĩa vẫn rõ. Dùng First / Second cho các ý bổ sung."
+   },
+   {
+    "sub_code": "GRA1",
+    "severity": "Minor",
+    "anchor": "in implementing the regulation",
+    "correction": "by implementing regulations",
+    "explanation": "Khi nói cách thực hiện, dùng “by” + V-ing; nghĩa vẫn rõ. Dùng by + V-ing."
+   },
+   {
+    "sub_code": "LR3",
+    "severity": "Minor",
+    "anchor": "punished suitably",
+    "correction": "punished appropriately",
+    "explanation": "“suitably” không phải cách kết hợp tự nhiên với “punished”; nghĩa vẫn rõ. Dùng punished appropriately/severely."
+   },
+   {
+    "sub_code": "CC3",
+    "severity": "Minor",
+    "anchor": "On the other hand, platform developers",
+    "correction": "Second, platform developers",
+    "explanation": "Cặp “On the one hand / On the other hand” chỉ hai ý đối lập; ở đây là hai giải pháp bổ sung. Dùng Second hoặc In addition."
+   },
+   {
+    "sub_code": "LR2",
+    "severity": "Minor",
+    "anchor": "innovate the report feature",
+    "correction": "improve the reporting feature",
+    "explanation": "“innovate” là đổi mới, thường không có tân ngữ là một tính năng cụ thể; nghĩa vẫn đoán được. Dùng improve, upgrade."
+   }
+  ],
+  "error_count": 13,
+  "priority_criterion": "GRA",
+  "priority_sub": "GRA1",
+  "priority_override": null,
+  "split": null
+ },
+ {
+  "essay_id": "HV13",
+  "task": 2,
+  "task_type": "Opinion (Agree/Disagree)",
+  "topic": "Giáo dục & âm nhạc",
+  "prompt": "Some educationalists say that every child should be taught how to play a musical instrument. To what extent do you agree or disagree?",
+  "chart": null,
+  "essay": "Many people believe that all children should be given the opportunity to learn a musical instrument. I completely agree with this idea, for a variety of reasons.\n \n The ability to play music brings many benefits that all children should experience. The main benefit, in my opinion, is the joy that comes from creating musical sounds, melodies, rhythms and songs on an instrument. Such enjoyment can be even more intense when people play music together in a band, or perhaps even in a full orchestra. A second key reason to learn a musical instrument is that habitual practice requires discipline and patience, both of which are useful life skills. Daily piano practice, for example, could include repetition of musical phrases and gradual mastery of a full song or piece of music.\n \n It would be easy to make learning an instrument compulsory in schools, in the same way that maths and science are. I believe that this should be done at primary school age, when children are most receptive to learning new skills. With a relatively small amount of funding, governments could help schools to buy a musical instrument for every child. For example, they could invest in a set of electronic keyboards, some inexpensive guitars, and perhaps some woodwind and percussion instruments. Children could then choose an instrument and receive a certain amount of scheduled tuition each week.\n \n In conclusion, I would like all children to enjoy being able to play a musical instrument, and I believe that this is an achievable goal for schools to have.",
+  "word_count": 251,
+  "overall_band": 7.0,
+  "criteria": {
+   "TR_TA": {
+    "band": 6.0,
+    "comment": {
+     "KL": "Em giữ một lập trường ủng hộ rõ ràng với hai lý do có giải thích, nhưng Introduction viết lại đề thành “được tạo cơ hội học” nên lệch ý “phải được dạy” của đề.",
+     "ĐM": "Body 1 nêu niềm vui khi chơi nhạc và kỷ luật khi luyện tập; Body 2 nêu cách thực hiện cụ thể: dạy từ tiểu học, mua keyboard, guitar, có giờ học hằng tuần.",
+     "HC": "“should be given the opportunity to learn” nhẹ hơn “should be taught” của đề; bài không nhắc ý kiến trái chiều; “useful life skills” chưa nói rõ lợi ích gì.",
+     "CT": "Viết lại câu đầu Introduction giữ đúng ý “every child should be taught”, rồi thêm một câu nhượng bộ và phản bác ở Body 2 (chi phí, thời gian học)."
+    },
+    "sub_comments": {
+     "TR1": "Bài có Introduction, hai Body và Conclusion, 256 từ, trả lời trực tiếp câu hỏi đồng ý đến mức nào.",
+     "TR2": "Lập trường “completely agree” rõ và nhất quán, hai Body đều ủng hộ, nhưng bài không nhắc ý kiến trái chiều lần nào.",
+     "TR3": "Các ý có giải thích và ví dụ (luyện piano hằng ngày, đầu tư keyboard, guitar). Bước “useful life skills” còn chung.",
+     "TR4": "Các ý bám đề, nhưng Introduction viết lại đề thành “given the opportunity to learn”, nhẹ hơn “should be taught”."
+    },
+    "sub_levels": {
+     "TR_TA1": "proficient",
+     "TR_TA2": "competent",
+     "TR_TA3": "proficient",
+     "TR_TA4": "average"
+    }
+   },
+   "CC": {
+    "band": 7.0,
+    "comment": {
+     "KL": "Bài chia đoạn rõ, mạch ý tự nhiên và cách nối câu đa dạng, không lạm dụng từ nối.",
+     "ĐM": "Dùng đúng Such enjoyment, both of which, this idea, in the same way that, when, then; chỉ 2/13 câu mở bằng từ nối.",
+     "HC": "Câu đầu Body 1 “brings many benefits” còn chung, phải đọc câu thứ hai mới biết lợi ích gì.",
+     "CT": "Viết câu đầu Body 1 nêu thẳng hai lợi ích (joy and discipline)."
+    },
+    "sub_comments": {
+     "CC1": "Bài có bốn đoạn, mỗi đoạn một chức năng; câu đầu Body 1 còn chung nhưng câu thứ hai làm rõ ý.",
+     "CC2": "Thứ tự ý hợp lý: lợi ích 1 → lợi ích 2 → cách thực hiện; không có chỗ nhảy ý.",
+     "CC3": "Từ nối đúng quan hệ, ít ở đầu câu, và có nhiều cách nối trong câu.",
+     "CC4": "Dùng đúng they, this idea, such + danh từ, both of which và cách gọi khác; không có chỗ chỉ đối tượng chưa rõ."
+    },
+    "sub_levels": {
+     "CC1": "proficient",
+     "CC2": "proficient",
+     "CC3": "proficient",
+     "CC4": "proficient"
+    }
+   },
+   "LR": {
+    "band": 8.0,
+    "comment": {
+     "KL": "Vốn từ chủ đề rộng, chính xác và tự nhiên.",
+     "ĐM": "Dùng đúng habitual practice, gradual mastery, receptive to learning new skills, woodwind and percussion instruments, scheduled tuition.",
+     "HC": "Conclusion giữ nguyên cụm “to play a musical instrument” của đề.",
+     "CT": "Viết lại cụm của đề ở Conclusion bằng cách nói khác (to make music, to play an instrument)."
+    },
+    "sub_comments": {
+     "LR1": "Vốn từ chủ đề rộng ở cả hai Body và không lặp từ; Conclusion giữ một cụm của đề.",
+     "LR2": "Từ chọn đúng nghĩa và đúng văn phong học thuật.",
+     "LR3": "Các cụm kết hợp tự nhiên: habitual practice, gradual mastery, receptive to learning, scheduled tuition.",
+     "LR4": "Không có lỗi chính tả hay dạng từ."
+    },
+    "sub_levels": {
+     "LR1": "proficient",
+     "LR2": "proficient",
+     "LR3": "proficient",
+     "LR4": "proficient"
+    }
+   },
+   "GRA": {
+    "band": 7.0,
+    "comment": {
+     "KL": "Bài không có lỗi ngữ pháp, nhưng loại cấu trúc câu còn ít.",
+     "ĐM": "Dùng đúng mệnh đề danh từ, mệnh đề quan hệ (both of which…, when…), câu bị động và so sánh (even more intense, most receptive).",
+     "HC": "Bài chưa có câu nhượng bộ, điều kiện hay cụm rút gọn.",
+     "CT": "Thêm một câu nhượng bộ (Although…) ở Body 2 khi nhắc ý kiến trái chiều, và một cụm rút gọn ở Body 1."
+    },
+    "sub_comments": {
+     "GRA1": "Cả 13 câu đều không có lỗi ngữ pháp và dấu câu.",
+     "GRA2": "Bài dùng đúng 4 loại cấu trúc: mệnh đề danh từ, mệnh đề quan hệ, bị động, so sánh; chưa có nhượng bộ, điều kiện hay cụm rút gọn.",
+     "GRA3": "8/13 câu (62%) là câu phức và đều đúng.",
+     "GRA4": "Không có lỗi ngữ pháp ảnh hưởng việc hiểu."
+    },
+    "sub_levels": {
+     "GRA1": "proficient",
+     "GRA2": "competent",
+     "GRA3": "proficient",
+     "GRA4": "proficient"
+    }
+   }
+  },
+  "errors": [
+   {
+    "sub_code": "TR4",
+    "severity": "Moderate",
+    "anchor": "all children should be given the opportunity to learn a musical instrument",
+    "correction": "every child should be taught to play a musical instrument at school",
+    "explanation": "Đề nói trẻ “phải được dạy”, còn câu này nói trẻ “được tạo cơ hội học”, nhẹ hơn ý của đề; lập trường “completely agree” vì vậy đồng ý với một ý khác. Viết lại đề giữ đúng mức độ của nhận định."
+   },
+   {
+    "sub_code": "CC1",
+    "severity": "Minor",
+    "anchor": "brings many benefits",
+    "correction": "brings joy and builds discipline",
+    "explanation": "Câu đầu Body 1 dùng danh từ chung “benefits”, phải đọc câu sau mới biết lợi ích gì; người đọc vẫn hiểu. Nêu thẳng ý chính trong câu chủ đề."
+   },
+   {
+    "sub_code": "TR3",
+    "severity": "Minor",
+    "anchor": "both of which are useful life skills",
+    "correction": "both of which help children focus on schoolwork and keep trying when tasks are difficult",
+    "explanation": "“useful life skills” còn chung, chưa cho thấy kỷ luật và kiên nhẫn giúp trẻ như thế nào. Nêu kết quả cụ thể."
+   },
+   {
+    "sub_code": "TR2",
+    "severity": "Minor",
+    "anchor": "It would be easy",
+    "correction": "Although some argue that schools lack time and money, it would be easy",
+    "explanation": "Bài không nhắc ý kiến trái chiều lần nào nên lập trường chưa được thử thách. Thêm một vế nhượng bộ rồi phản bác."
+   },
+   {
+    "sub_code": "LR1",
+    "severity": "Minor",
+    "anchor": "to play a musical instrument",
+    "correction": "to make music",
+    "explanation": "Cụm “to play a musical instrument” chép nguyên văn từ đề; người đọc vẫn hiểu. Viết lại cụm của đề bằng cách nói khác."
+   }
+  ],
+  "error_count": 5,
+  "priority_criterion": "TR_TA",
+  "priority_sub": "TR_TA4",
+  "priority_override": null,
+  "split": null
+ },
+ {
+  "essay_id": "HV19",
+  "task": 2,
+  "task_type": "Two-part Question",
+  "topic": "Gia đình & sự nghiệp",
+  "prompt": "More people decided to have children at a later age than in the past. Why? Do advantages of this outweigh disadvantages?",
+  "chart": null,
+  "essay": "Starting a family later than in the past has become more and more ubiquitous in contemporary society because people consider their career a priority. Although it is beneficial since individuals have more time for personal career development, I believe that its drawback, which deteriorates maternal health during the period of gestation, overshadows the mentioned benefit.\n \n Firstly, the intense competitiveness in the workplace leads to the phenomenon where numerous families procrastinate parenthood and prioritize their work. To be examplify, if a female employees get pregnant during their working period, they may need maternity leave before and after giving birth to take care of their children. This process may last for months, and it could be taxing for these mothers to acclimatise to the working environment when they are back, which could be an obstacle to their job promotion. The implication of this situation is that several employees decide to postpone giving birth to concentrate on their career path.\n \n This trend has been argued to have merit and demerit to some extent. On the one hand, this decision is advantageous because it provides individuals with a larger time budget for personal achievement. Specifically, instead of allocating time to childcare, which may be time-consuming, they can totally focus on their work to better their position in the organisation and their social status. However, in terms of biological development, the older the mothers are, the more detrimentally the pregnancy can impact their health. To explain, maternal stamina and metabolism diminish as they get older, so if they get pregnant at a late age, their bodies may be unbearable. This leads to a situation where mothers and their children can be endangered.\n \n In conclusion, more people delay having children because they prioritize their careers. This is understandable since it provides them with more opportunities for individual advancement, but I think its disadvantage, relating to the mothers and their children's health, outweighs its advantage.",
+  "word_count": 314,
+  "overall_band": 6.5,
+  "criteria": {
+   "TR_TA": {
+    "band": 6.0,
+    "comment": {
+     "KL": "Em trả lời đủ hai câu hỏi (vì sao và lợi có lớn hơn hại không) với lập trường rõ, nhưng ý về sức khỏe người mẹ chưa có dẫn chứng.",
+     "ĐM": "Body 1 có chuỗi cạnh tranh nơi làm việc → nghỉ thai sản → khó quay lại công việc → hoãn sinh con; lập trường “disadvantage outweighs” nhất quán từ Introduction đến Conclusion.",
+     "HC": "Ý “mang thai muộn ảnh hưởng sức khỏe” ở Body 2 chỉ có giải thích chung, chưa có ví dụ hay số liệu; Body 2 chưa nói rõ vì sao bất lợi này nặng hơn lợi ích.",
+     "CT": "Thêm một dẫn chứng cụ thể cho ý sức khỏe (một độ tuổi, một nguy cơ), rồi thêm một câu so sánh trực tiếp lợi ích nghề nghiệp với rủi ro sức khỏe."
+    },
+    "sub_comments": {
+     "TR1": "Bài trả lời đủ hai câu hỏi của đề, có Introduction, hai Body và Conclusion, 318 từ.",
+     "TR2": "Lập trường “its drawback… overshadows the mentioned benefit” rõ ở Introduction và nhắc lại ở Conclusion.",
+     "TR3": "Body 1 có chuỗi nguyên nhân rõ và tình huống cụ thể. Ý sức khỏe ở Body 2 cần dẫn chứng nhưng chưa có.",
+     "TR4": "Mọi ý bám đúng đề về việc sinh con muộn, nguyên nhân và lợi hại."
+    },
+    "sub_levels": {
+     "TR_TA1": "proficient",
+     "TR_TA2": "proficient",
+     "TR_TA3": "average",
+     "TR_TA4": "proficient"
+    }
+   },
+   "CC": {
+    "band": 7.0,
+    "comment": {
+     "KL": "Bài chia đoạn rõ, mạch ý hợp lý và cách nối câu đa dạng, nhưng một nửa số câu mở bằng từ nối.",
+     "ĐM": "Dùng đúng because, although, since, where, if, the older… the more… và this + danh từ (this process, this trend, this decision).",
+     "HC": "“Firstly” dùng khi Body 1 chỉ có một lý do; 7/14 câu mở bằng từ nối (To be examplify, On the one hand, Specifically, However, To explain…).",
+     "CT": "Bỏ “Firstly” và một số từ nối đầu câu đã rõ quan hệ, rồi giữ lại các từ nối cho chỗ chuyển ý chính."
+    },
+    "sub_comments": {
+     "CC1": "Bài có bốn đoạn, mỗi đoạn một chức năng; câu đầu Body 2 còn chung nhưng câu sau làm rõ ý.",
+     "CC2": "Thứ tự ý hợp lý: nguyên nhân → tình huống → kết quả ở Body 1, lợi ích → bất lợi ở Body 2.",
+     "CC3": "Từ nối dùng đúng ở hầu hết các câu, nhưng “Firstly” không có ý thứ hai và 7/14 câu mở bằng từ nối.",
+     "CC4": "Dùng đúng đại từ, this + danh từ và cách gọi khác (have children later → starting a family later, delay having children); bài mới dùng 3 loại cách chỉ đối tượng."
+    },
+    "sub_levels": {
+     "CC1": "proficient",
+     "CC2": "proficient",
+     "CC3": "competent",
+     "CC4": "competent"
+    }
+   },
+   "LR": {
+    "band": 7.0,
+    "comment": {
+     "KL": "Vốn từ chủ đề rộng, nhưng một số động từ chọn chưa đúng nghĩa và câu mở theo khuôn.",
+     "ĐM": "Dùng đúng maternity leave, acclimatise to the working environment, period of gestation, maternal stamina and metabolism, individual advancement.",
+     "HC": "“deteriorates maternal health”, “procrastinate parenthood”, “their bodies may be unbearable” chưa đúng nghĩa; “more and more ubiquitous in contemporary society” theo khuôn.",
+     "CT": "Thay các động từ sai nghĩa trước (deteriorate → harm, procrastinate → postpone), rồi viết lại câu mở bằng từ của em."
+    },
+    "sub_comments": {
+     "LR1": "Vốn từ chủ đề rộng ở cả hai Body và không lặp từ quá mức, nhưng câu mở theo khuôn và giữ cụm “than in the past” của đề.",
+     "LR2": "Có 3 từ chọn chưa đúng nghĩa (deteriorates, procrastinate, unbearable).",
+     "LR3": "Các cụm kết hợp tự nhiên: maternity leave, acclimatise to the working environment, allocating time to childcare.",
+     "LR4": "Không có lỗi chính tả; một từ dùng kiểu chính tả Mỹ (prioritize) trong bài viết theo kiểu Anh."
+    },
+    "sub_levels": {
+     "LR1": "competent",
+     "LR2": "competent",
+     "LR3": "proficient",
+     "LR4": "proficient"
+    }
+   },
+   "GRA": {
+    "band": 7.0,
+    "comment": {
+     "KL": "Em dùng nhiều loại câu phức chính xác; chỉ 2 câu còn lỗi nhỏ.",
+     "ĐM": "Dùng đúng mệnh đề nhượng bộ, nguyên nhân, mệnh đề quan hệ (which, where), điều kiện (if…), mệnh đề danh từ và cấu trúc so sánh kép (the older…, the more…).",
+     "HC": "“To be examplify” sai cấu trúc; “a female employees” dùng a với danh từ số nhiều; “merit and demerit” thiếu số nhiều.",
+     "CT": "Soát a/an với danh từ số nhiều trước, rồi dùng đúng cụm For example thay cho “To be examplify”."
+    },
+    "sub_comments": {
+     "GRA1": "12/14 câu (86%) không có lỗi ngữ pháp; 2 lỗi nhỏ ở mạo từ và số nhiều.",
+     "GRA2": "Bài dùng đúng 6 loại cấu trúc: nguyên nhân, nhượng bộ, mệnh đề quan hệ, mệnh đề danh từ, điều kiện, so sánh kép.",
+     "GRA3": "13/14 câu (93%) là câu phức; chỉ 1 câu phức còn lỗi.",
+     "GRA4": "Lỗi nhỏ và rải rác, không ảnh hưởng việc hiểu."
+    },
+    "sub_levels": {
+     "GRA1": "competent",
+     "GRA2": "proficient",
+     "GRA3": "proficient",
+     "GRA4": "proficient"
+    }
+   }
+  },
+  "errors": [
+   {
+    "sub_code": "LR1",
+    "severity": "Minor",
+    "anchor": "has become more and more ubiquitous in contemporary society",
+    "correction": "is becoming increasingly common",
+    "explanation": "Cụm theo khuôn chung, dùng được cho nhiều đề; người đọc vẫn hiểu. Mở bằng câu nêu thẳng nội dung của đề."
+   },
+   {
+    "sub_code": "LR2",
+    "severity": "Minor",
+    "anchor": "deteriorates maternal health",
+    "correction": "harms maternal health",
+    "explanation": "“deteriorate” thường không có tân ngữ; nghĩa vẫn rõ. Dùng harm, damage khi có tân ngữ."
+   },
+   {
+    "sub_code": "CC3",
+    "severity": "Minor",
+    "anchor": "Firstly, the intense competitiveness",
+    "correction": "The main reason is that the intense competitiveness",
+    "explanation": "“Firstly” báo hiệu còn lý do thứ hai nhưng Body 1 chỉ có một lý do; người đọc chờ ý tiếp theo. Chỉ dùng Firstly khi có Secondly."
+   },
+   {
+    "sub_code": "LR2",
+    "severity": "Minor",
+    "anchor": "procrastinate parenthood",
+    "correction": "postpone parenthood",
+    "explanation": "“procrastinate” là trì hoãn việc nên làm và thường không có tân ngữ; nghĩa vẫn rõ. Dùng postpone, delay."
+   },
+   {
+    "sub_code": "LR4",
+    "severity": "Minor",
+    "anchor": "prioritize their work",
+    "correction": "prioritise their work",
+    "explanation": "Bài viết theo chính tả Anh (acclimatise, organisation) nhưng chỗ này dùng chính tả Mỹ; người đọc vẫn hiểu. Giữ một kiểu chính tả trong cả bài."
+   },
+   {
+    "sub_code": "GRA1",
+    "severity": "Minor",
+    "anchor": "To be examplify",
+    "correction": "For example",
+    "explanation": "Cụm sai cấu trúc và sai dạng từ (exemplify); nghĩa vẫn đoán được. Dùng For example hoặc For instance."
+   },
+   {
+    "sub_code": "GRA1",
+    "severity": "Minor",
+    "anchor": "a female employees",
+    "correction": "female employees",
+    "explanation": "“a” không đi với danh từ số nhiều; nghĩa vẫn rõ. Bỏ a trước danh từ số nhiều."
+   },
+   {
+    "sub_code": "GRA1",
+    "severity": "Minor",
+    "anchor": "have merit and demerit",
+    "correction": "have both merits and drawbacks",
+    "explanation": "Danh từ đếm được cần số nhiều, và “demerit” ít dùng theo nghĩa này; nghĩa vẫn rõ. Dùng merits and drawbacks."
+   },
+   {
+    "sub_code": "TR3",
+    "severity": "Moderate",
+    "anchor": "maternal stamina and metabolism diminish as they get older",
+    "correction": "maternal stamina and metabolism diminish as they get older. For instance, doctors often warn that pregnancy complications become more common after the age of 35",
+    "explanation": "Ý “mang thai muộn ảnh hưởng sức khỏe” là lý do chính của lập trường nhưng chưa có dẫn chứng; người đọc vẫn có thể hỏi “thật không?”. Thêm một ví dụ hoặc số liệu cụ thể."
+   },
+   {
+    "sub_code": "LR2",
+    "severity": "Moderate",
+    "anchor": "their bodies may be unbearable",
+    "correction": "their bodies may not cope with pregnancy",
+    "explanation": "“unbearable” là không chịu đựng nổi (nói về cảm giác), không dùng cho cơ thể; người đọc phải đoán ý. Dùng cope with, handle."
+   }
+  ],
+  "error_count": 10,
+  "priority_criterion": "TR_TA",
+  "priority_sub": "TR_TA3",
+  "priority_override": null,
+  "split": null
+ },
+ {
+  "essay_id": "HV21",
+  "task": 2,
+  "task_type": "Opinion (Agree/Disagree)",
+  "topic": "Công nghệ & xã hội",
+  "prompt": "The use of mobile phones is as antisocial as smoking. Smoking is banned in certain places so mobile phones should be banned like smoking. To what extent do you agree or disagree?",
+  "chart": null,
+  "essay": "With the advent of technological devices in contemporary society, some argue that using personal smart phones is as socially detrimental as smoking, leading to their prohibition in specific public destinations. However, I firmly believe that we shouldn't ban mobile phones, as they facilitate social networking and aid individuals in running their businesses.\n\nTo begin with, unlike smoking, which negatively impacts nearby individuals's health, using smart phones can help connect people. To be specific, when a person needs to contact a relationship from a distance, they can use their personal cellphones as an efficient means of communication, which is more cost-saving and less time-consuming because they are not required to travel to have face-to-face communication. For instance, when an individual has an emergency, such as a vehicle collision or an urgent health issue, they can use their handphones to instantly request assistance. For that reason, they can diminish the possible risks and adverse impacts in those circumstances.\n\nAdditionally, with the innovation of social media, which supports personal businesses such as Facebook, TikTok, or e-commerce websites, smartphones can be effectively utilized to manage work regardless of space and time. Facebook, as an example, has presented their meta business which supports business people to operate their brand with a click. Unlike the conventional types of merchandise that regularly require paper documents and face-to-face interaction, this digital platform allows its users to implement their tasks effortlessly with the features which have been fully developed. To exemplify, when a product is purchased, the money from the transaction will be transferred to the shop owners's bank accounts. Because of their mobility and convenience, smartphones should not be restricted in public areas.\n\nIn conclusion, I believe that the use of smartphones is not negative like smoking because it is beneficial in enhancing interpersonal connections and assisting innovative businesses on social platforms and websites. Therefore, mobile phones should not be banned in public places like smoking is.",
+  "word_count": 319,
+  "overall_band": 6.0,
+  "criteria": {
+   "TR_TA": {
+    "band": 6.0,
+    "comment": {
+     "KL": "Em giữ lập trường phản đối rõ ràng với hai lý do có ví dụ, nhưng bài bàn việc cấm điện thoại nói chung thay vì cấm ở một số nơi như đề nêu.",
+     "ĐM": "Body 1 có ví dụ gọi cứu trợ khi gặp tai nạn; Body 2 có ví dụ Facebook hỗ trợ bán hàng; lập trường nhất quán từ Introduction đến Conclusion.",
+     "HC": "Đề nói cấm điện thoại “in certain places” như thuốc lá, nhưng hai Body chỉ chứng minh điện thoại hữu ích, chưa trả lời vì sao không nên cấm ở rạp chiếu phim, bệnh viện hay lớp học.",
+     "CT": "Thêm một câu ở mỗi Body nối lợi ích về những nơi công cộng cụ thể, rồi viết lại câu “should not be restricted in public areas” cho đúng phạm vi của đề."
+    },
+    "sub_comments": {
+     "TR1": "Bài có Introduction, hai Body và Conclusion, 319 từ, trả lời trực tiếp câu hỏi đồng ý đến mức nào.",
+     "TR2": "Lập trường “we shouldn’t ban mobile phones” rõ và nhất quán; ý kiến trái chiều chỉ được nhắc ở Introduction và so sánh ngắn ở Body 1.",
+     "TR3": "Hai lý do đều có giải thích và ví dụ cụ thể (tai nạn xe, Facebook). Bước nối lợi ích kinh doanh với việc không cấm ở nơi công cộng còn thiếu.",
+     "TR4": "Các ý thuộc chủ đề điện thoại, nhưng bài mở rộng phạm vi từ “cấm ở một số nơi” thành “cấm điện thoại” nói chung."
+    },
+    "sub_levels": {
+     "TR_TA1": "proficient",
+     "TR_TA2": "proficient",
+     "TR_TA3": "proficient",
+     "TR_TA4": "average"
+    }
+   },
+   "CC": {
+    "band": 6.0,
+    "comment": {
+     "KL": "Bài chia đoạn rõ và từ nối đúng quan hệ, nhưng hầu hết các câu mở bằng từ nối.",
+     "ĐM": "Câu đầu hai Body nói rõ ý chính; dùng đúng which, as, when, because, unlike, this digital platform, those circumstances.",
+     "HC": "9/13 câu mở bằng từ nối (To begin with, To be specific, For instance, For that reason, Additionally, To exemplify…); “their meta business” chưa khớp số với “Facebook”.",
+     "CT": "Bỏ bớt từ nối đầu câu ở những câu đã rõ quan hệ, rồi dùng its khi gọi lại một công ty."
+    },
+    "sub_comments": {
+     "CC1": "Bài có bốn đoạn, mỗi đoạn một chức năng; câu đầu hai Body nói rõ ý chính.",
+     "CC2": "Thứ tự ý hợp lý; câu cuối Body 2 chuyển từ kinh doanh sang nơi công cộng hơi đột ngột.",
+     "CC3": "Từ nối đúng quan hệ và có nhiều cách nối trong câu, nhưng 9/13 câu mở bằng từ nối.",
+     "CC4": "Dùng đúng đại từ, this/those + danh từ và nhiều cách gọi khác cho điện thoại; “their meta business” chưa khớp số với “Facebook”."
+    },
+    "sub_levels": {
+     "CC1": "proficient",
+     "CC2": "proficient",
+     "CC3": "average",
+     "CC4": "competent"
+    }
+   },
+   "LR": {
+    "band": 6.0,
+    "comment": {
+     "KL": "Vốn từ chủ đề rộng, nhưng một số từ chọn chưa đúng nghĩa và có văn nói.",
+     "ĐM": "Dùng đúng socially detrimental, efficient means of communication, cost-saving, urgent health issue, request assistance, regardless of space and time.",
+     "HC": "“public destinations”, “contact a relationship”, “presented their meta business”, “conventional types of merchandise” chưa đúng nghĩa; “shouldn’t” là văn nói; “business” lặp 5 lần.",
+     "CT": "Thay các từ sai nghĩa trước (destinations → places, relationship → relative), rồi viết đủ “should not” và thay một vài lần “business” bằng shop, brand."
+    },
+    "sub_comments": {
+     "LR1": "Vốn từ chủ đề rộng ở cả hai Body, nhưng câu mở theo khuôn và “business” lặp 5 lần.",
+     "LR2": "Có 4 từ chọn chưa đúng nghĩa (destinations, relationship, presented, merchandise) và 1 chỗ văn nói (shouldn’t).",
+     "LR3": "Có 3 cụm kết hợp chưa tự nhiên (innovation of social media, operate their brand, implement their tasks).",
+     "LR4": "Chỉ có 1 chỗ viết không thống nhất (smart phones / smartphones); tổng lỗi từ vựng khoảng 2.5 lỗi trên 100 từ nên tiêu chí dừng ở Average."
+    },
+    "sub_levels": {
+     "LR1": "competent",
+     "LR2": "average",
+     "LR3": "competent",
+     "LR4": "average"
+    }
+   },
+   "GRA": {
+    "band": 7.0,
+    "comment": {
+     "KL": "Em dùng nhiều loại câu phức chính xác; 3 câu còn lỗi nhỏ.",
+     "ĐM": "Dùng đúng mệnh đề danh từ, cụm rút gọn (leading to…), mệnh đề quan hệ (which…), so sánh (as … as, more cost-saving), câu bị động và mệnh đề nguyên nhân.",
+     "HC": "Sở hữu cách sai ở “individuals’s”, “owners’s”; “supports business people to operate” sai cấu trúc.",
+     "CT": "Soát sở hữu cách của danh từ số nhiều (individuals’) trước, rồi dùng help + somebody + động từ."
+    },
+    "sub_comments": {
+     "GRA1": "10/13 câu (77%) không có lỗi ngữ pháp; lỗi ở sở hữu cách và cấu trúc động từ.",
+     "GRA2": "Bài dùng đúng 6 loại cấu trúc: mệnh đề danh từ, cụm rút gọn, nguyên nhân, mệnh đề quan hệ, so sánh, bị động.",
+     "GRA3": "10/13 câu (77%) là câu phức; 7/10 câu phức không có lỗi.",
+     "GRA4": "Các lỗi đều nhỏ, người đọc vẫn hiểu."
+    },
+    "sub_levels": {
+     "GRA1": "competent",
+     "GRA2": "proficient",
+     "GRA3": "competent",
+     "GRA4": "competent"
+    }
+   }
+  },
+  "errors": [
+   {
+    "sub_code": "LR1",
+    "severity": "Minor",
+    "anchor": "With the advent of technological devices in contemporary society",
+    "correction": "Today",
+    "explanation": "Cụm mở đầu theo khuôn chung, dùng được cho nhiều đề; người đọc vẫn hiểu. Mở bằng câu nêu thẳng nội dung của đề."
+   },
+   {
+    "sub_code": "LR4",
+    "severity": "Minor",
+    "anchor": "personal smart phones",
+    "correction": "personal smartphones",
+    "explanation": "Bài viết “smart phones” và “smartphones” lẫn lộn; người đọc vẫn hiểu. Giữ một cách viết trong cả bài."
+   },
+   {
+    "sub_code": "LR2",
+    "severity": "Minor",
+    "anchor": "specific public destinations",
+    "correction": "certain public places",
+    "explanation": "“destinations” là điểm đến của chuyến đi, không chỉ nơi công cộng nói chung; nghĩa vẫn rõ. Dùng places, venues."
+   },
+   {
+    "sub_code": "LR2",
+    "severity": "Minor",
+    "anchor": "shouldn't",
+    "correction": "should not",
+    "explanation": "Viết tắt là văn nói, không hợp bài học thuật; nghĩa vẫn rõ. Viết đủ dạng should not."
+   },
+   {
+    "sub_code": "GRA1",
+    "severity": "Minor",
+    "anchor": "individuals's",
+    "correction": "people's",
+    "explanation": "Danh từ số nhiều tận cùng bằng s chỉ thêm dấu '; nghĩa vẫn rõ. Viết individuals' hoặc people's."
+   },
+   {
+    "sub_code": "CC3",
+    "severity": "Minor",
+    "anchor": "To be specific, when",
+    "correction": "When",
+    "explanation": "9/13 câu mở bằng từ nối nên cách nối nghe máy móc; người đọc vẫn hiểu. Bỏ từ nối đầu câu ở những câu đã rõ quan hệ."
+   },
+   {
+    "sub_code": "LR2",
+    "severity": "Minor",
+    "anchor": "contact a relationship",
+    "correction": "contact a relative or friend",
+    "explanation": "“relationship” là mối quan hệ, không chỉ người; nghĩa vẫn đoán được. Gọi đúng người: relative, friend."
+   },
+   {
+    "sub_code": "LR3",
+    "severity": "Minor",
+    "anchor": "with the innovation of social media",
+    "correction": "with the development of social media",
+    "explanation": "“innovation of social media” ghép chưa tự nhiên; nghĩa vẫn rõ. Dùng development, growth."
+   },
+   {
+    "sub_code": "LR2",
+    "severity": "Minor",
+    "anchor": "has presented",
+    "correction": "has launched",
+    "explanation": "“present” không dùng khi nói một công ty ra mắt dịch vụ; nghĩa vẫn rõ. Dùng launch, introduce."
+   },
+   {
+    "sub_code": "CC4",
+    "severity": "Minor",
+    "anchor": "their meta business",
+    "correction": "its Meta Business Suite",
+    "explanation": "“Facebook” là một công ty nên gọi lại bằng its; nghĩa vẫn rõ. Đại từ phải hợp số với danh từ."
+   },
+   {
+    "sub_code": "GRA1",
+    "severity": "Minor",
+    "anchor": "supports business people to",
+    "correction": "helps business people",
+    "explanation": "“support” không đi với tân ngữ + to V; nghĩa vẫn rõ. Dùng help somebody (to) do something."
+   },
+   {
+    "sub_code": "LR3",
+    "severity": "Minor",
+    "anchor": "operate their brand",
+    "correction": "run their brand",
+    "explanation": "“operate a brand” chưa tự nhiên; nghĩa vẫn rõ. Dùng run, manage."
+   },
+   {
+    "sub_code": "LR2",
+    "severity": "Minor",
+    "anchor": "the conventional types of merchandise",
+    "correction": "traditional ways of selling",
+    "explanation": "“merchandise” là hàng hóa, không chỉ cách bán hàng; người đọc vẫn đoán được. Chọn từ đúng thứ em muốn so sánh."
+   },
+   {
+    "sub_code": "LR3",
+    "severity": "Minor",
+    "anchor": "implement their tasks",
+    "correction": "complete their tasks",
+    "explanation": "“implement” dùng cho kế hoạch, chính sách; với công việc hằng ngày dùng complete, handle. Dùng complete tasks."
+   },
+   {
+    "sub_code": "GRA1",
+    "severity": "Minor",
+    "anchor": "owners's",
+    "correction": "owners'",
+    "explanation": "Danh từ số nhiều tận cùng bằng s chỉ thêm dấu '; nghĩa vẫn rõ. Viết owners'."
+   },
+   {
+    "sub_code": "TR4",
+    "severity": "Moderate",
+    "anchor": "smartphones should not be restricted in public areas",
+    "correction": "a total ban on smartphones in public places is unnecessary",
+    "explanation": "Đề nói cấm điện thoại ở một số nơi, còn câu này và Introduction bàn việc cấm nói chung; người đọc thấy bài trả lời một câu hỏi rộng hơn đề. Giữ đúng phạm vi “certain places” của đề."
+   }
+  ],
+  "error_count": 16,
+  "priority_criterion": "TR_TA",
+  "priority_sub": "TR_TA4",
+  "priority_override": null,
+  "split": null
+ },
+ {
+  "essay_id": "HV23",
+  "task": 2,
+  "task_type": "Two-part Question",
+  "topic": "Giáo dục & công dân",
+  "prompt": "Some people think that discipline is the best way to educate good citizens when they are young. How far do you agree? What could be other ways to achieve this goal?",
+  "chart": null,
+  "essay": "In today's society, as people's lives have become increasingly convenient and comfortable, greater attention is being paid to character development and individual responsibility. Many people suggest that discipline is the most effective approacha to educating young people. I totally agree with this view, although I believe there are still ways to attain this aim.\n\nOn the one hand, discipline is responsible for young people's foundational development. Undoubtedly, discipline is a key factor in changing their future. The more disciplined the young become, the clearer life direction they get. A typical example is that students worldwide have to follow three classroom rules, including: listening to lessons, being quiet and interacting with others. These requirements not only develop their positive daily habits but also encourage them to establish self-control and responsibility. Although discipline may require patience and long progress, it is the easiest but most valuable way to profoundly shape their future behaviour and character.\n\nBeyond discipline, several other approaches can also contribute to the development of responsible citizens. One fundamental method is developing soft skills, namely communication, problem-solving and collaboration, which plays an indispensable role in their social attributes. It is recommended that young people should take part in community activities and interactive projects. As well as improving their soft skills, these experiences enable young generations to feel a sense of belonging and social significance. For instance, these soft skills might help young people pursue their career prospects in the workplace and encourage them to contribute to community development. Second, it is advisable for young people to heighten their sense of individual responsibility and behaviours. Being aware of themselves goes hand in hand with understanding their rights, weaknesses and differences.\n\nNonetheless, it might be contended that there are other ways of being able to outweigh discipline. However, it is worth pointing out that to sharpen every characteristic, discipline must be the elementary factor. While soft skills may provide young people with valuable knowledge and life preparation, discipline encourages them to apply what they have learnt consistently in their everyday lives. Without self-control and a strong sense of accountability, there's nothing we can achieve. Hence, I maintain the idea that discipline is the best way to educate the young to be good citizens.\n\nIn conclusion, even though there are still significant alternatives to attain good citizen education, I firmly suggest that discipline remains the most important approach, thanks for its contribution to our sense of responsibility and self-awareness.",
+  "word_count": 394,
+  "overall_band": 6.5,
+  "criteria": {
+   "TR_TA": {
+    "band": 6.0,
+    "comment": {
+     "KL": "Em trả lời đủ hai câu hỏi và giữ lập trường ủng hộ kỷ luật nhất quán, nhưng nhiều câu giải thích còn chung và có khẳng định tuyệt đối.",
+     "ĐM": "Body 1 có ví dụ nội quy lớp học → thói quen → tự chủ; Body 2 nêu cách tham gia hoạt động cộng đồng; Body 3 nhượng bộ rồi phản bác.",
+     "HC": "Cách thứ hai ở Body 2 (“heighten their sense of individual responsibility”) chỉ được nêu; câu “For instance, these soft skills might help…” không phải ví dụ; “Undoubtedly”, “students worldwide”, “there’s nothing we can achieve” là khẳng định tuyệt đối.",
+     "CT": "Viết thêm một câu giải thích và một ví dụ thật cho cách thứ hai ở Body 2, rồi đổi các khẳng định tuyệt đối thành cách nói có mức độ."
+    },
+    "sub_comments": {
+     "TR1": "Bài trả lời đủ hai câu hỏi (đồng ý đến mức nào và các cách khác), có Introduction, ba Body và Conclusion, 406 từ.",
+     "TR2": "Lập trường “totally agree” rõ ở Introduction, được bảo vệ ở Body 3 và nhắc lại ở Conclusion.",
+     "TR3": "Body 1 có ví dụ nội quy lớp học. Cách thứ hai ở Body 2 chỉ được nêu, một số câu chỉ nhắc lại ý trước, và có nhiều khẳng định tuyệt đối không có căn cứ.",
+     "TR4": "Các ý bám đề, nhưng câu mở Introduction và câu về triển vọng nghề nghiệp hơi xa ý “công dân tốt”."
+    },
+    "sub_levels": {
+     "TR_TA1": "proficient",
+     "TR_TA2": "proficient",
+     "TR_TA3": "average",
+     "TR_TA4": "competent"
+    }
+   },
+   "CC": {
+    "band": 7.0,
+    "comment": {
+     "KL": "Bài chia đoạn rõ và cách nối câu đa dạng, nhưng một số từ nối chưa đúng quan hệ và có chỗ chuyển ý đột ngột.",
+     "ĐM": "Dùng đúng although, while, not only … but also, the more … the …, as well as và these + danh từ (these requirements, these experiences).",
+     "HC": "“On the one hand” không có vế đối lập; “For instance” mở một câu không phải ví dụ; câu “Being aware of themselves…” chưa nối với câu trước.",
+     "CT": "Bỏ “On the one hand”, đổi “For instance” thành “As a result”, rồi thêm một câu nối trước “Being aware of themselves…”."
+    },
+    "sub_comments": {
+     "CC1": "Bài có năm đoạn, mỗi đoạn một chức năng; câu đầu các Body nói rõ ý chính.",
+     "CC2": "Thứ tự các đoạn hợp lý, nhưng có 2 chỗ chuyển ý đột ngột (“Undoubtedly…” → “The more disciplined…”, “Second…” → “Being aware of themselves…”).",
+     "CC3": "Từ nối đa dạng và có nhiều cách nối trong câu, nhưng “On the one hand” và “For instance” chưa đúng quan hệ.",
+     "CC4": "Dùng đúng these + danh từ và nhiều cách gọi khác cho young people; “which plays” chưa khớp số với “soft skills”."
+    },
+    "sub_levels": {
+     "CC1": "proficient",
+     "CC2": "competent",
+     "CC3": "competent",
+     "CC4": "competent"
+    }
+   },
+   "LR": {
+    "band": 6.0,
+    "comment": {
+     "KL": "Vốn từ chủ đề rộng, nhưng một số từ chọn chưa đúng nghĩa và bài dựa nhiều vào cụm theo khuôn.",
+     "ĐM": "Dùng đúng foundational development, positive daily habits, sense of belonging, accountability, goes hand in hand with.",
+     "HC": "“long progress”, “social attributes”, “outweigh discipline”, “elementary factor” chưa đúng nghĩa; “there’s” là văn nói; cụm “discipline is the best way to educate” chép từ đề.",
+     "CT": "Thay các từ sai nghĩa trước (progress → process, elementary → basic), rồi viết đủ “there is” và viết lại cụm của đề bằng từ khác."
+    },
+    "sub_comments": {
+     "LR1": "Vốn từ chủ đề rộng ở các Body, nhưng có 2 câu theo khuôn và 2 cụm chép từ đề.",
+     "LR2": "Có 5 từ chọn chưa đúng nghĩa (progress, social attributes, heighten, outweigh, elementary) và 1 chỗ văn nói (there’s).",
+     "LR3": "Có 3 cụm kết hợp chưa tự nhiên (establish self-control, pursue their career prospects, thanks for its contribution).",
+     "LR4": "Chỉ có 1 lỗi chính tả (approacha); chính tả kiểu Anh nhất quán."
+    },
+    "sub_levels": {
+     "LR1": "average",
+     "LR2": "average",
+     "LR3": "competent",
+     "LR4": "proficient"
+    }
+   },
+   "GRA": {
+    "band": 7.0,
+    "comment": {
+     "KL": "Em dùng nhiều loại câu phức chính xác; 3/22 câu còn lỗi nhỏ.",
+     "ĐM": "Dùng đúng mệnh đề nhượng bộ, nguyên nhân, câu bị động (is being paid, It is recommended that), mệnh đề danh từ, cụm rút gọn và not only … but also.",
+     "HC": "“which plays” chưa chia theo “soft skills”; “the clearer life direction they get” sai cấu trúc so sánh kép; dấu hai chấm sau “including”.",
+     "CT": "Soát động từ sau which theo danh từ được chỉ trước, rồi kiểm tra cấu trúc the + so sánh hơn + chủ ngữ + động từ."
+    },
+    "sub_comments": {
+     "GRA1": "19/22 câu (86%) không có lỗi ngữ pháp; 3 lỗi nhỏ ở chia động từ, so sánh kép và dấu câu.",
+     "GRA2": "Bài dùng đúng 7 loại cấu trúc: nhượng bộ, nguyên nhân, bị động, mệnh đề danh từ, mệnh đề quan hệ, so sánh, cụm rút gọn.",
+     "GRA3": "15/22 câu (68%) là câu phức; 12/15 câu phức không có lỗi.",
+     "GRA4": "Các lỗi đều nhỏ, người đọc vẫn hiểu."
+    },
+    "sub_levels": {
+     "GRA1": "competent",
+     "GRA2": "proficient",
+     "GRA3": "competent",
+     "GRA4": "competent"
+    }
+   }
+  },
+  "errors": [
+   {
+    "sub_code": "LR1",
+    "severity": "Minor",
+    "anchor": "In today's society, as people's lives have become increasingly convenient and comfortable,",
+    "correction": "Today,",
+    "explanation": "Cụm mở đầu theo khuôn chung và không liên quan trực tiếp đến đề; người đọc vẫn hiểu. Mở bằng câu nêu thẳng nội dung của đề."
+   },
+   {
+    "sub_code": "LR4",
+    "severity": "Minor",
+    "anchor": "approacha",
+    "correction": "approach",
+    "explanation": "Lỗi gõ thừa chữ “a”; nghĩa vẫn rõ. Đọc lại từng từ trước khi nộp."
+   },
+   {
+    "sub_code": "CC3",
+    "severity": "Minor",
+    "anchor": "On the one hand, discipline",
+    "correction": "Discipline",
+    "explanation": "“On the one hand” báo hiệu một vế đối lập nhưng bài không có “On the other hand”; người đọc chờ ý tiếp theo. Chỉ dùng cặp này khi có hai vế đối lập."
+   },
+   {
+    "sub_code": "TR3",
+    "severity": "Minor",
+    "anchor": "Undoubtedly, discipline is a key factor",
+    "correction": "Discipline shapes children's future because it builds daily habits",
+    "explanation": "Câu nhắc lại ý câu trước và dùng “Undoubtedly” mà không có căn cứ. Thêm lý do thay cho câu nhắc lại."
+   },
+   {
+    "sub_code": "GRA1",
+    "severity": "Minor",
+    "anchor": "the clearer life direction they get",
+    "correction": "the clearer their direction in life becomes",
+    "explanation": "Cấu trúc so sánh kép cần “the + so sánh hơn + chủ ngữ + động từ”; nghĩa vẫn rõ. Giữ đúng trật tự của cấu trúc."
+   },
+   {
+    "sub_code": "TR3",
+    "severity": "Minor",
+    "anchor": "students worldwide have to follow",
+    "correction": "students in many schools have to follow",
+    "explanation": "“students worldwide” là khái quát quá rộng, không có căn cứ. Dùng phạm vi hẹp hơn."
+   },
+   {
+    "sub_code": "GRA1",
+    "severity": "Minor",
+    "anchor": "including:",
+    "correction": "including",
+    "explanation": "Sau “including” không dùng dấu hai chấm; nghĩa vẫn rõ. Liệt kê ngay sau including."
+   },
+   {
+    "sub_code": "LR3",
+    "severity": "Minor",
+    "anchor": "establish self-control",
+    "correction": "develop self-control",
+    "explanation": "“establish” thường đi với tổ chức, quy tắc, không đi với “self-control”; nghĩa vẫn rõ. Dùng develop/build self-control."
+   },
+   {
+    "sub_code": "LR2",
+    "severity": "Minor",
+    "anchor": "long progress",
+    "correction": "a long process",
+    "explanation": "“progress” là sự tiến bộ, còn ý em là quá trình dài; người đọc vẫn đoán được. Phân biệt process và progress."
+   },
+   {
+    "sub_code": "GRA1",
+    "severity": "Minor",
+    "anchor": "which plays",
+    "correction": "which play",
+    "explanation": "“which” chỉ “soft skills” số nhiều nên động từ chia số nhiều; nghĩa vẫn rõ. Chia động từ theo danh từ được chỉ."
+   },
+   {
+    "sub_code": "LR2",
+    "severity": "Minor",
+    "anchor": "social attributes",
+    "correction": "social development",
+    "explanation": "“attributes” là đặc điểm, chưa đúng ý vai trò trong xã hội; nghĩa vẫn đoán được. Chọn từ đúng ý: social development, social life."
+   },
+   {
+    "sub_code": "TR3",
+    "severity": "Moderate",
+    "anchor": "For instance, these soft skills might help",
+    "correction": "As a result, these soft skills might help",
+    "explanation": "Câu mở bằng “For instance” nhưng chỉ là nhận định chung, không phải ví dụ; ý kỹ năng mềm vì vậy chưa được chứng minh. Thêm một ví dụ cụ thể (một dự án cộng đồng, một nhóm học sinh)."
+   },
+   {
+    "sub_code": "LR3",
+    "severity": "Minor",
+    "anchor": "pursue their career prospects",
+    "correction": "improve their career prospects",
+    "explanation": "“pursue” đi với career, không đi với “career prospects”; nghĩa vẫn rõ. Dùng improve career prospects hoặc pursue a career."
+   },
+   {
+    "sub_code": "LR2",
+    "severity": "Minor",
+    "anchor": "heighten their sense of individual responsibility and behaviours",
+    "correction": "strengthen their sense of responsibility",
+    "explanation": "“heighten behaviours” không có nghĩa rõ; người đọc phải đoán. Chọn danh từ đi được với động từ."
+   },
+   {
+    "sub_code": "TR3",
+    "severity": "Moderate",
+    "anchor": "Being aware of themselves goes hand in hand",
+    "correction": "This is because being aware of themselves goes hand in hand",
+    "explanation": "Cách thứ hai chỉ được nêu, câu sau chưa giải thích vì sao trách nhiệm cá nhân giúp trẻ thành công dân tốt; người đọc phải tự bổ sung. Thêm một câu giải thích và một ví dụ."
+   },
+   {
+    "sub_code": "LR2",
+    "severity": "Minor",
+    "anchor": "outweigh discipline",
+    "correction": "be more effective than discipline",
+    "explanation": "“outweigh” dùng để so lợi và hại, không dùng để so hai cách làm; nghĩa vẫn đoán được. Dùng be more effective than."
+   },
+   {
+    "sub_code": "LR1",
+    "severity": "Minor",
+    "anchor": "it is worth pointing out that",
+    "correction": "(bỏ cụm này)",
+    "explanation": "Cụm theo khuôn không thêm nội dung; người đọc vẫn hiểu. Nêu thẳng ý."
+   },
+   {
+    "sub_code": "LR2",
+    "severity": "Minor",
+    "anchor": "the elementary factor",
+    "correction": "the basic foundation",
+    "explanation": "“elementary” là sơ cấp, đơn giản, không mang nghĩa nền tảng; nghĩa vẫn đoán được. Dùng basic, fundamental."
+   },
+   {
+    "sub_code": "LR2",
+    "severity": "Minor",
+    "anchor": "there's",
+    "correction": "there is",
+    "explanation": "Viết tắt là văn nói, không hợp bài học thuật; nghĩa vẫn rõ. Viết đủ dạng there is."
+   },
+   {
+    "sub_code": "LR1",
+    "severity": "Minor",
+    "anchor": "discipline is the best way to educate",
+    "correction": "discipline is the most effective way to raise",
+    "explanation": "Cụm chép nguyên văn từ đề; người đọc vẫn hiểu. Viết lại cụm của đề bằng từ khác."
+   },
+   {
+    "sub_code": "LR3",
+    "severity": "Minor",
+    "anchor": "thanks for its contribution",
+    "correction": "thanks to its contribution",
+    "explanation": "“thanks for” là lời cảm ơn; ý chỉ nguyên nhân dùng “thanks to”. Dùng thanks to + danh từ."
+   }
+  ],
+  "error_count": 21,
+  "priority_criterion": "TR_TA",
+  "priority_sub": "TR_TA3",
+  "priority_override": null,
+  "split": null
+ }
+]

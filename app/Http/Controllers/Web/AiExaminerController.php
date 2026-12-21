@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Web;
 
 use App\Http\Controllers\Controller;
 use App\Services\AiExaminer\MockWritingData;
+use App\Services\AiExaminer\LlmWritingGrader;
 use App\Services\AiExaminer\MockWritingGrader;
 use App\Services\AiExaminer\WritingGraderInterface;
 use Illuminate\Http\Request;
@@ -214,7 +215,9 @@ class AiExaminerController extends Controller
 
     private function grader(): WritingGraderInterface
     {
-        // Sau này: 'http' => app(HttpWritingGrader::class)
-        return app(MockWritingGrader::class);
+        return match (config('ai_examiner.driver')) {
+            'llm' => app(LlmWritingGrader::class),
+            default => app(MockWritingGrader::class),
+        };
     }
 }

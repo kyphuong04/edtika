@@ -53,9 +53,17 @@
 
     function renderPriorities() {
         var items = criterion().priorities || [];
-        els.priorities.innerHTML = items.length
-            ? '<h4>Ưu tiên cải thiện:</h4><ul>' + items.map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('') + '</ul>'
+        var fb = criterion().feedback; // bộ chấm LLM: KL / ĐM / HC / CT
+        var fbHtml = fb
+            ? '<div class="aie-fb">' +
+                (fb['ĐM'] ? '<h5>Điểm mạnh:</h5><p>' + esc(fb['ĐM']) + '</p>' : '') +
+                (fb.HC ? '<h5>Hạn chế chính:</h5><p>' + esc(fb.HC) + '</p>' : '') +
+                (fb.CT ? '<h5>Cách cải thiện:</h5><p>' + esc(fb.CT) + '</p>' : '') +
+              '</div>'
             : '';
+        els.priorities.innerHTML = fbHtml + (items.length
+            ? '<h4>Ưu tiên cải thiện:</h4><ul>' + items.map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('') + '</ul>'
+            : '');
     }
 
     function list(items) {
@@ -73,14 +81,16 @@
                 }).join('')
                 : '<p class="aie-noissue">✓ Không phát hiện lỗi ở tiêu chí này.</p>';
 
+            // Bộ chấm LLM trả mức (level) thay cho band ở tiêu chí nhỏ
+            var grade = s.level_label ? s.level_label : (s.band !== null && s.band !== undefined ? fmt(s.band) : '');
             return '<div class="aie-acc ' + (open ? 'is-open' : '') + '" data-sub="' + esc(s.key) + '">' +
-                '<button type="button" class="aie-acc__head" aria-expanded="' + open + '"><span>' + esc(s.name) + ' ( ' + fmt(s.band) + ' )</span>' +
+                '<button type="button" class="aie-acc__head" aria-expanded="' + open + '"><span>' + esc(s.name) + (grade ? ' ( ' + esc(grade) + ' )' : '') + '</span>' +
                 (s.issues.length ? '<span class="aie-acc__count">' + s.issues.length + ' lỗi</span>' : '') + chevron + '</button>' +
                 '<div class="aie-acc__body aie-fb">' +
                 '<h5>Nhận xét chung:</h5><p>' + esc(s.comment) + '</p>' +
-                '<h5>Điểm mạnh cụ thể:</h5>' + list(s.strengths) +
+                ((s.strengths || []).length ? '<h5>Điểm mạnh cụ thể:</h5>' + list(s.strengths) : '') +
                 '<h5 class="is-strong">Lỗi / điểm cần lưu ý:</h5>' + issuesHtml +
-                '<h5>Hướng cải thiện:</h5>' + list(s.improvements) +
+                ((s.improvements || []).length ? '<h5>Hướng cải thiện:</h5>' + list(s.improvements) : '') +
                 '</div></div>';
         }).join('');
     }

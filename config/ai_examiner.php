@@ -12,8 +12,55 @@
 
 return [
 
-    // 'mock' = dữ liệu giả. Sau này: 'http' (gọi AI service của team AI).
+    // 'mock' = dữ liệu giả cho bản mẫu UI.
+    // 'llm'  = chấm thật bằng LLM, học theo bộ bài đã chấm của EDTIKA (App\Services\AiExaminer\LlmWritingGrader).
     'driver' => env('AI_EXAMINER_DRIVER', 'mock'),
+
+    /*
+     | Bộ chấm LLM (driver = llm)
+     | - Mỗi tiêu chí lớn (TR/TA, CC, LR, GRA) chấm bằng 1 request riêng, chạy song song qua queue.
+     | - Prompt = rubric + quy tắc nhận xét của EDTIKA + k bài mẫu đã chấm giống nhất (few-shot).
+     | - Bộ dữ liệu: resources/ai_examiner/dataset (tạo bằng `php artisan ai-examiner:import-dataset`).
+     */
+    'llm' => [
+        // anthropic | openai
+        'provider' => env('AI_EXAMINER_LLM_PROVIDER', 'anthropic'),
+        'model' => env('AI_EXAMINER_LLM_MODEL', 'claude-sonnet-5-5'),
+        'api_key' => env('AI_EXAMINER_LLM_API_KEY'),
+        'base_url' => env('AI_EXAMINER_LLM_BASE_URL'), // để trống = endpoint mặc định của provider
+        'temperature' => 0,
+        'max_output_tokens' => 8000,
+        'timeout' => 180,
+        'retries' => 2,
+
+        // Số bài mẫu đưa vào prompt cho mỗi tiêu chí
+        'examples' => (int)env('AI_EXAMINER_LLM_EXAMPLES', 3),
+
+        // Task 1: gửi ảnh biểu đồ của bài mẫu kèm theo (chỉ ở tiêu chí TA). Tắt để giảm token.
+        'example_charts' => true,
+
+        // Host được phép tải ảnh biểu đồ từ xa (ngoài host của APP_URL), vd CDN/S3
+        'chart_hosts' => array_filter(explode(',', (string)env('AI_EXAMINER_CHART_HOSTS', ''))),
+
+        'dataset_path' => resource_path('ai_examiner/dataset'),
+        'rubric_path' => resource_path('ai_examiner/rubric'),
+
+        // Kết quả chấm lưu trong cache (bản mẫu chưa có bảng DB)
+        'cache_store' => env('AI_EXAMINER_CACHE_STORE'),
+        'cache_ttl' => 60 * 60 * 24 * 30,
+
+        // Hàng đợi chạy job chấm. Cần worker: php artisan queue:work --queue=ai-examiner
+        'queue' => env('AI_EXAMINER_QUEUE', 'ai-examiner'),
+    ],
+
+    /*
+     | Quy tắc cứng áp sau khi LLM chấm (rút ra từ bài chấm mẫu của EDTIKA).
+     | Đặt null để tắt từng quy tắc.
+     */
+    'guards' => [
+        // LR: lỗi từ vựng ≥ 3 / 100 từ → LR tối đa band 6 (MAU-T2-01, LR4)
+        'lr_error_density_cap' => ['per_100_words' => 3.0, 'max_band' => 6.0],
+    ],
 
     // Endpoint AI service thật (chưa dùng ở bản mẫu)
     'service_url' => env('AI_EXAMINER_SERVICE_URL'),
