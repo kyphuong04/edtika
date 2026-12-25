@@ -1047,6 +1047,24 @@ body.is-resizing-exam .exam-questions { pointer-events: none; }
     justify-content: flex-start;
 }
 
+/* Matching Headings đã điền: giữ vòng tím quanh chữ cái như trong kho lựa chọn */
+.exam-match-slot-key {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    min-width: 28px;
+    height: 28px;
+    margin-right: 10px;
+    padding: 0 6px;
+    border-radius: 999px;
+    background: #511D99;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+}
+.exam-match-slot-body { min-width: 0; }
+
 .exam-match-slot-inline.drag-over .exam-match-slot-text {
     border-color: #511D99;
     background: #ede9fe;
@@ -2410,5 +2428,37 @@ mark.exam-hl.has-note {
     outline: 2px solid #511D99;
     outline-offset: 2px;
     transition: outline-color .2s;
+}
+
+/* Sentence endings: kho đáp án dạng viên dưới các câu hỏi (đồng bộ trang chữa bài) */
+.exam-match-pool.exam-match-pool--pills {
+    margin: 16px 0 0;
+    padding: 18px 16px;
+    border-radius: 14px;
+    background: #f3f0fb;
+}
+.exam-match-pool--pills .exam-match-chips {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 10px 8px;
+}
+.exam-match-chip.exam-match-chip--pill {
+    display: inline-flex;
+    width: auto;
+    padding: 6px 14px;
+    border: 1.5px solid #a78bda;
+    border-radius: 999px;
+    background: #fff;
+    color: #3b1a7a;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.35;
+}
+.exam-match-chip.exam-match-chip--pill:hover { border-color: #511D99; box-shadow: 0 2px 10px rgba(81, 29, 153, .12); }
+.exam-match-chip.exam-match-chip--pill.used {
+    border-color: #e4def2;
+    background: #fff;
+    color: #c2b9d9;
+    font-weight: 500;
 }
 

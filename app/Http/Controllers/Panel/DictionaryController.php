@@ -42,50 +42,128 @@ class DictionaryController extends Controller
     /** word_lists.category của folder học viên: 'user' = folder mặc định, 'folder' = folder tự tạo. */
     private const WORD_FOLDER_CATEGORIES = ['user', 'folder'];
 
+    /**
+     * Trang công khai /dictionary: Dictionary Hub + WORD LIST PACK.
+     * Mỗi pack = 1 folder (VocabularyFolder) gồm các bộ từ đang bán (publishedForDictionary);
+     * bộ chưa xếp folder gom vào pack "Gói từ vựng khác". Khách và học viên đều xem được.
+     */
     public function publicIndex()
     {
-        $publishedBundleVocabularySets = BundleVocabularySet::query()
-            ->with(['bundle'])
+        $sets = BundleVocabularySet::query()
+            ->with(['bundle:id,slug,status', 'folder'])
             ->publishedForDictionary()
             ->where('words_count', '>', 0)
             ->orderByDesc('approved_at')
             ->orderByDesc('id')
-            ->get()
-            ->map(function (BundleVocabularySet $set) {
-                $originalPrice = (float) $set->original_price;
-                $salePrice = (float) $set->sale_price;
-                $currencyCode = in_array($set->currency_code, BundleVocabularySet::$currencies, true)
-                    ? $set->currency_code
-                    : BundleVocabularySet::CURRENCY_VND;
+            ->get();
 
-                $discountPercent = 0;
-                if ($originalPrice > 0 && $salePrice <= $originalPrice) {
-                    $discountPercent = (int) round((($originalPrice - $salePrice) / $originalPrice) * 100);
-                }
-
-                $bundleSlug = !empty($set->bundle) ? $set->bundle->slug : null;
-
-                return [
-                    'id' => $set->id,
-                    'set_name' => $set->name,
-                    'set_description' => $set->description,
-                    'intro_content' => $set->intro_content,
-                    'feature_content' => $set->feature_content,
-                    'bundle_slug' => $bundleSlug,
-                    'word_count' => (int) $set->words_count,
-                    'original_price' => $originalPrice,
-                    'sale_price' => $salePrice,
-                    'currency_code' => $currencyCode,
-                    'original_price_label' => number_format($originalPrice, 0, '.', ',') . ' ' . $currencyCode,
-                    'sale_price_label' => number_format($salePrice, 0, '.', ',') . ' ' . $currencyCode,
-                    'discount_percent' => $discountPercent,
-                ];
-            })
-            ->values();
+        // Bộ từ người dùng đã mở khóa (mua khóa học / combo) → modal chi tiết đổi nút cho đúng
+        $user = Auth::user();
+        $ownedSetIds = $user ? $this->getApprovedBundleVocabularySetsForUser($user)->pluck('id')->all() : [];
 
         return view('design_1.web.dictionary.index', [
-            'publishedBundleVocabularySets' => $publishedBundleVocabularySets,
+            'wordListPacks' => $this->buildPublicWordListPacks($sets, $ownedSetIds),
         ]);
+    }
+
+    /** Gom bộ từ đang bán theo folder → dữ liệu thẻ WORD LIST PACK. */
+    private function buildPublicWordListPacks($sets, array $ownedSetIds = [])
+    {
+        $packs = [];
+
+        foreach ($sets as $set) {
+            $folder = $set->folder;
+            $key = $folder ? 'f' . $folder->id : 'other';
+
+            if (!isset($packs[$key])) {
+                $packs[$key] = [
+                    'key'         => $key,
+                    'name'        => $folder ? $folder->name : 'Gói từ vựng khác',
+                    'description' => $folder ? (string) $folder->description : 'Các bộ từ vựng IELTS chọn lọc từ giáo viên Edtika.',
+                    'level'       => ($folder && $folder->level) ? $folder->level : 'Mọi trình độ',
+                    'skill'       => ($folder && $folder->skill) ? $folder->skill : 'IELTS Vocabulary',
+                    'icon'        => VocabularyFolder::iconKey($folder ? $folder->icon : 'book'),
+                    'label'       => 'EDTIKA · IELTS',
+                    'sort'        => $folder ? [0, (int) $folder->sort_order, (int) $folder->id] : [1, 0, 0],
+                    'sets'        => [],
+                ];
+            }
+
+            $currency = in_array($set->currency_code, BundleVocabularySet::$currencies, true)
+                ? $set->currency_code
+                : BundleVocabularySet::CURRENCY_VND;
+            $original = (float) $set->original_price;
+            $sale = (float) $set->sale_price;
+
+            // Bộ từ được mở khi mua khóa học chứa nó; chỉ dẫn tới khóa học đang mở bán
+            $bundle = ($set->bundle && $set->bundle->slug && $set->bundle->status === Bundle::$active) ? $set->bundle : null;
+
+            $packs[$key]['sets'][] = [
+                'id'             => $set->id,
+                'name'           => $set->name,
+                'description'    => (string) $set->description,
+                'word_count'     => (int) $set->words_count,
+                'currency'       => $currency,
+                'original_price' => $original,
+                'sale_price'     => $sale,
+                'original_label' => $this->publicPriceLabel($original, $currency),
+                'sale_label'     => $this->publicPriceLabel($sale, $currency),
+                'discount'       => $this->publicDiscountPercent($original, $sale),
+                'owned'          => in_array($set->id, $ownedSetIds),
+                'bundle_url'     => $bundle ? $bundle->getUrl() : null,
+                'bundle_title'   => $bundle ? (string) $bundle->title : null,
+            ];
+        }
+
+        return collect($packs)
+            ->map(function ($pack) {
+                $sets = collect($pack['sets']);
+                $currencies = $sets->pluck('currency')->unique();
+
+                // Giá pack = tổng giá các bộ (chỉ khi cùng 1 loại tiền)
+                $pack['word_count'] = (int) $sets->sum('word_count');
+                $pack['topic_count'] = $sets->count();
+                $pack['price'] = null;
+                if ($currencies->count() === 1) {
+                    $currency = $currencies->first();
+                    $original = (float) $sets->sum('original_price');
+                    $sale = (float) $sets->sum('sale_price');
+                    $pack['price'] = [
+                        'sale_label'     => $this->publicPriceLabel($sale, $currency),
+                        'original_label' => $this->publicPriceLabel($original, $currency),
+                        'discount'       => $this->publicDiscountPercent($original, $sale),
+                    ];
+                }
+
+                $pack['search'] = mb_strtolower(implode(' ', array_merge(
+                    [$pack['name'], $pack['description'], $pack['level'], $pack['skill']],
+                    $sets->pluck('name')->all(),
+                    $sets->pluck('description')->all()
+                )));
+
+                return $pack;
+            })
+            ->sort(function ($a, $b) {
+                return $a['sort'] <=> $b['sort'];
+            })
+            ->values();
+    }
+
+    /** 90000, VND → "90.000đ"; tiền khác → "19.99 USD". */
+    private function publicPriceLabel(float $amount, string $currency): string
+    {
+        if ($currency === BundleVocabularySet::CURRENCY_VND) {
+            return number_format($amount, 0, ',', '.') . 'đ';
+        }
+
+        $decimals = floor($amount) == $amount ? 0 : 2;
+
+        return number_format($amount, $decimals, '.', ',') . ' ' . $currency;
+    }
+
+    private function publicDiscountPercent(float $original, float $sale): int
+    {
+        return ($original > 0 && $sale < $original) ? (int) round((($original - $sale) / $original) * 100) : 0;
     }
 
     public function publicPreviewBundleVocabularySet($id)
@@ -510,7 +588,7 @@ class DictionaryController extends Controller
             return response()->json(['success' => true, 'data' => []]);
         }
 
-        $user = Auth::user();
+        $user = Auth::user();   // khách (trang /dictionary) → chỉ có gợi ý từ Datamuse
         $like = str_replace(['\\', '%', '_'], ['\\\\', '\%', '\_'], $query) . '%';
         $items = [];
 
@@ -533,45 +611,48 @@ class DictionaryController extends Controller
             });
         };
 
-        try {
-            // 1. Từ học viên đã lưu
-            $shortestFirst(Flashcard::query()
-                ->where('user_id', $user->id)
-                ->whereRaw('LOWER(word) LIKE ?', [$like])
-                ->limit(30)
-                ->get(['word', 'translation']))
-                ->each(function ($f) use ($add) {
-                    $add($f->word, $f->translation, 'my');
-                });
-
-            // 2. Bộ từ khóa học học viên được mở (gồm cả bộ tặng kèm combo)
-            $setIds = $this->getApprovedBundleVocabularySetsForUser($user)->pluck('id')->all();
-            if (!empty($setIds)) {
-                $shortestFirst(BundleVocabularyWord::query()
-                    ->whereIn('vocabulary_set_id', $setIds)
+        // Khách chưa đăng nhập không có dữ liệu nội bộ → bỏ qua, chỉ dùng Datamuse
+        if ($user) {
+            try {
+                // 1. Từ học viên đã lưu
+                $shortestFirst(Flashcard::query()
+                    ->where('user_id', $user->id)
                     ->whereRaw('LOWER(word) LIKE ?', [$like])
                     ->limit(30)
-                    ->get(['word', 'translation_vi']))
-                    ->each(function ($w) use ($add) {
-                        $add($w->word, $w->translation_vi, 'course');
+                    ->get(['word', 'translation']))
+                    ->each(function ($f) use ($add) {
+                        $add($f->word, $f->translation, 'my');
                     });
-            }
 
-            // 3. Academic Word List học viên được mở
-            $shortestFirst(AcademicWordListWord::query()
-                ->with('academicWordList')
-                ->whereRaw('LOWER(word) LIKE ?', [$like])
-                ->limit(30)
-                ->get()
-                ->filter(function ($w) use ($user) {
-                    $list = $w->academicWordList;
-                    return $list && $list->is_active && $list->hasAccess($user->id);
-                }))
-                ->each(function ($w) use ($add) {
-                    $add($w->word, $w->translation, 'academic');
-                });
-        } catch (\Throwable $e) {
-            Log::warning('Word suggest (internal) failed', ['query' => $query, 'message' => $e->getMessage()]);
+                // 2. Bộ từ khóa học học viên được mở (gồm cả bộ tặng kèm combo)
+                $setIds = $this->getApprovedBundleVocabularySetsForUser($user)->pluck('id')->all();
+                if (!empty($setIds)) {
+                    $shortestFirst(BundleVocabularyWord::query()
+                        ->whereIn('vocabulary_set_id', $setIds)
+                        ->whereRaw('LOWER(word) LIKE ?', [$like])
+                        ->limit(30)
+                        ->get(['word', 'translation_vi']))
+                        ->each(function ($w) use ($add) {
+                            $add($w->word, $w->translation_vi, 'course');
+                        });
+                }
+
+                // 3. Academic Word List học viên được mở
+                $shortestFirst(AcademicWordListWord::query()
+                    ->with('academicWordList')
+                    ->whereRaw('LOWER(word) LIKE ?', [$like])
+                    ->limit(30)
+                    ->get()
+                    ->filter(function ($w) use ($user) {
+                        $list = $w->academicWordList;
+                        return $list && $list->is_active && $list->hasAccess($user->id);
+                    }))
+                    ->each(function ($w) use ($add) {
+                        $add($w->word, $w->translation, 'academic');
+                    });
+            } catch (\Throwable $e) {
+                Log::warning('Word suggest (internal) failed', ['query' => $query, 'message' => $e->getMessage()]);
+            }
         }
 
         // Từ có trong dữ liệu nội bộ: khớp nguyên từ lên đầu, rồi từ ngắn trước

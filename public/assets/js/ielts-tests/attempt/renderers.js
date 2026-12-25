@@ -156,7 +156,31 @@ const ExamMatchingDnD = {
 
         const text = document.createElement('span');
         text.className = 'exam-match-slot-text';
-        text.textContent = value ? label : 'Drop your answer here';
+        if (!value) {
+            text.textContent = 'Drop your answer here';
+        } else {
+            // label dạng "A – nội dung": Headings giữ vòng tím quanh chữ cái (như kho lựa chọn),
+            // Sentence endings chỉ hiện nội dung (như viên đáp án ở trang chữa bài).
+            const prefix = value + ' – ';
+            const body = label.indexOf(prefix) === 0 ? label.slice(prefix.length) : (label === value ? '' : label);
+            const type = slot.__question && slot.__question.type;
+            if (type === 'matching_sentence_endings') {
+                text.textContent = body || value;
+            } else if (type === 'matching_headings') {
+                const key = document.createElement('span');
+                key.className = 'exam-match-slot-key';
+                key.textContent = value;
+                text.appendChild(key);
+                if (body) {
+                    const b = document.createElement('span');
+                    b.className = 'exam-match-slot-body';
+                    b.textContent = body;
+                    text.appendChild(b);
+                }
+            } else {
+                text.textContent = label;
+            }
+        }
         slot.appendChild(text);
 
         slot.classList.toggle('filled', !!value);
@@ -354,15 +378,23 @@ const ExamRenderers = {
         // Headings / Sentence endings: mỗi lựa chọn chỉ dùng 1 lần (chuẩn IELTS)
         // -> kéo vào ô rồi thì lựa chọn đó bị làm mờ (xám) trong danh sách.
         pool.dataset.singleUse = MATCHING_SINGLE_USE_TYPES.includes(group.question_type) ? '1' : '0';
+        pool.dataset.qtype = group.question_type || '';
 
-        const label = document.createElement('div');
-        label.className = 'exam-match-pool-label';
-        label.textContent = ({
-            matching_sentence_endings: 'List of Endings',
-            matching_features: 'List of Options',
-            matching_information: 'List of Options',
-        })[group.question_type] || 'List of Headings';
-        pool.appendChild(label);
+        // Sentence endings: kho đáp án dạng viên (chỉ nội dung, không chữ cái), đặt dưới
+        // các câu hỏi — đồng bộ với trang chữa bài và Drag & Drop.
+        const asPills = group.question_type === 'matching_sentence_endings';
+        if (asPills) {
+            pool.classList.add('exam-match-pool--pills');
+            pool.setAttribute('aria-label', 'List of Endings');
+        } else {
+            const label = document.createElement('div');
+            label.className = 'exam-match-pool-label';
+            label.textContent = ({
+                matching_features: 'List of Options',
+                matching_information: 'List of Options',
+            })[group.question_type] || 'List of Headings';
+            pool.appendChild(label);
+        }
 
         const chips = document.createElement('div');
         chips.className = 'exam-match-chips';
@@ -373,6 +405,14 @@ const ExamRenderers = {
             chip.dataset.groupId = groupId;
             chip.dataset.value = key;
             chip.dataset.label = matchingOptionLabel(options, key);
+
+            if (asPills) {
+                chip.classList.add('exam-match-chip--pill');
+                chip.textContent = options[key] && options[key] !== key ? options[key] : key;
+                chip.title = matchingOptionLabel(options, key);
+                chips.appendChild(chip);
+                return;
+            }
 
             const grip = document.createElement('span');
             grip.className = 'exam-match-chip-grip';

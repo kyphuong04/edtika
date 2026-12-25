@@ -69,17 +69,17 @@ html { scroll-behavior: smooth; }
 }
 
 /* ── 1. Chứng chỉ ───────────────────────────────────────────────── */
-/* Chứng chỉ chiếm trọn 1 màn hình (trừ thanh trên cùng); các phần khác chỉ hiện khi
-   cuộn xuống. Cỡ chữ / khoảng cách bên trong co giãn theo chiều cao màn hình (vh)
-   để luôn cân đối dù màn hình cao hay thấp. */
+/* Chứng chỉ + thẻ Speaking nằm vừa trong màn hình đầu tiên (không phải cuộn):
+   chiều cao chứng chỉ = màn hình − thanh EDTIKA − thẻ Speaking − khoảng hở.
+   Cỡ chữ / khoảng cách bên trong co giãn theo chiều cao màn hình (vh). */
 .prs-cert {
-    --prs-cert-offset: 96px;            /* thanh EDTIKA trên cùng + khoảng hở dưới */
+    --prs-cert-offset: 220px;           /* thanh EDTIKA (~66) + khoảng cách (18) + thẻ Speaking (~112) + hở dưới (~24) */
     position: relative; overflow: hidden;
-    display: grid; grid-template-columns: minmax(0, 1fr) min(clamp(260px, 46vh, 430px), 41%);
+    display: grid; grid-template-columns: minmax(0, 1fr) min(clamp(230px, 40vh, 400px), 41%);
     gap: clamp(24px, 4vw, 64px); align-items: center;
-    min-height: clamp(520px, calc(100vh - var(--prs-cert-offset)), 940px);
-    min-height: clamp(520px, calc(100svh - var(--prs-cert-offset)), 940px);
-    padding: clamp(40px, 7vh, 84px) clamp(32px, 4vw, 64px) clamp(56px, 9vh, 96px);
+    min-height: clamp(400px, calc(100vh - var(--prs-cert-offset)), 760px);
+    min-height: clamp(400px, calc(100svh - var(--prs-cert-offset)), 760px);
+    padding: clamp(24px, 4.5vh, 56px) clamp(32px, 4vw, 64px);
     background:
         radial-gradient(circle at 85% 20%, rgba(124, 58, 237, .10), transparent 45%),
         radial-gradient(circle at 10% 110%, rgba(81, 29, 153, .06), transparent 40%),
@@ -96,7 +96,7 @@ html { scroll-behavior: smooth; }
 }
 .prs-cert__title {
     margin: clamp(4px, 1vh, 12px) 0 clamp(8px, 1.6vh, 16px);
-    font-size: min(clamp(64px, 13vh, 132px), 17cqi);
+    font-size: min(clamp(56px, 11vh, 120px), 17cqi);
     line-height: 1.05; font-weight: 900; color: var(--prs-primary); letter-spacing: -.02em; white-space: nowrap;
 }
 .prs-cert__name {
@@ -109,7 +109,7 @@ html { scroll-behavior: smooth; }
     width: clamp(120px, 18vh, 190px); max-width: 100%; height: 3px; border-radius: 3px;
     background: linear-gradient(90deg, var(--prs-primary), rgba(124, 58, 237, .55));
 }
-.prs-cert__desc { font-size: clamp(16px, 2.6vh, 24px); color: var(--prs-text); max-width: 640px; line-height: 1.4; margin-bottom: clamp(22px, 4.4vh, 48px); }
+.prs-cert__desc { font-size: clamp(15px, 2.3vh, 22px); color: var(--prs-text); max-width: 640px; line-height: 1.4; margin-bottom: clamp(16px, 3.2vh, 36px); }
 .prs-cert__date-wrap { display: flex; align-items: center; gap: clamp(14px, 2.2vh, 24px); }
 .prs-cert__date-icon {
     flex: 0 0 auto; width: clamp(56px, 8.4vh, 80px); height: clamp(56px, 8.4vh, 80px); border-radius: 50%;
@@ -140,13 +140,13 @@ html { scroll-behavior: smooth; }
 .prs-level__label { font-size: clamp(17px, 2.8vh, 30px); font-weight: 800; letter-spacing: .1em; color: var(--prs-primary); }
 .prs-level__label span { color: #a68bcf; }
 .prs-level__value {
-    font-size: clamp(120px, 23vh, 220px); line-height: 1; font-weight: 900; letter-spacing: -.03em;
+    font-size: clamp(100px, 20vh, 200px); line-height: 1; font-weight: 900; letter-spacing: -.03em;
     margin: clamp(2px, .6vh, 8px) 0 clamp(8px, 1.4vh, 16px);
     color: var(--prs-primary);
     background: linear-gradient(135deg, #cdb8f2 0%, #7b4bc0 22%, #5b2a8f 45%, #4a1c80 100%);
     -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
 }
-.prs-level__value--long { font-size: clamp(96px, 17vh, 160px); }
+.prs-level__value--long { font-size: clamp(80px, 15vh, 150px); }
 .prs-level__pill {
     white-space: nowrap; max-width: 100%;
     background: linear-gradient(180deg, rgba(255, 255, 255, .75), rgba(237, 228, 255, .6));
@@ -156,16 +156,6 @@ html { scroll-behavior: smooth; }
     padding: clamp(5px, .9vh, 10px) clamp(20px, 3.4vh, 36px); border-radius: 999px;
 }
 
-/* Gợi ý cuộn xuống (các phần khác nằm dưới màn hình đầu tiên) */
-.prs-cert__scroll {
-    position: absolute; left: 50%; bottom: clamp(14px, 2.4vh, 24px); transform: translateX(-50%); z-index: 2;
-    display: inline-flex; flex-direction: column; align-items: center; gap: 4px;
-    font-size: 12.5px; font-weight: 600; color: var(--prs-muted) !important; text-decoration: none !important; white-space: nowrap;
-}
-.prs-cert__scroll i { color: var(--prs-primary); animation: prsNudge 1.6s ease-in-out infinite; }
-.prs-cert__scroll:hover { color: var(--prs-primary) !important; }
-@keyframes prsNudge { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(5px); } }
-@media (prefers-reduced-motion: reduce) { .prs-cert__scroll i { animation: none; } }
 .prs-spark { position: absolute; color: var(--prs-primary); pointer-events: none; }
 .prs-dot { position: absolute; border-radius: 50%; pointer-events: none; }
 
@@ -479,9 +469,9 @@ body.prs-modal-open { overflow: hidden; }
 @media (max-width: 767px) {
     .prs-wrap { padding: 8px 14px 48px; }
     .prs-cert {
-        --prs-cert-offset: 76px;
+        min-height: 0;                  /* điện thoại: chứng chỉ xếp dọc, cao theo nội dung */
         grid-template-columns: 1fr; gap: clamp(18px, 3vh, 28px); align-content: center;
-        padding: 28px 20px 64px; text-align: center;
+        padding: 28px 20px 32px; text-align: center;
     }
     .prs-cert__desc { margin-left: auto; margin-right: auto; }
     .prs-cert__date-wrap { justify-content: center; text-align: left; }
@@ -572,7 +562,6 @@ body.prs-modal-open { overflow: hidden; }
                 @endif
             </div>
 
-            <a href="#prsSpeakingSection" class="prs-cert__scroll">Xem chi tiết kết quả<i class="fas fa-chevron-down"></i></a>
         </section>
 
         {{-- ═══ 2. Speaking + nút xem đáp án ═══ --}}

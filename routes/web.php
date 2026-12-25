@@ -285,6 +285,7 @@ Route::group(['namespace' => 'Web', 'middleware' => ['check_mobile_app', 'impers
     Route::group(['prefix' => 'dictionary'], function () {
         Route::get('/', [\App\Http\Controllers\Panel\DictionaryController::class, 'publicIndex']);
         Route::post('/search-first', [\App\Http\Controllers\Panel\DictionaryController::class, 'searchFirst']);
+        Route::get('/suggest', [\App\Http\Controllers\Panel\DictionaryController::class, 'suggestWords'])->middleware('throttle:60,1');
         Route::get('/word-list-packages/{id}/preview', [\App\Http\Controllers\Panel\DictionaryController::class, 'publicPreviewBundleVocabularySet']);
     });
 

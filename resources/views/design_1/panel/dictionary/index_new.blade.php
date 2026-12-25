@@ -1914,7 +1914,30 @@
     /* ═════════════════════════════════════════════════════════
      * Practice: modal chọn chế độ, Quiz, modal kết quả (pq-*)
      * ═════════════════════════════════════════════════════════ */
-    .btn-flashcard .pq-crown { color: #f5b301; vertical-align: -3px; margin-left: 4px; }
+    .action-btn__icon { margin-right: 6px; vertical-align: -3px; }
+    /* Luyện tập nâng cao PRO: đang phát triển → nút mờ, viền nét đứt, nhãn "Sắp ra mắt" */
+    .btn-advanced {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        border: 1.5px dashed #d9c27a;
+        color: #8a6d12;
+        background: #fffaf0;
+        white-space: nowrap;
+        cursor: default;
+    }
+    .btn-advanced:hover { background: #fff4dc; }
+    .btn-advanced .pq-crown { color: #f5b301; }
+    .btn-advanced__soon {
+        padding: 1px 8px;
+        border-radius: 999px;
+        background: #f6e7b8;
+        font-size: 11px;
+        font-weight: 700;
+        color: #7a5c00;
+    }
+    .dark-mode .btn-advanced { background: transparent; border-color: #7a6a33; color: #e5cf86; }
+    .dark-mode .btn-advanced__soon { background: #3d3418; color: #f3dc8f; }
 
     .pq-btn {
         display: inline-flex;
@@ -3636,7 +3659,9 @@
                             <button class="action-btn btn-select-all">{{ trans('panel.select_all') }}</button>
                             <button class="action-btn btn-deselect-all">{{ trans('panel.deselect_all') }}</button>
                             <button class="action-btn btn-practice">{{ trans('panel.practice') }}</button>
-                            <button class="action-btn btn-practice btn-flashcard">Luyện tập nâng cao PRO <svg class="pq-crown" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 7.5l4.6 3.9L12 4.5l4.4 6.9L21 7.5l-1.9 11H4.9L3 7.5z"/></svg></button>
+                            <button class="action-btn btn-practice btn-flashcard"><svg class="action-btn__icon" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.5" y="6.5" width="12" height="14" rx="2" stroke="currentColor" stroke-width="1.9"/><path d="M8.5 3.5h10a2 2 0 0 1 2 2v12" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>Luyện tập Flashcard</button>
+                        {{-- Đang phát triển: chỉ hiện thông báo, chưa có chức năng --}}
+                        <button type="button" class="action-btn btn-advanced" aria-disabled="true" title="Tính năng đang phát triển"><svg class="pq-crown" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 7.5l4.6 3.9L12 4.5l4.4 6.9L21 7.5l-1.9 11H4.9L3 7.5z"/></svg>Luyện tập nâng cao <span class="btn-advanced__soon">Sắp ra mắt</span></button>
                         </div>
                     </div>
                 </div>
@@ -3713,7 +3738,9 @@
                             <button class="action-btn btn-deselect-all">{{ trans('panel.deselect_all') }}</button>
                             <button class="action-btn btn-delete">{{ trans('panel.delete') }}</button>
                             <button class="action-btn btn-practice">{{ trans('panel.practice') }}</button>
-                            <button class="action-btn btn-practice btn-flashcard">Luyện tập nâng cao PRO <svg class="pq-crown" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 7.5l4.6 3.9L12 4.5l4.4 6.9L21 7.5l-1.9 11H4.9L3 7.5z"/></svg></button>
+                            <button class="action-btn btn-practice btn-flashcard"><svg class="action-btn__icon" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.5" y="6.5" width="12" height="14" rx="2" stroke="currentColor" stroke-width="1.9"/><path d="M8.5 3.5h10a2 2 0 0 1 2 2v12" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>Luyện tập Flashcard</button>
+                            {{-- Đang phát triển: chỉ hiện thông báo, chưa có chức năng --}}
+                            <button type="button" class="action-btn btn-advanced" aria-disabled="true" title="Tính năng đang phát triển"><svg class="pq-crown" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 7.5l4.6 3.9L12 4.5l4.4 6.9L21 7.5l-1.9 11H4.9L3 7.5z"/></svg>Luyện tập nâng cao <span class="btn-advanced__soon">Sắp ra mắt</span></button>
                         </div>
                     </div>
                 </div>

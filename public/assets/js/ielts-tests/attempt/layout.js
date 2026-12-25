@@ -1102,10 +1102,10 @@ const ExamLayout = {
             const isMatching = MATCHING_TYPES.includes(group.question_type);
             const matchGroupId = isMatching ? ('mg-' + (group.id || (AttemptState.part.index + '-' + gIdx))) : null;
 
-            if (isMatching) {
-                const pool = ExamRenderers.buildMatchingPool(group, matchGroupId);
-                if (pool) el.appendChild(pool);
-            }
+            // Sentence endings: kho đáp án dạng viên đặt DƯỚI các câu hỏi (xem cuối vòng lặp).
+            const matchPool = isMatching ? ExamRenderers.buildMatchingPool(group, matchGroupId) : null;
+            const poolBelow = group.question_type === 'matching_sentence_endings';
+            if (matchPool && !poolBelow) el.appendChild(matchPool);
 
             let lastTitle = '';
 
@@ -1136,6 +1136,7 @@ const ExamLayout = {
                 el.appendChild(cardEl);
             });
 
+            if (matchPool && poolBelow) el.appendChild(matchPool);
             if (matchGroupId) ExamMatchingDnD.syncChips(matchGroupId);
         });
     },
