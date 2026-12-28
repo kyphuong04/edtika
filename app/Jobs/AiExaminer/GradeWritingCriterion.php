@@ -12,7 +12,7 @@ use Illuminate\Queue\SerializesModels;
 use Illuminate\Support\Facades\Log;
 use Throwable;
 
-/** Chấm 1 tiêu chí lớn của 1 bài Writing. */
+/** Chấm 1 tiêu chí lớn của 1 bài Writing theo Grading Checklist. */
 class GradeWritingCriterion implements ShouldQueue
 {
     use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
@@ -27,24 +27,23 @@ class GradeWritingCriterion implements ShouldQueue
 
     public function handle(CriterionGrader $grader): void
     {
-        $key = LlmWritingGrader::criterionKey($this->submission['id'], $this->criterion);
-        if (is_array(LlmWritingGrader::cache()->get($key))) {
-            return; // đã chấm (job chạy lại)
-        }
+        $key = LlmWritingGrader::stepKey($this->submission['id'], $this->criterion);
+        if (!is_array(LlmWritingGrader::cache()->get($key))) {
+            try {
+                $result = $grader->grade($this->submission, $this->criterion);
+            } catch (Throwable $e) {
+                // Chạy không qua queue worker (sync / afterResponse): worker sẽ không gọi failed()
+                if (!$this->job) {
+                    $this->failed($e);
 
-        try {
-            $result = $grader->grade($this->submission, $this->criterion);
-        } catch (Throwable $e) {
-            // Chạy không qua queue worker (sync / afterResponse): worker sẽ không gọi failed()
-            if (!$this->job) {
-                $this->failed($e);
-
-                return;
+                    return;
+                }
+                throw $e;
             }
-            throw $e;
+            LlmWritingGrader::cache()->put($key, $result, (int)config('ai_examiner.llm.cache_ttl'));
         }
 
-        LlmWritingGrader::cache()->put($key, $result, (int)config('ai_examiner.llm.cache_ttl'));
+        LlmWritingGrader::afterCriterion($this->submission);
     }
 
     public function failed(Throwable $e): void
@@ -56,7 +55,7 @@ class GradeWritingCriterion implements ShouldQueue
         ]);
 
         LlmWritingGrader::cache()->put(
-            LlmWritingGrader::criterionKey($this->submission['id'], $this->criterion),
+            LlmWritingGrader::stepKey($this->submission['id'], $this->criterion),
             ['error' => $e->getMessage()],
             3600
         );

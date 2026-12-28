@@ -7,15 +7,17 @@ use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
 
 /**
- * Chấm 1 tiêu chí lớn bằng LLM và chuẩn hoá kết quả.
+ * Chấm 1 tiêu chí lớn bằng LLM theo Grading Checklist và chuẩn hoá kết quả.
  *
- * Trả về:
+ * Trả về (chưa có band — band do ChecklistScorer tính khi đủ 4 tiêu chí):
  * [
- *   'key' => 'ta', 'group' => 'TR_TA', 'band' => 6.0,
- *   'comment' => ['KL' => .., 'ĐM' => .., 'HC' => .., 'CT' => ..],
- *   'subs' => ['TA1' => ['level' => 'proficient', 'comment' => '...'], ...],
- *   'errors' => [ ['sub_code','severity','anchor','correction','title','description','explanation','suggestion'], ...],
- *   'usage' => [...], 'model' => '...',
+ *   'key' => 'tr', 'group' => 'TR',
+ *   'answers' => ['TR1-Q3' => ['option' => 2, 'evidence' => '…'], …],
+ *   'errors'  => [['q_code','sub_code','paragraph','anchor','start','end','error_type','group','severity',
+ *                  'classification','priority','title','explanation','fix_tip','correction'], …],
+ *   'summary' => '…', 'overview' => ['KL','ĐM','HC','CT'], 'improvements' => [3 gạch],
+ *   'subs' => ['TR1' => ['comment_lines' => [], 'goal','steps','model','why'], …],
+ *   'usage' => [...], 'model' => '…', 'examples' => [...], 'stats' => [...]
  * ]
  */
 class CriterionGrader
@@ -24,6 +26,7 @@ class CriterionGrader
         private LlmClient $client,
         private PromptBuilder $prompts,
         private TrainingSet $training,
+        private Checklist $checklist,
     ) {
     }
 
@@ -34,23 +37,28 @@ class CriterionGrader
     public function grade(array $submission, string $key, array $exclude = []): array
     {
         $task = (int)$submission['task'];
+        $group = Checklist::group($key, $task);
         // Vị trí lỗi tính trên bài GỐC (giao diện highlight trên bài gốc, có thể chứa \r\n);
         // bản chuẩn hoá chỉ dùng để hiển thị trong prompt.
         $original = (string)$submission['essay'];
         $submission['essay'] = EssayStats::normalize($original);
         $stats = EssayStats::make($submission['essay'], (string)$submission['prompt']);
         $taskType = $submission['task_type'] ?? $this->training->guessTaskType($task, (string)$submission['prompt']);
-        $withCharts = $task === 1 && in_array($key, ['ta', 'tr'], true);
+        $withCharts = $task === 1 && $group === 'TA';
 
-        $examples = $this->training->examplesFor($task, (string)$submission['prompt'], $taskType, (int)config('ai_examiner.llm.examples', 3), $exclude);
+        $examples = $this->training->examplesFor($task, (string)$submission['prompt'], $taskType, (int)config('ai_examiner.llm.examples', 2), $exclude);
 
-        $parts = [['type' => 'text', 'text' => $this->prompts->rubricPart($key, $task), 'cache' => true]];
+        $parts = [['type' => 'text', 'text' => $this->prompts->criterionPart($task, $group), 'cache' => true]];
         foreach ($examples as $i => $example) {
+            $text = $this->prompts->exampleText($example, $group, $task, $i + 1);
+            if ($text === '') {
+                continue;
+            }
             if ($withCharts && config('ai_examiner.llm.example_charts') && ($img = $this->imageFromPath($this->training->chartPath($example)))) {
                 $parts[] = ['type' => 'text', 'text' => 'Biểu đồ của bài mẫu số ' . ($i + 1) . ':'];
                 $parts[] = $img;
             }
-            $parts[] = ['type' => 'text', 'text' => $this->prompts->exampleText($example, $key, $task, $i + 1)];
+            $parts[] = ['type' => 'text', 'text' => $text];
         }
 
         if ($withCharts) {
@@ -58,98 +66,136 @@ class CriterionGrader
                 ? $this->imageFromPath($submission['chart_path'])
                 : $this->imageFromUrl($submission['chart_url'] ?? null);
             $parts[] = ['type' => 'text', 'text' => $img
-                ? 'Biểu đồ của bài cần chấm (đối chiếu số liệu với ảnh này):'
-                : 'LƯU Ý: không đọc được ảnh biểu đồ của bài cần chấm. Không kết luận số liệu đúng/sai; chỉ đánh giá cách chọn và trình bày số liệu.'];
+                ? 'Biểu đồ của bài cần chấm (đối chiếu số liệu ở TA4-Q1 với ảnh này):'
+                : 'LƯU Ý: không đọc được ảnh biểu đồ của bài cần chấm. TA4-Q1 chọn 0 và ghi "không kiểm chứng được số liệu"; TA1-Q3, TA3 chỉ xét theo đề bài.'];
             if ($img) {
                 $parts[] = $img;
             }
         }
 
-        $parts[] = ['type' => 'text', 'text' => $this->prompts->submissionText($submission, $key, $task, $stats, $taskType)];
+        $parts[] = ['type' => 'text', 'text' => $this->prompts->submissionText($submission, $group, $task, $stats, $taskType)];
 
-        $response = $this->client->json($this->prompts->system(), $parts, $this->prompts->schema($key, $task));
+        $response = $this->client->json($this->prompts->system(), $parts, $this->prompts->schema($task, $group));
 
-        return $this->normalize($response, $key, $task, $original) + [
+        return $this->normalize($response, $key, $task, $group, $original) + [
             'examples' => array_column($examples, 'essay_id'),
             'stats' => $stats,
         ];
     }
 
-    private function normalize(array $response, string $key, int $task, string $essay): array
+    private function normalize(array $response, string $key, int $task, string $group, string $essay): array
     {
         $data = $response['data'];
-        $codes = CriteriaMap::subs($key, $task);
+        $questions = $this->checklist->questions($task, $group);
+        $subCodes = $this->checklist->load($task)['criteria'][$group];
 
-        $band = self::clampBand($data['band'] ?? null);
-
-        $subs = [];
-        foreach ($data['subs'] ?? [] as $s) {
-            if (isset($codes[$s['code'] ?? '']) && !isset($subs[$s['code']])) {
-                $subs[$s['code']] = [
-                    'level' => in_array($s['level'] ?? '', CriteriaMap::LEVELS, true) ? $s['level'] : 'competent',
-                    'comment' => self::stripCode(trim((string)($s['comment'] ?? ''))),
-                ];
+        // Câu trả lời Q: số thứ tự hợp lệ 0…n; thiếu Q nào thì đánh dấu thiếu (scorer coi như 0 và báo)
+        $answers = [];
+        foreach ($data['answers'] ?? [] as $a) {
+            $q = $this->checklist->question($task, $a['code'] ?? '');
+            if (!$q || ($q['criterion'] ?? null) !== $group || isset($answers[$q['code']])) {
+                continue;
             }
+            $option = (int)($a['option'] ?? 0);
+            $answers[$q['code']] = [
+                'option' => $option >= 0 && $option <= count($q['options']) ? $option : 0,
+                'evidence' => trim((string)($a['evidence'] ?? '')),
+            ];
         }
-        foreach ($codes as $code => $_) {
-            $subs[$code] ??= ['level' => 'competent', 'comment' => ''];
+        $missing = array_values(array_diff(array_column($questions, 'code'), array_keys($answers)));
+        foreach ($missing as $code) {
+            $answers[$code] = ['option' => 0, 'evidence' => '', 'missing' => true];
         }
-        ksort($subs, SORT_NATURAL);
+        if ($missing) {
+            Log::warning('ai_examiner.missing_answers', ['criterion' => $group, 'codes' => $missing]);
+        }
 
         $errors = [];
         foreach ($data['errors'] ?? [] as $e) {
-            if (!isset($codes[$e['sub_code'] ?? ''])) {
+            $q = $this->checklist->question($task, $e['q_code'] ?? '');
+            if (!$q || $q['criterion'] !== $group || !in_array($q['sub'], $subCodes, true)) {
                 continue;
             }
             $anchor = trim((string)($e['anchor'] ?? ''));
             [$start, $end] = EssayStats::locate($essay, $anchor);
             if ($start === null) {
-                Log::info('ai_examiner.anchor_not_found', ['criterion' => $key, 'anchor' => Str::limit($anchor, 120)]);
+                Log::info('ai_examiner.anchor_not_found', ['criterion' => $group, 'anchor' => Str::limit($anchor, 120)]);
             }
             $errors[] = [
-                'sub_code' => $e['sub_code'],
-                'severity' => in_array($e['severity'] ?? '', CriteriaMap::SEVERITIES, true) ? $e['severity'] : 'Minor',
+                'q_code' => $q['code'],
+                'sub_code' => $q['sub'],
+                'paragraph' => (string)($e['paragraph'] ?? ''),
+                'paragraph_index' => $start !== null ? EssayStats::paragraphIndex($essay, $start) : null,
                 'anchor' => $start !== null ? mb_substr($essay, $start, $end - $start) : $anchor,
                 'start' => $start,
                 'end' => $end,
-                'correction' => (string)($e['correction'] ?? ''),
+                'error_type' => (string)($e['error_type'] ?? ''),
+                'group' => trim((string)($e['group'] ?? '')),
+                'severity' => in_array($e['severity'] ?? '', CriteriaMap::SEVERITIES, true) ? $e['severity'] : 'Minor',
+                'classification' => (string)($e['classification'] ?? 'Lỗi cần sửa'),
+                'priority' => (string)($e['priority'] ?? 'Ưu tiên 3'),
                 'title' => (string)($e['title'] ?? ''),
-                'description' => (string)($e['description'] ?? ''),
                 'explanation' => (string)($e['explanation'] ?? ''),
-                'suggestion' => (string)($e['suggestion'] ?? ''),
+                'fix_tip' => (string)($e['fix_tip'] ?? ''),
+                'correction' => (string)($e['correction'] ?? ''),
             ];
         }
 
-        $c = $data['comment'] ?? [];
+        $subs = [];
+        foreach ($data['subs'] ?? [] as $s) {
+            if (in_array($s['code'] ?? '', $subCodes, true) && !isset($subs[$s['code']])) {
+                $subs[$s['code']] = [
+                    'comment_lines' => array_values(array_filter(array_map(fn ($l) => self::stripBullet((string)$l), (array)($s['comment_lines'] ?? [])))),
+                    'goal' => (string)($s['goal'] ?? ''),
+                    'steps' => array_values(array_filter(array_map(fn ($l) => self::stripBullet((string)$l), (array)($s['steps'] ?? [])))),
+                    'model' => (string)($s['model'] ?? ''),
+                    'why' => (string)($s['why'] ?? ''),
+                    'rules' => array_values(array_filter(array_map(fn ($l) => self::stripBullet((string)$l), (array)($s['rules'] ?? [])))),
+                    // Câu gốc của mẫu → vị trí đoạn trong bài (mock: sampleRef [{p, t}])
+                    'sample_refs' => array_values(array_filter(array_map(function ($t) use ($essay) {
+                        [$start] = EssayStats::locate($essay, (string)$t);
+
+                        return $start === null ? null : ['p' => EssayStats::paragraphIndex($essay, $start), 't' => trim((string)$t)];
+                    }, (array)($s['model_source'] ?? [])))),
+                ];
+            }
+        }
+        foreach ($subCodes as $code) {
+            $subs[$code] ??= ['comment_lines' => [], 'goal' => '', 'steps' => [], 'model' => '', 'why' => '', 'rules' => [], 'sample_refs' => []];
+        }
+
+        $o = $data['overview'] ?? [];
 
         return [
             'key' => $key,
-            'group' => CriteriaMap::datasetGroup($key),
-            'band' => $band,
-            'comment' => [
-                'KL' => (string)($c['KL'] ?? ''),
-                'ĐM' => (string)($c['DM'] ?? $c['ĐM'] ?? ''),
-                'HC' => (string)($c['HC'] ?? ''),
-                'CT' => (string)($c['CT'] ?? ''),
-            ],
-            'subs' => $subs,
+            'group' => $group,
+            'answers' => $answers,
+            'missing_answers' => $missing,
             'errors' => $errors,
+            'summary' => (string)($data['summary'] ?? ''),
+            'overview' => [
+                'KL' => (string)($o['KL'] ?? ''),
+                'ĐM' => (string)($o['DM'] ?? $o['ĐM'] ?? ''),
+                'HC' => (string)($o['HC'] ?? ''),
+                'CT' => (string)($o['CT'] ?? ''),
+            ],
+            'brief' => [
+                'KL' => (string)($data['brief']['KL'] ?? ''),
+                'ĐM' => (string)($data['brief']['DM'] ?? ''),
+                'HC' => (string)($data['brief']['HC'] ?? ''),
+                'CT' => (string)($data['brief']['CT'] ?? ''),
+            ],
+            'improvements' => array_values(array_filter(array_map(fn ($l) => self::stripBullet((string)$l), (array)($data['improvements'] ?? [])))),
+            'subs' => $subs,
             'notes' => (string)($data['notes'] ?? ''),
             'usage' => $response['usage'] ?? [],
             'model' => $response['model'] ?? null,
         ];
     }
 
-    public static function clampBand($value): float
+    private static function stripBullet(string $s): string
     {
-        $v = is_numeric($value) ? (float)$value : 5.0;
-
-        return max(0.0, min(9.0, round($v * 2) / 2));
-    }
-
-    private static function stripCode(string $s): string
-    {
-        return preg_replace('/^(TA|TR|CC|LR|GRA)\d\s*:\s*/u', '', $s);
+        return trim(preg_replace('/^\s*([-•*]|\d+[.)])\s*/u', '', $s));
     }
 
     private function imageFromPath(?string $path): ?array
@@ -190,7 +236,7 @@ class CriterionGrader
         }
 
         try {
-            $res = Http::timeout(20)->get($url);
+            $res = Http::timeout(20)->withOptions(['allow_redirects' => false])->get($url);
             $mime = strtok((string)$res->header('Content-Type'), ';');
             if ($res->successful() && in_array($mime, ['image/png', 'image/jpeg', 'image/gif', 'image/webp'], true)) {
                 return ['type' => 'image', 'media_type' => $mime, 'data' => base64_encode($res->body())];

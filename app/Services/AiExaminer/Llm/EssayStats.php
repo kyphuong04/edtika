@@ -90,6 +90,15 @@ class EssayStats
         return count(array_filter($marked));
     }
 
+    /** Đoạn thứ mấy (0-based) chứa vị trí ký tự $offset; đoạn ngăn bởi dòng trống. */
+    public static function paragraphIndex(string $essay, int $offset): int
+    {
+        // Cắt trên bài gốc (offset tính theo bài gốc) rồi mới chuẩn hoá xuống dòng
+        $before = ltrim(str_replace(["\r\n", "\r"], "\n", mb_substr($essay, 0, $offset)));
+
+        return (int)preg_match_all('/\n[ \t]*\n(?:[ \t]*\n)*/u', $before);
+    }
+
     /**
      * Tìm vị trí đoạn trích (anchor) trong bài: khớp chính xác → không phân biệt hoa thường
      * → bỏ qua khác biệt khoảng trắng/dấu nháy. Trả [start, end] hoặc [null, null].

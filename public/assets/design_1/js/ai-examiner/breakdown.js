@@ -87,10 +87,10 @@
                 '<button type="button" class="aie-acc__head" aria-expanded="' + open + '"><span>' + esc(s.name) + (grade ? ' ( ' + esc(grade) + ' )' : '') + '</span>' +
                 (s.issues.length ? '<span class="aie-acc__count">' + s.issues.length + ' lỗi</span>' : '') + chevron + '</button>' +
                 '<div class="aie-acc__body aie-fb">' +
-                '<h5>Nhận xét chung:</h5><p>' + esc(s.comment) + '</p>' +
+                '<h5>Nhận xét chung:</h5>' + ((s.comment_lines || []).length ? list(s.comment_lines) : '<p>' + esc(s.comment) + '</p>') +
                 ((s.strengths || []).length ? '<h5>Điểm mạnh cụ thể:</h5>' + list(s.strengths) : '') +
                 '<h5 class="is-strong">Lỗi / điểm cần lưu ý:</h5>' + issuesHtml +
-                ((s.improvements || []).length ? '<h5>Hướng cải thiện:</h5>' + list(s.improvements) : '') +
+                ((s.improvements || []).length ? '<h5>Đề xuất cải thiện:</h5>' + list(s.improvements) : '') +
                 '</div></div>';
         }).join('');
     }
@@ -146,6 +146,7 @@
             '<button type="button" class="aie-popover__close" data-pop="close" aria-label="Đóng">&times;</button></span>' +
             '</div>' +
             '<div class="aie-popover__title">' + esc(issue.title) + ' <small style="color:#7b6c90;font-weight:400">· ' + esc(issue.category || '') + '</small></div>' +
+            (issue.severity ? '<h6>Mức nghiêm trọng:</h6><p>' + esc(issue.severity) + (issue.severity_note ? ' — ' + esc(issue.severity_note) : '') + '</p>' : '') +
             '<h6>Giải thích chi tiết:</h6><p>' + esc(issue.explanation) + '</p>' +
             '<h6>Đề xuất khắc phục:</h6><p>' + esc(issue.suggestion) + '</p>' +
             '<h6>Câu sửa:</h6><p class="aie-popover__fix">' + esc(issue.correction) + '</p>';

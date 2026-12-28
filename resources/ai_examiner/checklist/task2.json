@@ -1,0 +1,1404 @@
+{
+ "task": 2,
+ "version": "checklist v1 (EDTIKA)",
+ "status": "EDTIKA",
+ "min_words": 250,
+ "word_threshold": 240,
+ "criteria": {
+  "TR": [
+   "TR1",
+   "TR2",
+   "TR3",
+   "TR4"
+  ],
+  "CC": [
+   "CC1",
+   "CC2",
+   "CC3",
+   "CC4"
+  ],
+  "LR": [
+   "LR1",
+   "LR2",
+   "LR3",
+   "LR4"
+  ],
+  "GRA": [
+   "GRA1",
+   "GRA2",
+   "GRA3",
+   "GRA4"
+  ]
+ },
+ "cap_priority": [
+  {
+   "order": 1,
+   "label": "Lập trường nước đôi",
+   "triggers": [
+    [
+     "TR2-Q1",
+     [
+      5
+     ]
+    ]
+   ]
+  },
+  {
+   "order": 2,
+   "label": "3-4 chỗ nhảy ý / 1 đoạn rối thứ tự",
+   "triggers": [
+    [
+     "CC2-Q1",
+     [
+      3
+     ]
+    ]
+   ]
+  },
+  {
+   "order": 3,
+   "label": "3-5 lỗi ngữ pháp VỪA hoặc 1 NẶNG",
+   "triggers": [
+    [
+     "GRA4-Q1",
+     [
+      3
+     ]
+    ]
+   ]
+  },
+  {
+   "order": 4,
+   "label": "Lập trường đổi phía",
+   "triggers": [
+    [
+     "TR2-Q1",
+     [
+      4
+     ]
+    ]
+   ]
+  },
+  {
+   "order": 5,
+   "label": "Mạch bài đứt / ngắt đoạn sai nhiều",
+   "triggers": [
+    [
+     "CC2-Q1",
+     [
+      2
+     ]
+    ],
+    [
+     "CC1-Q1",
+     [
+      3
+     ]
+    ]
+   ]
+  },
+  {
+   "order": 6,
+   "label": "Văn nói / lỗi từ vựng ảnh hưởng",
+   "triggers": [
+    [
+     "LR2-Q3",
+     [
+      2
+     ]
+    ],
+    [
+     "LR4-Q2",
+     [
+      4
+     ]
+    ]
+   ]
+  },
+  {
+   "order": 7,
+   "label": "Thiếu ví dụ / khẳng định tuyệt đối",
+   "triggers": [
+    [
+     "TR3-Q2",
+     [
+      2,
+      3
+     ]
+    ],
+    [
+     "TR3-Q3",
+     [
+      1
+     ]
+    ]
+   ]
+  },
+  {
+   "order": 8,
+   "label": "Từ 2 ý chính không được giải thích",
+   "triggers": [
+    [
+     "TR3-Q1",
+     [
+      2
+     ]
+    ]
+   ]
+  },
+  {
+   "order": 9,
+   "label": "Thiếu phần bắt buộc / sai hình thức",
+   "triggers": [
+    [
+     "TR1-Q3",
+     [
+      2
+     ]
+    ],
+    [
+     "TR1-Q1",
+     [
+      1,
+      2
+     ]
+    ]
+   ]
+  },
+  {
+   "order": 10,
+   "label": "Lỗi ngữ pháp/từ vựng nặng, ít câu phức, văn nói nhiều",
+   "triggers": [
+    [
+     "GRA4-Q1",
+     [
+      1,
+      2
+     ]
+    ],
+    [
+     "GRA3-Q1",
+     [
+      1
+     ]
+    ],
+    [
+     "LR2-Q3",
+     [
+      1
+     ]
+    ],
+    [
+     "LR4-Q2",
+     [
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     "LR1-Q1",
+     [
+      1
+     ]
+    ]
+   ]
+  }
+ ],
+ "cross_rules": [
+  {
+   "if": [
+    "CC1-Q2",
+    1
+   ],
+   "then": [
+    "TR3-Q1",
+    4
+   ]
+  }
+ ],
+ "no_deduct_when": [
+  [
+   "TR1-Q1",
+   "cap"
+  ],
+  [
+   "TR1-Q3",
+   [
+    4,
+    5
+   ]
+  ],
+  [
+   "TR2-Q1",
+   [
+    3
+   ]
+  ]
+ ],
+ "questions": [
+  {
+   "code": "TR0-Q1",
+   "criterion": "TR",
+   "sub": "TR0",
+   "sub_title": null,
+   "question": "Đề thuộc dạng nào, và đề bắt buộc phải trả lời những phần nào?",
+   "key": false,
+   "note": "Chọn đúng một dạng. Dạng đề quyết định 2 Q sau có chấm hay để N/A:\n- TR1-Q4 (“Các phần bắt buộc có được viết dài ngắn cân đối không?”) để N/A với Opinion đồng ý một phía, Outweigh, và Positive/Negative chọn một phía.\n- TR2-Q1 (“Lập trường có rõ, trả lời đúng câu đề hỏi và giữ nhất quán từ đầu đến cuối không?”) để N/A với Adv/Disadv, Problem/Solution, và Two-part không có câu hỏi xin ý kiến.\nGhi thêm phần bắt buộc (mỗi đối tượng hoặc câu hỏi trong đề) và giới hạn (nơi chốn, thời gian, nhóm người như “in your country”) vào Bằng chứng; TR1-Q3 (“Bài có trả lời đủ mọi phần đề yêu cầu…?”) dùng danh sách này.",
+   "improve": "",
+   "options": [
+    {
+     "text": "Đề hỏi “Do you agree or disagree?” hoặc “To what extent…?”",
+     "result": "Opinion"
+    },
+    {
+     "text": "Đề hỏi “Discuss both views and give your own opinion”?",
+     "result": "Discussion + opinion"
+    },
+    {
+     "text": "Đề hỏi “Do the advantages outweigh the disadvantages?”",
+     "result": "Outweigh"
+    },
+    {
+     "text": "Đề hỏi “What are the advantages and disadvantages…?”",
+     "result": "Adv / Disadv"
+    },
+    {
+     "text": "Đề hỏi “Is this a positive or negative development?”",
+     "result": "Positive / Negative"
+    },
+    {
+     "text": "Đề hỏi về vấn đề hoặc nguyên nhân, kèm giải pháp hoặc hệ quả?",
+     "result": "Problem / Cause + Solution"
+    },
+    {
+     "text": "Đề có hai câu hỏi trực tiếp không thuộc các dạng trên?",
+     "result": "Two-part question"
+    }
+   ],
+   "default": "Chưa xác định",
+   "default_text": "Không câu nào đúng"
+  },
+  {
+   "code": "TR1-Q1",
+   "criterion": "TR",
+   "sub": "TR1",
+   "sub_title": "TR1 · Task Fulfillment",
+   "question": "Bài có đúng hình thức một bài luận không (có mở bài, thân bài, kết bài, không gạch đầu dòng)?",
+   "key": false,
+   "note": "Chỉ xét theo nội dung: bài có phần mở, phần thân, phần kết hay không. Còn chỗ xuống dòng đặt đúng hay sai thì chấm ở CC1-Q1 (“Ngắt đoạn có hợp lý không (mỗi đoạn làm đúng một việc)?”).",
+   "improve": "Luôn viết đủ 4 đoạn: mở bài 40-50 từ, mỗi body 90-110 từ, kết bài 30-40 từ; không gạch đầu dòng. Hết giờ thì vẫn viết 2 câu kết bài thay vì bỏ.",
+   "options": [
+    {
+     "text": "Từ một nửa số câu trở lên là gạch đầu dòng hoặc ghi chú, hoặc bài viết sai thể loại (thư, dàn ý)?",
+     "result": "Trần 4"
+    },
+    {
+     "text": "Thiếu mở bài hoặc kết bài, hoặc có 1 đoạn viết dạng ghi chú, gạch đầu dòng?",
+     "result": "Trần 5"
+    }
+   ],
+   "default": "Đạt",
+   "default_text": "Không câu nào đúng"
+  },
+  {
+   "code": "TR1-Q2",
+   "criterion": "TR",
+   "sub": "TR1",
+   "sub_title": null,
+   "question": "Bài có đủ số từ không?",
+   "key": false,
+   "note": "Đếm cả bài nhưng bỏ ra mọi chuỗi từ 4 từ liền nhau trở lên chép nguyên văn từ đề. Mốc đạt là 240 từ. Dưới 240 từ thì trừ TỐI ĐA 1 band TR, dù thiếu bao nhiêu từ.\nKhông trừ số từ nếu TR đã bị trần vì thiếu phần: TR1-Q1 (“Bài có đúng hình thức một bài luận không?”) ra Trần, TR1-Q3 (“Bài có trả lời đủ mọi phần đề yêu cầu…?”) ra band 4 hoặc 5, hoặc TR2-Q1 ra ≤3. Bài ngắn đã bị phạt qua các Q nội dung (thiếu phần, ý chưa phát triển), nên không phạt chồng. Tab Tổng điểm tự áp dụng.\nBài dưới 90 từ: nhập Trần khác cho TR ở tab Tổng điểm nếu cần.\nBài trên 360 từ: không trừ điểm. Nhập số từ vào ô B15 ở tab Tổng điểm để hiện cảnh báo (bài dài hơn mức viết được trong 40 phút của bài thi thật).",
+   "improve": "Mục tiêu 260-290 từ để có khoảng an toàn. Không chép nguyên văn đề vào mở bài.",
+   "options": [
+    {
+     "text": "Bài có từ 20 từ trở xuống?",
+     "result": "TR = 1"
+    },
+    {
+     "text": "Bài có dưới 240 từ (không tính chuỗi chép đề)?",
+     "result": "Trừ 1"
+    }
+   ],
+   "default": "Đạt",
+   "default_text": "Không câu nào đúng"
+  },
+  {
+   "code": "TR1-Q3",
+   "criterion": "TR",
+   "sub": "TR1",
+   "sub_title": null,
+   "question": "Bài có trả lời đủ mọi phần đề yêu cầu, và có gắn ý với các giới hạn của đề không?",
+   "key": true,
+   "note": "Q này chỉ xét mỗi phần có MẶT trong bài và có CHỖ riêng (một thân bài hoặc nửa thân bài) hay không. Danh sách phần bắt buộc và giới hạn lấy từ TR0-Q1.\n- Ý của phần đó có được giải thích hay không: chấm ở TR3-Q1 (“Mỗi ý chính có được giải thích (vì sao, như thế nào) cho tới kết quả không?”).\n- Lập trường: chấm ở TR2-Q1 (“Lập trường có rõ, trả lời đúng câu đề hỏi và giữ nhất quán từ đầu đến cuối không?”).\n\nĐịnh nghĩa:\n- chung chung (cả bài): không câu chủ đề nào chứa từ khóa của câu hỏi.\n\nĐề Discussion có ý kiến riêng: phần “ý kiến riêng” chỉ tính là có CHỖ riêng khi ít nhất một thân bài nêu lý do cho ý kiến (nói vì sao một phía lớn hơn hoặc đúng hơn). Chỉ nêu ý kiến ở mở bài và kết bài, hoặc chỉ bác phía kia bằng giải pháp, thì phần này chưa có chỗ riêng (câu 3). Sai dạng ở mở bài (dạng đề không cần lập trường: Adv/Disadv, Problem/Solution, Two-part không xin ý kiến): câu thesis hoặc câu dẫn hướng dùng công thức của dạng khác nhưng thân bài và kết bài đi đúng dạng → câu 4 (band 7). Dạng đề cần lập trường thì chấm ở TR2-Q1 câu 6. Sai hướng dạng bài: thân bài hoặc kết bài đi theo dạng đề khác → câu 2 (band 5), không xét câu 4. Không phạt: câu dẫn hướng đúng dạng dù mang tính công thức; thêm ý kiến riêng vào đề Adv/Disadv, Problem/Solution, Two-part.",
+   "improve": "Trước khi viết: liệt kê các phần bắt buộc theo TR0 và gán mỗi phần cho một đoạn; mỗi phần ít nhất một ý có câu giải thích.",
+   "options": [
+    {
+     "text": "Có từ 2 phần bắt buộc trở lên không được trả lời, hoặc cả bài chỉ nói chung chung, không bám câu hỏi?",
+     "result": "4"
+    },
+    {
+     "text": "Có 1 phần bắt buộc không xuất hiện, hoặc chỉ được nhắc trong một cụm từ, không có lý do; hoặc thân bài hoặc kết bài đi theo dạng đề khác (sai hướng dạng bài)?",
+     "result": "5"
+    },
+    {
+     "text": "Có 1 phần chỉ nằm ở mở bài, kết bài, hoặc bị gói vào đoạn của phần khác (không có thân bài hay nửa thân bài riêng)?",
+     "result": "6"
+    },
+    {
+     "text": "Có 1 giới hạn phụ của đề (nơi chốn, thời gian, nhóm người) mà bài không hề nhắc tới; hoặc (dạng đề không cần lập trường) câu thesis hoặc câu dẫn hướng ở mở bài dùng công thức của dạng đề khác, trong khi thân bài và kết bài vẫn trả lời đúng các phần đề hỏi?",
+     "result": "7"
+    },
+    {
+     "text": "Có 1 giới hạn chỉ được nhắc lướt qua, không gắn với ý nào?",
+     "result": "8"
+    }
+   ],
+   "default": "8+",
+   "default_text": "Không câu nào đúng"
+  },
+  {
+   "code": "TR1-Q4",
+   "criterion": "TR",
+   "sub": "TR1",
+   "sub_title": null,
+   "question": "Các phần bắt buộc có được viết dài ngắn cân đối không?",
+   "key": false,
+   "note": "Chỉ trừ 1 TR khi phần dài gấp hơn 2 lần phần ngắn (đếm số từ thân bài của từng phần: mỗi body hoặc mỗi vế của đề). Không cần xét ý đầy đủ hay ví dụ. Nếu phần ngắn không có ý nào thì đó là thiếu phần, chấm ở TR1-Q3, không chấm ở đây. Trừ 1 này gộp chung với trừ số từ ở TR1-Q2: tổng trừ tối đa 1 TR. Các dòng 28-31 đã bỏ (ẩn, luôn Không).",
+   "improve": "Mỗi phần một body, độ dài tương đương (khoảng 90-110 từ); mỗi body 1-2 ý, mỗi ý có giải thích và hỗ trợ.",
+   "options": [
+    {
+     "text": "Dạng đề không cần cân đối (Opinion đồng ý một phía, Outweigh, Positive/Negative chọn một phía)?",
+     "result": "N/A"
+    },
+    {
+     "text": "Phần dài gấp hơn 2 lần phần ngắn?",
+     "result": "Trừ 1"
+    }
+   ],
+   "default": "8+",
+   "default_text": "Không câu nào đúng"
+  },
+  {
+   "code": "TR2-Q1",
+   "criterion": "TR",
+   "sub": "TR2",
+   "sub_title": "TR2 · Position Clarity & Consistency",
+   "question": "Lập trường có rõ, trả lời đúng câu đề hỏi và giữ nhất quán từ đầu đến cuối không?",
+   "key": true,
+   "note": "Câu stance là câu trả lời thẳng điều đề hỏi: đồng ý đến mức nào, bên nào lớn hơn, tích cực hay tiêu cực, hoặc ý kiến riêng.\nĐếm 4 thứ:\n- K: câu lập luận cho phía ngược lại mà không có dấu hiệu nhượng bộ (Admittedly, Although…). Không tính K: các câu trong khối nhượng bộ, mở bằng dấu hiệu thuật lại ý người khác (Some people argue, It is understandable why some think, On the one hand, those who…) và kết bằng câu phản bác.\n- D: chỗ nói mạnh hơn hoặc nhẹ hơn thesis nhưng vẫn cùng phía.\n- U: khẳng định ở kết bài mà không thân bài nào chứng minh.\n- R: kết bài dùng lại từ 70% chữ của thesis và không có câu tóm lý do.\nViệc từng thân bài có dẫn về lập trường hay không thì chấm ở TR2-Q2 (“Từng thân bài có dẫn về lập trường không, và phía đối lập được xử lý ra sao?”).\n\nĐịnh nghĩa:\n- nước đôi: câu stance không chọn bên, không nêu điều kiện; đem sang đề khác cùng dạng vẫn đúng.\n- suy ra ngay: mọi câu chủ đề cùng nghiêng về một phía, không cần đọc thân đoạn.\n- thân bài trung lập: không câu nào nghiêng về bên nào hoặc trả lời câu hỏi của đề. - sai dạng ở mở bài (câu 6): câu thesis hoặc câu dẫn hướng hứa một kiểu bài khác với dạng đề ở TR0-Q1 (đề Opinion mà mở bài hứa discuss both views; đề Outweigh mà mở bài chỉ hứa nêu lợi và hại; đề Discussion mà mở bài chỉ nêu đồng ý; đề Positive/Negative mà mở bài viết I agree with this statement). Chỉ xét khi thân bài và kết bài đi đúng dạng; thân bài hoặc kết bài cũng theo dạng sai thì chấm ở TR1-Q3 câu 2 hoặc câu 2-5 của Q này. Không phạt: câu dẫn hướng đúng dạng dù mang tính công thức; partly agree với đề Do you agree; đoạn nhượng bộ có phản bác.",
+   "improve": "Câu cuối mở bài nêu mục đích bài + stance trả lời thẳng câu hỏi; mỗi body và kết bài giữ đúng stance đó, kết luận chỉ nói điều thân bài đã chứng minh.",
+   "options": [
+    {
+     "text": "Dạng đề không cần lập trường (Adv/Disadv, Problem/Solution, Two-part không có câu hỏi xin ý kiến)?",
+     "result": "N/A"
+    },
+    {
+     "text": "Cả bài không có câu stance nào? (TR tối đa 5 vì thiếu một phần chính của đề)",
+     "result": "≤3"
+    },
+    {
+     "text": "Không có câu stance, phải ghép từ 3 câu rải rác trở lên mới đoán ra; hoặc K từ 2; hoặc câu stance đầu tiên chỉ xuất hiện ở kết bài, sau các thân bài trung lập?",
+     "result": "4"
+    },
+    {
+     "text": "K bằng 1; hoặc stance trả lời một câu hỏi khác hoặc chỉ chép lại đề; hoặc (Discussion) ý kiến riêng chỉ có 1 câu ở kết bài, không lý do; hoặc kết bài đi ngược stance ở mở bài (đổi phía)?",
+     "result": "5"
+    },
+    {
+     "text": "Có U hoặc R; hoặc stance nước đôi; hoặc (Discussion) theo một quan điểm nhưng ý kiến chưa có lý do ở thân bài (chỉ nằm ở mở bài và kết bài, hoặc chỉ bác phía kia bằng giải pháp)?",
+     "result": "6"
+    },
+    {
+     "text": "Câu stance chỉ có ở kết bài (mở bài không có); hoặc không có câu stance nhưng đọc các câu chủ đề là suy ra ngay; hoặc D bằng 2; hoặc mở bài có stance nhưng câu thesis hoặc câu dẫn hướng dùng công thức của dạng đề khác (vd đề Opinion mà mở bài hứa “discuss / analyze both views”), trong khi thân bài và kết bài vẫn đi đúng dạng đề?",
+     "result": "7"
+    },
+    {
+     "text": "Câu stance chỉ có ở mở bài (kết bài không nhắc lại); hoặc D bằng 1 (một chỗ nói mạnh hơn hoặc nhẹ hơn thesis, vẫn cùng phía)?",
+     "result": "8"
+    }
+   ],
+   "default": "8+",
+   "default_text": "Không câu nào đúng"
+  },
+  {
+   "code": "TR2-Q2",
+   "criterion": "TR",
+   "sub": "TR2",
+   "sub_title": null,
+   "question": "Từng thân bài có dẫn về lập trường không, và phía đối lập được xử lý ra sao?",
+   "key": false,
+   "note": "Xem mỗi thân bài có câu nào cho thấy nó dẫn về lập trường không, và phía đối lập được: không nhắc, chỉ nhượng bộ, hay nhượng bộ rồi phản bác.\nVới dạng đề không cần lập trường, “lập trường” là hướng trả lời mà mở bài đã nêu.\n\nĐịnh nghĩa:\n- không liên quan: không chứa đối tượng hay từ khóa nào của đề (kể cả paraphrase đúng nghĩa) và không nối được về đề.",
+   "improve": "Cuối mỗi body thêm một câu nối ý của đoạn với quan điểm; với ý kiến trái chiều, viết câu thừa nhận ý kiến trái chiều rồi đáp lại (Although..., ...).",
+   "options": [
+    {
+     "text": "Các thân bài lập luận ngược với lập trường, hoặc không liên quan gì tới nó?",
+     "result": "4"
+    },
+    {
+     "text": "Không thân bài nào có câu cho thấy nó dẫn tới lập trường?",
+     "result": "5"
+    },
+    {
+     "text": "Có 1 thân bài không nối về lập trường?",
+     "result": "6"
+    },
+    {
+     "text": "Bài không nhắc phía đối lập lần nào? (Chỉ hỏi khi dạng đề cần lập trường và bài chỉ bàn một phía. Discussion, Outweigh, Adv/Disadv, Problem/Solution, Two-part: trả lời Không)",
+     "result": "7"
+    },
+    {
+     "text": "Phía đối lập chỉ được thừa nhận, không bị phản bác? (Dạng đề không cần lập trường, Outweigh, Discussion: trả lời Không)",
+     "result": "8"
+    }
+   ],
+   "default": "8+",
+   "default_text": "Không câu nào đúng"
+  },
+  {
+   "code": "TR3-Q1",
+   "criterion": "TR",
+   "sub": "TR3",
+   "sub_title": "TR3 · Idea Development",
+   "question": "Mỗi ý chính có được giải thích (vì sao, như thế nào) cho tới kết quả không?",
+   "key": true,
+   "note": "Chấm từng ý chính. Câu đã tính là giải thích thì không tính lại làm ví dụ, dẫn chứng ở TR3-Q2 (“Ý chính nào cần ví dụ đã có ví dụ hoặc dẫn chứng cụ thể chứng minh đúng ý đó chưa?”).\nPhân biệt với CC2-Q1 (“Thứ tự đoạn và câu có hợp lý, bài có đi tới mạch lạc, không nhảy ý giữa các câu không?”): nếu các bước đặt sai thứ tự, hoặc chỉ cần thêm một từ nối là hai câu nối được, thì chấm ở CC2-Q1. Nếu phải thêm hẳn một câu nội dung mới mới nối được (nhảy từ A sang C, thiếu B) thì chấm ở đây.\nCâu 1 có nhắc CC1-Q2 (“Đọc câu đầu của mỗi thân bài, có biết ngay đoạn đó bàn gì không?”): nếu Q đó ra band 4 vì không tìm được ý chính của đoạn, Q này cũng là 4.\n\nĐịnh nghĩa:\n- chung chung: đem nguyên câu sang một đề khác cùng chủ đề vẫn đúng, và câu không có chi tiết cụ thể nào (người, nơi, số, trường hợp). Với câu giải thích: chỉ khen chê kiểu good for, help develop, important, benefit society mà không có bước trung gian.\n- nêu rõ cơ chế: nói được A dẫn tới B qua ít nhất một bước trung gian gọi tên được.\n- thuyết phục hơn (lapse): đã nêu cơ chế nhưng còn đúng một câu hỏi “vì sao, như thế nào” hiển nhiên chưa trả lời. Ghi câu hỏi đó vào Bằng chứng.\n- đứng rời: không câu nào trong đoạn trả lời “vì sao, như thế nào” cho một câu khác.",
+   "improve": "Sau câu chủ đề, viết một câu “This is because...” để giải thích vì sao; kết thúc đoạn bằng một câu nói kết quả, có từ khóa của đề.",
+   "options": [
+    {
+     "text": "Các câu trong thân bài đứng rời nhau, không câu nào giải thích câu nào; hoặc CC1-Q2 (“Đọc câu đầu của mỗi thân bài, có biết ngay đoạn đó bàn gì không?”) ra band 4?",
+     "result": "4"
+    },
+    {
+     "text": "Có từ 2 ý chính không được giải thích; hoặc từ 2 chỗ lập luận nhảy bước (từ A sang C, thiếu B); hoặc từ 2 thân bài không nêu kết quả?",
+     "result": "5"
+    },
+    {
+     "text": "Có 1 ý chính chỉ có câu khẳng định (cùng lắm thêm 1 câu chung chung); hoặc 1 chỗ lập luận nhảy bước; hoặc 1 thân bài không nêu kết quả?",
+     "result": "6"
+    },
+    {
+     "text": "Có từ 2 bước giải thích còn chung chung, chưa nói rõ cơ chế?",
+     "result": "7"
+    },
+    {
+     "text": "Có 1 bước sẽ thuyết phục hơn nếu thêm ví dụ, giải thích hoặc kết quả?",
+     "result": "8"
+    }
+   ],
+   "default": "8+",
+   "default_text": "Không câu nào đúng"
+  },
+  {
+   "code": "TR3-Q2",
+   "criterion": "TR",
+   "sub": "TR3",
+   "sub_title": null,
+   "question": "Ý chính nào cần ví dụ đã có ví dụ hoặc dẫn chứng cụ thể chứng minh đúng ý đó chưa?",
+   "key": true,
+   "note": "Bước 1: Với từng ý chính, xác định ý có CẦN ví dụ không (phép thử “thật không?” ở Định nghĩa). Ý không cần ví dụ thì bỏ qua ở Q này, không trừ điểm dù không có ví dụ.\nBước 2: Chỉ chấm các ý cần ví dụ: đã có ví dụ chưa, ví dụ có cụ thể và chứng minh đúng ý không.\nNếu bài không có ý nào cần ví dụ: không trừ ở câu 1-3, nhưng cả bài vẫn phải có ít nhất 1 ví dụ hoặc dẫn chứng cụ thể (không có thì câu 4, band 7); có rồi thì 8+.\nÝ không cần ví dụ mà em vẫn thêm ví dụ: không cộng điểm; nhưng nếu ví dụ đó chung chung, lệch hoặc không chứng minh được ý thì vẫn chấm theo câu 3-5.\nÝ không cần ví dụ nhưng giải thích yếu: chấm ở TR3-Q1 (“Mỗi ý chính có được giải thích (vì sao, như thế nào) cho tới kết quả không?”), không chấm ở đây.\n\nVí dụ, dẫn chứng phải là câu riêng đứng sau câu giải thích: ví dụ, số liệu, một trường hợp, hoặc chuỗi hệ quả cụ thể (ai, ở đâu, bao nhiêu).\nNếu chi tiết lệch khỏi ĐỀ (không phải lệch khỏi ý chính) thì chấm ở TR4-Q1 (“Mọi nội dung có bám đề không (đúng đối tượng, đúng phạm vi, đúng nghĩa từ khóa)?”).\n\nĐịnh nghĩa:\n- cần ví dụ (phép thử “thật không?”): đọc xong ý chính và phần giải thích, một giám khảo khó tính vẫn hỏi được “Thật không? Ngoài đời có như vậy không?”. Thường là ý nói về kết quả, xu hướng hoặc tác động ngoài đời mà lý lẽ một mình chưa đủ để tin.\n- không cần ví dụ: phần giải thích đã đủ để tin, vì chuỗi lý lẽ rõ từng bước, hoặc là điều hiển nhiên ai cũng chấp nhận (vd “Free public transport lowers travel costs for commuters.”).\n- cụ thể: có ít nhất một trong bốn thứ (nhóm người hoặc tổ chức xác định, nơi chốn, con số, trường hợp riêng) VÀ đem sang đề khác cùng chủ đề thì không còn đúng.\n- chung chung: đem nguyên câu sang một đề khác cùng chủ đề vẫn đúng, và câu không có chi tiết cụ thể nào (người, nơi, số, trường hợp).\n- phép thử câu nối: thử viết một câu nối chi tiết đó với ý chính của nó.\n- hơi xa: phải thêm đúng 1 câu nối mới thấy chi tiết chứng minh ý; thêm vào là được.\n- lệch trọng tâm: có đối tượng hoặc từ khóa của đề nhưng thêm câu nối vẫn không chứng minh được ý.\n- không liên quan: không chứa đối tượng hay từ khóa nào của đề và không nối được về đề.\n- không chứng minh được ý: dù ví dụ đúng hay sai thì ý chính vẫn y nguyên.",
+   "improve": "Với mỗi ý chính, tự hỏi: “Người đọc có tin ngay không?”. Nếu chưa, thêm một ví dụ cụ thể (ai, làm gì, kết quả ra sao) rồi một câu nói rõ ví dụ chứng minh điều gì. Nếu phần giải thích đã đủ rõ thì không cần ví dụ.",
+   "options": [
+    {
+     "text": "Có từ 2 ý chính cần ví dụ nhưng cả bài không có ví dụ, dẫn chứng nào?",
+     "result": "5"
+    },
+    {
+     "text": "Có từ 2 ý chính cần ví dụ nhưng không có (hoặc có nhưng ví dụ không liên quan tới ý)?",
+     "result": "6"
+    },
+    {
+     "text": "Có 1 ý chính cần ví dụ nhưng không có; hoặc ví dụ không chứng minh được ý?",
+     "result": "6"
+    },
+    {
+     "text": "Có từ 2 ví dụ, dẫn chứng chung chung hoặc lệch trọng tâm; hoặc cả bài không có ví dụ, dẫn chứng cụ thể nào (dù các ý không cần ví dụ)?",
+     "result": "7"
+    },
+    {
+     "text": "Có 1 ví dụ, dẫn chứng chung chung hoặc hơi xa ý chính?",
+     "result": "8"
+    }
+   ],
+   "default": "8+",
+   "default_text": "Không câu nào đúng"
+  },
+  {
+   "code": "TR3-Q3",
+   "criterion": "TR",
+   "sub": "TR3",
+   "sub_title": null,
+   "question": "Bài có khẳng định tuyệt đối mà không có căn cứ không?",
+   "key": false,
+   "note": "Đếm everyone, all, always, never, nobody, will definitely… khi dùng mà không có căn cứ. Ra Trần: mức trần là mức tối đa của TR. Không ra Trần: Q này không tham gia vào band thấp nhất của TR.\nVí dụ, dẫn chứng chung chung, thiếu chính xác thì chấm ở TR3-Q2 (“Ý chính nào cần ví dụ đã có ví dụ hoặc dẫn chứng cụ thể chứng minh đúng ý đó chưa?”).\n\nĐịnh nghĩa:\n- không có căn cứ: trong cùng câu hoặc câu ngay sau không có giới hạn phạm vi, số liệu hay nguồn.",
+   "improve": "Thay từ tuyệt đối (everyone, all, always, never) bằng từ có mức độ (many, most, often, tend to); thay ví dụ chung chung bằng đối tượng, nơi chốn hoặc con số cụ thể.",
+   "options": [
+    {
+     "text": "Có từ 2 khẳng định tuyệt đối không có căn cứ?",
+     "result": "Trần 7"
+    },
+    {
+     "text": "Có đúng 1 khẳng định như vậy?",
+     "result": "1 chỗ"
+    }
+   ],
+   "default": "0 chỗ",
+   "default_text": "Không câu nào đúng"
+  },
+  {
+   "code": "TR3-Q4",
+   "criterion": "TR",
+   "sub": "TR3",
+   "sub_title": null,
+   "question": "Có câu nào chỉ nói lại ý đã nói, không thêm gì mới không?",
+   "key": false,
+   "note": "Đếm câu trong thân bài chỉ nói lại ý đã có, không thêm thông tin. Không tính kết bài.\nLặp nguyên một danh từ (không phải lặp ý) thì chấm ở CC4-Q2 (“Có lặp nguyên danh từ ở chỗ lẽ ra nên dùng đại từ hoặc từ thay thế không?”).\n\nĐịnh nghĩa:\n- chi tiết nhỏ: câu dùng lại từ 70% nội dung câu trước và chỉ thêm đúng một thông tin mới (một tính từ, trạng ngữ hoặc nhóm người hẹp hơn).",
+   "improve": "Mỗi câu phải thêm thông tin mới; câu nào chỉ nói lại câu trước bằng từ khác thì thay bằng giải thích hoặc hỗ trợ mới.",
+   "options": [
+    {
+     "text": "Từ 1/3 số câu thân bài trở lên là câu lặp ý?",
+     "result": "4"
+    },
+    {
+     "text": "Có từ 4 câu lặp ý?",
+     "result": "5"
+    },
+    {
+     "text": "Có 3 câu lặp ý?",
+     "result": "6"
+    },
+    {
+     "text": "Có 2 câu lặp ý?",
+     "result": "7"
+    },
+    {
+     "text": "Có 1 câu lặp ý, hoặc 1 câu nhắc lại phần lớn ý câu trước, chỉ thêm một chi tiết nhỏ?",
+     "result": "8"
+    }
+   ],
+   "default": "8+",
+   "default_text": "Không câu nào đúng"
+  },
+  {
+   "code": "TR4-Q1",
+   "criterion": "TR",
+   "sub": "TR4",
+   "sub_title": "TR4 · Relevance",
+   "question": "Mọi nội dung có bám đề không (đúng đối tượng, đúng phạm vi, đúng nghĩa từ khóa)?",
+   "key": false,
+   "note": "Lệch trọng tâm là vẫn thuộc chủ đề nhưng không phục vụ câu hỏi. Không liên quan là ra ngoài chủ đề.\nLặp từ khóa nhiều lần (chuyện vốn từ) thì chấm ở LR1-Q2 (“Bài có lặp từ hoặc lặp nguyên cách nói khi nhắc lại một ý không?”). Q này chỉ bắt lỗi paraphrase làm đổi nghĩa từ khóa.\n\nĐịnh nghĩa:\n- phép thử câu nối: thử viết một câu nối chi tiết đó với câu hỏi của đề.\n- hơi xa: phải thêm đúng 1 câu nối mới thấy chi tiết phục vụ câu hỏi; thêm vào là được.\n- lệch trọng tâm: có đối tượng hoặc từ khóa của đề nhưng thêm câu nối vẫn không trả lời câu hỏi.\n- luận cứ kém liên quan: một luận cứ từ 2 câu trở lên, toàn bộ lệch trọng tâm.\n- không liên quan: không chứa đối tượng hay từ khóa nào của đề và không nối được về đề.\n- chủ đề gần (band 4): hơn 50% câu thân bài lệch trọng tâm.\n- phần lớn: hơn 50% số đơn vị đang đếm (câu, từ nối, chỗ ngắt đoạn...). Ghi rõ bao nhiêu trên bao nhiêu vào Bằng chứng.\n- giải pháp ngoài đề: đoạn hoặc câu bàn giải pháp, biện pháp mà đề không hỏi và không dùng làm lý do cho ý kiến của bài. Tính là lệch trọng tâm.",
+   "improve": "So từng câu chủ đề với từ khóa của đề trước khi viết đoạn; paraphrase nhưng giữ nguyên nghĩa (social interaction → the way young people connect, không thành communication technology).",
+   "options": [
+    {
+     "text": "Bài hiểu sai đề hoặc gần như không liên quan?",
+     "result": "≤3"
+    },
+    {
+     "text": "Phần lớn bài bàn một chủ đề gần giống nhưng không phải điều đề hỏi?",
+     "result": "4"
+    },
+    {
+     "text": "Có 1 đoạn bàn chuyện ngoài chủ đề, hoặc chi tiết ngoài chủ đề xuất hiện ở từ 2 thân bài?",
+     "result": "5"
+    },
+    {
+     "text": "Có 1 luận cứ (từ 2 câu) kém liên quan; hoặc bài thu hẹp, mở rộng phạm vi, hay làm đổi nghĩa từ khóa; hoặc từ 3 câu lệch trọng tâm?",
+     "result": "6"
+    },
+    {
+     "text": "Có 2 câu lệch trọng tâm?",
+     "result": "7"
+    },
+    {
+     "text": "Có 1 câu hơi xa trọng tâm; hoặc bài không có chỗ nào chỉ ra giới hạn hay điều kiện của giả định trong đề?",
+     "result": "8"
+    }
+   ],
+   "default": "8+",
+   "default_text": "Không câu nào đúng"
+  },
+  {
+   "code": "CC1-Q1",
+   "criterion": "CC",
+   "sub": "CC1",
+   "sub_title": "CC1 · Paragraph Organization",
+   "question": "Ngắt đoạn có hợp lý không (mỗi đoạn làm đúng một việc)?",
+   "key": false,
+   "note": "Lỗi lạc mạch: một đoạn trộn các ý không cùng phục vụ một việc, hoặc một ý bị cắt ra hai đoạn. Một đoạn có một hay nhiều ý chính cùng phục vụ một việc (vd cùng bàn một phía của đề) thì được, không phải lỗi. Câu thuộc ý của đoạn khác nằm nhầm đoạn (vd câu nói lợi ích trong đoạn bàn bất lợi): mỗi đoạn bị lẫn tính 1 lỗi lạc mạch ở đây, không tính lại ở CC2-Q1 (“Thứ tự đoạn và câu có hợp lý, bài có đi tới mạch lạc, không nhảy ý giữa các câu không?”).\nLỗi nhỏ: một đoạn chỉ có 1 câu (trừ mở bài, kết bài), hoặc chỗ ngắt lệch 1 câu so với chỗ chuyển ý.\nTrần 5 của Q này là mức tối đa của CC dù các Q khác cao bao nhiêu.",
+   "improve": "Mỗi đoạn làm một việc: mở bài / mỗi body một ý trung tâm / kết bài. Ý mới thì xuống đoạn; một ý thì không cắt làm hai đoạn.",
+   "options": [
+    {
+     "text": "Có ngắt đoạn nhưng không theo ý nào cả?",
+     "result": "≤3"
+    },
+    {
+     "text": "Từ một nửa số chỗ ngắt đoạn trở lên không khớp với ý?",
+     "result": "4"
+    },
+    {
+     "text": "Cả bài là một khối, hoặc gần như mỗi câu một đoạn, hoặc có từ 3 lỗi lạc mạch, hoặc từ 6 lỗi nhỏ?",
+     "result": "Trần 5"
+    },
+    {
+     "text": "Có 1-2 lỗi lạc mạch, hoặc 4-5 lỗi nhỏ?",
+     "result": "6"
+    },
+    {
+     "text": "Có 2-3 lỗi nhỏ?",
+     "result": "7"
+    },
+    {
+     "text": "Có 1 lỗi nhỏ?",
+     "result": "8"
+    }
+   ],
+   "default": "8+",
+   "default_text": "Không câu nào đúng"
+  },
+  {
+   "code": "CC1-Q2",
+   "criterion": "CC",
+   "sub": "CC1",
+   "sub_title": null,
+   "question": "Đọc câu đầu của mỗi thân bài, có biết ngay đoạn đó bàn gì không?",
+   "key": true,
+   "note": "Đọc 1-2 câu đầu mỗi thân bài: có nói được đoạn bàn gì không?\nÝ đó có được giải thích hay không thì chấm ở TR3-Q1 (“Mỗi ý chính có được giải thích (vì sao, như thế nào) cho tới kết quả không?”). Câu 1 của Q này ra Có thì TR3-Q1 cũng là 4.\n\nĐịnh nghĩa:\n- rõ chủ đề: sau 2 câu đầu, gọi được tên ý chính bằng tối đa 10 từ lấy từ chính đoạn đó.\n- phải đọc gần hết: ý chính chỉ gọi tên được từ nửa sau của đoạn.\n- câu chủ đề hơi rộng: gọi đúng tên ý nhưng chưa nói rõ chiều hướng hay đối tượng.\n- danh từ chung: benefits, drawbacks, reasons, ways, factors, effects… đứng một mình, không kèm nội dung.\nCâu chủ đề dùng danh từ chung hoặc hơi rộng nhưng câu 2 làm rõ ý (không phải đọc gần hết đoạn): không trừ, chỉ ghi gợi ý nâng cấp ở comment.\n\nPhân biệt với CC1-Q1 (“Ngắt đoạn có hợp lý không (mỗi đoạn làm đúng một việc)?”): “trộn 2 chủ đề” ở Q này là hai câu đầu nêu hai ý khác nhau nên không gọi được tên ý chính. Đoạn có câu chủ đề rõ nhưng các câu sau lẫn thêm ý của đoạn khác thì chấm ở CC1-Q1 (lạc mạch), không chấm ở đây.",
+   "improve": "Câu đầu mỗi body nêu cụ thể ý trung tâm (không dùng danh từ chung như “drawback”, “benefit” mà nói rõ đó là gì).",
+   "options": [
+    {
+     "text": "Không xác định được ý chính của các đoạn? (Nếu Có, TR3-Q1 “Mỗi ý chính có được giải thích (vì sao, như thế nào) cho tới kết quả không?” cũng tính band 4)",
+     "result": "4"
+    },
+    {
+     "text": "Từ 2 thân bài trở lên chưa rõ chủ đề?",
+     "result": "5"
+    },
+    {
+     "text": "Có 1 thân bài phải đọc gần hết mới biết bàn gì, hoặc trộn 2 chủ đề?",
+     "result": "6"
+    },
+    {
+     "text": "(Chỉ gợi ý nâng cấp, không trừ điểm) Có 1 câu chủ đề dùng danh từ chung, tới câu 2 ý mới rõ?",
+     "result": "8"
+    },
+    {
+     "text": "(Chỉ gợi ý nâng cấp, không trừ điểm) Có 1 câu chủ đề hơi rộng (vẫn gọi đúng tên ý)?",
+     "result": "8"
+    }
+   ],
+   "default": "8+",
+   "default_text": "Không câu nào đúng"
+  },
+  {
+   "code": "CC2-Q1",
+   "criterion": "CC",
+   "sub": "CC2",
+   "sub_title": "CC2 · Logical Progression",
+   "question": "Thứ tự đoạn và câu có hợp lý, bài có đi tới mạch lạc, không nhảy ý giữa các câu không?",
+   "key": true,
+   "note": "Nhảy ý giữa hai câu mà chỉ cần thêm một từ nối hoặc cụm chuyển ý là nối được thì chấm ở đây, không tính lại ở CC3-Q2 (“Từ nối có dùng vừa đủ, không dày đặc, không máy móc không?”).\nNếu phải thêm hẳn một câu nội dung mới mới nối được (thiếu bước, từ A nhảy sang C) thì chấm ở TR3-Q1 (“Mỗi ý chính có được giải thích (vì sao, như thế nào) cho tới kết quả không?”).\n\nĐịnh nghĩa:\n- hơi lệch chỗ: đổi chỗ với câu liền kề là hết lỗi, đọc lần đầu vẫn hiểu.\n- sai chỗ: câu phải dời đi từ 2 vị trí trở lên trong cùng đoạn. Câu thuộc ý của đoạn khác là lỗi lạc mạch, chấm ở CC1-Q1 (“Ngắt đoạn có hợp lý không (mỗi đoạn làm đúng một việc)?”), không tính ở đây.\n- đoạn rối thứ tự: ví dụ hoặc kết quả đứng trước câu chủ đề hay câu giải thích.\n- lộn xộn: ít nhất 2 ý chính bị rải ở từ 2 đoạn trở lên, hoặc không đoạn nào đi theo thứ tự ý chính, giải thích, ví dụ.\n- nhảy ý: câu sau không nối được với câu trước bằng từ nối, đại từ hay lặp ý; người đọc phải tự đoán. Mỗi cặp câu tính một chỗ.\n- thân bài cuối là phía đối lập (đề có lập trường): thân bài sát kết bài nhất có hơn một nửa số câu bàn phía đối lập với lập trường của bài (phía bài cho là nhỏ hơn). Nhượng bộ ngắn rồi phản bác về lại lập trường trong cùng đoạn thì không tính, vì phần nhượng bộ chỉ là thiểu số câu.",
+   "improve": "Thứ tự trong body: ý chính → giải thích → hỗ trợ → kết quả. Thứ tự body: theo khung của dạng đề ở TR0.",
+   "options": [
+    {
+     "text": "Ý sắp xếp lộn xộn, không thấy bài đi tới đâu?",
+     "result": "4"
+    },
+    {
+     "text": "Có từ 2 đoạn rối thứ tự; hoặc thứ tự các đoạn làm đứt mạch (kết luận nằm giữa bài, body sau lặp vai trò body trước); hoặc từ 5 chỗ nhảy ý?",
+     "result": "5"
+    },
+    {
+     "text": "Có 1 đoạn rối thứ tự khiến phải đọc lại; hoặc từ 3 câu sai chỗ; hoặc 3-4 chỗ nhảy ý?",
+     "result": "6"
+    },
+    {
+     "text": "Có 2 câu sai chỗ, hoặc 2 chỗ nhảy ý; hoặc (đề có lập trường) hơn một nửa số câu của thân bài sát kết bài nhất bàn phía đối lập với lập trường?",
+     "result": "7"
+    },
+    {
+     "text": "Có 1 câu hơi lệch chỗ, hoặc 1 chỗ nhảy ý?",
+     "result": "8"
+    }
+   ],
+   "default": "8+",
+   "default_text": "Không câu nào đúng"
+  },
+  {
+   "code": "CC3-Q1",
+   "criterion": "CC",
+   "sub": "CC3",
+   "sub_title": "CC3 · Cohesive Devices",
+   "question": "Từ nối có thể hiện đúng quan hệ giữa các ý không?",
+   "key": true,
+   "note": "Chỉ bắt từ nối sai QUAN HỆ: However dùng cho ý bổ sung, Therefore khi không có kết quả, In addition cho ý tương phản…\nTừ nối sai ngữ pháp (Although… but) thì chấm ở GRA1-Q1 (“Bao nhiêu phần trăm số câu không có lỗi ngữ pháp và dấu câu?”).\n\nĐịnh nghĩa:\n- phần lớn: hơn 50% số đơn vị đang đếm (câu, từ nối, chỗ ngắt đoạn...). Ghi rõ bao nhiêu trên bao nhiêu vào Bằng chứng.",
+   "improve": "Xác định quan hệ trước rồi mới chọn từ nối: tương phản (however, while, whereas), thừa nhận (although), kết quả (therefore, as a result), bổ sung (moreover), ví dụ (for instance).",
+   "options": [
+    {
+     "text": "Phần lớn từ nối thể hiện sai quan hệ?",
+     "result": "4"
+    },
+    {
+     "text": "Có từ 5 chỗ sai?",
+     "result": "5"
+    },
+    {
+     "text": "Có 3-4 chỗ sai?",
+     "result": "6"
+    },
+    {
+     "text": "Có 2 chỗ sai?",
+     "result": "7"
+    },
+    {
+     "text": "Có 1 chỗ sai?",
+     "result": "8"
+    }
+   ],
+   "default": "8+",
+   "default_text": "Không câu nào đúng"
+  },
+  {
+   "code": "CC3-Q2",
+   "criterion": "CC",
+   "sub": "CC3",
+   "sub_title": null,
+   "question": "Từ nối có dùng vừa đủ, không dày đặc, không máy móc không?",
+   "key": false,
+   "note": "Đếm % số câu mở đầu bằng từ nối, và số chỗ thiếu từ nối làm quan hệ giữa hai câu không rõ.\nChỗ nhảy ý đã chấm ở CC2-Q1 (“Thứ tự đoạn và câu có hợp lý, bài có đi tới mạch lạc, không nhảy ý giữa các câu không?”) thì không đếm lại là chỗ thiếu từ nối. Ở đây chỉ đếm hai câu cùng một ý mà thiếu từ nối nên quan hệ không rõ.\nDấu phẩy nối hai câu (comma splice) là lỗi ngữ pháp, chấm ở GRA1-Q1 (“Bao nhiêu phần trăm số câu không có lỗi ngữ pháp và dấu câu?”).\n\nĐịnh nghĩa:\n- phần lớn: hơn 50% số đơn vị đang đếm (câu, từ nối, chỗ ngắt đoạn...). Ghi rõ bao nhiêu trên bao nhiêu vào Bằng chứng.\n- quan hệ không rõ: chèn thử 2 từ nối thuộc 2 quan hệ khác nhau (because, however, for example, in addition) mà cả hai đều hợp lý.",
+   "improve": "Chỉ dùng từ nối khi quan hệ cần được đánh dấu; không đặt từ nối đầu mọi câu; không lặp khung Firstly / Secondly / Finally ở mọi đoạn.",
+   "options": [
+    {
+     "text": "Quan hệ giữa phần lớn các câu không rõ, không được đánh dấu?",
+     "result": "4"
+    },
+    {
+     "text": "Có từ 5 chỗ thiếu từ nối (các câu chỉ đặt cạnh nhau)?",
+     "result": "5"
+    },
+    {
+     "text": "Hơn 60% số câu mở đầu bằng từ nối; hoặc 3-4 chỗ thiếu; hoặc đoạn nào cũng theo khung Firstly, Secondly, Thirdly?",
+     "result": "6"
+    },
+    {
+     "text": "Hơn 40% số câu mở đầu bằng từ nối, hoặc 2 chỗ thiếu?",
+     "result": "7"
+    },
+    {
+     "text": "Hơn 30% số câu mở đầu bằng từ nối, hoặc 1 chỗ thiếu?",
+     "result": "8"
+    }
+   ],
+   "default": "8+",
+   "default_text": "Không câu nào đúng"
+  },
+  {
+   "code": "CC3-Q3",
+   "criterion": "CC",
+   "sub": "CC3",
+   "sub_title": null,
+   "question": "Cách liên kết có đa dạng không, hay chỉ có từ nối đầu câu?",
+   "key": false,
+   "note": "Đếm số LOẠI liên kết nằm trong câu và dùng đúng: although, whereas, which, while, as a result of, by contrast, this hoặc these + danh từ…\nTừ nối đứng đầu câu (Firstly, However…) không tính vào số loại này.",
+   "improve": "Thêm liên kết trong câu: although, whereas, which means, as a result of, this + danh từ, by contrast, meanwhile, similarly.",
+   "options": [
+    {
+     "text": "Chỉ dùng and, but, so, because?",
+     "result": "4"
+    },
+    {
+     "text": "Không có loại liên kết nào trong câu, chỉ có từ nối đầu câu?",
+     "result": "5"
+    },
+    {
+     "text": "Chỉ dùng đúng 1-2 loại liên kết trong câu?",
+     "result": "6"
+    },
+    {
+     "text": "Dùng đúng 3 loại?",
+     "result": "7"
+    },
+    {
+     "text": "Dùng đúng 4 loại?",
+     "result": "8"
+    }
+   ],
+   "default": "8+",
+   "default_text": "Không câu nào đúng"
+  },
+  {
+   "code": "CC4-Q1",
+   "criterion": "CC",
+   "sub": "CC4",
+   "sub_title": "CC4 · Referencing & Substitution",
+   "question": "Đại từ và từ thay thế (it, they, this...) có chỉ rõ đang nói về ai, cái gì không?",
+   "key": true,
+   "note": "Lỗi tham chiếu: từ thay thế không có đối tượng phía trước, có 2 đối tượng đều hiểu được, sai số ít số nhiều, hoặc cùng một đại từ chỉ 2 thứ khác nhau.\nĐếm 6 loại tham chiếu và thay thế: (1) đại từ (it, they, their); (2) this/these + danh từ (this policy); (3) such + danh từ (such measures); (4) the former / the latter; (5) từ thay thế ngữ pháp (one/ones, do so, do the same); (6) cụm thay thế bằng từ khác (paraphrase): từ hoặc cụm danh từ khác gọi lại đối tượng đã nêu ở cùng câu hoặc câu liền trước, người đọc vẫn biết là cùng đối tượng (consumers → buyers, advertising → promotional activities). Một loại chỉ được đếm khi dùng đúng ít nhất 1 lần. Không lỗi và từ 5 loại → 8+. Loại (6) chỉ đếm sự có mặt để nối câu; từ thay thế sai nghĩa chấm ở LR2, lặp từ chấm ở LR1-Q2 và CC4-Q2, không trừ lại ở đây.",
+   "improve": "Sau this/these luôn thêm danh từ (this policy, these apps); khi câu trước có hai danh từ số nhiều, gọi lại danh từ thay vì dùng they.",
+   "options": [
+    {
+     "text": "Không có tham chiếu hay từ thay thế nào, hoặc có từ 4 lỗi tham chiếu, trong đó ít nhất 2 lỗi làm người đọc hiểu nhầm đối tượng?",
+     "result": "5"
+    },
+    {
+     "text": "Có từ 3 lỗi, hoặc 1 lỗi làm người đọc hiểu nhầm đối tượng?",
+     "result": "6"
+    },
+    {
+     "text": "Chỉ dùng 1 loại tham chiếu (vd chỉ có it, they)?",
+     "result": "6"
+    },
+    {
+     "text": "Có 2 lỗi nhỏ, hoặc chỉ dùng 2-3 loại?",
+     "result": "7"
+    },
+    {
+     "text": "Có đúng 1 lỗi nhỏ (người đọc phải dừng lại nhưng không hiểu nhầm), hoặc không lỗi nhưng chỉ dùng 4 loại?",
+     "result": "8"
+    }
+   ],
+   "default": "8+",
+   "default_text": "Không câu nào đúng"
+  },
+  {
+   "code": "CC4-Q2",
+   "criterion": "CC",
+   "sub": "CC4",
+   "sub_title": null,
+   "question": "Có lặp nguyên danh từ ở chỗ lẽ ra nên dùng đại từ hoặc từ thay thế không?",
+   "key": false,
+   "note": "Đếm 1 chỗ khi người viết lặp nguyên cụm danh từ ở câu hoặc mệnh đề ngay sau dù có thể dùng it, they, this policy… mà vẫn rõ nghĩa. Quy tắc này áp dụng cả với từ khóa đề. Nếu thay bằng đại từ sẽ gây mơ hồ, không tính lỗi liên kết. “Gần như mọi lần” nghĩa là từ 80% số lần nhắc lại trở lên.\nRiêng câu 5 (dòng 122), mốc 4 lần trong cùng đoạn ở các câu không liền nhau chỉ áp dụng cho danh từ không phải từ khóa đề.\nLR1-Q2 đếm riêng tần suất trong toàn bài, kể cả từ khóa đề. Không cộng số lỗi CC4-Q2 vào số lần xuất hiện ở LR1-Q2. Ví dụ, “university education” xuất hiện 6 lần ở các đoạn khác nhau có thể đạt mức lặp vừa ở LR1-Q2 mà không có lỗi CC4-Q2.",
+   "improve": "Câu sau nhắc lại đối tượng của câu trước: dùng it/they/this + danh từ/such hoặc một cách gọi khác (young people → they → this age group).",
+   "options": [
+    {
+     "text": "Gần như lần nào nhắc lại cũng lặp nguyên danh từ?",
+     "result": "4"
+    },
+    {
+     "text": "Có từ 6 chỗ lặp?",
+     "result": "5"
+    },
+    {
+     "text": "Có 3-5 chỗ lặp?",
+     "result": "6"
+    },
+    {
+     "text": "Có 2 chỗ lặp?",
+     "result": "7"
+    },
+    {
+     "text": "Có 1 chỗ lặp, hoặc một danh từ (không tính từ khóa của đề) xuất hiện từ 4 lần trong cùng đoạn (ở các câu không liền nhau)?",
+     "result": "8"
+    }
+   ],
+   "default": "8+",
+   "default_text": "Không câu nào đúng"
+  },
+  {
+   "code": "LR1-Q1",
+   "criterion": "LR",
+   "sub": "LR1",
+   "sub_title": "LR1 · Vocabulary Range & Sophistication",
+   "question": "Bài có bao nhiêu từ vựng chủ đề dùng đúng và tự nhiên?",
+   "key": true,
+   "note": "Đếm số cụm được tính trong cả bài và trong từng body.\nCụm được tính: collocation đúng chủ đề (financial burden), từ chính xác thay cho từ phổ thông (affordable thay cheap), hoặc thành ngữ; dùng đúng; không chép từ đề; không phải câu học thuộc. Cùng một cụm dùng lại không tính thêm. Phân vân thì không tính.\nCụm dùng sai không tính ở đây mà tính là lỗi: sai nghĩa ở LR2-Q1, ghép sai ở LR3-Q1, sai chính tả hoặc dạng từ ở LR4-Q1. Lặp từ và diễn đạt lại chấm ở LR1-Q2.\n\nĐịnh nghĩa:\n- từ cơ bản: từ mà học viên band 4-5 đều biết (good, bad, money, study, people, important, problem).",
+   "improve": "Học từ vựng theo chủ đề dưới dạng cụm từ (không học từ lẻ); khi nhắc lại một ý, đổi sang cách nói khác hoặc từ đồng nghĩa.",
+   "options": [
+    {
+     "text": "Từ vựng không liên quan đến đề?",
+     "result": "Trần 4"
+    },
+    {
+     "text": "Không có cụm nào được tính (chỉ có từ cơ bản)?",
+     "result": "4"
+    },
+    {
+     "text": "Có 1 cụm được tính?",
+     "result": "5"
+    },
+    {
+     "text": "Có 2-3 cụm?",
+     "result": "6"
+    },
+    {
+     "text": "Có 4-7 cụm, hoặc từ 8 cụm nhưng có body dưới 3 cụm?",
+     "result": "7"
+    },
+    {
+     "text": "Có 8-11 cụm, mỗi body từ 3 cụm?",
+     "result": "8"
+    }
+   ],
+   "default": "8+",
+   "default_text": "Không câu nào đúng (từ 12 cụm, mỗi body từ 4 cụm)"
+  },
+  {
+   "code": "LR1-Q2",
+   "criterion": "LR",
+   "sub": "LR1",
+   "sub_title": null,
+   "question": "Bài có lặp từ hoặc lặp nguyên cách nói khi nhắc lại một ý không?",
+   "key": false,
+   "note": "Chấm toàn bài, từ mở bài đến kết bài. Dùng số lần xuất hiện, kể cả lần đầu. Không tính phần đề in sẵn. Các mốc dưới đây là quy ước của bảng này.\n\n1. Xác định đơn vị trước khi đếm\n• Từ khóa đề là từ hoặc cụm có trong đề, trực tiếp chỉ đối tượng, vấn đề hoặc thuộc tính trọng tâm. Với đề mẫu ở dòng 3, “university education” là một cụm, “free” là từ khóa khi mang nghĩa miễn phí. “Some people believe” và lời yêu cầu nêu ý kiến không phải từ khóa.\n• Từ thường là các từ mang nghĩa còn lại, kể cả từ đồng nghĩa do người viết tự dùng. Không đếm từ chức năng như a, the, and, đại từ, trợ động từ hay động từ nối như is.\n• Bỏ qua thuật ngữ chuyên môn không có cách thay tự nhiên mà vẫn chính xác. Ghi thuật ngữ và lý do. Không tự động miễn mọi cụm chủ đề.\n\n2. Đếm một lần cho mỗi vị trí\n• Đánh dấu trước các chuỗi chép đề đã bị tính ở LR1-Q3. Bỏ riêng những vị trí đó, vẫn đếm cùng từ ở nơi khác. Không tự động bỏ mọi cụm có trong đề.\n• Ưu tiên cụm từ khóa dài nhất khớp tại vị trí đang xét. “university education” ×7 là 1 đơn vị xuất hiện 7 lần. Không cộng thêm 7 lần cho từng từ thành phần. Khi đứng riêng, “university” hoặc “education” được đếm riêng theo vai trò trong đề.\n• Bỏ qua viết hoa và dấu câu bao quanh. Gộp danh từ số ít và số nhiều cùng nghĩa (student + students). Không gộp từ khác nghĩa, từ phái sinh hoặc từ đồng nghĩa. Dùng cách gọi khác không đặt lại số đếm.\n\n3. Phân loại từng đơn vị theo tổng số lần\n• Từ thường: 1–3 bình thường, 4 lặp vừa, từ 5 lặp quá mức.\n• Từ khóa đề: 1–5 bình thường, 6 lặp vừa, từ 7 lặp quá mức.\n• Mỗi đơn vị chỉ thuộc 1 mức. Một từ xuất hiện 12 lần vẫn chỉ là 1 đơn vị quá mức. Cộng số đơn vị khác nhau ở mỗi mức, không cộng số lần vượt ngưỡng.\n\n4. Đếm riêng số lần diễn đạt lại ý thành công\nSo từng lần nhắc lại với ý đã nêu trước đó, kể cả mở bài với kết bài. Tính 1 lần nếu giữ đúng nội dung và lập trường nhưng thay cách dùng từ hoặc cấu trúc có ý nghĩa. Đổi cả hai vẫn chỉ tính 1 lần cho cùng một lần nhắc. Ví dụ, “Students should pay no tuition fees” → “Universities should not charge students for tuition”. Chỉ đổi đại từ, số ít/số nhiều, lặp nguyên văn hoặc đổi nghĩa đều không tính. Không có ý nào được diễn đạt lại thì ghi 0.\n\n5. Ghi bằng chứng rồi xét từ dòng 131 xuống, dừng ở câu Có đầu tiên. Ghi từng đơn vị lặp vừa hoặc quá mức, loại từ, vị trí, số lần gốc trừ số lần loại, tổng còn lại và mức. Ghi tổng số đơn vị mỗi mức và các cặp câu diễn đạt lại kèm vị trí. CC4-Q2 xét liên kết giữa câu, TR3-Q4 xét lặp ý không thêm thông tin. Không cộng các lỗi đó vào số đếm này.",
+   "improve": "Khoanh từ thường dùng từ 4 lần và từ khóa đề dùng từ 6 lần. Đọc lại từng câu để tìm chỗ có thể rút gọn, đổi cấu trúc hoặc dùng cách gọi khác mà vẫn đúng nghĩa. Giữ thuật ngữ nếu thay sẽ làm sai ý. Khi kết bài, diễn đạt lại lập trường bằng lời của mình. So với mở bài để kiểm tra nghĩa và mức độ đồng ý.",
+   "options": [
+    {
+     "text": "Có ít nhất 3 từ hoặc cụm KHÁC NHAU lặp quá mức (từ thường ≥5 lần, từ khóa đề ≥7 lần)?",
+     "result": "5"
+    },
+    {
+     "text": "Có đúng 2 từ hoặc cụm khác nhau lặp quá mức?",
+     "result": "6"
+    },
+    {
+     "text": "Có đúng 1 từ hoặc cụm lặp quá mức, HOẶC không có lần nào diễn đạt lại ý thành công?",
+     "result": "7"
+    },
+    {
+     "text": "Có ít nhất 1 từ hoặc cụm lặp vừa (từ thường đúng 4 lần, từ khóa đề đúng 6 lần), HOẶC chỉ có 1 lần diễn đạt lại ý thành công?",
+     "result": "8"
+    }
+   ],
+   "default": "8+",
+   "default_text": "Cả 4 câu đều Không. Không có đơn vị lặp vừa hoặc quá mức và có ít nhất 2 lần diễn đạt lại ý thành công."
+  },
+  {
+   "code": "LR1-Q3",
+   "criterion": "LR",
+   "sub": "LR1",
+   "sub_title": null,
+   "question": "Bài có dựa vào chữ của đề hoặc câu học thuộc không?",
+   "key": false,
+   "note": "Cụm lấy từ đề: chuỗi từ 4 từ liền nhau trở lên chép nguyên văn từ đề. Không tính thuật ngữ gần như không có cách nói khác (social media, higher education). Chuỗi này cũng bị trừ khỏi số từ ở TR1-Q2 (“Bài có đủ số từ không?”).\nMột cụm ở mở bài (bài vẫn paraphrase phần còn lại của đề) là câu 4, không phải câu 2. Nhiều chuỗi chép từ cùng một câu đề, nằm trong cùng một câu mở bài đã đổi cấu trúc, chỉ tính là 1 cụm (vẫn là câu 4). Vẫn bị trừ vì giữ nguyên cụm của đề là lặp lại chữ của đề và cho thấy vốn từ chưa linh hoạt khi diễn đạt lại (vd live with their families → reside with their parents).\n\nĐịnh nghĩa:\n- vài: 2-3 lần.\n- phần lớn: hơn 50% số đơn vị đang đếm (câu, từ nối, chỗ ngắt đoạn...). Ghi rõ bao nhiêu trên bao nhiêu vào Bằng chứng.\n- mở bài chép gần nguyên đề: câu mở bài giữ nguyên văn hơn 50% số từ của câu đề (chỉ đổi vài từ). Đổi cấu trúc, hoặc giữ cấu trúc nhưng thay phần lớn từ, đều là paraphrase.",
+   "improve": "Paraphrase đề bằng cách đổi cả từ loại và cấu trúc (has a negative effect → is damaging); bỏ các câu mẫu học thuộc kiểu “Every coin has two sides”.",
+   "options": [
+    {
+     "text": "Có từ 5 câu công thức, hoặc phần lớn bài ghép từ câu mẫu và chữ của đề?",
+     "result": "4"
+    },
+    {
+     "text": "Mở bài chép gần nguyên đề, hoặc có từ 4 cụm lấy từ đề, hoặc 3-4 câu công thức?",
+     "result": "5"
+    },
+    {
+     "text": "Có 2-3 cụm lấy từ đề, hoặc 2 câu công thức?",
+     "result": "6"
+    },
+    {
+     "text": "Có 1 cụm lấy từ đề ở mở bài (kể cả 2 hoặc nhiều chuỗi trong cùng một câu mở bài đã đổi cấu trúc), hoặc 1 câu công thức?",
+     "result": "7"
+    },
+    {
+     "text": "Có 1 cụm lấy từ đề ở thân bài hoặc kết bài?",
+     "result": "8"
+    }
+   ],
+   "default": "8+",
+   "default_text": "Không câu nào đúng"
+  },
+  {
+   "code": "LR2-Q1",
+   "criterion": "LR",
+   "sub": "LR2",
+   "sub_title": "LR2 · Lexical Precision",
+   "question": "Từ được chọn có đúng nghĩa người viết muốn nói không?",
+   "key": true,
+   "note": "Lỗi chọn từ: dùng một từ có thật nhưng sai nghĩa với điều người viết muốn nói (implore thay implement; priorities thay property), hoặc sai đối tượng khiến câu nói khác ý (dwellers thay people). Cùng một từ sai lặp lại chỉ tính 1 lỗi.\nKhông tính ở đây: các từ đúng nghĩa nhưng ghép với nhau không tự nhiên → LR3-Q1 (“Các từ có kết hợp với nhau đúng và tự nhiên không?”); sai chính tả, sai dạng từ → LR4-Q1 (“Có lỗi chính tả, cấu tạo từ nào không, nhiều đến đâu?”); từ đúng nhưng chung chung (good, thing) → LR2-Q2. Mạo từ, thì, số nhiều là ngữ pháp → GRA1-Q1.\nPhép thử: đổi đúng một từ là câu đúng ý và từ đó sai nghĩa → ở đây. Phải đổi cả cụm vì các từ không đi với nhau → LR3-Q1.\nMức NHẸ / VỪA / NẶNG của từng lỗi xếp ở LR4-Q2.\n\nĐịnh nghĩa:\n- phần lớn: hơn 50% số câu. Ghi rõ bao nhiêu trên bao nhiêu vào Bằng chứng.",
+   "improve": "Khi dùng một từ ít gặp, kiểm tra nghĩa bằng câu ví dụ trong từ điển; không chắc thì chọn từ đơn giản mà em chắc nghĩa.",
+   "options": [
+    {
+     "text": "Có từ 8 lỗi chọn từ, hoặc hơn 50% số câu có từ sai nghĩa?",
+     "result": "4"
+    },
+    {
+     "text": "Có 6-7 lỗi chọn từ?",
+     "result": "5"
+    },
+    {
+     "text": "Có 4-5 lỗi chọn từ?",
+     "result": "6"
+    },
+    {
+     "text": "Có 2-3 lỗi chọn từ?",
+     "result": "7"
+    },
+    {
+     "text": "Có đúng 1 lỗi?",
+     "result": "8"
+    }
+   ],
+   "default": "8+",
+   "default_text": "Không câu nào đúng (0 lỗi chọn từ)"
+  },
+  {
+   "code": "LR2-Q2",
+   "criterion": "LR",
+   "sub": "LR2",
+   "sub_title": null,
+   "question": "Có dùng từ chung chung ở chỗ cần từ chính xác hơn không?",
+   "key": false,
+   "note": "Từ chung chung: thing, stuff, good, bad, nice, big, a lot of, get / make dùng chung chung… Chỉ tính khi thay được bằng một từ chính xác hơn mà không phải thêm ý (good → affordable; a big problem → a financial burden). Phân vân thì không tính. Đếm số chỗ.\nTừ chung chung không bị tính lại là lỗi chọn từ ở LR2-Q1 hay lỗi văn phong ở LR2-Q3.\n\nĐịnh nghĩa:\n- phần lớn: hơn 50% số câu. Ghi rõ bao nhiêu trên bao nhiêu vào Bằng chứng.",
+   "improve": "Khi định viết good, bad, thing, a lot of, dừng lại hỏi “cụ thể là gì?” rồi dùng từ trả lời câu hỏi đó (good → affordable; a big problem → a financial burden).",
+   "options": [
+    {
+     "text": "Phần lớn ý được diễn đạt bằng từ chung chung (thing, good, bad, a lot of…), hầu như không có từ chính xác?",
+     "result": "4"
+    },
+    {
+     "text": "Có từ 8 chỗ dùng từ chung chung?",
+     "result": "5"
+    },
+    {
+     "text": "Có 6-7 chỗ?",
+     "result": "6"
+    },
+    {
+     "text": "Có 4-5 chỗ?",
+     "result": "7"
+    },
+    {
+     "text": "Có 2-3 chỗ?",
+     "result": "8"
+    }
+   ],
+   "default": "8+",
+   "default_text": "Không câu nào đúng"
+  },
+  {
+   "code": "LR2-Q3",
+   "criterion": "LR",
+   "sub": "LR2",
+   "sub_title": null,
+   "question": "Văn phong có hợp với bài viết học thuật không? (Đạt / Không đạt)",
+   "key": false,
+   "note": "Q đạt / không đạt. Chỉ đếm văn nói rõ ràng: viết tắt (don't, can't, wanna), từ nói chuyện (kids, stuff, guys, super, tons of), xưng hô với người đọc (you know, as you can see), câu hỏi kiểu trò chuyện (…, right?). Các cụm như cut down on, a lot of không tính (a lot of chấm ở LR2-Q2).\nKhông đạt (1-4 chỗ): LR tối đa 7. Văn nói xuyên suốt hoặc từ 5 chỗ: LR tối đa 5. Ra Trần: mức trần là mức tối đa của LR. Đạt: Q này không tham gia vào band thấp nhất của LR.\n\nĐịnh nghĩa:\n- xuyên suốt: hơn 50% số câu có văn nói.",
+   "improve": "Thay từ suồng sã bằng từ viết: kids → children, stuff → things, guys → people; không viết tắt (don't → do not). Văn phong bán trang trọng vẫn được chấp nhận.",
+   "options": [
+    {
+     "text": "Văn nói xuyên suốt, hoặc từ 5 chỗ văn nói?",
+     "result": "Trần 5"
+    },
+    {
+     "text": "Có 1-4 chỗ văn nói? (Không đạt)",
+     "result": "Trần 7"
+    }
+   ],
+   "default": "Đạt",
+   "default_text": "Không câu nào đúng"
+  },
+  {
+   "code": "LR3-Q1",
+   "criterion": "LR",
+   "sub": "LR3",
+   "sub_title": "LR3 · Collocation & Naturalness",
+   "question": "Các từ có kết hợp với nhau đúng và tự nhiên không?",
+   "key": true,
+   "note": "Đếm hai loại: (a) ghép từ sai: do a mistake → make a mistake; learn knowledge → gain knowledge; big cost → high cost; giới từ đi kèm sai (interested on, depend of); (b) cụm hiểu được nhưng không tự nhiên, thường do dịch từng từ: provide urgent situations → report urgent situations. Cùng một cụm sai lặp lại chỉ tính 1 lỗi.\nPhân biệt với LR2-Q1 (“Từ được chọn có đúng nghĩa người viết muốn nói không?”): đổi đúng một từ là xong và từ đó sai nghĩa → LR2-Q1; từng từ đúng nghĩa nhưng ghép với nhau không tự nhiên → ở đây.\nMức NHẸ / VỪA / NẶNG của từng lỗi xếp ở LR4-Q2.\n\nĐịnh nghĩa:\n- phần lớn: hơn 50% số câu. Ghi rõ bao nhiêu trên bao nhiêu vào Bằng chứng.\n- không tự nhiên: người viết tiếng Anh học thuật không nói như vậy; phân vân thì không tính.",
+   "improve": "Học từ theo cả cụm (make a mistake, gain knowledge, a high cost); khi không chắc, tra từ điển cụm từ hoặc dùng cụm đã gặp trong bài mẫu thay vì dịch từng từ từ tiếng Việt.",
+   "options": [
+    {
+     "text": "Có từ 9 cụm ghép sai hoặc không tự nhiên, hoặc hơn 50% số câu có cụm ghép sai?",
+     "result": "4"
+    },
+    {
+     "text": "Có 7-8 cụm ghép sai hoặc không tự nhiên?",
+     "result": "5"
+    },
+    {
+     "text": "Có 4-6 cụm ghép sai hoặc không tự nhiên?",
+     "result": "6"
+    },
+    {
+     "text": "Có 2-3 cụm ghép sai hoặc không tự nhiên?",
+     "result": "7"
+    },
+    {
+     "text": "Có đúng 1 cụm?",
+     "result": "8"
+    }
+   ],
+   "default": "8+",
+   "default_text": "Không câu nào đúng (0 cụm ghép sai hoặc không tự nhiên)"
+  },
+  {
+   "code": "LR4-Q1",
+   "criterion": "LR",
+   "sub": "LR4",
+   "sub_title": "LR4 · Lexical Accuracy",
+   "question": "Có lỗi chính tả, cấu tạo từ nào không, nhiều đến đâu?",
+   "key": true,
+   "note": "Đếm hai loại: (a) chính tả: enviroment → environment; (b) cấu tạo từ, sai từ loại: economy growth → economic growth; successfully people → successful people. Cùng một từ sai lặp lại chỉ tính 1 lỗi. Trộn chính tả Anh-Mỹ: mỗi từ viết theo kiểu dùng ít hơn tính 1 lỗi.\nGõ nhầm thành một từ có thật (there/their, form/from) tính ở đây. Nhầm hai từ gần giống nhau vì không nắm nghĩa (implore/implement) tính ở LR2-Q1. Số nhiều, thì, mạo từ, hòa hợp chủ vị là ngữ pháp → GRA1-Q1.\nMức NHẸ / VỪA / NẶNG của từng lỗi xếp ở LR4-Q2.\n\nĐịnh nghĩa:\n- phần lớn: hơn 50% số câu. Ghi rõ bao nhiêu trên bao nhiêu vào Bằng chứng.",
+   "improve": "Học từ theo họ từ (economy / economic / economically) và soát riêng chính tả, đuôi từ ở 2 phút cuối.",
+   "options": [
+    {
+     "text": "Có từ 8 lỗi chính tả hoặc dạng từ, hoặc hơn 50% số câu có lỗi chính tả hoặc dạng từ?",
+     "result": "4"
+    },
+    {
+     "text": "Có 6-7 lỗi chính tả hoặc dạng từ?",
+     "result": "5"
+    },
+    {
+     "text": "Có 4-5 lỗi chính tả hoặc dạng từ?",
+     "result": "6"
+    },
+    {
+     "text": "Có 2-3 lỗi chính tả hoặc dạng từ?",
+     "result": "7"
+    },
+    {
+     "text": "Có đúng 1 lỗi?",
+     "result": "8"
+    }
+   ],
+   "default": "8+",
+   "default_text": "Không câu nào đúng (0 lỗi chính tả hoặc dạng từ)"
+  },
+  {
+   "code": "LR4-Q2",
+   "criterion": "LR",
+   "sub": "LR4",
+   "sub_title": null,
+   "question": "Lỗi từ vựng làm người đọc khó hiểu đến mức nào?",
+   "key": false,
+   "note": "Xếp mức cho mọi lỗi đã đếm ở LR2-Q1, LR3-Q1 và LR4-Q1; mỗi lỗi chỉ xếp một lần. Tỉ lệ lỗi từ vựng = tổng lỗi × 100 / số từ, làm tròn 1 chữ số thập phân; chỉ xét khi tổng lỗi từ 4. Tổng lỗi = số lỗi đã đếm ở LR2-Q1 + LR3-Q1 + LR4-Q1 (chỉ cộng, không xếp loại lại, không thêm lỗi mới; cùng một từ hoặc cụm sai lặp lại tính 1; lặp từ 3 lần chỉ tính qua quy tắc nâng mức). Số từ = số từ đã đếm ở TR1-Q2 (đã bỏ chuỗi chép đề). Không tính vào tổng: từ chung chung (LR2-Q2), văn nói (LR2-Q3), lặp từ (LR1-Q2), chép đề (LR1-Q3), mọi lỗi ngữ pháp (mạo từ, số nhiều, thì, hòa hợp, trật tự từ → GRA). Ghi vào Bằng chứng: Tổng = a + b + c = n; n × 100 / số từ = x.\nCách xếp mức NHẸ / VỪA / NẶNG cho từng lỗi: tách cụm lỗi thành từng lỗi riêng rồi thử 3 cách, lấy mức cao nhất. (1) Sửa: chỉ cần thêm, bỏ hoặc đổi một từ là NHẸ; phải đổi cấu trúc mệnh đề là VỪA; phải viết lại cả mệnh đề là NẶNG. (2) Nghĩa: mọi cách sửa đều ra cùng một nghĩa là NHẸ; có 2 nghĩa nhưng ngữ cảnh chọn được là VỪA; ngữ cảnh không chọn được hoặc không đoán nổi ý là NẶNG. (3) Đọc nguyên văn mà không tìm được chủ ngữ, động từ chính hoặc quan hệ giữa các mệnh đề là NẶNG. Nâng mức chỉ áp dụng khi cùng một lỗi lặp lại từ 3 lần trở lên trong cả bài (cùng một từ hoặc cụm sai lặp lại; ở LR2-Q1, LR3-Q1, LR4-Q1 vẫn chỉ đếm là 1 lỗi): lỗi NHẸ lặp từ 3 lần thì tính thêm 1 lỗi VỪA; lỗi VỪA gốc lặp từ 3 lần thì tính thêm 1 lỗi NẶNG (lỗi VỪA quy đổi từ NHẸ không quy đổi tiếp). Các lỗi khác nhau không cộng dồn, kể cả khi nằm chung một câu. Riêng từ vựng: từ sai thành một từ có thật (there/their) mà chỉ có một cách hiểu là NHẸ; từ sai cho nghĩa ngược mà câu vẫn đọc trơn theo nghĩa sai là NẶNG, còn nếu phần sau câu lộ ra chỗ sai thì là VỪA. Ví dụ đã duyệt ở tab Mức độ lỗi.\nRa Trần: mức trần là mức tối đa của LR. Không ra Trần: Q này không tham gia vào band thấp nhất của LR.\n\nĐịnh nghĩa:\n- phần lớn: hơn 50% số câu. Ghi rõ bao nhiêu trên bao nhiêu vào Bằng chứng.",
+   "improve": "Khi không chắc nghĩa hay cách dùng của một từ, chọn từ đơn giản mà em chắc; sửa trước những từ làm đổi nghĩa câu.",
+   "options": [
+    {
+     "text": "Phần lớn câu có lỗi từ vựng và có từ 3 lỗi NẶNG, hoặc tỉ lệ lỗi từ vựng từ 6.0?",
+     "result": "Trần 4"
+    },
+    {
+     "text": "Có từ 4 lỗi NẶNG?",
+     "result": "Trần 4"
+    },
+    {
+     "text": "Có từ 5 lỗi VỪA, hoặc 2-3 lỗi NẶNG, hoặc tỉ lệ lỗi từ vựng 4.0-5.9?",
+     "result": "Trần 5"
+    },
+    {
+     "text": "Có 3-4 lỗi VỪA, hoặc 1 lỗi NẶNG, hoặc tỉ lệ lỗi từ vựng 2.5-3.9?",
+     "result": "Trần 6"
+    }
+   ],
+   "default": "Mọi lỗi nhẹ",
+   "default_text": "Không câu nào đúng"
+  },
+  {
+   "code": "GRA1-Q1",
+   "criterion": "GRA",
+   "sub": "GRA1",
+   "sub_title": "GRA1 · Grammar Accuracy",
+   "question": "Bao nhiêu phần trăm số câu không có lỗi ngữ pháp và dấu câu?",
+   "key": true,
+   "note": "% = số câu không có lỗi ngữ pháp, dấu câu / tổng số câu.\nLỗi khoảng trắng quanh dấu câu (cách trước dấu phẩy, dấu chấm, hoặc thiếu cách sau) không làm câu thành câu lỗi; nếu lặp từ 3 lần thì ghi 1 lỗi hệ thống ở GRA1-Q2 (“Có loại lỗi ngữ pháp nào lặp đi lặp lại không?”).",
+   "improve": "Soát từng câu theo thứ tự: động từ chính (thì, chia theo chủ ngữ) → danh từ (mạo từ, số nhiều) → ranh giới câu (không nối hai câu hoàn chỉnh chỉ bằng dấu phẩy).",
+   "options": [
+    {
+     "text": "0-29% số câu không có lỗi?",
+     "result": "5"
+    },
+    {
+     "text": "30-49%?",
+     "result": "5"
+    },
+    {
+     "text": "50-69%?",
+     "result": "6"
+    },
+    {
+     "text": "Từ 70% trở lên, nhưng có từ 2 câu có lỗi?",
+     "result": "7"
+    },
+    {
+     "text": "Chỉ đúng 1 câu có lỗi?",
+     "result": "8"
+    }
+   ],
+   "default": "8+",
+   "default_text": "Không câu nào đúng (không câu nào có lỗi)"
+  },
+  {
+   "code": "GRA1-Q2",
+   "criterion": "GRA",
+   "sub": "GRA1",
+   "sub_title": null,
+   "question": "Có loại lỗi ngữ pháp nào lặp đi lặp lại không?",
+   "key": false,
+   "note": "Nhóm lỗi theo loại (mạo từ, số nhiều, thì, hòa hợp chủ vị, comma splice, khoảng trắng quanh dấu câu…). Q này chỉ để xuất comment: không ra Trần và không tham gia vào band thấp nhất. Lỗi lặp từ 3 lần được tính điểm bằng cách nâng mức ở GRA4-Q1 (“Lỗi ngữ pháp làm người đọc khó hiểu đến mức nào?”).",
+   "improve": "Ghi lại lỗi hệ thống của mình (ví dụ mạo từ, số nhiều) và soát riêng loại lỗi đó trước khi nộp.",
+   "options": [
+    {
+     "text": "Có từ 2 loại lỗi, mỗi loại lặp từ 3 lần?",
+     "result": "Trần 6"
+    },
+    {
+     "text": "Có 1 loại lỗi lặp từ 3 lần?",
+     "result": "Trần 7"
+    }
+   ],
+   "default": "Không",
+   "default_text": "Không câu nào đúng"
+  },
+  {
+   "code": "GRA2-Q1",
+   "criterion": "GRA",
+   "sub": "GRA2",
+   "sub_title": "GRA2 · Sentence Variety",
+   "question": "Bài dùng bao nhiêu loại cấu trúc câu khác nhau?",
+   "key": true,
+   "note": "Các loại cấu trúc: mệnh đề quan hệ, nhượng bộ, điều kiện, nguyên nhân hoặc kết quả, mệnh đề danh từ, rút gọn, bị động, so sánh, đảo ngữ hoặc câu chẻ. Một loại chỉ được đếm khi có ít nhất 1 câu dùng loại đó mà không lỗi. Câu ghép chỉ nối bằng and, but, so không tính là một loại.\nTỉ lệ câu phức chấm ở GRA3-Q1 (“Câu phức chiếm bao nhiêu phần trăm số câu?”); câu phức có chính xác không chấm ở GRA3-Q2 (“Câu phức có chính xác như câu đơn không?”).\n\nĐịnh nghĩa:\n- cùng một khuôn: từ 80% số câu có cùng cấu trúc (mở đầu bằng chủ ngữ, chủ ngữ + động từ + tân ngữ).",
+   "improve": "Mỗi body dùng ít nhất 2 kiểu câu khác nhau (ví dụ mệnh đề quan hệ + nhượng bộ); chỉ dùng kiểu em chắc chắn viết đúng.",
+   "options": [
+    {
+     "text": "Gần như toàn câu đơn, hoặc mọi câu cùng một khuôn?",
+     "result": "4"
+    },
+    {
+     "text": "Chỉ có 1 loại cấu trúc phức, lặp lại?",
+     "result": "5"
+    },
+    {
+     "text": "Có 2 loại?",
+     "result": "6"
+    },
+    {
+     "text": "Có 3-4 loại?",
+     "result": "7"
+    },
+    {
+     "text": "Có 5-6 loại?",
+     "result": "8"
+    }
+   ],
+   "default": "8+",
+   "default_text": "Không câu nào đúng (từ 7 loại)"
+  },
+  {
+   "code": "GRA3-Q1",
+   "criterion": "GRA",
+   "sub": "GRA3",
+   "sub_title": "GRA3 · Grammatical Complexity",
+   "question": "Câu phức chiếm bao nhiêu phần trăm số câu?",
+   "key": true,
+   "note": "% câu phức = số câu phức / tổng số câu, tính cả câu có lỗi (câu phức có chính xác không thì chấm ở GRA3-Q2 “Câu phức có chính xác như câu đơn không?”).\nCâu phức: câu có ít nhất một mệnh đề phụ (who, which, that, because, although, if, when, so that…) hoặc một cấu trúc rút gọn (V-ing, V3) thay cho mệnh đề. Câu ghép chỉ nối bằng and, but, so không tính.\nSố loại cấu trúc chấm ở GRA2-Q1 (“Bài dùng bao nhiêu loại cấu trúc câu khác nhau?”).",
+   "improve": "Mỗi body có ít nhất 2 câu phức (thường ở câu giải thích và câu ví dụ); viết câu đơn đúng trước rồi mới nối thành câu phức.",
+   "options": [
+    {
+     "text": "Câu phức chiếm 0-9% số câu? (GRA tối đa 4)",
+     "result": "4"
+    },
+    {
+     "text": "10-24%?",
+     "result": "5"
+    },
+    {
+     "text": "25-39%?",
+     "result": "6"
+    },
+    {
+     "text": "40-49%?",
+     "result": "7"
+    },
+    {
+     "text": "50-59%?",
+     "result": "8"
+    }
+   ],
+   "default": "8+",
+   "default_text": "Không câu nào đúng (từ 60%)"
+  },
+  {
+   "code": "GRA3-Q2",
+   "criterion": "GRA",
+   "sub": "GRA3",
+   "sub_title": null,
+   "question": "Câu phức có chính xác như câu đơn không?",
+   "key": true,
+   "note": "Tính % câu phức không có lỗi = số câu phức không lỗi / tổng số câu phức.",
+   "improve": "Chỉ dùng cấu trúc đã kiểm soát được; luyện cấu trúc mới riêng (viết 5 câu mẫu) trước khi đưa vào bài.",
+   "options": [
+    {
+     "text": "Bài không có câu phức nào?",
+     "result": "N/A"
+    },
+    {
+     "text": "0-29% câu phức không có lỗi?",
+     "result": "5"
+    },
+    {
+     "text": "30-49%?",
+     "result": "5"
+    },
+    {
+     "text": "50-69%?",
+     "result": "6"
+    },
+    {
+     "text": "Từ 70% trở lên, nhưng có từ 2 câu phức có lỗi?",
+     "result": "7"
+    },
+    {
+     "text": "Chỉ đúng 1 câu phức có lỗi?",
+     "result": "8"
+    }
+   ],
+   "default": "8+",
+   "default_text": "Không câu nào đúng (không câu phức nào có lỗi)"
+  },
+  {
+   "code": "GRA4-Q1",
+   "criterion": "GRA",
+   "sub": "GRA4",
+   "sub_title": "GRA4 · Error Impact",
+   "question": "Lỗi ngữ pháp làm người đọc khó hiểu đến mức nào?",
+   "key": false,
+   "note": "Cách xếp mức NHẸ / VỪA / NẶNG cho từng lỗi: tách cụm lỗi thành từng lỗi riêng rồi thử 3 cách, lấy mức cao nhất. \n(1) Sửa: chỉ cần thêm, bỏ hoặc đổi một từ là NHẸ (kể cả khi câu trông như có hai động từ chính); phải đổi cấu trúc mệnh đề là VỪA; phải viết lại cả mệnh đề là NẶNG. \n\n(2) Nghĩa: mọi cách sửa đều ra cùng một nghĩa là NHẸ; có 2 nghĩa nhưng ngữ cảnh chọn được là VỪA; ngữ cảnh không chọn được hoặc không đoán nổi ý là NẶNG. \n\n(3) Đọc nguyên văn mà không tìm được chủ ngữ, động từ chính hoặc quan hệ giữa các mệnh đề là NẶNG. Nâng mức chỉ áp dụng khi cùng một loại lỗi lặp lại từ 3 lần trở lên trong cả bài: mỗi loại lỗi NHẸ lặp từ 3 lần thì tính thêm 1 lỗi VỪA; mỗi loại lỗi VỪA gốc lặp từ 3 lần thì tính thêm 1 lỗi NẶNG (lỗi VỪA quy đổi từ NHẸ không quy đổi tiếp). Các lỗi khác loại không cộng dồn, kể cả khi nằm chung một câu. Loại lỗi lặp từ 3 lần chỉ được tính điểm ở đây; GRA1-Q2 chỉ xuất comment, không ra Trần (“Có loại lỗi ngữ pháp nào lặp đi lặp lại không?”). Ví dụ đã duyệt ở tab Mức độ lỗi.\nRa Trần: mức trần là mức tối đa của GRA. Không ra Trần: Q này không tham gia vào band thấp nhất của GRA.",
+   "improve": "Sửa trước các lỗi làm đổi nghĩa: sai trật tự từ, câu thiếu động từ, câu bị bỏ dở, sai thì làm sai thời điểm.",
+   "options": [
+    {
+     "text": "Có từ 4 lỗi NẶNG?",
+     "result": "Trần 4"
+    },
+    {
+     "text": "Có từ 6 lỗi VỪA, hoặc 2-3 lỗi NẶNG?",
+     "result": "Trần 5"
+    },
+    {
+     "text": "Có 3-5 lỗi VỪA, hoặc 1 lỗi NẶNG?",
+     "result": "Trần 6"
+    }
+   ],
+   "default": "Mọi lỗi nhẹ",
+   "default_text": "Không câu nào đúng"
+  }
+ ],
+ "level_map": [
+  [
+   8,
+   "proficient"
+  ],
+  [
+   7,
+   "competent"
+  ],
+  [
+   6,
+   "average"
+  ],
+  [
+   0,
+   "developing"
+  ]
+ ],
+ "tie_order": [
+  "GRA",
+  "CC",
+  "LR",
+  "TR"
+ ],
+ "adjust_questions": [
+  "TR1-Q2",
+  "TR1-Q4"
+ ],
+ "max_band": 8
+}

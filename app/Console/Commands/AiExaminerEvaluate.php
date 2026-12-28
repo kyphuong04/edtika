@@ -2,6 +2,7 @@
 
 namespace App\Console\Commands;
 
+use App\Services\AiExaminer\Llm\Checklist;
 use App\Services\AiExaminer\Llm\CriteriaMap;
 use App\Services\AiExaminer\Llm\CriterionGrader;
 use App\Services\AiExaminer\Llm\ResultAssembler;
@@ -10,48 +11,54 @@ use Illuminate\Console\Command;
 use Throwable;
 
 /**
- * Đo độ khớp giữa AI và giám khảo EDTIKA trên chính bộ bài đã chấm (leave-one-out:
- * khi chấm bài X thì bài X bị loại khỏi danh sách bài mẫu).
+ * Đo độ khớp giữa AI và giáo viên EDTIKA (leave-one-out: khi chấm bài X thì bài X bị loại khỏi bài mẫu).
  *
- *   php artisan ai-examiner:evaluate --task=2
- *   php artisan ai-examiner:evaluate --task=1 --ids=T1-HV1,T1-HV2
- *   php artisan ai-examiner:evaluate --split=test        # chỉ các bài EDTIKA đánh dấu split=test
+ *   php artisan ai-examiner:evaluate --task=2                 # 10 bài giáo viên đã chấm theo checklist (tab Bài)
+ *   php artisan ai-examiner:evaluate --task=2 --set=legacy    # bộ nhập liệu cũ
+ *   php artisan ai-examiner:evaluate --task=1                 # Task 1: bộ nhập liệu (chưa có bài chấm theo checklist)
+ *   php artisan ai-examiner:evaluate --task=2 --ids=AIW_T2_HV1,AIW_T2_HV2 --limit=3
  *
- * Chỉ số: lệch band từng tiêu chí (MAE, % khớp đúng, % lệch ≤ 0.5), overall, mức tiêu chí nhỏ,
- * độ phủ lỗi (lỗi của giám khảo có được AI bắt — trùng vị trí), tiêu chí ưu tiên.
- * Báo cáo JSON chi tiết: storage/app/ai_examiner/eval/*.json (gửi EDTIKA đối chiếu).
+ * Chỉ chạy 4 request/bài (không chạy bước tổng hợp) để tiết kiệm.
+ * Chỉ số: lệch band từng tiêu chí (MAE, % khớp, % lệch ≤ 1), overall, mức 16 tiêu chí nhỏ, tiêu chí ưu tiên.
+ * Báo cáo JSON (kèm câu trả lời từng Q và bằng chứng): storage/app/ai_examiner/eval/*.json
  */
 class AiExaminerEvaluate extends Command
 {
-    protected $signature = 'ai-examiner:evaluate {--task=2} {--ids=} {--split=} {--limit=0}';
+    protected $signature = 'ai-examiner:evaluate {--task=2} {--set=} {--ids=} {--limit=0}';
 
-    protected $description = 'Đánh giá bộ chấm LLM so với điểm giám khảo EDTIKA (leave-one-out)';
+    protected $description = 'Đánh giá bộ chấm theo checklist so với điểm giáo viên EDTIKA (leave-one-out)';
 
     public function handle(TrainingSet $training, CriterionGrader $grader, ResultAssembler $assembler): int
     {
         $task = (int)$this->option('task');
-        $items = $training->all($task);
+        $set = $this->option('set') ?: ($task === 2 ? 'checklist' : 'legacy');
+        $items = $set === 'checklist' ? $training->checklistSet($task, true) : $training->all($task);
         if ($ids = array_filter(explode(',', (string)$this->option('ids')))) {
             $items = array_values(array_filter($items, fn ($i) => in_array($i['essay_id'], $ids, true)));
-        }
-        if ($split = $this->option('split')) {
-            $items = array_values(array_filter($items, fn ($i) => ($i['split'] ?? null) === $split));
         }
         if ($limit = (int)$this->option('limit')) {
             $items = array_slice($items, 0, $limit);
         }
+        if (!$items) {
+            $this->warn('Không có bài nào để đánh giá.');
+
+            return self::FAILURE;
+        }
 
         $keys = CriteriaMap::criteriaKeys($task);
+        $groups = array_map(fn ($k) => Checklist::group($k, $task), $keys);
+        $keyOf = array_combine($groups, $keys);
         $rows = [];
         $report = [];
-        $agg = ['diff' => [], 'sub_total' => 0, 'sub_exact' => 0, 'err_gold' => 0, 'err_hit' => 0, 'err_ai' => 0, 'focus_hit' => 0, 'n' => 0];
+        $diffs = [];
+        $agg = ['sub_total' => 0, 'sub_exact' => 0, 'sub_within1' => 0, 'focus_hit' => 0, 'focus_total' => 0, 'n' => 0, 'in' => 0, 'out' => 0];
 
         foreach ($items as $item) {
             $this->line("Chấm {$item['essay_id']}…");
             $submission = [
                 'id' => 'eval_' . $item['essay_id'],
                 'task' => $task,
-                'task_type' => $item['task_type'],
+                'task_type' => $item['task_type'] ?? null,
                 'prompt' => $item['prompt'],
                 'essay' => $item['essay'],
                 'chart_path' => $training->chartPath($item),
@@ -61,117 +68,127 @@ class AiExaminerEvaluate extends Command
                 $graded = [];
                 foreach ($keys as $key) {
                     $graded[$key] = $grader->grade($submission, $key, [$item['essay_id']]);
+                    $agg['in'] += (int)($graded[$key]['usage']['input_tokens'] ?? 0) + (int)($graded[$key]['usage']['cache_read_input_tokens'] ?? 0) + (int)($graded[$key]['usage']['cache_creation_input_tokens'] ?? 0) + (int)($graded[$key]['usage']['prompt_tokens'] ?? 0);
+                    $agg['out'] += (int)($graded[$key]['usage']['output_tokens'] ?? 0) + (int)($graded[$key]['usage']['completion_tokens'] ?? 0);
                 }
-                $result = $assembler->assemble($submission, $graded);
+                $scored = $assembler->score($submission, $graded);
             } catch (Throwable $e) {
                 $this->error("  lỗi: {$e->getMessage()}");
                 continue;
             }
 
             $agg['n']++;
+            $gold = $this->gold($item, $task);
             $row = [$item['essay_id']];
             $detail = ['essay_id' => $item['essay_id'], 'criteria' => []];
 
-            foreach ($result['criteria'] as $c) {
-                $group = CriteriaMap::datasetGroup($c['key']);
-                $gold = $item['criteria'][$group];
-                $diff = $c['band'] - $gold['band'];
-                $agg['diff'][$c['code']][] = $diff;
-                $row[] = sprintf('%.1f/%.1f', $c['band'], $gold['band']);
-
-                $subAgree = 0;
-                foreach ($c['sub_criteria'] as $i => $s) {
-                    $goldLevel = $gold['sub_levels'][$group . ($i + 1)] ?? null;
-                    $agg['sub_total']++;
-                    if ($goldLevel === $s['level']) {
-                        $agg['sub_exact']++;
-                        $subAgree++;
-                    }
+            foreach ($groups as $group) {
+                $ai = $scored['criteria'][$group]['band'];
+                $gk = $gold['bands'][$group] ?? null;
+                if ($gk !== null) {
+                    $diffs[$group][] = $ai - $gk;
                 }
+                $row[] = sprintf('%.0f/%s', $ai, $gk === null ? '?' : number_format($gk, 0));
 
-                // Lỗi: giám khảo có, AI có bắt trùng vị trí không
-                $prefix = CriteriaMap::subPrefix($c['key'], $task);
-                $aiSpans = collect($c['sub_criteria'])->flatMap(fn ($s) => $s['issues'])
-                    ->filter(fn ($x) => $x['start'] !== null)->map(fn ($x) => [$x['start'], $x['end']])->all();
-                $goldErrors = array_values(array_filter($item['errors'], fn ($e) => preg_match('/^' . $prefix . '\d$/', $e['sub_code'])));
-                $hit = 0;
-                foreach ($goldErrors as $e) {
-                    $pos = mb_strpos($item['essay'], $e['anchor']);
-                    if ($pos === false) {
+                $subAgree = [];
+                foreach ($scored['subs'] as $code => $s) {
+                    if (!str_starts_with($code, $group) || !isset($gold['subs'][$code])) {
                         continue;
                     }
-                    $end = $pos + mb_strlen($e['anchor']);
-                    foreach ($aiSpans as [$s, $t]) {
-                        if ($s < $end && $t > $pos) {
-                            $hit++;
-                            break;
-                        }
-                    }
+                    $agg['sub_total']++;
+                    $d = abs(CriteriaMap::levelScore($s['level']) - CriteriaMap::levelScore($gold['subs'][$code]));
+                    $agg['sub_exact'] += $d === 0 ? 1 : 0;
+                    $agg['sub_within1'] += $d <= 1 ? 1 : 0;
+                    $subAgree[$code] = "{$s['level']} / {$gold['subs'][$code]}";
                 }
-                $agg['err_gold'] += count($goldErrors);
-                $agg['err_hit'] += $hit;
-                $agg['err_ai'] += $c['error_count'];
 
-                $detail['criteria'][$c['code']] = [
-                    'ai_band' => $c['band'], 'gold_band' => $gold['band'],
-                    'sub_levels_agree' => "$subAgree/4",
-                    'errors_ai' => $c['error_count'], 'errors_gold' => count($goldErrors), 'errors_matched' => $hit,
-                    'ai_feedback' => $c['feedback'],
-                    'gold_feedback' => $gold['comment'],
+                $detail['criteria'][$group] = [
+                    'ai_band' => $ai,
+                    'gold_band' => $gk,
+                    'base' => $scored['criteria'][$group]['base'],
+                    'cap' => $scored['criteria'][$group]['cap'],
+                    'deduct' => $scored['criteria'][$group]['deduct'],
+                    'sub_levels_ai_vs_gold' => $subAgree,
+                    'answers' => collect($scored['questions'])->filter(fn ($q) => $q['criterion'] === $group)
+                        ->map(fn ($q) => ['option' => $q['option'], 'result' => $q['label'], 'source' => $q['source'], 'evidence' => $q['evidence']])->all(),
+                    'errors' => count($graded[$keyOf[$group]]['errors']),
                 ];
             }
 
-            $goldOverall = (float)$item['overall_band'];
-            $agg['diff']['Overall'][] = $result['overall_band'] - $goldOverall;
-            $row[] = sprintf('%.1f/%.1f', $result['overall_band'], $goldOverall);
+            $diffs['Overall'][] = $scored['overall'] - (float)$gold['overall'];
+            $row[] = sprintf('%.1f/%.1f', $scored['overall'], $gold['overall']);
 
-            $goldFocus = strtolower(str_replace('TR_TA', $task === 1 ? 'ta' : 'tr', (string)$item['priority_criterion']));
-            $focusOk = $goldFocus === $result['focus_criterion'];
-            $agg['focus_hit'] += $focusOk ? 1 : 0;
-            $row[] = $focusOk ? '✓' : "✗ ({$result['focus_criterion']}≠$goldFocus)";
+            if ($gold['priority']) {
+                $agg['focus_total']++;
+                $ok = $gold['priority'] === $scored['priority']['criterion'];
+                $agg['focus_hit'] += $ok ? 1 : 0;
+                $row[] = $ok ? '✓' : "✗ ({$scored['priority']['criterion']}≠{$gold['priority']})";
+            } else {
+                $row[] = '–';
+            }
 
-            $detail += ['ai_overall' => $result['overall_band'], 'gold_overall' => $goldOverall, 'guards' => $result['meta']['guards'], 'usage' => $result['meta']['usage']];
+            $detail += ['ai_overall' => $scored['overall'], 'gold_overall' => $gold['overall'], 'priority' => $scored['priority']];
             $report[] = $detail;
             $rows[] = $row;
         }
 
         if (!$agg['n']) {
-            $this->warn('Không có bài nào được chấm.');
-
             return self::FAILURE;
         }
 
-        $codes = array_map(fn ($k) => config("ai_examiner.writing.criteria.$task.$k.code"), $keys);
         $this->newLine();
-        $this->table(array_merge(['Bài'], array_map(fn ($c) => "$c AI/GK", $codes), ['Overall AI/GK', 'Ưu tiên']), $rows);
+        $this->table(array_merge(['Bài'], array_map(fn ($g) => "$g AI/GV", $groups), ['Overall AI/GV', 'Ưu tiên']), $rows);
 
         $summary = [];
-        foreach ($agg['diff'] as $code => $diffs) {
-            $n = count($diffs);
+        foreach ($diffs as $name => $list) {
+            $n = count($list);
             $summary[] = [
-                $code,
-                number_format(array_sum(array_map('abs', $diffs)) / $n, 2),
-                round(count(array_filter($diffs, fn ($d) => $d == 0)) / $n * 100) . '%',
-                round(count(array_filter($diffs, fn ($d) => abs($d) <= 0.5)) / $n * 100) . '%',
-                round(count(array_filter($diffs, fn ($d) => abs($d) <= 1)) / $n * 100) . '%',
-                sprintf('%+.2f', array_sum($diffs) / $n),
+                $name,
+                number_format(array_sum(array_map('abs', $list)) / $n, 2),
+                round(count(array_filter($list, fn ($d) => $d == 0)) / $n * 100) . '%',
+                round(count(array_filter($list, fn ($d) => abs($d) <= 0.5)) / $n * 100) . '%',
+                round(count(array_filter($list, fn ($d) => abs($d) <= 1)) / $n * 100) . '%',
+                sprintf('%+.2f', array_sum($list) / $n),
             ];
         }
-        $this->table(['Tiêu chí', 'MAE', 'Khớp', '≤0.5', '≤1.0', 'Lệch TB (AI−GK)'], $summary);
-
+        $this->table(['Tiêu chí', 'MAE', 'Khớp', '≤0.5', '≤1.0', 'Lệch TB (AI−GV)'], $summary);
         $this->info(sprintf(
-            'Mức tiêu chí nhỏ khớp: %d%% | Lỗi của GK được AI bắt: %d%% (%d/%d) | AI báo %d lỗi | Tiêu chí ưu tiên khớp: %d/%d',
+            'Mức tiêu chí nhỏ: khớp %d%%, lệch ≤ 1 mức %d%% (%d ô) | Tiêu chí ưu tiên khớp %d/%d | Token: %s vào, %s ra (%d bài)',
             round($agg['sub_exact'] / max(1, $agg['sub_total']) * 100),
-            round($agg['err_hit'] / max(1, $agg['err_gold']) * 100), $agg['err_hit'], $agg['err_gold'], $agg['err_ai'],
-            $agg['focus_hit'], $agg['n']
+            round($agg['sub_within1'] / max(1, $agg['sub_total']) * 100),
+            $agg['sub_total'], $agg['focus_hit'], $agg['focus_total'],
+            number_format($agg['in']), number_format($agg['out']), $agg['n']
         ));
 
         $dir = storage_path('app/ai_examiner/eval');
         @mkdir($dir, 0775, true);
-        $file = "$dir/task{$task}_" . date('Ymd_His') . '.json';
-        file_put_contents($file, json_encode(['model' => config('ai_examiner.llm.model'), 'summary' => $summary, 'items' => $report], JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE));
+        $file = "$dir/task{$task}_{$set}_" . date('Ymd_His') . '.json';
+        file_put_contents($file, json_encode(['model' => config('ai_examiner.llm.model'), 'set' => $set, 'summary' => $summary, 'items' => $report], JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE));
         $this->info("Báo cáo chi tiết: $file");
 
         return self::SUCCESS;
+    }
+
+    /** Điểm giáo viên của một bài, quy về nhóm checklist (TR/TA, CC, LR, GRA). */
+    private function gold(array $item, int $task): array
+    {
+        if (isset($item['bands'])) { // bộ checklist (tab Bài)
+            return ['bands' => $item['bands'], 'subs' => $item['sub_levels'], 'overall' => $item['overall_band'], 'priority' => $item['priority'] ?: null];
+        }
+
+        // Bộ nhập liệu cũ: TR_TA → TR/TA; TR_TA1 → TR1/TA1
+        $content = $task === 1 ? 'TA' : 'TR';
+        $bands = [];
+        $subs = [];
+        foreach ($item['criteria'] as $legacy => $c) {
+            $group = $legacy === 'TR_TA' ? $content : $legacy;
+            $bands[$group] = $c['band'];
+            foreach ($c['sub_levels'] as $code => $level) {
+                $subs[str_replace('TR_TA', $content, $code)] = $level;
+            }
+        }
+        $priority = $item['priority_criterion'] === 'TR_TA' ? $content : $item['priority_criterion'];
+
+        return ['bands' => $bands, 'subs' => $subs, 'overall' => $item['overall_band'], 'priority' => $priority];
     }
 }

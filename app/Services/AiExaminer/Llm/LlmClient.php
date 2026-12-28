@@ -8,10 +8,15 @@ use RuntimeException;
 
 /**
  * Gọi LLM và bắt buộc trả về JSON đúng schema.
- * - anthropic: Messages API + tool_use (tool_choice ép gọi tool "submit_grading").
- * - openai:    Chat Completions + response_format json_schema (strict).
  *
- * $parts: [['type' => 'text', 'text' => '...'], ['type' => 'image', 'media_type' => 'image/png', 'data' => base64]]
+ * - anthropic: Messages API + Structured outputs (output_config.format = json_schema).
+ *   Các model Claude hiện tại (Sonnet 5.x, Opus 5.x) luôn bật adaptive thinking và trả 400 nếu gửi
+ *   temperature/top_p/top_k, ép dùng tool (tool_choice "tool"/"any") hoặc tắt thinking — nên client này
+ *   không gửi các tham số đó. Độ sâu suy nghĩ chỉnh bằng output_config.effort.
+ *   JSON nằm ở khối text cuối cùng; chỉ dùng khi stop_reason = end_turn.
+ * - openai: Chat Completions + response_format json_schema.
+ *
+ * $parts: [['type' => 'text', 'text' => '...', 'cache' => bool], ['type' => 'image', 'media_type' => 'image/png', 'data' => base64]]
  */
 class LlmClient
 {
@@ -29,7 +34,7 @@ class LlmClient
 
         return match ($this->config['provider']) {
             'openai' => $this->openai($system, $parts, $schema, $schemaName),
-            default => $this->anthropic($system, $parts, $schema, $schemaName),
+            default => $this->anthropic($system, $parts, $schema),
         };
     }
 
@@ -45,7 +50,7 @@ class LlmClient
             ->acceptJson();
     }
 
-    private function anthropic(string $system, array $parts, array $schema, string $name): array
+    private function anthropic(string $system, array $parts, array $schema): array
     {
         $content = array_map(function ($p) {
             return $p['type'] === 'image'
@@ -53,38 +58,62 @@ class LlmClient
                 : ['type' => 'text', 'text' => $p['text']] + (!empty($p['cache']) ? ['cache_control' => ['type' => 'ephemeral']] : []);
         }, $parts);
 
+        $outputConfig = ['format' => ['type' => 'json_schema', 'schema' => $schema]];
+        if (!empty($this->config['effort'])) {
+            $outputConfig['effort'] = $this->config['effort']; // low | medium | high | xhigh | max
+        }
+
+        $body = [
+            'model' => $this->config['model'],
+            // Thinking tính vào max_tokens → để dư chỗ
+            'max_tokens' => (int)$this->config['max_output_tokens'],
+            // system cố định giữa các request → cache để giảm chi phí
+            'system' => [['type' => 'text', 'text' => $system, 'cache_control' => ['type' => 'ephemeral']]],
+            'messages' => [['role' => 'user', 'content' => $content]],
+            'output_config' => $outputConfig,
+        ];
+        // Chỉ gửi temperature khi cấu hình rõ (model đời cũ). Model Claude hiện tại trả 400 nếu có tham số này.
+        if (isset($this->config['temperature']) && $this->config['temperature'] !== null && $this->config['temperature'] !== '') {
+            $body['temperature'] = (float)$this->config['temperature'];
+        }
+
         $response = $this->http()
             ->withHeaders([
                 'x-api-key' => $this->config['api_key'],
-                'anthropic-version' => '2023-06-01',
+                'anthropic-version' => $this->config['anthropic_version'] ?? '2023-06-01',
             ])
-            ->post(rtrim($this->config['base_url'] ?: 'https://api.anthropic.com', '/') . '/v1/messages', [
-                'model' => $this->config['model'],
-                'max_tokens' => (int)$this->config['max_output_tokens'],
-                'temperature' => (float)$this->config['temperature'],
-                // system cố định giữa các request → cache để giảm chi phí
-                'system' => [['type' => 'text', 'text' => $system, 'cache_control' => ['type' => 'ephemeral']]],
-                'tools' => [['name' => $name, 'description' => 'Trả kết quả chấm theo đúng schema.', 'input_schema' => $schema]],
-                'tool_choice' => ['type' => 'tool', 'name' => $name],
-                'messages' => [['role' => 'user', 'content' => $content]],
-            ]);
+            ->post(rtrim($this->config['base_url'] ?: 'https://api.anthropic.com', '/') . '/v1/messages', $body);
 
         if ($response->failed()) {
             throw new RuntimeException('Anthropic API ' . $response->status() . ': ' . mb_substr($response->body(), 0, 500));
         }
 
         $body = $response->json();
-        foreach ($body['content'] ?? [] as $block) {
-            if (($block['type'] ?? null) === 'tool_use') {
-                if (($body['stop_reason'] ?? null) === 'max_tokens') {
-                    throw new RuntimeException('LLM output bị cắt (max_tokens). Tăng ai_examiner.llm.max_output_tokens.');
-                }
-
-                return ['data' => $block['input'], 'usage' => $body['usage'] ?? [], 'model' => $body['model'] ?? $this->config['model']];
-            }
+        $stop = $body['stop_reason'] ?? null;
+        if ($stop === 'max_tokens') {
+            throw new RuntimeException('LLM output bị cắt (max_tokens). Tăng ai_examiner.llm.max_output_tokens.');
+        }
+        if ($stop === 'refusal') {
+            throw new RuntimeException('LLM từ chối trả lời (stop_reason=refusal).');
         }
 
-        throw new RuntimeException('Anthropic không trả tool_use. stop_reason=' . ($body['stop_reason'] ?? '?'));
+        // JSON nằm ở khối text cuối cùng (khối trước có thể là thinking)
+        $data = null;
+        foreach (array_reverse($body['content'] ?? []) as $block) {
+            if (($block['type'] ?? null) === 'text') {
+                $data = json_decode(trim($block['text'] ?? ''), true);
+                break;
+            }
+            if (($block['type'] ?? null) === 'tool_use') { // tương thích proxy/model cũ trả tool_use
+                $data = $block['input'] ?? null;
+                break;
+            }
+        }
+        if (!is_array($data)) {
+            throw new RuntimeException('Anthropic không trả JSON hợp lệ. stop_reason=' . ($stop ?? '?'));
+        }
+
+        return ['data' => $data, 'usage' => $body['usage'] ?? [], 'model' => $body['model'] ?? $this->config['model']];
     }
 
     private function openai(string $system, array $parts, array $schema, string $name): array
@@ -95,18 +124,22 @@ class LlmClient
                 : ['type' => 'text', 'text' => $p['text']];
         }, $parts);
 
+        $body = [
+            'model' => $this->config['model'],
+            'max_completion_tokens' => (int)$this->config['max_output_tokens'],
+            'response_format' => ['type' => 'json_schema', 'json_schema' => ['name' => $name, 'schema' => $schema]],
+            'messages' => [
+                ['role' => 'system', 'content' => $system],
+                ['role' => 'user', 'content' => $content],
+            ],
+        ];
+        if (isset($this->config['temperature']) && $this->config['temperature'] !== null && $this->config['temperature'] !== '') {
+            $body['temperature'] = (float)$this->config['temperature'];
+        }
+
         $response = $this->http()
             ->withToken($this->config['api_key'])
-            ->post(rtrim($this->config['base_url'] ?: 'https://api.openai.com', '/') . '/v1/chat/completions', [
-                'model' => $this->config['model'],
-                'temperature' => (float)$this->config['temperature'],
-                'max_completion_tokens' => (int)$this->config['max_output_tokens'],
-                'response_format' => ['type' => 'json_schema', 'json_schema' => ['name' => $name, 'schema' => $schema]],
-                'messages' => [
-                    ['role' => 'system', 'content' => $system],
-                    ['role' => 'user', 'content' => $content],
-                ],
-            ]);
+            ->post(rtrim($this->config['base_url'] ?: 'https://api.openai.com', '/') . '/v1/chat/completions', $body);
 
         if ($response->failed()) {
             throw new RuntimeException('OpenAI API ' . $response->status() . ': ' . mb_substr($response->body(), 0, 500));

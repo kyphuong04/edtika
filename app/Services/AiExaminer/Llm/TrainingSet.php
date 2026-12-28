@@ -38,6 +38,21 @@ class TrainingSet
         return $this->cache[$task];
     }
 
+    /**
+     * Bài đã chấm theo Grading Checklist (tab Bài): resources/ai_examiner/dataset/task{N}_checklist.json.
+     * @param bool $teacherOnly chỉ lấy bài giáo viên đã chấm/duyệt
+     */
+    public function checklistSet(int $task, bool $teacherOnly = false): array
+    {
+        $file = "{$this->path}/task{$task}_checklist.json";
+        if (!is_file($file)) {
+            return [];
+        }
+        $items = json_decode(file_get_contents($file), true) ?: [];
+
+        return array_values(array_filter($items, fn ($i) => !$teacherOnly || str_starts_with((string)($i['status'] ?? ''), 'Giáo viên')));
+    }
+
     public function find(int $task, string $essayId): ?array
     {
         foreach ($this->all($task) as $item) {
@@ -73,7 +88,10 @@ class TrainingSet
         $promptTokens = $this->tokens($prompt);
         $scored = [];
 
-        foreach ($this->all($task) as $item) {
+        // Ưu tiên bài chấm theo checklist (giáo viên đã duyệt); chưa có thì dùng bộ nhập liệu cũ
+        $source = $this->checklistSet($task, true) ?: $this->all($task);
+
+        foreach ($source as $item) {
             if (in_array($item['essay_id'], $exclude, true) || ($item['split'] ?? null) === 'test') {
                 continue;
             }
@@ -96,7 +114,7 @@ class TrainingSet
             if (count($picked) >= $k) {
                 break;
             }
-            $band = (string)$row['item']['overall_band'];
+            $band = (string)($row['item']['overall_band'] ?? '');
             if (!isset($bands[$band])) {
                 $bands[$band] = true;
                 $picked[] = $row['item'];
@@ -131,11 +149,13 @@ class TrainingSet
         }
 
         return match (true) {
-            str_contains($p, 'discuss both') => 'Discussion (Both views)',
-            str_contains($p, 'advantages') && str_contains($p, 'disadvantages') => 'Advantages/Disadvantages',
-            str_contains($p, 'agree or disagree') || str_contains($p, 'to what extent') => 'Opinion (Agree/Disagree)',
-            str_contains($p, 'solution') || str_contains($p, 'measures') || str_contains($p, 'solve') => 'Problem-Solution',
-            substr_count($p, '?') >= 2 => 'Two-part Question',
+            str_contains($p, 'discuss both') => 'Discussion + opinion',
+            str_contains($p, 'outweigh') => 'Outweigh',
+            str_contains($p, 'positive or negative') => 'Positive / Negative',
+            str_contains($p, 'advantages') && str_contains($p, 'disadvantages') => 'Adv / Disadv',
+            str_contains($p, 'agree or disagree') || str_contains($p, 'to what extent') => 'Opinion',
+            str_contains($p, 'solution') || str_contains($p, 'measures') || str_contains($p, 'solve') => 'Problem / Cause + Solution',
+            substr_count($p, '?') >= 2 => 'Two-part question',
             default => null,
         };
     }
@@ -144,6 +164,11 @@ class TrainingSet
     {
         if (strcasecmp($a, $b) === 0) {
             return true;
+        }
+        // Task 2: "Opinion Essay (Agree/Disagree)" ~ "Opinion (Agree/Disagree)"
+        $first = fn ($s) => strtolower(strtok(trim($s), ' (/'));
+        if (in_array($first($a), ['opinion', 'discussion', 'outweigh', 'advantages', 'adv', 'positive', 'problem', 'two-part'], true)) {
+            return $first($a) === $first($b);
         }
         // Mixed (Line Graph + Table) vs Line Graph: tính là giống nếu có chung dạng con
         preg_match_all('/Line Graph|Bar Chart|Pie Chart|Table|Process|Map/i', $a, $x);

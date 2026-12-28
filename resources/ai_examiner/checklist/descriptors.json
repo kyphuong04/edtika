@@ -1,0 +1,44 @@
+{
+ "_note": "Câu \"Mô tả Band N\" hiện ở thẻ tiêu chí (giao diện EDTIKA, khối descriptor). EDTIKA điền theo band 4–8; để trống thì không hiện. \"common\" dùng chung 2 task, \"task1\"/\"task2\" ghi đè.",
+ "common": {
+  "CC": {
+   "4": "",
+   "5": "",
+   "6": "Sắp xếp thông tin và ý mạch lạc, có tiến trình tổng thể rõ; dùng từ nối hiệu quả nhưng liên kết trong hoặc giữa các câu có thể chưa chính xác hoặc còn máy móc; chia đoạn nhưng chưa luôn hợp lý.",
+   "7": "",
+   "8": ""
+  },
+  "LR": {
+   "4": "",
+   "5": "",
+   "6": "Dùng vốn từ đủ cho yêu cầu của bài; cố gắng dùng từ ít phổ biến nhưng có một số chỗ chưa chính xác; có thể có một số lỗi chính tả hoặc dạng từ nhưng không cản trở việc hiểu.",
+   "7": "",
+   "8": ""
+  },
+  "GRA": {
+   "4": "",
+   "5": "",
+   "6": "Dùng kết hợp câu đơn và câu phức; có một số lỗi ngữ pháp và dấu câu nhưng hiếm khi làm giảm khả năng hiểu.",
+   "7": "",
+   "8": ""
+  }
+ },
+ "task1": {
+  "TA": {
+   "4": "",
+   "5": "",
+   "6": "",
+   "7": "",
+   "8": ""
+  }
+ },
+ "task2": {
+  "TR": {
+   "4": "",
+   "5": "",
+   "6": "Trả lời đủ các phần của đề, dù một số phần được phát triển đầy đủ hơn các phần khác; nêu quan điểm liên quan nhưng kết luận có thể chưa rõ hoặc lặp; ý chính liên quan nhưng một số ý chưa được phát triển đầy đủ.",
+   "7": "",
+   "8": ""
+  }
+ }
+}
