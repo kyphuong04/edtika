@@ -9,6 +9,10 @@ class SidebarItems
     {
         $user = auth()->user();
 
+        if (($user->isUser() || $user->isStudent()) && config('student_dashboard.new_ui', true)) {
+            return self::getStudentItems($user);
+        }
+
         return [
             'main_menu' => self::getMainMenuSectionItems($user),
             'members' => self::getMembersSectionItems($user),
@@ -19,6 +23,86 @@ class SidebarItems
             'user' => self::getOtherSectionItems($user),
             'support' => self::getSupportSectionItems($user),
         ];
+    }
+
+    /**
+     * Menu học viên theo demo V32 (thêm Từ điển & Flashcard, Ghi chú khóa học).
+     * Dựa trên các mục cũ nên quyền (can) của từng mục giữ nguyên; mục lạ thì xếp sau, không bị mất.
+     */
+    static public function getStudentItems($user): array
+    {
+        $items = array_merge(
+            self::getMainMenuSectionItems($user),
+            self::getMembersSectionItems($user),
+            self::getEducationSectionItems($user),
+            self::getEvaluationSectionItems($user),
+            self::getFinancialSectionItems($user),
+            self::getCommunicationsSectionItems($user),
+            self::getOtherSectionItems($user)
+        );
+
+        // Lịch đã nằm trên dashboard; /practice đang chuyển hướng về /mock nên gộp thành một mục "Luyện đề"
+        unset($items['events'], $items['practice_tests']);
+
+        $items['supplementary'] = ['url' => '/panel/supplementary-practice', 'items' => []];
+        $items['learning_report'] = ['url' => '/panel/learning-report', 'items' => []];
+
+        // key => [tên mới, icon mới]; null = giữ như cũ
+        $menu = [
+            'dashboard' => ['dashboard', null],
+            'webinars' => ['curriculum', null],
+            'supplementary' => ['supplementary', 'st_supplementary'],
+            'mock_tests' => ['test_practice', null],
+            'learning_report' => ['report', 'st_report'],
+            'dictionary' => [null, null],
+            'course_notes' => [null, null],
+            'setting' => ['my_profile', null],
+        ];
+
+        $result = [];
+        foreach ($menu as $key => [$text, $icon]) {
+            if (empty($items[$key])) {
+                continue;
+            }
+            $item = $items[$key];
+            if (!empty($text)) {
+                $item['text'] = trans('student_dashboard.' . $text);
+            }
+            if (!empty($icon)) {
+                $item['icon'] = self::getIcon($icon);
+            }
+            $result[$key] = $item;
+        }
+
+        // Đăng xuất luôn ở cuối
+        $logout = array_intersect_key($items, ['logout' => true]);
+        $result += array_diff_key($items, $menu, $logout) + $logout;
+
+        return [
+            'main_menu' => $result,
+            'support' => self::getStudentSupportItems($user),
+        ];
+    }
+
+    /** Một mục "Hỗ trợ" mở popup trên dashboard, kèm số phản hồi chưa đọc */
+    static private function getStudentSupportItems($user): array
+    {
+        $items = self::getSupportSectionItems($user);
+
+        if (empty($items) || !\App\Services\Dashboard\StudentSupportService::ready()) {
+            return $items;
+        }
+
+        $items['support'] = [
+            'icon' => $items['support']['icon'],
+            'text' => trans('student_dashboard.support'),
+            'url' => '/panel?support=1',
+            'extraUrl' => '/panel/support',
+            'badge' => app(\App\Services\Dashboard\StudentSupportService::class)->unread($user, null)['support'],
+            'items' => []
+        ];
+
+        return $items;
     }
 
     static public function getMainMenuSectionItems($user)

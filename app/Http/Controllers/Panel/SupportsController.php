@@ -8,6 +8,7 @@ use App\Models\Support;
 use App\Models\SupportConversation;
 use App\Models\SupportDepartment;
 use App\Models\Webinar;
+use App\Services\Dashboard\StudentSupportService;
 use App\User;
 use Illuminate\Http\Request;
 
@@ -121,6 +122,7 @@ class SupportsController extends Controller
             }
 
             $data['selectSupport'] = $selectSupport;
+            $this->markSeenByStudent($selectSupport, $user);
         }
 
         return view('design_1.panel.support.conversations.index', $data);
@@ -189,9 +191,18 @@ class SupportsController extends Controller
             }
 
             $data['selectSupport'] = $selectSupport;
+            $this->markSeenByStudent($selectSupport, $user);
         }
 
         return view('design_1.panel.support.tickets.index', $data);
+    }
+
+    /** Học viên mở yêu cầu ở trang cũ thì số chưa đọc trên dashboard cũng giảm */
+    private function markSeenByStudent(Support $support, $user): void
+    {
+        if ($support->user_id == $user->id && StudentSupportService::ready()) {
+            app(StudentSupportService::class)->markSeen($support);
+        }
     }
 
     private function filters($query, $request, $userWebinarsIds = [])
@@ -398,7 +409,7 @@ class SupportsController extends Controller
             $notifyOptions = [
                 '[c.title]' => $webinar->title,
             ];
-            sendNotification('support_message_replied', $notifyOptions, ($support->user_id == $user->id) ? $webinar->teacher_id : $user->id);
+            sendNotification('support_message_replied', $notifyOptions, ($support->user_id == $user->id) ? $webinar->teacher_id : $support->user_id);
         }
 
         if (!empty($support->department_id)) {
@@ -518,7 +529,7 @@ class SupportsController extends Controller
         if (!empty($support->webinar_id)) {
             $webinar = Webinar::find($support->webinar_id);
             if ($webinar) {
-                $notifyUserId = ($support->user_id == $user->id) ? $webinar->teacher_id : $user->id;
+                $notifyUserId = ($support->user_id == $user->id) ? $webinar->teacher_id : $support->user_id;
                 sendNotification('support_message_replied', ['[c.title]' => $webinar->title], $notifyUserId);
             }
         }

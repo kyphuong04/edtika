@@ -87,4 +87,10 @@
 @elseif($name == 'course_notes')
     <x-iconsax-lin-note-1 class="icons" width="20px" height="20px"/>
 
+@elseif($name == 'st_supplementary')
+    <x-iconsax-lin-task-square class="icons" width="20px" height="20px"/>
+
+@elseif($name == 'st_report')
+    <x-iconsax-lin-chart-2 class="icons" width="20px" height="20px"/>
+
 @endif

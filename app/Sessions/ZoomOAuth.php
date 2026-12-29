@@ -90,16 +90,10 @@ class ZoomOAuth
             unset($session->title, $session->locale);
 
             $meetingData = $meeting['data'] ?? [];
-            $isLiveCourse = method_exists($session, 'getTable') && $session->getTable() === 'live_courses';
 
-            $resolvedLink = $meetingData['join_url'] ?? null;
-
-            if ($isLiveCourse) {
-                $resolvedLink = $meetingData['start_url'] ?? $resolvedLink;
-            }
-
+            // link là link cho học viên. start_url là link chủ phòng (ai có cũng thành host) nên chỉ lưu ở zoom_start_link
             $updateData = [
-                'link' => $resolvedLink,
+                'link' => $meetingData['join_url'] ?? null,
                 'api_secret' => $meetingData['password'] ?? null,
             ];
 

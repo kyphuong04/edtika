@@ -16,11 +16,35 @@ Route::group(['namespace' => 'Panel', 'prefix' => 'panel', 'middleware' => ['imp
     Route::get('/dashboard/weak-points', 'DashboardController@weakPoints');
     Route::get('/admin-performance', 'DashboardController@adminPerformance');
 
+    /* Dashboard học viên V32 */
+    Route::group(['prefix' => 'student-dashboard'], function () {
+        Route::post('/select-course', 'StudentDashboardController@selectCourse');
+        Route::get('/calendar', 'StudentDashboardController@calendar');
+        Route::get('/activity', 'StudentDashboardController@activity');
+        Route::post('/notices/{id}/read', 'StudentDashboardController@readNotice')->where('id', '[0-9]+');
+        Route::get('/word-lists', 'StudentDashboardController@wordLists');
+        Route::post('/word-lists/sync', 'StudentDashboardController@syncWord');
+
+        // Hỗ trợ + Chat Mentor (dùng chung bảng supports)
+        Route::get('/unread', 'StudentSupportController@unread');
+        Route::get('/support', 'StudentSupportController@index');
+        Route::get('/support/{id}', 'StudentSupportController@show')->where('id', '[0-9]+');
+        Route::get('/chat', 'StudentSupportController@chat');
+        Route::group(['middleware' => 'throttle:30,1'], function () {
+            Route::post('/support', 'StudentSupportController@store');
+            Route::post('/support/{id}/reply', 'StudentSupportController@reply')->where('id', '[0-9]+');
+            Route::post('/chat', 'StudentSupportController@sendChat');
+        });
+    });
+    Route::get('/learning-report', 'StudentDashboardController@learningReport');
+    Route::get('/supplementary-practice', 'StudentDashboardController@supplementaryPractice');
+
     /* Events */
     Route::group(['prefix' => 'events'], function () {
         Route::get('/', 'EventsController@index');
         Route::post('/get-by-day', 'EventsController@getEventsByDay');
         Route::post('/live-course/store', 'EventsController@storeLiveCourse');
+        Route::post('/live-course/{id}/delete', 'EventsController@deleteLiveCourse')->where('id', '[0-9]+');
     });
 
     Route::post('/content-delete-request', 'ContentDeleteRequestController@store');

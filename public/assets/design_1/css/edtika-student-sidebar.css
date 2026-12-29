@@ -1,0 +1,26 @@
+/* Trang của học viên: chỉ căn lề và menu điện thoại, KHÔNG đổi giao diện sidebar.
+   !important để thắng layouts/panel.blade.php. */
+.st-menu-btn { display: none; }
+
+/* Danh sách khóa trong ô chuyển khóa */
+#panelSidebar.is-student .panel-sidebar__switch-courses .dropdown { position: relative; z-index: 5; }
+#panelSidebar.is-student .panel-sidebar__switch-courses { position: relative; z-index: 5; flex-shrink: 0; }
+#panelSidebar .st-courses { width: 100% !important; min-width: 0 !important; max-width: none; top: 100% !important; left: 0 !important; right: 0 !important; transform: none !important; margin-top: 6px !important; padding: 8px; max-height: 320px; overflow-y: auto; }
+.st-courses .dropdown-item { display: block; width: 100%; border: 0; border-radius: 8px; background: none; padding: 8px 10px; text-align: left; white-space: normal; line-height: 1.4; cursor: pointer; }
+.st-courses .dropdown-item:is(:hover, :focus-visible) { background: #f8f6ff; }
+.st-courses .st-course[aria-current] { background: #f1ecfb; }
+
+/* Máy tính: lề trái sidebar = lề phải nội dung = 24px, sidebar cách nội dung 20px */
+@media (min-width: 992px) {
+    #panelSidebar.is-student { left: 24px !important; }
+    #panelSidebar.is-student + .panel-content { width: calc(100vw - 282px) !important; margin-left: 282px !important; padding-left: 20px; padding-right: 24px; }
+    body:has(#panelSidebar.is-student) .panel-bottom-bar { left: 302px !important; right: 24px !important; }
+}
+
+/* Điện thoại: layout ép sidebar luôn mở và che hết trang -> đóng mặc định, mở bằng nút menu */
+@media (max-width: 991px) {
+    .st-menu-btn { display: grid; place-items: center; position: fixed; left: 12px; top: 11px; z-index: 560; width: 42px; height: 42px; border: 1px solid #E4DCEB; border-radius: 10px; background: #fff; color: #511D99; cursor: pointer; }
+    body:has(#panelSidebar.is-student) .panel-content { padding-top: 62px; }
+    #panelSidebar.is-student { left: 0 !important; z-index: 1010 !important; transform: translateX(-102%); visibility: hidden; transition: transform .25s, visibility .25s !important; }
+    #panelSidebar.is-student.show-sidebar { transform: none !important; visibility: visible; }
+}

@@ -64,6 +64,10 @@ if ($authUser->isUser() || $authUser->isStudent()) {
                             <span class="sidebar-icon {{ $isActiveMainManu ? 'text-white' : (!empty($sidebarMenu['className']) ? $sidebarMenu['className'] : 'text-gray-500') }}">{!! $sidebarMenu['icon'] !!}</span>
                             <span class="sidebar-text ml-8 font-14 {{ $isActiveMainManu ? 'text-white' : (!empty($sidebarMenu['className']) ? $sidebarMenu['className'] : 'text-dark') }}">{{ $sidebarMenu['text'] }}</span>
                         </div>
+
+                        @if(isset($sidebarMenu['badge']))
+                            <span class="js-support-badge" @if(empty($sidebarMenu['badge'])) hidden @endif style="min-width:20px;height:20px;line-height:20px;padding:0 6px;border-radius:10px;background:#B91C1C;color:#fff;font-size:11px;font-weight:700;text-align:center;">{{ $sidebarMenu['badge'] }}</span>
+                        @endif
                     </a>
                 @endif
             @endforeach

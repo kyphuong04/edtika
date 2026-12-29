@@ -19,6 +19,8 @@ use App\Models\Support;
 use App\Models\UserMeta;
 use App\Models\UserWordProgress;
 use App\Models\Webinar;
+use App\Services\Dashboard\StudentDashboardSample;
+use App\Services\Dashboard\StudentDashboardService;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
@@ -37,6 +39,11 @@ class DashboardController extends Controller
             'pageTitle' => trans('panel.dashboard'),
         ];
 
+        // Dashboard học viên V32 (config/student_dashboard.php: new_ui = false để quay lại bản cũ)
+        if (($user->isUser() || $user->isStudent()) && config('student_dashboard.new_ui', true)) {
+            return $this->studentDashboardV2($request, $user);
+        }
+
         if ($user->isUser() || $user->isStudent()) {
             $data = array_merge($data, $this->getStudentDashboardData($request, $user));
         } else {
@@ -51,6 +58,22 @@ class DashboardController extends Controller
 
 
         return view('design_1.panel.dashboard.index', $data);
+    }
+
+    private function studentDashboardV2(Request $request, $user)
+    {
+        $dashboard = app(StudentDashboardService::class)->build($user);
+
+        if ($request->boolean('preview') && config('student_dashboard.allow_preview')) {
+            $dashboard = StudentDashboardSample::apply($dashboard);
+        }
+
+        return view('design_1.panel.dashboard.student_v2.index', [
+            'pageTitle' => trans('panel.dashboard'),
+            'hidePanelTitleBar' => true,
+            'dashboard' => $dashboard,
+            'giftModal' => $this->showGiftModal($user),
+        ]);
     }
 
     private function getStudentDashboardData(Request $request, $user): array

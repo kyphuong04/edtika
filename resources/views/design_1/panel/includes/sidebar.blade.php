@@ -3,7 +3,20 @@
 @endphp
 
 
-<div id="panelSidebar" class="panel-sidebar bg-white">
+@php
+    // Học viên: ô chuyển khóa mới, căn lề và nút menu trên điện thoại (giao diện vẫn như các vai trò khác)
+    $isStudentSidebar = (($authUser->isUser() || $authUser->isStudent()) && config('student_dashboard.new_ui', true));
+@endphp
+
+@if($isStudentSidebar)
+    <link rel="stylesheet" href="/assets/design_1/css/edtika-student-sidebar.css?v=v32-2">
+    {{-- Nút mở menu trên điện thoại, dùng cho mọi trang của học viên --}}
+    <button type="button" class="st-menu-btn js-show-panel-sidebar" aria-label="{{ trans('student_dashboard.open_menu') }}">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+@endif
+
+<div id="panelSidebar" class="panel-sidebar bg-white {{ $isStudentSidebar ? 'is-student' : '' }}">
     <div class="panel-sidebar__contents bg-white {{ (empty($getPanelSidebarSettings) or empty($getPanelSidebarSettings['background'])) ? 'without-bottom-image' : '' }}">
 
         <!-- <div onclick="alert('BẤM ĐƯỢC RỒI!'); document.getElementById('panelSidebar').style.transform = 'translateX(-100%)';" 
@@ -12,7 +25,7 @@
             <span style="color: white; font-weight: bold;">X ĐÓNG TẠM</span>
         </div> -->
 
-        <div onclick="document.getElementById('panelSidebar').style.transform = 'translateX(-100%)'; document.body.classList.remove('panel-sidebar-open');" 
+        <div onclick="document.getElementById('panelSidebar').classList.remove('show-sidebar'); document.getElementById('panelSidebar').style.transform = 'translateX(-100%)'; document.body.classList.remove('panel-sidebar-open');" 
             class="cursor-pointer d-flex d-lg-none align-items-center justify-content-center"
             style="position: absolute; top: 15px; right: 15px; z-index: 99999; width: 40px; height: 40px; background: #f3f4f6; border-radius: 50%;">
             
@@ -30,7 +43,7 @@
         </div>
 
         {{-- Switch courses button below logo for selected roles --}}
-        @include('design_1.panel.includes.switch_courses')
+        @include($isStudentSidebar ? 'design_1.panel.includes.student_course_switch' : 'design_1.panel.includes.switch_courses')
 
         {{-- Scrollable main menu area --}}
         <div class="panel-sidebar__scroll-area">

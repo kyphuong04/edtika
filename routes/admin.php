@@ -1358,6 +1358,13 @@ Route::group(['prefix' => $prefix, 'namespace' => 'Admin', 'middleware' => ['web
                 ->name('admin.teacher_approvals.reject');
         });
 
+        // Duyệt sự kiện do giáo viên tạo (Manager / CEO)
+        Route::group(['prefix' => 'event-approvals'], function () {
+            Route::get('/', 'EventApprovalController@index')->name('admin.event_approvals.index');
+            Route::post('/{id}/approve', 'EventApprovalController@approve')->where('id', '[0-9]+')->name('admin.event_approvals.approve');
+            Route::post('/{id}/reject', 'EventApprovalController@reject')->where('id', '[0-9]+')->name('admin.event_approvals.reject');
+        });
+
         // Ảnh slider modal Đăng nhập / Đăng ký (Manager / CEO)
         Route::group(['prefix' => 'auth-modal-slides'], function () {
             Route::get('/', 'AuthModalSlideController@index')->name('admin.auth_modal_slides.index');

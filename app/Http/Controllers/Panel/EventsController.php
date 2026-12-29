@@ -10,7 +10,6 @@ use App\Models\GroupUser;
 use App\Models\InstallmentOrder;
 use App\Models\InstallmentOrderPayment;
 use App\Models\LiveCourse;
-use App\Models\Notification;
 use App\Models\Quiz;
 use App\Models\ReserveMeeting;
 use App\Models\Sale;
@@ -20,6 +19,7 @@ use App\Models\Webinar;
 use App\Models\WebinarAssignment;
 use App\Models\WebinarPartnerTeacher;
 use App\User;
+use App\Services\LiveCourseApprovalService;
 use App\Sessions\ZoomOAuth;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
@@ -79,6 +79,11 @@ class EventsController extends Controller
             'groups' => $groups,
             'bundles' => $bundles,
             'students' => $students,
+            'needsApproval' => LiveCourseApprovalService::needsApproval($user),
+            'myEvents' => LiveCourseApprovalService::needsApproval($user)
+                ? LiveCourse::query()->where('creator_id', $user->id)->whereNotNull('submitted_at')
+                    ->with(['bundle', 'students:id'])->orderByDesc('submitted_at')->limit(30)->get()
+                : collect(),
         ];
 
         return view('design_1.panel.events.index', $data);
@@ -705,6 +710,12 @@ class EventsController extends Controller
 
         $query = LiveCourse::query()
             ->where('status', LiveCourse::$Active)
+            ->when(LiveCourse::approvalReady(), function ($query) {
+                // Chưa duyệt thì chỉ người tạo thấy
+                $query->where(function ($query) {
+                    $query->approved()->orWhere('creator_id', $this->user->id);
+                });
+            })
             ->where(function ($query) {
                 // Creators can always see their own live courses.
                 $query->where('creator_id', $this->user->id);
@@ -735,7 +746,7 @@ class EventsController extends Controller
 
         foreach ($query->get() as $liveCourse) {
             $result[$liveCourse->date] = [
-                'subtitle' => $liveCourse->title,
+                'subtitle' => $liveCourse->title . ($liveCourse->isApproved() ? '' : ' (' . trans('event_approval.status_' . $liveCourse->approval_status) . ')'),
                 'add_to_calendar_url' => $this->addToCalendarLink($liveCourse->title, $liveCourse->date),
                 'join_url' => $liveCourse->getJoinLink(),
                 'event_at' => $liveCourse->date,
@@ -756,11 +767,25 @@ class EventsController extends Controller
 
         $data = $request->all();
         $isLocal = ($data['session_api'] ?? 'local') === 'local';
+        $isWorkshop = ($data['event_type'] ?? LiveCourse::TYPE_CLASS) === LiveCourse::TYPE_WORKSHOP;
+        $needsApproval = LiveCourseApprovalService::needsApproval($user);
+
+        // Có id = giáo viên sửa rồi gửi lại sự kiện của mình (chỉ khi chưa được duyệt)
+        $editing = null;
+        if (!empty($data['id'])) {
+            $editing = $this->findEditableLiveCourse($user, (int) $data['id']);
+
+            if (empty($editing)) {
+                return response()->json(['msg' => trans('event_approval.cannot_edit')], 422);
+            }
+        }
 
         $validator = Validator::make($data, [
             'title'       => 'required|max:255',
+            'event_type'  => 'nullable|in:' . LiveCourse::TYPE_CLASS . ',' . LiveCourse::TYPE_WORKSHOP,
             'session_api' => 'required|in:local,zoom',
-            'link'        => $isLocal ? 'required|url|max:500' : 'nullable',
+            // Workshop tại chỗ không cần link, địa điểm ghi ở mô tả
+            'link'        => $isLocal ? ($isWorkshop ? 'nullable|url|max:500' : 'required|url|max:500') : 'nullable',
             'start_date'  => 'required|date',
             'duration'    => 'required|integer|min:1',
             'student_ids'   => 'nullable|array',
@@ -810,10 +835,18 @@ class EventsController extends Controller
             }
         }
 
+        // Không có người nhận thì duyệt xong cũng không học viên nào thấy
+        if ($needsApproval && empty($selectedStudentIds) && empty($bundleId)) {
+            return response()->json(['errors' => ['student_ids' => [trans('event_approval.recipient_required')]]], 422);
+        }
+
         $dateTimestamp = convertTimeToUTCzone($data['start_date'], getTimezone())->getTimestamp();
 
-        $liveCourse = LiveCourse::create([
-            'creator_id'         => $user->id,
+        if ($needsApproval && $dateTimestamp <= time()) {
+            return response()->json(['errors' => ['start_date' => [trans('event_approval.date_in_past')]]], 422);
+        }
+
+        $values = [
             'title'              => $data['title'],
             'description'        => $data['description'] ?? null,
             'language'           => $data['language'] ?? null,
@@ -826,12 +859,40 @@ class EventsController extends Controller
             'group_id'           => null,
             'bundle_id'          => $bundleId,
             'status'             => !empty($data['status']) ? LiveCourse::$Active : LiveCourse::$Inactive,
-            'created_at'         => time(),
-        ]);
+        ];
 
-        if (!empty($selectedStudentIds)) {
-            $liveCourse->students()->sync($selectedStudentIds);
+        if (LiveCourse::approvalReady()) {
+            $values += [
+                'event_type'      => $isWorkshop ? LiveCourse::TYPE_WORKSHOP : LiveCourse::TYPE_CLASS,
+                'approval_status' => $needsApproval ? LiveCourse::APPROVAL_PENDING : LiveCourse::APPROVAL_APPROVED,
+                'submitted_at'    => $needsApproval ? time() : null,
+                'reject_reason'   => null,
+                'reviewed_by'     => null,
+                'reviewed_at'     => null,
+            ];
         }
+
+        if ($editing) {
+            // Mỗi lần gửi lại phải là một phiên bản mới, kể cả khi sửa trong cùng một giây
+            $values['submitted_at'] = max(time(), (int) $editing->submitted_at + 1);
+            $values['zoom_start_link'] = null;
+
+            // Điều kiện trong UPDATE: Manager vừa duyệt xong thì không sửa đè lên được nữa
+            $updated = LiveCourse::query()
+                ->where('id', $editing->id)
+                ->whereIn('approval_status', [LiveCourse::APPROVAL_PENDING, LiveCourse::APPROVAL_REJECTED])
+                ->update($values);
+
+            if (!$updated) {
+                return response()->json(['msg' => trans('event_approval.cannot_edit')], 422);
+            }
+
+            $liveCourse = $editing->refresh();
+        } else {
+            $liveCourse = LiveCourse::create($values + ['creator_id' => $user->id, 'created_at' => time()]);
+        }
+
+        $liveCourse->students()->sync($selectedStudentIds);
 
         if (!$isLocal) {
             $zoomOAuth = new ZoomOAuth();
@@ -839,7 +900,16 @@ class EventsController extends Controller
 
             if (!$meetingCreated) {
                 $zoomErrorMessage = $zoomOAuth->getLastError() ?: trans('update.zoom_error_msg');
-                $liveCourse->delete();
+
+                if ($editing) {
+                    // Giữ lại sự kiện để giáo viên sửa tiếp, không gửi duyệt khi chưa có phòng Zoom
+                    LiveCourse::query()->where('id', $liveCourse->id)->update([
+                        'approval_status' => LiveCourse::APPROVAL_REJECTED,
+                        'reject_reason'   => $zoomErrorMessage,
+                    ]);
+                } else {
+                    $liveCourse->delete();
+                }
 
                 return response()->json([
                     'status' => 'zoom_token_invalid',
@@ -848,47 +918,46 @@ class EventsController extends Controller
             }
         }
 
-        // Send in-app notifications to selected recipients
-        $recipientIds = [];
+        // makeMeeting() bỏ thuộc tính title khỏi model nên phải đọc lại
+        $liveCourse->refresh();
 
-        if (!empty($selectedStudentIds)) {
-            $recipientIds = array_merge($recipientIds, $selectedStudentIds);
-        }
-
-        if (!empty($liveCourse->bundle_id)) {
-            $recipientIds = array_merge(
-                $recipientIds,
-                Sale::query()
-                    ->where('bundle_id', $liveCourse->bundle_id)
-                    ->whereNull('refund_at')
-                    ->pluck('buyer_id')
-                    ->toArray()
-            );
-        }
-
-        $recipientIds = array_values(array_unique($recipientIds));
-
-        foreach ($recipientIds as $studentId) {
-            Notification::create([
-                'user_id'    => $studentId,
-                'group_id'   => null,
-                'title'      => trans('update.new_live_course_notification_title', ['title' => $liveCourse->title]),
-                'message'    => trans('update.new_live_course_notification_body', [
-                    'title'    => $liveCourse->title,
-                    'date'     => dateTimeFormat($dateTimestamp, 'j M Y H:i'),
-                    'teacher'  => $user->full_name,
-                ]),
-                'sender'     => 'system',
-                'type'       => 'single',
-                'created_at' => time(),
-            ]);
+        // Chờ duyệt thì chưa báo học viên; thông báo được gửi khi Manager duyệt
+        if (!$needsApproval && $liveCourse->status === LiveCourse::$Active) {
+            (new LiveCourseApprovalService())->notifyStudents($liveCourse);
         }
 
         return response()->json([
             'code'     => 200,
-            'msg'      => trans('update.live_course_created_successfully'),
+            'msg'      => trans($needsApproval ? 'event_approval.submitted' : 'update.live_course_created_successfully'),
             'edit_url' => '/panel/events',
         ]);
+    }
+
+    /** Giáo viên xóa sự kiện chưa được duyệt của mình */
+    public function deleteLiveCourse($id)
+    {
+        $liveCourse = $this->findEditableLiveCourse(auth()->user(), (int) $id);
+
+        if (!empty($liveCourse)) {
+            LiveCourse::query()
+                ->where('id', $liveCourse->id)
+                ->whereIn('approval_status', [LiveCourse::APPROVAL_PENDING, LiveCourse::APPROVAL_REJECTED])
+                ->delete();
+        }
+
+        return redirect('/panel/events');
+    }
+
+    private function findEditableLiveCourse($user, int $id): ?LiveCourse
+    {
+        if (!LiveCourseApprovalService::needsApproval($user)) {
+            return null;
+        }
+
+        return LiveCourse::query()
+            ->where('creator_id', $user->id)
+            ->whereIn('approval_status', [LiveCourse::APPROVAL_PENDING, LiveCourse::APPROVAL_REJECTED])
+            ->find($id);
     }
 
     private function getInstructorCourseStudentIds($user)

@@ -38,6 +38,20 @@
     </li>
 @endif
 
+@if(\App\Services\LiveCourseApprovalService::canReview($authUser) and \App\Models\LiveCourse::approvalReady())
+    @php $pendingEventCount = \App\Services\LiveCourseApprovalService::pendingCount(); @endphp
+    <li class="{{ request()->is(getAdminPanelUrl('/event-approvals*', false)) ? 'active' : '' }}">
+        <a class="nav-link" href="{{ getAdminPanelUrl('/event-approvals') }}">
+            <x-iconsax-bul-calendar-tick class="icons" width="24px" height="24px"/>
+            <span>Duyệt sự kiện</span>
+            @if($pendingEventCount > 0)
+                <b class="badge badge-warning ta-sidebar-count" title="{{ $pendingEventCount }} sự kiện đang chờ duyệt"
+                   style="width:auto; flex:0 0 auto; margin-left:auto; min-width:22px; padding:3px 7px; font-size:11px; line-height:16px; border-radius:999px; text-align:center; color:#3a2a00;">{{ $pendingEventCount > 99 ? '99+' : $pendingEventCount }}</b>
+            @endif
+        </a>
+    </li>
+@endif
+
 @can('admin_users')
     <li class="nav-item dropdown {{ (request()->is(getAdminPanelUrl('/all-users', false)) or request()->is(getAdminPanelUrl('/staffs', false)) or request()->is(getAdminPanelUrl('/students', false)) or request()->is(getAdminPanelUrl('/instructors', false)) or request()->is(getAdminPanelUrl('/organizations', false))) ? 'active' : '' }}">
         <a href="#" class="nav-link has-dropdown" data-toggle="dropdown">

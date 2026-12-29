@@ -101,6 +101,10 @@
         </div>
     </div>
 
+    @if($needsApproval)
+        @include('design_1.panel.events.my_events')
+    @endif
+
 @endsection
 
 @push('panel_modals')
@@ -121,6 +125,23 @@
                 <div class="modal-body px-20 py-16">
                     <form id="createLiveCourseForm">
                         @csrf
+                        <input type="hidden" name="id" id="lc_id" value="">
+
+                        @if($needsApproval)
+                            <div class="alert alert-info p-10 font-12 mb-16 rounded-8">{{ trans('event_approval.approval_hint') }}</div>
+                        @endif
+
+                        {{-- Loại sự kiện --}}
+                        @if(\App\Models\LiveCourse::approvalReady())
+                            <div class="form-group">
+                                <label class="form-group-label">{{ trans('event_approval.event_type') }}</label>
+                                <select name="event_type" id="lc_event_type" class="form-control">
+                                    <option value="class">{{ trans('event_approval.type_class') }}</option>
+                                    <option value="workshop">{{ trans('event_approval.type_workshop') }}</option>
+                                </select>
+                                <div class="font-12 text-gray-500 mt-4 js-lc-workshop-hint" style="display:none;">{{ trans('event_approval.workshop_hint') }}</div>
+                            </div>
+                        @endif
 
                         {{-- Session API (local / zoom) --}}
                         <div class="mb-16">
@@ -259,7 +280,7 @@
                 <div class="modal-footer border-top-gray-100 px-20 py-16 d-flex justify-content-between">
                     <button type="button" class="btn btn-light btn-sm" data-dismiss="modal">{{ trans('public.cancel') }}</button>
                     <button type="button" id="btnSaveLiveCourse" class="btn btn-primary btn-sm">
-                        <span class="js-btn-text">{{ trans('public.save') }}</span>
+                        <span class="js-btn-text">{{ trans($needsApproval ? 'event_approval.submit' : 'public.save') }}</span>
                         <span class="js-btn-spinner d-none spinner-border spinner-border-sm ml-4" role="status"></span>
                     </button>
                 </div>
@@ -360,9 +381,36 @@
             $('.js-lc-api-secret').toggle(isLocal);
         });
 
+        $('#lc_event_type').on('change', function () {
+            $('.js-lc-workshop-hint').toggle($(this).val() === 'workshop');
+        });
+
+        // Sửa sự kiện chưa duyệt: đổ dữ liệu vào form rồi mở popup
+        $('.js-lc-edit').on('click', function () {
+            var event = JSON.parse(this.getAttribute('data-event'));
+
+            $('#lc_id').val(event.id);
+            $('#lc_event_type').val(event.event_type).trigger('change');
+            $('input[name="session_api"][value="' + event.session_api + '"]').prop('checked', true).trigger('change');
+            $('#lc_language').val(event.language);
+            $('#lc_api_secret').val(event.api_secret);
+            $('#lc_title').val(event.title);
+            $('#lc_start_date').val(event.start_date);
+            $('#lc_duration').val(event.duration);
+            $('#lc_link').val(event.link);
+            $('#lc_description').val(event.description);
+            $('#lc_extra_time').val(event.extra_time_to_join);
+            $('#lcStatusSwitch').prop('checked', event.active);
+            $('#lc_student_ids').val(event.student_ids);
+            $('#lc_bundle_id').val(event.bundle_id || '');
+            $('#createLiveCourseModal').modal('show');
+        });
+
         // Reset form on close
         $('#createLiveCourseModal').on('hidden.bs.modal', function () {
             $('#createLiveCourseForm')[0].reset();
+            $('#lc_id').val('');
+            $('#lc_event_type').trigger('change');
             $('#lcFormAlert').hide().html('');
             $('.js-lc-error-title, .js-lc-error-start_date, .js-lc-error-link, .js-lc-error-duration').text('');
             $('#lc_title, #lc_start_date, #lc_link, #lc_duration').removeClass('is-invalid');
@@ -393,6 +441,8 @@
 
             var formData = {
                 _token: $('meta[name="csrf-token"]').attr('content'),
+                id:                $('#lc_id').val(),
+                event_type:        $('#lc_event_type').val() || 'class',
                 title:             $('#lc_title').val(),
                 session_api:       $('input[name="session_api"]:checked').val(),
                 language:          $('#lc_language').val(),
@@ -436,13 +486,13 @@
                         if (firstGeneric) { $('#lcFormAlert').show().html('<div class="alert alert-danger p-10 font-12 mb-0 rounded-8">' + firstGeneric[0] + '</div>'); }
                     } else {
                         var msg = data.msg || '{{ trans('public.error') }}';
-                        $('#lcFormAlert').show().html('<div class="alert alert-danger p-10 font-12 mb-0 rounded-8">' + msg + '</div>');
+                        $('#lcFormAlert').show().html($('<div class="alert alert-danger p-10 font-12 mb-0 rounded-8"></div>').text(msg));
                     }
                 },
                 complete: function () {
                     $btn.prop('disabled', false);
                     $spinner.addClass('d-none');
-                    $text.text('{{ trans('public.save') }}');
+                    $text.text(@json(trans($needsApproval ? 'event_approval.submit' : 'public.save')));
                 }
             });
         });
