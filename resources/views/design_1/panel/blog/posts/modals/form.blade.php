@@ -11,6 +11,29 @@
     $buttonLabel = !empty($post) ? trans('public.save') : trans('update.create_a_post');
 @endphp
 
+{{-- Bảng trong khung soạn thảo (dùng chung cho modal và trang tạo bài) --}}
+<style>
+    .blog-post-modal-form .note-editable table { width: 100%; margin: 0 0 12px; border-collapse: collapse; }
+    .blog-post-modal-form .note-editable table td,
+    .blog-post-modal-form .note-editable table th { min-width: 60px; padding: 8px 10px; border: 1px solid #c9bcdc; text-align: left; vertical-align: top; }
+
+    /* Thanh thêm / xóa hàng, cột nổi ngay dưới ô đang chọn */
+    .blog-post-modal-form .note-editor { position: relative; }
+    .blog-post-modal-form .note-popover.popover {
+        position: absolute;
+        z-index: 20;
+        width: max-content;
+        margin-top: 6px;
+        border: 1px solid #e5e7eb;
+        border-radius: 12px;
+        background: #fff;
+        box-shadow: 0 6px 20px rgba(15, 23, 42, .16);
+    }
+    .blog-post-modal-form .note-popover .arrow { display: none; }
+    .blog-post-modal-form .note-popover .popover-content { display: flex; gap: 6px; padding: 6px; }
+    .blog-post-modal-form .note-popover .popover-content > .note-btn-group { margin: 0; }
+</style>
+
 <form action="/panel/blog/{{ !empty($post) ? $post->id.'/update' : 'store' }}" method="post" enctype="multipart/form-data" class="blog-post-modal-form js-blog-post-modal-form" data-post-id="{{ !empty($post) ? $post->id : '' }}">
     {{ csrf_field() }}
 

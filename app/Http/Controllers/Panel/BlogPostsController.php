@@ -279,7 +279,8 @@ class BlogPostsController extends Controller
             ->first();
 
         if (!empty($blog)) {
-            $storeData = $this->makeStoreData($request, $user);
+            // Truyền $blog để giữ nguyên slug (link đã chia sẻ) và ngày đăng
+            $storeData = $this->makeStoreData($request, $user, $blog);
             $blog->update($storeData);
 
             $this->handleStoreExtraData($request, $user, $blog);
@@ -349,7 +350,7 @@ class BlogPostsController extends Controller
             'enable_comment' => true,
             'study_time' => $data['study_time'] ?? null,
             'status' => $directPublicationOfBlog ? 'publish' : 'pending',
-            'created_at' => time(),
+            'created_at' => !empty($blog) ? $blog->created_at : time(),
             'updated_at' => time(),
         ];
     }

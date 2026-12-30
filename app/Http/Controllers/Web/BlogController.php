@@ -13,6 +13,9 @@ use Illuminate\Http\Request;
 
 class BlogController extends Controller
 {
+    /** Số bài tối đa trong mỗi slider ở trang /blog (4 bài mỗi lượt) */
+    const SLIDER_POSTS = 12;
+    const RELATED_POSTS = 4;
 
     public function index(Request $request, $categorySlug = null)
     {
@@ -39,7 +42,14 @@ class BlogController extends Controller
                 ->first();
         }
 
+        // /blog?new=1: toàn bộ bài trong khối "Bài viết mới"
+        $isNewPosts = (empty($selectedCategory) and empty($selectedAuthor) and $request->boolean('new'));
+
         $query = Blog::query()->where('status', 'publish');
+
+        if ($isNewPosts) {
+            $query->publishedRecently();
+        }
 
         $filterMaxStudyTime = deepClone($query)->max('study_time');
 
@@ -71,10 +81,13 @@ class BlogController extends Controller
             'blogCategories' => $blogCategories,
             'selectedCategory' => $selectedCategory,
             'selectedAuthor' => $selectedAuthor,
+            'isNewPosts' => $isNewPosts,
             'filterMaxStudyTime' => $filterMaxStudyTime,
             'popularPosts' => $this->getPopularPosts(),
             'recentPosts' => $this->getRecentPosts(),
             'categorySections' => [],
+            'newPosts' => collect(),
+            'newPostsCount' => 0,
         ];
 
         $data = array_merge($data, $getListData);
@@ -83,8 +96,13 @@ class BlogController extends Controller
             $data = array_merge($data, $this->getBlogFeaturedContents());
         }
 
-        if (empty($selectedCategory) and empty($selectedAuthor)) {
+        if (empty($selectedCategory) and empty($selectedAuthor) and !$isNewPosts) {
             $data['categorySections'] = $this->getCategorySections();
+            $data['newPosts'] = $this->withCardRelations(Blog::query()->publishedRecently())
+                ->orderBy('created_at', 'desc')
+                ->limit(self::SLIDER_POSTS)
+                ->get();
+            $data['newPostsCount'] = Blog::query()->publishedRecently()->count();
         }
 
         return view('design_1.web.blog.lists.index', $data);
@@ -105,22 +123,11 @@ class BlogController extends Controller
                 return $category->blog_count > 0;
             })
             ->map(function ($category) {
-                $posts = Blog::query()
+                $posts = $this->withCardRelations(Blog::query())
                     ->where('status', 'publish')
                     ->where('category_id', $category->id)
-                    ->with([
-                        'category',
-                        'author' => function ($query) {
-                            $query->select('id', 'username', 'full_name', 'bio', 'avatar', 'avatar_settings', 'role_id', 'role_name');
-                        }
-                    ])
-                    ->withCount([
-                        'comments' => function ($query) {
-                            $query->where('status', 'active');
-                        }
-                    ])
                     ->orderBy('created_at', 'desc')
-                    ->limit(3)
+                    ->limit(self::SLIDER_POSTS)
                     ->get();
 
                 return [
@@ -132,6 +139,17 @@ class BlogController extends Controller
                 return $section['posts']->isNotEmpty();
             })
             ->values();
+    }
+
+    /** Dữ liệu thẻ bài viết cần: tác giả và bản dịch, tải một lần để không truy vấn theo từng bài */
+    private function withCardRelations($query)
+    {
+        return $query->with([
+            'translations',
+            'author' => function ($query) {
+                $query->select('id', 'username', 'full_name', 'bio', 'avatar', 'avatar_settings', 'role_id', 'role_name');
+            }
+        ]);
     }
 
     private function handleFilters(Request $request, $query, $selectedCategory = null, $selectedAuthor = null)
@@ -205,6 +223,7 @@ class BlogController extends Controller
 
         return [
             'posts' => $posts,
+            'postsTotal' => $total,
             'pagination' => $this->makePagination($request, $posts, $total, $count, true),
         ];
     }
@@ -302,12 +321,6 @@ class BlogController extends Controller
                 ->limit(3)
                 ->get();
 
-            $blogCategories = BlogCategory::all();
-            $popularPosts = $this->getPopularPosts();
-
-            $commentController = new CommentController();
-            $postComments = $commentController->getComments($request, 'blog', $post->id);
-
             // Visit Logs
             $visitLogMixin = new VisitLogMixin();
             $visitLogMixin->storeVisit($request, $post->author_id, $post->id, MorphTypesEnum::BLOG);
@@ -318,17 +331,48 @@ class BlogController extends Controller
                 'pageTitle' => $post->title,
                 'pageDescription' => $post->meta_description,
                 'pageMetaImage' => $post->image,
-                'blogCategories' => $blogCategories,
-                'popularPosts' => $popularPosts,
                 'pageRobot' => $pageRobot,
                 'post' => $post,
-                'postComments' => $postComments,
+                'relatedSidebarPosts' => $this->getRelatedPosts($post),
+                'latestPosts' => $this->withCardRelations(Blog::query())
+                    ->where('status', 'publish')
+                    ->where('id', '!=', $post->id)
+                    ->orderBy('created_at', 'desc')
+                    ->limit(6)
+                    ->get(),
             ];
 
             return view('design_1.web.blog.show.index', $data);
         }
 
         abort(404);
+    }
+
+    /**
+     * Bài liên quan do tác giả chọn; chưa chọn thì lấy bài mới nhất cùng chuyên mục.
+     */
+    private function getRelatedPosts(Blog $post)
+    {
+        $selected = $post->relatedPosts
+            ->pluck('post')
+            ->filter(function ($related) {
+                return !empty($related) and $related->status == 'publish';
+            })
+            ->take(self::RELATED_POSTS)
+            ->values();
+
+        if ($selected->isNotEmpty() or empty($post->category_id)) {
+            return $selected;
+        }
+
+        return Blog::query()
+            ->where('status', 'publish')
+            ->where('category_id', $post->category_id)
+            ->where('id', '!=', $post->id)
+            ->with(['category', 'translations'])
+            ->orderBy('created_at', 'desc')
+            ->limit(self::RELATED_POSTS)
+            ->get();
     }
 
     private function getPopularPosts()

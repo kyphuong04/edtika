@@ -21,32 +21,22 @@
         ['label' => $isEnglish ? 'Knowledge & News' : 'Kiến thức & Tin tức', 'url' => '/blog', 'active' => $isNewsActive],
     ];
 
-    if (!empty($selectedCategory) and !empty($selectedCategory->cover_image)) {
-        $pageHeroImage = $selectedCategory->cover_image;
-    } else {
-        $pageHeroImage = getThemePageBackgroundSettings('blog_lists');
-    }
-
     $blogPageTitle = $isEnglish ? 'Knowledge & News' : 'Kiến thức & Tin tức';
     if (!empty($selectedAuthor)) {
         $blogPageTitle = $selectedAuthor->full_name;
     } elseif (!empty($selectedCategory)) {
         $blogPageTitle = $selectedCategory->title;
+    } elseif (!empty($isNewPosts)) {
+        $blogPageTitle = $isEnglish ? 'New posts' : 'Bài viết mới';
     }
+
+    // Trang /blog có các khối slider; trang chuyên mục, tác giả và "Bài viết mới" là lưới có phân trang
+    $isBlogHome = (empty($selectedCategory) and empty($selectedAuthor) and empty($isNewPosts));
+    $blogTotal = $postsTotal;
 
     $blogPageSubtitle = $isEnglish
         ? 'Latest updates, learning tips, and IELTS roadmap insights from Edtika.'
         : 'Cập nhật mới nhất, mẹo học tập và lộ trình IELTS từ Edtika.';
-
-    if (!empty($selectedAuthor)) {
-        $blogPageSubtitle = $isEnglish
-            ? 'Posts and learning insights from this author.'
-            : 'Các bài viết và chia sẻ học tập từ tác giả này.';
-    } elseif (!empty($selectedCategory)) {
-        $blogPageSubtitle = $isEnglish
-            ? 'Curated posts in this topic.'
-            : 'Tổng hợp bài viết theo chuyên mục bạn quan tâm.';
-    }
 @endphp
 
 @extends("design_1.web.layouts.app")
@@ -216,226 +206,6 @@
             height: 100%;
             object-fit: cover;
             display: block;
-        }
-
-        .edtika-news-page__hero-card {
-            width: 100%;
-            margin: 20px auto 0;
-            border-radius: 38px;
-            border: 1px solid var(--edtika-glass-border);
-            background: var(--edtika-glass);
-            backdrop-filter: blur(18px) saturate(140%);
-            -webkit-backdrop-filter: blur(18px) saturate(140%);
-            box-shadow: var(--edtika-shadow);
-            padding: 32px 34px;
-            position: relative;
-            z-index: 4;
-            overflow: hidden;
-        }
-
-        .edtika-news-page__hero-card::before {
-            content: '';
-            position: absolute;
-            right: -62px;
-            bottom: -62px;
-            width: 220px;
-            height: 220px;
-            border-radius: 50%;
-            background: radial-gradient(circle, rgba(81, 29, 153, 0.22) 0%, rgba(81, 29, 153, 0) 70%);
-        }
-
-        .edtika-news-page__hero-icon {
-            position: absolute;
-            right: 24px;
-            top: -14px;
-            width: clamp(130px, 15vw, 210px);
-            height: auto;
-            filter: drop-shadow(0 18px 26px rgba(81, 29, 153, 0.2));
-            transform: rotate(8deg);
-            pointer-events: none;
-        }
-
-        .edtika-news-page__breadcrumb {
-            font-size: 13px;
-            font-weight: 600;
-            color: rgba(34, 26, 58, 0.64);
-            margin-bottom: 14px;
-        }
-
-        .edtika-news-page__headline {
-            margin: 0;
-            color: #0f0f14;
-            font-size: clamp(40px, 5vw, 58px);
-            font-weight: 900;
-            line-height: 1.08;
-            letter-spacing: -0.02em;
-            text-align: center;
-        }
-
-        .edtika-news-page__subtitle {
-            margin: 16px auto 0;
-            max-width: 740px;
-            text-align: center;
-            color: rgba(20, 20, 28, 0.74);
-            font-size: 16px;
-            line-height: 1.5;
-            font-weight: 600;
-        }
-
-        .edtika-news-page__section {
-            padding: 34px 0 0;
-        }
-
-        .edtika-news-page__category-section {
-            margin-bottom: 34px;
-        }
-
-        .edtika-news-page__category-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 16px;
-            margin-bottom: 14px;
-        }
-
-        .edtika-news-page__category-title {
-            margin: 0;
-            font-size: clamp(28px, 3vw, 40px);
-            line-height: 1.12;
-            font-weight: 900;
-            color: #15151d;
-            letter-spacing: -0.01em;
-        }
-
-        .edtika-news-page__category-link {
-            font-size: 15px;
-            font-weight: 700;
-            color: #511d99;
-            text-decoration: none;
-            white-space: nowrap;
-        }
-
-        .edtika-news-page__grid {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 24px;
-        }
-
-        .edtika-news-card {
-            border-radius: 26px;
-            border: 1px solid var(--edtika-glass-border);
-            background: var(--edtika-glass);
-            backdrop-filter: blur(14px) saturate(130%);
-            -webkit-backdrop-filter: blur(14px) saturate(130%);
-            box-shadow: 0 16px 32px rgba(52, 42, 84, 0.14);
-            overflow: hidden;
-            display: flex;
-            flex-direction: column;
-            min-height: 100%;
-        }
-
-        .edtika-news-card__thumb {
-            width: 100%;
-            height: 190px;
-            object-fit: cover;
-            background: #d6d4df;
-        }
-
-        .edtika-news-card__body {
-            padding: 16px 16px 14px;
-            display: flex;
-            flex-direction: column;
-            flex: 1 1 auto;
-        }
-
-        .edtika-news-card__title {
-            margin: 0;
-            font-size: 20px;
-            line-height: 1.3;
-            font-weight: 800;
-            color: #13131a;
-        }
-
-        .edtika-news-card__title a {
-            color: inherit;
-            text-decoration: none;
-        }
-
-        .edtika-news-card__meta {
-            margin-top: auto;
-            padding-top: 14px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-            border-top: 1px solid rgba(17, 17, 24, 0.1);
-        }
-
-        .edtika-news-card__author {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            min-width: 0;
-            color: #1b1b24;
-            font-size: 13px;
-            font-weight: 700;
-        }
-
-        .edtika-news-card__author img {
-            width: 28px;
-            height: 28px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 2px solid rgba(255, 255, 255, 0.75);
-        }
-
-        .edtika-news-card__meta-icons {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            color: rgba(28, 28, 38, 0.78);
-            font-size: 12px;
-            font-weight: 700;
-            white-space: nowrap;
-        }
-
-        .edtika-news-card__meta-item {
-            display: inline-flex;
-            align-items: center;
-            gap: 4px;
-        }
-
-        .edtika-news-card__meta-item img {
-            width: 14px;
-            height: 14px;
-            object-fit: contain;
-        }
-
-        .edtika-news-page__pagination {
-            margin-top: 28px;
-            padding: 14px 16px;
-            border-radius: 20px;
-            border: 1px solid var(--edtika-glass-border);
-            background: var(--edtika-glass);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
-            box-shadow: 0 14px 28px rgba(52, 42, 84, 0.13);
-        }
-
-        .edtika-news-page__empty {
-            grid-column: 1 / -1;
-            border-radius: 24px;
-            border: 1px solid var(--edtika-glass-border);
-            background: var(--edtika-glass);
-            backdrop-filter: blur(14px) saturate(130%);
-            -webkit-backdrop-filter: blur(14px) saturate(130%);
-            box-shadow: 0 16px 32px rgba(52, 42, 84, 0.14);
-            padding: 34px 20px;
-            text-align: center;
-            color: rgba(19, 19, 26, 0.78);
-            font-size: 17px;
-            font-weight: 700;
-            line-height: 1.45;
         }
 
         .edtika-footer {
@@ -653,19 +423,6 @@
                 display: none;
             }
 
-            .edtika-news-page__grid {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-            }
-
-            .edtika-news-page__hero-card {
-                padding: 24px 20px;
-            }
-
-            .edtika-news-page__hero-icon {
-                width: 128px;
-                right: 10px;
-            }
-
             .edtika-footer__top {
                 grid-template-columns: 1fr;
                 gap: 42px;
@@ -705,36 +462,6 @@
                 font-size: 40px;
             }
 
-            .edtika-news-page__hero-card {
-                margin-top: 14px;
-                border-radius: 26px;
-                padding: 18px 14px;
-            }
-
-            .edtika-news-page__hero-icon {
-                width: 94px;
-                top: -8px;
-                right: 8px;
-            }
-
-            .edtika-news-page__headline {
-                font-size: 34px;
-            }
-
-            .edtika-news-page__subtitle {
-                font-size: 14px;
-                margin-top: 10px;
-            }
-
-            .edtika-news-page__grid {
-                grid-template-columns: 1fr;
-                gap: 16px;
-            }
-
-            .edtika-news-card__thumb {
-                height: 178px;
-            }
-
             .edtika-footer__right {
                 grid-template-columns: 1fr;
                 gap: 22px;
@@ -759,6 +486,8 @@
             .edtika-news-page__nav { order: 3; width: 100%; justify-content: center; margin: 4px 0 0; }
         }
         </style>
+
+    <link rel="stylesheet" href="/assets/design_1/css/edtika-blog.css?v=2">
 @endpush
 
 @section("content")
@@ -794,89 +523,71 @@
                 </div>
             </header>
 
-            <section class="edtika-news-page__hero-card" aria-label="{{ $isEnglish ? 'News summary' : 'Tổng quan tin tức' }}">
-                <img src="{{ asset('store/icons/Document.png') }}" alt="Document icon" class="edtika-news-page__hero-icon">
+            @if($isBlogHome)
+                <section class="ed-blog-hero">
+                    <h1 class="ed-blog-hero__title">
+                        @if($isEnglish)
+                            Knowledge &amp; <span>News</span>
+                        @else
+                            Kiến thức &amp; <span>Tin tức</span>
+                        @endif
+                    </h1>
+                    <p class="ed-blog-hero__subtitle">{{ $blogPageSubtitle }}</p>
+                </section>
 
-                <div class="edtika-news-page__breadcrumb">{{ getPlatformName() }} &gt; {{ $isEnglish ? 'News' : 'Tin tức' }}</div>
-                <h1 class="edtika-news-page__headline">{{ $blogPageTitle }}</h1>
-                <p class="edtika-news-page__subtitle">{{ $blogPageSubtitle }}</p>
-            </section>
+                <div class="ed-blog-panels">
+                    @include('design_1.web.blog.lists.includes.slider_panel', [
+                        'panelTitle' => $isEnglish ? 'New posts' : 'Bài viết mới',
+                        'panelUrl' => '/blog?new=1',
+                        'panelCount' => $newPostsCount,
+                        'panelSubtitle' => $isEnglish ? 'Discover the latest posts from every topic.' : 'Khám phá những bài viết mới nhất từ tất cả danh mục.',
+                        'panelPosts' => $newPosts,
+                        'panelIsNew' => true,
+                    ])
 
-            <section class="edtika-news-page__section">
-                @if(empty($selectedCategory) and empty($selectedAuthor) and !empty($categorySections) and count($categorySections) > 0)
                     @foreach($categorySections as $categorySection)
-                        <div class="edtika-news-page__category-section">
-                            <div class="edtika-news-page__category-header">
-                                <h2 class="edtika-news-page__category-title">{{ $categorySection['category']->title }}</h2>
-                                <a href="{{ $categorySection['category']->getUrl() }}" class="edtika-news-page__category-link">{{ $isEnglish ? 'View all' : 'Xem tất cả' }}</a>
-                            </div>
-
-                            <div class="edtika-news-page__grid">
-                                @foreach($categorySection['posts'] as $post)
-                                    <article class="edtika-news-card">
-                                        <a href="{{ $post->getUrl() }}">
-                                            <img src="{{ $post->image }}" class="edtika-news-card__thumb" alt="{{ $post->title }}">
-                                        </a>
-
-                                        <div class="edtika-news-card__body">
-                                            <h3 class="edtika-news-card__title">
-                                                <a href="{{ $post->getUrl() }}">{{ $post->title }}</a>
-                                            </h3>
-
-                                            <p class="mt-10 mb-0 text-gray-500 font-14" style="line-height: 1.55;">{{ \Illuminate\Support\Str::limit(strip_tags($post->description), 150) }}</p>
-                                        </div>
-                                    </article>
-                                @endforeach
-                            </div>
-                        </div>
+                        @include('design_1.web.blog.lists.includes.slider_panel', [
+                            'panelTitle' => $categorySection['category']->title,
+                            'panelUrl' => $categorySection['category']->getUrl(),
+                            'panelCount' => $categorySection['category']->blog_count,
+                            'panelSubtitle' => $categorySection['category']->subtitle,
+                            'panelPosts' => $categorySection['posts'],
+                            'panelIsNew' => false,
+                        ])
                     @endforeach
-                @else
-                    <div class="edtika-news-page__grid">
-                        @forelse($posts as $post)
-                            <article class="edtika-news-card">
-                                <a href="{{ $post->getUrl() }}">
-                                    <img src="{{ $post->image }}" class="edtika-news-card__thumb" alt="{{ $post->title }}">
-                                </a>
+                </div>
+            @else
+                <section class="ed-blog-list">
+                    <nav class="ed-blog-crumb" aria-label="{{ $isEnglish ? 'Breadcrumb' : 'Đường dẫn' }}">
+                        <a href="/blog">{{ $isEnglish ? 'Knowledge & News' : 'Kiến thức & Tin tức' }}</a>
+                        <span aria-hidden="true">/</span>
+                        <span>{{ $blogPageTitle }}</span>
+                    </nav>
 
-                                <div class="edtika-news-card__body">
-                                    <h3 class="edtika-news-card__title">
-                                        <a href="{{ $post->getUrl() }}">{{ $post->title }}</a>
-                                    </h3>
+                    <h1 class="ed-blog-list__title">{{ $blogPageTitle }}</h1>
+                    <p class="ed-blog-list__count">{{ $blogTotal }} {{ $isEnglish ? ($blogTotal == 1 ? 'post' : 'posts') : 'bài viết' }}</p>
 
-                                    <div class="edtika-news-card__meta">
-                                        <span class="edtika-news-card__author">
-                                            <img src="{{ !empty($post->author) ? $post->author->getAvatar(32) : asset('store/icons/users.png') }}" alt="{{ !empty($post->author) ? $post->author->full_name : 'Author' }}">
-                                            <span>{{ !empty($post->author) ? $post->author->full_name : ($isEnglish ? 'Author' : 'Tác giả') }}</span>
-                                        </span>
+                    @if(count($posts))
+                        <div class="ed-blog-list__grid">
+                            @foreach($posts as $post)
+                                @include('design_1.web.blog.components.cards.edtika_card', ['post' => $post])
+                            @endforeach
+                        </div>
 
-                                        <span class="edtika-news-card__meta-icons">
-                                            <span class="edtika-news-card__meta-item">
-                                                <img src="{{ asset('store/icons/calendar.png') }}" alt="Calendar icon">
-                                                <span>{{ dateTimeFormat($post->created_at, 'j M Y') }}</span>
-                                            </span>
-
-                                            <span class="edtika-news-card__meta-item">
-                                                <img src="{{ asset('store/icons/chat.png') }}" alt="Comment icon">
-                                                <span>{{ $post->comments_count }}</span>
-                                            </span>
-                                        </span>
-                                    </div>
-                                </div>
-                            </article>
-                        @empty
-                            <div class="edtika-news-page__empty">
-                                {{ $isEnglish ? 'No news articles are available at the moment.' : 'Hiện tại chưa có bài viết nào.' }}
-                            </div>
-                        @endforelse
-                    </div>
-
-                    @if(!empty($pagination) && count($posts) > 0)
-                        <div class="edtika-news-page__pagination">
+                        <div class="ed-blog-pager">
                             {!! $pagination !!}
                         </div>
+                    @else
+                        <p class="ed-blog-empty">
+                            @if(!empty($isNewPosts))
+                                {{ $isEnglish ? 'No new posts in the last ' . \App\Models\Blog::NEW_DAYS . ' days.' : 'Chưa có bài viết mới trong ' . \App\Models\Blog::NEW_DAYS . ' ngày qua.' }}
+                            @else
+                                {{ $isEnglish ? 'No news articles are available at the moment.' : 'Hiện tại chưa có bài viết nào.' }}
+                            @endif
+                        </p>
                     @endif
-                @endif
-            </section>
+                </section>
+            @endif
         </div>
 
         <footer class="edtika-footer" aria-label="{{ $isEnglish ? 'Footer' : 'Chân trang' }}">
@@ -964,3 +675,7 @@
         </footer>
     </div>
 @endsection
+
+@push('scripts_bottom')
+    <script src="/assets/design_1/js/edtika-blog.js?v=2"></script>
+@endpush

@@ -4,7 +4,7 @@
     <link rel="stylesheet" href="/assets/vendors/summernote/summernote-bs4.min.css">
     <style>
         .blog-post-create-page {
-            max-width: 760px;
+            max-width: 1140px;
             margin: 0 auto;
         }
         .blog-post-create-card {
@@ -91,10 +91,11 @@
                 $editor.summernote({
                     dialogsInBody: true,
                     tabsize: 2,
-                    height: 320,
+                    height: 420,
                     placeholder: $editor.attr('placeholder'),
                     toolbar: [
                         ['font', ['bold', 'italic', 'underline', 'strikethrough']],
+                        ['table', ['table']],
                         ['para', ['ul', 'ol', 'paragraph']],
                     ]
                 });

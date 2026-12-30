@@ -21,6 +21,9 @@ class Blog extends Model implements TranslatableContract
     protected $dateFormat = 'U';
     protected $guarded = ['id'];
 
+    /** Bài đăng trong số ngày này được gắn nhãn "MỚI" và nằm trong khối Bài viết mới */
+    const NEW_DAYS = 7;
+
     public $morphsFunctions = ['productBadgeContents', 'deleteRequest', 'relatedPosts'];
     public $translatedAttributes = ['title', 'subtitle', 'description', 'meta_description', 'content'];
 
@@ -78,6 +81,17 @@ class Blog extends Model implements TranslatableContract
         return $this->morphMany(VisitLog::class, 'targetable');
     }
 
+
+    public function scopePublishedRecently($query)
+    {
+        return $query->where('status', 'publish')
+            ->where('created_at', '>=', time() - self::NEW_DAYS * 86400);
+    }
+
+    public function isNew(): bool
+    {
+        return (int)$this->created_at >= time() - self::NEW_DAYS * 86400;
+    }
 
     public function getUrl()
     {

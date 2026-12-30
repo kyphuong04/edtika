@@ -5,8 +5,8 @@
     <style>
         .blog-post-modal-trigger { cursor: pointer; }
         .blog-post-modal-form {
-            max-width: 680px;
-            margin: 0 auto;
+            max-width: none;
+            margin: 0;
         }
         .blog-post-modal-form__upload {
             border: 1.5px dashed #4b5563;
@@ -199,11 +199,12 @@
                 const editorConfig = {
                     dialogsInBody: true,
                     tabsize: 2,
-                    height: 280,
+                    height: 420,
                     fontSizes: ['12', '14', '16', '18', '20', '24', '28', '32', '36', '48'],
                     toolbar: [
                         ['font', ['bold', 'italic', 'underline', 'strikethrough']],
                         ['fontsize', ['fontsize']],
+                        ['table', ['table']],
                         ['para', ['ul', 'ol', 'paragraph'], ['link', 'unlink'], ['picture', 'video']],
                     ]
                 };
@@ -429,7 +430,7 @@
                         // Nếu chưa có category (create mode) thì chỉ init select2
                         initRelatedPostsSelect($body);
                     }
-                }, '', '48rem');
+                }, '', 'min(1140px, 96vw)');
             });
 
             $('body').on('submit', '.js-blog-post-modal-form', function (event) {
