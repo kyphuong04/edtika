@@ -47,6 +47,7 @@ class SummaryGrader
         }
 
         $min = $task === 1 ? 150 : 250;
+        $band8 = config('ai_examiner.llm.band8_sample', 'on_demand') === 'eager';
         $prompt = "<bai_can_cham>\nĐỀ BÀI:\n{$submission['prompt']}\n\nBÀI LÀM:\n$essay\n</bai_can_cham>\n\n"
             . "KẾT QUẢ ĐÃ CHẤM (không được đổi):\nOverall {$scored['overall']}\n"
             . 'Tiêu chí có band thấp nhất: ' . implode(', ', $lowest) . ' (band ' . min($bands) . ")\n"
@@ -58,7 +59,7 @@ class SummaryGrader
             . "3. focus_plan cho tiêu chí nhỏ $y: target (mục tiêu đo được, vd \"Band 6 → 7: tỷ lệ câu có lỗi dưới 30%\"); proposals 2-3 đề xuất sửa {title, old, new, why} lấy từ bài; method 3-4 bước luyện có thời lượng; exercises 3-4 bài tập {title, items, answers} — bài tập cuối là viết lại một đoạn của chính bài (answers để trống).\n"
             . "4. resources: 4 tài liệu gợi ý {title, subtitle} bám lỗi của bài (vd title \"Grammar self-check 2 lượt\", subtitle \"các vế cùng dạng · dấu câu · a/an/the\").\n"
             . "5. sample: bài viết lại TỪ CHÍNH BÀI CỦA HỌC VIÊN, giữ ý và bố cục, áp dụng các sửa đã nêu, đủ tối thiểu $min từ; mỗi đoạn cách nhau một dòng trống; phần sửa hoặc thêm đặt trong **…**.\n"
-            . "6. sample_band8: một bài mẫu Band 8 cho cùng đề, giữ lập trường và các ý chính của học viên nếu hợp lý, đủ tối thiểu $min từ, mỗi đoạn cách nhau một dòng trống.\n"
+            . ($band8 ? self::band8Instruction($min, 6) : '')
             . 'Trả về JSON đúng schema.';
 
         $str = ['type' => 'string'];
@@ -66,7 +67,7 @@ class SummaryGrader
         $schema = [
             'type' => 'object',
             'additionalProperties' => false,
-            'required' => ['priority_lines', 'fixes', 'focus_plan', 'resources', 'sample', 'sample_band8'],
+            'required' => array_merge(['priority_lines', 'fixes', 'focus_plan', 'resources', 'sample'], $band8 ? ['sample_band8'] : []),
             'properties' => [
                 'priority_lines' => $list,
                 'fixes' => ['type' => 'array', 'items' => [
@@ -98,11 +99,10 @@ class SummaryGrader
                     'properties' => ['title' => $str, 'subtitle' => $str],
                 ]],
                 'sample' => ['type' => 'string', 'description' => 'Bài viết lại từ bài học viên, phần sửa trong **…**'],
-                'sample_band8' => ['type' => 'string'],
-            ],
+            ] + ($band8 ? ['sample_band8' => ['type' => 'string']] : []),
         ];
 
-        $response = $this->client->json($this->prompts->system(), [['type' => 'text', 'text' => $prompt]], $schema, 'submit_summary');
+        $response = $this->client->json($this->prompts->system(), [['type' => 'text', 'text' => $prompt]], $schema, 'submit_summary', LlmSettings::for('summary'));
         $d = $response['data'];
         $strings = fn ($v) => array_values(array_filter(array_map(fn ($s) => trim((string)$s), (array)$v), 'strlen'));
         $plan = $d['focus_plan'] ?? [];
@@ -132,9 +132,48 @@ class SummaryGrader
             ],
             'resources' => array_slice(array_values(array_map(fn ($r) => ['title' => (string)($r['title'] ?? ''), 'subtitle' => (string)($r['subtitle'] ?? '')], (array)($d['resources'] ?? []))), 0, 4),
             'sample' => self::sample((string)($d['sample'] ?? '')),
-            'sample_band8' => self::sample((string)($d['sample_band8'] ?? '')),
+            'sample_band8' => $band8 ? self::sample((string)($d['sample_band8'] ?? '')) : null,
             'usage' => $response['usage'] ?? [],
+            'requested_model' => $response['requested_model'] ?? null,
+            'cost_usd' => LlmSettings::cost($response['requested_model'] ?? null, $response['usage'] ?? []),
         ];
+    }
+
+    /**
+     * Bài mẫu Band 8 tạo riêng (khi band8_sample = on_demand: học viên chọn "Band 8.0+").
+     * Request ngắn, không cần bài mẫu few-shot hay checklist.
+     */
+    public function band8(array $submission, ?float $overall = null): array
+    {
+        $task = (int)$submission['task'];
+        $min = $task === 1 ? 150 : 250;
+        $essay = EssayStats::normalize((string)$submission['essay']);
+        $prompt = "<bai_hoc_vien>\nĐỀ BÀI:\n{$submission['prompt']}\n\nBÀI LÀM (Overall " . ($overall ?? '?') . "):\n$essay\n</bai_hoc_vien>\n\n"
+            . self::band8Instruction($min, 1)
+            . ($task === 1 ? "Task 1: chỉ mô tả số liệu có trong đề/biểu đồ mà bài học viên đã nêu; không bịa số liệu mới.\n" : '')
+            . 'Trả về JSON đúng schema.';
+
+        $schema = [
+            'type' => 'object',
+            'additionalProperties' => false,
+            'required' => ['sample_band8'],
+            'properties' => ['sample_band8' => ['type' => 'string']],
+        ];
+        $system = 'Bạn là giáo viên IELTS Writing của EDTIKA, viết bài mẫu chuẩn Band 8 cho học viên tham khảo.';
+        $settings = LlmSettings::for('band8');
+        $response = $this->client->json($system, [['type' => 'text', 'text' => $prompt]], $schema, 'submit_band8', $settings);
+
+        return [
+            'sample' => self::sample((string)($response['data']['sample_band8'] ?? '')),
+            'usage' => $response['usage'] ?? [],
+            'requested_model' => $response['requested_model'] ?? null,
+            'cost_usd' => LlmSettings::cost($response['requested_model'] ?? null, $response['usage'] ?? []),
+        ];
+    }
+
+    private static function band8Instruction(int $min, int $no): string
+    {
+        return "$no. sample_band8: một bài mẫu Band 8 cho cùng đề, giữ lập trường và các ý chính của học viên nếu hợp lý, đủ tối thiểu $min từ, mỗi đoạn cách nhau một dòng trống, không dùng **.\n";
     }
 
     /** Bài mẫu: text thuần (giao diện hiện tại), bản có **…** và danh sách đoạn (giao diện EDTIKA). */

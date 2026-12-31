@@ -17,6 +17,8 @@ use Throwable;
  *   php artisan ai-examiner:evaluate --task=2 --set=legacy    # bộ nhập liệu cũ
  *   php artisan ai-examiner:evaluate --task=1                 # Task 1: bộ nhập liệu (chưa có bài chấm theo checklist)
  *   php artisan ai-examiner:evaluate --task=2 --ids=AIW_T2_HV1,AIW_T2_HV2 --limit=3
+ *   php artisan ai-examiner:evaluate --task=2 --profile=economy            # so sánh profile (quality | balanced | economy)
+ *   php artisan ai-examiner:evaluate --task=2 --model=claude-haiku-5-5     # 1 model cho mọi tiêu chí
  *
  * Chỉ chạy 4 request/bài (không chạy bước tổng hợp) để tiết kiệm.
  * Chỉ số: lệch band từng tiêu chí (MAE, % khớp, % lệch ≤ 1), overall, mức 16 tiêu chí nhỏ, tiêu chí ưu tiên.
@@ -24,12 +26,18 @@ use Throwable;
  */
 class AiExaminerEvaluate extends Command
 {
-    protected $signature = 'ai-examiner:evaluate {--task=2} {--set=} {--ids=} {--limit=0}';
+    protected $signature = 'ai-examiner:evaluate {--task=2} {--set=} {--ids=} {--limit=0} {--profile= : quality | balanced | economy} {--model= : 1 model cho mọi tiêu chí (bỏ qua profile)}';
 
     protected $description = 'Đánh giá bộ chấm theo checklist so với điểm giáo viên EDTIKA (leave-one-out)';
 
     public function handle(TrainingSet $training, CriterionGrader $grader, ResultAssembler $assembler): int
     {
+        if ($profile = $this->option('profile')) {
+            config(['ai_examiner.llm.profile' => $profile]);
+        }
+        if ($model = $this->option('model')) {
+            config(['ai_examiner.llm.profile' => 'custom', 'ai_examiner.llm.model' => $model]);
+        }
         $task = (int)$this->option('task');
         $set = $this->option('set') ?: ($task === 2 ? 'checklist' : 'legacy');
         $items = $set === 'checklist' ? $training->checklistSet($task, true) : $training->all($task);
@@ -51,7 +59,9 @@ class AiExaminerEvaluate extends Command
         $rows = [];
         $report = [];
         $diffs = [];
-        $agg = ['sub_total' => 0, 'sub_exact' => 0, 'sub_within1' => 0, 'focus_hit' => 0, 'focus_total' => 0, 'n' => 0, 'in' => 0, 'out' => 0];
+        $agg = ['sub_total' => 0, 'sub_exact' => 0, 'sub_within1' => 0, 'focus_hit' => 0, 'focus_total' => 0, 'n' => 0, 'in' => 0, 'out' => 0, 'cost' => 0.0];
+        $models = collect($keys)->mapWithKeys(fn ($k) => [$k => \App\Services\AiExaminer\Llm\LlmSettings::for($k)['model'] . ' · ' . (\App\Services\AiExaminer\Llm\LlmSettings::for($k)['effort'] ?? 'mặc định')])->all();
+        $this->info('Model: ' . collect($models)->map(fn ($m, $k) => strtoupper($k) . ' = ' . $m)->implode(' | '));
 
         foreach ($items as $item) {
             $this->line("Chấm {$item['essay_id']}…");
@@ -70,6 +80,7 @@ class AiExaminerEvaluate extends Command
                     $graded[$key] = $grader->grade($submission, $key, [$item['essay_id']]);
                     $agg['in'] += (int)($graded[$key]['usage']['input_tokens'] ?? 0) + (int)($graded[$key]['usage']['cache_read_input_tokens'] ?? 0) + (int)($graded[$key]['usage']['cache_creation_input_tokens'] ?? 0) + (int)($graded[$key]['usage']['prompt_tokens'] ?? 0);
                     $agg['out'] += (int)($graded[$key]['usage']['output_tokens'] ?? 0) + (int)($graded[$key]['usage']['completion_tokens'] ?? 0);
+                    $agg['cost'] += (float)($graded[$key]['cost_usd'] ?? 0);
                 }
                 $scored = $assembler->score($submission, $graded);
             } catch (Throwable $e) {
@@ -153,6 +164,10 @@ class AiExaminerEvaluate extends Command
         }
         $this->table(['Tiêu chí', 'MAE', 'Khớp', '≤0.5', '≤1.0', 'Lệch TB (AI−GV)'], $summary);
         $this->info(sprintf(
+            'Chi phí ước tính 4 tiêu chí: $%s tổng, $%s / bài (chưa gồm bước tổng hợp, thường thêm 20–40%%)',
+            number_format($agg['cost'], 4), number_format($agg['cost'] / max(1, $agg['n']), 4)
+        ));
+        $this->info(sprintf(
             'Mức tiêu chí nhỏ: khớp %d%%, lệch ≤ 1 mức %d%% (%d ô) | Tiêu chí ưu tiên khớp %d/%d | Token: %s vào, %s ra (%d bài)',
             round($agg['sub_exact'] / max(1, $agg['sub_total']) * 100),
             round($agg['sub_within1'] / max(1, $agg['sub_total']) * 100),
@@ -162,8 +177,9 @@ class AiExaminerEvaluate extends Command
 
         $dir = storage_path('app/ai_examiner/eval');
         @mkdir($dir, 0775, true);
-        $file = "$dir/task{$task}_{$set}_" . date('Ymd_His') . '.json';
-        file_put_contents($file, json_encode(['model' => config('ai_examiner.llm.model'), 'set' => $set, 'summary' => $summary, 'items' => $report], JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE));
+        $tag = $this->option('model') ?: (config('ai_examiner.llm.profile') ?: 'default');
+        $file = "$dir/task{$task}_{$set}_{$tag}_" . date('Ymd_His') . '.json';
+        file_put_contents($file, json_encode(['models' => $models, 'profile' => config('ai_examiner.llm.profile'), 'set' => $set, 'cost_usd' => round($agg['cost'], 4), 'summary' => $summary, 'items' => $report], JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE));
         $this->info("Báo cáo chi tiết: $file");
 
         return self::SUCCESS;

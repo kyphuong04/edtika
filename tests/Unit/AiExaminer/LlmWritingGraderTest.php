@@ -40,6 +40,10 @@ class LlmWritingGraderTest extends TestCase
             $this->requests[] = $data;
             $schema = $data['output_config']['format']['schema'];
 
+            if (array_keys($schema['properties']) === ['sample_band8']) {
+                return $this->apiJson(['sample_band8' => "A band eight essay.\n\nWith two paragraphs."]);
+            }
+
             if (isset($schema['properties']['priority_lines'])) {
                 if ($summaryFails) {
                     return Http::response(['error' => 'overloaded'], 400);
@@ -156,7 +160,8 @@ class LlmWritingGraderTest extends TestCase
     {
         // TR3-Q1 câu 2 → 5; CC2-Q1 câu 4 → 7; LR1-Q1 câu 5 → 7; GRA1-Q1 câu 3 → 6
         $this->fakeAnthropic(['TR0-Q1' => 1, 'TR3-Q1' => 2, 'CC2-Q1' => 4, 'LR1-Q1' => 5, 'GRA1-Q1' => 3]);
-        config(['queue.default' => 'database']);
+        // Kiểm tra cả việc trộn model: dùng profile balanced cho test này (mặc định hệ thống là economy)
+        config(['queue.default' => 'database', 'ai_examiner.llm.profile' => 'balanced']);
         Queue::fake();
 
         $grader = app(LlmWritingGrader::class);
@@ -203,7 +208,10 @@ class LlmWritingGraderTest extends TestCase
         // Bài sửa ở mức 6.5 (Overall 5.5), bài mẫu Band 8 ở mức 8.0; bỏ dấu ** khi hiển thị
         $this->assertSame("University education matters for young people.\n\nSecond paragraph.", $result['samples']['6.5']['text']);
         $this->assertSame('own', $result['samples']['6.5']['source']);
-        $this->assertSame('band8', $result['samples']['8.0']['source']);
+        // Band 8 mặc định tạo khi học viên chọn (on_demand) → chưa có trong kết quả, bước tổng hợp không yêu cầu
+        $this->assertArrayNotHasKey('8.0', $result['samples']);
+        $summaryReq = collect($this->requests)->first(fn ($r) => isset($r['output_config']['format']['schema']['properties']['priority_lines']));
+        $this->assertArrayNotHasKey('sample_band8', $summaryReq['output_config']['format']['schema']['properties']);
 
         // ===== Trường cho giao diện kết quả EDTIKA (file HTML chấm chữa) =====
         // reviewMeta: priority / improve / fixes
@@ -228,7 +236,28 @@ class LlmWritingGraderTest extends TestCase
         // resources (4), sampleEssays (đoạn có **), sampleBand8
         $this->assertCount(4, $result['resources']);
         $this->assertSame(['University education **matters** for young people.', 'Second **paragraph**.'], $result['sample_essays']['own']['paragraphs']);
-        $this->assertCount(2, $result['sample_essays']['band8']['paragraphs']);
+        $this->assertNull($result['sample_essays']['band8']);
+
+        // Profile balanced: TR dùng Sonnet, CC/LR/GRA + tổng hợp dùng Haiku
+        $modelOf = fn ($needle) => collect($this->requests)->first(fn ($r) => str_contains(collect($r['messages'][0]['content'])->where('type', 'text')->pluck('text')->implode(''), $needle))['model'];
+        $this->assertSame('claude-sonnet-5-6', $modelOf('TIÊU CHÍ ĐANG CHẤM: TR'));
+        $this->assertSame('claude-haiku-5-5', $modelOf('TIÊU CHÍ ĐANG CHẤM: GRA'));
+        $this->assertSame('claude-haiku-5-5', $summaryReq['model']);
+        $this->assertSame('low', $summaryReq['output_config']['effort']);
+        $this->assertSame('claude-sonnet-5-6 · medium', $result['meta']['models']['tr']);
+        // Mỗi request giả lập 1000 token vào / 200 ra
+        $this->assertEqualsWithDelta(0.0040 + 4 * 0.0002, $result['meta']['cost_usd'], 0.00001); // 1 request Sonnet (TR) + 4 Haiku (CC, LR, GRA, tổng hợp)
+
+        // Học viên chọn "Band 8.0+" → tạo 1 lần, cache, ghi vào RESULT
+        $count = count($this->requests);
+        $sample = $grader->sampleBand8($submission);
+        $this->assertSame('band8', $sample['source']);
+        $this->assertCount(2, $sample['paragraphs']);
+        $grader->sampleBand8($submission);
+        $this->assertCount($count + 1, $this->requests); // lần 2 lấy cache
+        $again = $grader->result($submission);
+        $this->assertSame("A band eight essay.\n\nWith two paragraphs.", $again['samples']['8.0']['text']);
+        $this->assertSame('claude-haiku-5-5', end($this->requests)['model']);
 
         // Lỗi: Q lạ bị loại; anchor định vị được; đánh số theo vị trí; loại lỗi theo checklist
         $issues = collect($tr['sub_criteria'])->flatMap(fn ($s) => $s['issues'])->sortBy('no')->values();

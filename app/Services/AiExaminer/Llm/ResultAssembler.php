@@ -182,7 +182,7 @@ class ResultAssembler
         return [
             'submission_id' => $submission['id'] ?? null,
             'task' => $task,
-            'model_version' => 'llm:' . ($model ?: config('ai_examiner.llm.model')) . ' · ' . $cl['version'],
+            'model_version' => 'llm:' . (config('ai_examiner.llm.profile') ?: ($model ?: config('ai_examiner.llm.model'))) . ' · ' . $cl['version'],
             'overall_band' => $scored['overall'],
             'focus_criterion' => $focusKey,
             'focus_sub_criterion' => $focusSubKey,
@@ -213,6 +213,10 @@ class ResultAssembler
                 'checklist_status' => $cl['status'] ?? null,
                 'missing_answers' => collect($graded)->flatMap(fn ($g) => $g['missing_answers'] ?? [])->values()->all(),
                 'usage' => $usage,
+                // Chi phí ước tính (USD, theo config ai_examiner.llm.prices) và model từng bước
+                'cost_usd' => round(collect($graded)->sum(fn ($g) => (float)($g['cost_usd'] ?? 0)) + (float)($summary['cost_usd'] ?? 0), 5),
+                'models' => collect($graded)->mapWithKeys(fn ($g, $k) => [$k => ($g['requested_model'] ?? $g['model'] ?? null) . (!empty($g['effort']) ? ' · ' . $g['effort'] : '')])->all()
+                    + ($summary ? ['summary' => $summary['requested_model'] ?? null] : []),
                 'examples' => collect($graded)->map(fn ($g) => $g['examples'] ?? [])->all(),
             ],
         ];

@@ -255,10 +255,44 @@
     });
 
     // Bài mẫu
+    var band8Loading = false;
     function renderSample() {
-        var sample = DATA.result.samples[els.sampleSelect.value];
+        var band = els.sampleSelect.value;
+        var sample = DATA.result.samples[band];
+        if (!sample && band === '8.0' && DATA.band8Url) {
+            els.sampleText.textContent = 'Đang tạo bài mẫu Band 8 cho đề này (khoảng 20–40 giây)...';
+            els.sampleWords.textContent = '';
+            loadBand8(0);
+            return;
+        }
         els.sampleText.textContent = sample ? sample.text : 'Chưa có bài mẫu cho mức band này.';
         els.sampleWords.textContent = sample ? 'Words: ' + sample.words : '';
+    }
+
+    // Gọi server tạo bài mẫu Band 8 (chỉ khi học viên chọn mức này → tiết kiệm chi phí)
+    function loadBand8(attempt) {
+        if (band8Loading) return;
+        band8Loading = true;
+        fetch(DATA.band8Url, {
+            method: 'POST',
+            headers: { 'X-CSRF-TOKEN': DATA.csrf, 'Accept': 'application/json' },
+            credentials: 'same-origin'
+        }).then(function (r) {
+            return r.json().then(function (body) { return { code: r.status, body: body }; });
+        }).then(function (res) {
+            band8Loading = false;
+            if (res.code === 200 && res.body.sample) {
+                DATA.result.samples['8.0'] = res.body.sample;
+                if (els.sampleSelect.value === '8.0') renderSample();
+            } else if (res.code === 202 && attempt < 8) {
+                setTimeout(function () { loadBand8(attempt + 1); }, 5000); // đang tạo ở request khác
+            } else if (els.sampleSelect.value === '8.0') {
+                els.sampleText.textContent = 'Chưa tạo được bài mẫu Band 8. Vui lòng thử lại sau.';
+            }
+        }).catch(function () {
+            band8Loading = false;
+            if (els.sampleSelect.value === '8.0') els.sampleText.textContent = 'Chưa tạo được bài mẫu Band 8. Vui lòng thử lại sau.';
+        });
     }
     els.sampleSelect.addEventListener('change', renderSample);
 

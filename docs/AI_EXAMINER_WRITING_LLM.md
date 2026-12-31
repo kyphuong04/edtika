@@ -85,9 +85,9 @@ Các khối dựa vào bước tổng hợp (`priority.lines/fixes/plan`, `resou
 ```env
 AI_EXAMINER_DRIVER=llm
 AI_EXAMINER_LLM_PROVIDER=anthropic        # hoặc openai
-AI_EXAMINER_LLM_MODEL=claude-sonnet-5-6   # model hỗ trợ ảnh + structured outputs
 AI_EXAMINER_LLM_API_KEY=sk-ant-...
-AI_EXAMINER_LLM_EFFORT=medium              # độ sâu suy nghĩ: low | medium | high (cao hơn = kỹ hơn, tốn token hơn)
+AI_EXAMINER_LLM_PROFILE=economy            # quality | balanced | economy | custom — xem mục Chi phí
+AI_EXAMINER_BAND8_SAMPLE=on_demand         # bài mẫu Band 8: on_demand | eager | off
 QUEUE_CONNECTION=database                  # hoặc redis
 # AI_EXAMINER_CHART_HOSTS=cdn.edtika.vn    # nếu ảnh biểu đồ nằm trên host khác APP_URL
 ```
@@ -126,12 +126,42 @@ tiêu chí ưu tiên, số token. Báo cáo JSON có câu trả lời và bằng
 những Q AI trả lời khác giáo viên. Lưu ý: tab "So sánh cách tính" cho thấy chính checklist cũng lệch so với giáo viên ở vài bài,
 nên lệch có thể đến từ checklist chứ không chỉ từ AI.
 
-## Chi phí
+## Chi phí — chọn model theo từng bước
 
-Mỗi bài = 5 request. Đo trên prompt thật: Task 2 khoảng 11–14k token vào mỗi request tiêu chí; Task 1 7–12k (tiêu chí TA thêm
-3 ảnh biểu đồ). Hướng dẫn chung và phần Q của từng tiêu chí được đánh dấu cache (Anthropic prompt caching) nên lần chấm sau rẻ hơn.
-Theo giá Sonnet 5.6 ($2 / triệu token vào, $10 / triệu token ra, đọc cache $0,10 / triệu), ước tính khoảng $0,2–0,35 mỗi bài
-(token suy nghĩ tính là token ra). Số token thực tế từng bài: `result.meta.usage`; lệnh evaluate in tổng token để tính chính xác. Giảm chi phí: `AI_EXAMINER_LLM_EXAMPLES=1`, tắt `example_charts`.
+Mỗi bài = 4 request tiêu chí + 1 request tổng hợp (+ 1 request bài mẫu Band 8 nếu học viên chọn xem).
+Giá (USD / 1 triệu token, tháng 12/2026): Sonnet 5.6 $2 vào / $10 ra; Haiku 5.5 $0,10 vào / $0,50 ra (prompt ≤ 100K token).
+Token suy nghĩ tính là token ra. Bảng giá nằm ở `config('ai_examiner.llm.prices')` — cập nhật khi Anthropic đổi giá.
+
+| `AI_EXAMINER_LLM_PROFILE` | TR/TA | CC · LR · GRA | Tổng hợp | Ước tính / bài |
+|---|---|---|---|---|
+| `quality` | Sonnet 5.6 | Sonnet 5.6 | Sonnet 5.6 | ~$0,30 |
+| `balanced` | Sonnet 5.6 | Haiku 5.5 | Haiku 5.5 · effort low | ~$0,08 |
+| `economy` (mặc định) | Haiku 5.5 | Haiku 5.5 | Haiku 5.5 · effort low | ~$0,02 |
+
+Ghi đè từng bước (thắng profile): `AI_EXAMINER_LLM_MODEL_<BƯỚC>`, `AI_EXAMINER_LLM_EFFORT_<BƯỚC>` với BƯỚC = TR, TA, CC, LR, GRA, SUMMARY, BAND8.
+Ví dụ: `AI_EXAMINER_LLM_MODEL_GRA=claude-sonnet-5-6`, `AI_EXAMINER_LLM_EFFORT_CC=low`.
+`AI_EXAMINER_LLM_PROFILE=custom` → mọi bước dùng `AI_EXAMINER_LLM_MODEL` / `AI_EXAMINER_LLM_EFFORT`.
+
+**Chọn profile bằng số liệu** (cùng 10 bài giáo viên đã chấm):
+
+```bash
+php artisan ai-examiner:evaluate --task=2 --profile=economy
+php artisan ai-examiner:evaluate --task=2 --profile=balanced
+php artisan ai-examiner:evaluate --task=2 --profile=quality
+php artisan ai-examiner:evaluate --task=2 --model=claude-haiku-5-5   # 1 model cho mọi tiêu chí
+```
+
+Mỗi lần in model từng tiêu chí, độ lệch so với giáo viên và chi phí thật (`Chi phí ước tính 4 tiêu chí: $… / bài`).
+Chọn profile rẻ nhất mà độ lệch chấp nhận được; nếu chỉ một tiêu chí kém thì nâng riêng tiêu chí đó bằng biến ghi đè.
+
+Các cách giảm thêm:
+- **Bài mẫu Band 8** (`AI_EXAMINER_BAND8_SAMPLE`): `on_demand` (mặc định) — chỉ tạo khi học viên chọn "Band 8.0+", 1 lần / bài, có cache;
+  `eager` — tạo luôn ở bước tổng hợp; `off` — không tạo.
+- `AI_EXAMINER_LLM_EXAMPLES=1`: bớt một bài mẫu few-shot (khoảng 4–6k token vào mỗi request).
+- Hướng dẫn chung và phần Q từng tiêu chí được cache (prompt caching): đọc cache chỉ tốn 5% giá token vào.
+- Batch API giảm 50% nhưng trả kết quả chậm (tới vài giờ) — không dùng cho học viên chờ điểm; hợp cho chấm hàng loạt / evaluate.
+
+Chi phí thực tế từng bài: `result.meta.cost_usd`; model từng bước: `result.meta.models`.
 
 ## Test
 
