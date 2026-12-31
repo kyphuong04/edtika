@@ -111,7 +111,8 @@ return [
         // Hàng đợi chạy job chấm. Cần worker: php artisan queue:work --queue=ai-examiner
         'queue' => env('AI_EXAMINER_QUEUE', 'ai-examiner'),
 
-        // parallel (mặc định): 1 job gửi 4 tiêu chí song song rồi tổng hợp — nhanh kể cả với 1 worker / cron.
+        // parallel (mặc định): 1 job gửi 4 tiêu chí song song, mục nào xong lưu ngay (tiến độ tick từng mục), rồi tổng hợp.
+        // sequential: 1 job chấm lần lượt TR/TA → CC → LR → GRA → tổng hợp (chậm hơn ~3 lần).
         // jobs: mỗi tiêu chí 1 job (kiểu cũ) — chỉ nên dùng khi có ≥4 worker supervisor.
         'dispatch' => env('AI_EXAMINER_LLM_DISPATCH', 'parallel'),
     ],

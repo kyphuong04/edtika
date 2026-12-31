@@ -3,7 +3,7 @@
 namespace App\Services\AiExaminer\Llm;
 
 use Illuminate\Http\Client\PendingRequest;
-use Illuminate\Http\Client\Pool;
+use GuzzleHttp\Promise\Utils;
 use Illuminate\Http\Client\Response;
 use Illuminate\Support\Facades\Http;
 use RuntimeException;
@@ -41,41 +41,59 @@ class LlmClient
     }
 
     /**
-     * Gửi nhiều request CÙNG LÚC (Http::pool) — dùng để chấm 4 tiêu chí song song trong 1 job,
-     * không phụ thuộc số worker. Request nào lỗi mạng / 429 / 5xx thì gửi lại tuần tự qua json() (có retry).
+     * Gửi nhiều request CÙNG LÚC (bất đồng bộ) — dùng để chấm 4 tiêu chí song song trong 1 job,
+     * không phụ thuộc số worker. $onEach được gọi NGAY khi từng request xong (để lưu kết quả và cập nhật
+     * tiến độ từng mục), không chờ cả nhóm. Request lỗi mạng / 429 / 5xx được gửi lại tuần tự qua json() (có retry).
      *
      * @param array<string, array{0:string,1:array,2:array,3?:string,4?:array}> $calls key => [system, parts, schema, schemaName, options]
+     * @param callable|null $onEach fn(string $key, array|\Throwable $result)
      * @return array<string, array|\Throwable> key => kết quả như json(), hoặc exception nếu vẫn lỗi
      */
-    public function jsonMany(array $calls): array
+    public function jsonMany(array $calls, ?callable $onEach = null): array
     {
-        $prepared = [];
+        $prepared = $promises = $results = $retry = [];
         foreach ($calls as $key => $c) {
             $prepared[$key] = $this->prepare($c[0], $c[1], $c[2], $c[3] ?? 'submit_grading', $c[4] ?? []);
         }
 
         $timeout = (int)($this->config['timeout'] ?? 180);
-        $responses = Http::pool(function (Pool $pool) use ($prepared, $timeout) {
-            $out = [];
-            foreach ($prepared as $key => $p) {
-                $out[] = $pool->as((string)$key)->timeout($timeout)->acceptJson()->withHeaders($p['headers'])->post($p['url'], $p['body']);
+        $done = function ($key, $result) use (&$results, $onEach) {
+            $results[$key] = $result;
+            if ($onEach) {
+                $onEach($key, $result);
             }
+        };
 
-            return $out;
-        });
-
-        $results = [];
         foreach ($prepared as $key => $p) {
-            $response = $responses[(string)$key] ?? null;
-            $retryable = !$response instanceof Response
-                || $response->status() === 429
-                || $response->status() >= 500;
+            $promises[$key] = Http::async()->timeout($timeout)->acceptJson()->withHeaders($p['headers'])
+                ->post($p['url'], $p['body'])
+                ->then(function ($response) use ($key, $p, $done, &$retry) {
+                    if (!$response instanceof Response || $response->status() === 429 || $response->status() >= 500) {
+                        $retry[] = $key; // gửi lại sau, tuần tự
+
+                        return;
+                    }
+                    try {
+                        $done($key, $this->parse($p, $response));
+                    } catch (Throwable $e) {
+                        $done($key, $e);
+                    }
+                }, function () use ($key, &$retry) {
+                    $retry[] = $key;
+                });
+        }
+        Utils::settle($promises)->wait();
+
+        foreach ($prepared as $key => $p) {
+            if (!array_key_exists($key, $results) && !in_array($key, $retry, true)) {
+                $retry[] = $key;
+            }
+        }
+        foreach ($retry as $key) {
             try {
-                $results[$key] = $retryable
-                    ? $this->json($calls[$key][0], $calls[$key][1], $calls[$key][2], $calls[$key][3] ?? 'submit_grading', $calls[$key][4] ?? [])
-                    : $this->parse($p, $response);
+                $done($key, $this->json($calls[$key][0], $calls[$key][1], $calls[$key][2], $calls[$key][3] ?? 'submit_grading', $calls[$key][4] ?? []));
             } catch (Throwable $e) {
-                $results[$key] = $e;
+                $done($key, $e);
             }
         }
 

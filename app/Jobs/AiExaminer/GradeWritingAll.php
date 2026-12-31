@@ -40,17 +40,32 @@ class GradeWritingAll implements ShouldQueue
             }
         }
 
-        foreach ($todo ? $grader->gradeMany($this->submission, $todo) : [] as $key => $result) {
+        // Lưu từng tiêu chí NGAY khi xong → màn hình chấm tick lần lượt từng mục, không chờ cả 4
+        $save = function (string $key, $result) use ($ttl) {
+            $cacheKey = LlmWritingGrader::stepKey($this->submission['id'], $key);
             if ($result instanceof Throwable) {
                 Log::error('ai_examiner.grading_failed', [
                     'submission' => $this->submission['id'],
                     'criterion' => $key,
                     'error' => $result->getMessage(),
                 ]);
-                LlmWritingGrader::cache()->put(LlmWritingGrader::stepKey($this->submission['id'], $key), ['error' => $result->getMessage()], 3600);
+                LlmWritingGrader::cache()->put($cacheKey, ['error' => $result->getMessage()], 3600);
             } else {
-                LlmWritingGrader::cache()->put(LlmWritingGrader::stepKey($this->submission['id'], $key), $result, $ttl);
+                LlmWritingGrader::cache()->put($cacheKey, $result, $ttl);
             }
+        };
+
+        if (config('ai_examiner.llm.dispatch') === 'sequential') {
+            // Lần lượt từng mục theo thứ tự hiển thị (chậm hơn ~3 lần, mỗi bước chỉ 1 request)
+            foreach ($todo as $key) {
+                try {
+                    $save($key, $grader->grade($this->submission, $key));
+                } catch (Throwable $e) {
+                    $save($key, $e);
+                }
+            }
+        } elseif ($todo) {
+            $grader->gradeMany($this->submission, $todo, [], $save);
         }
 
         // Đủ 4 tiêu chí thì tổng hợp luôn trong job này (không chờ worker nhặt job mới)

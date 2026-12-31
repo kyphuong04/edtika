@@ -410,4 +410,30 @@ class LlmWritingGraderTest extends TestCase
         $this->assertSame('done', $states['tr']);
         $this->assertSame('processing', $states['summary']);
     }
+
+    public function test_sequential_mode_grades_in_display_order(): void
+    {
+        $this->fakeAnthropic(['TR0-Q1' => 1, 'TR3-Q1' => 2, 'CC2-Q1' => 4, 'LR1-Q1' => 5, 'GRA1-Q1' => 3]);
+        config(['queue.default' => 'database', 'ai_examiner.llm.dispatch' => 'sequential']);
+        Queue::fake();
+
+        $grader = app(LlmWritingGrader::class);
+        $submission = $grader->submit($this->submission('aiw_seq'));
+        Queue::assertPushed(\App\Jobs\AiExaminer\GradeWritingAll::class, 1);
+        (new \App\Jobs\AiExaminer\GradeWritingAll($submission))->handle(
+            app(CriterionGrader::class),
+            app(\App\Services\AiExaminer\Llm\ResultAssembler::class),
+            app(\App\Services\AiExaminer\Llm\SummaryGrader::class)
+        );
+
+        $order = array_map(function ($r) {
+            $text = collect($r['messages'][0]['content'])->where('type', 'text')->pluck('text')->implode('');
+            preg_match('/TIÊU CHÍ ĐANG CHẤM: ([A-Z]+)/u', $text, $m);
+
+            return $m[1] ?? 'SUMMARY';
+        }, $this->requests);
+        $this->assertSame(['TR', 'CC', 'GRA', 'LR', 'SUMMARY'], $order); // đúng thứ tự các bước trên màn hình chấm
+        $this->assertSame('done', $grader->status($submission)['status']);
+        $this->assertSame(5.5, $grader->result($submission)['overall_band']);
+    }
 }

@@ -65,7 +65,7 @@ class LlmWritingGrader implements WritingGraderInterface
                 self::dispatchJob(new GradeWritingCriterion($payload, $key));
             }
         } else {
-            // Mặc định: 1 job gửi 4 tiêu chí song song rồi tổng hợp luôn — nhanh cả khi chỉ có 1 worker
+            // parallel (mặc định) / sequential: 1 job chấm cả bài rồi tổng hợp luôn — chạy tốt với 1 worker / cron
             self::dispatchJob(new GradeWritingAll($payload));
         }
 

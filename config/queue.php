@@ -38,7 +38,9 @@ return [
             'driver' => 'database',
             'table' => 'jobs',
             'queue' => 'default',
-            'retry_after' => 90,
+            // Phải LỚN HƠN thời gian chạy lâu nhất của 1 job (job chấm AI tới 600s), nếu không job đang chạy
+            // sẽ bị worker khác nhặt lại sau 90s → chấm trùng, tốn tiền gấp đôi.
+            'retry_after' => (int)env('DB_QUEUE_RETRY_AFTER', 900),
             'after_commit' => false,
         ],
 

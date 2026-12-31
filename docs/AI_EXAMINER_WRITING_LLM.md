@@ -175,7 +175,9 @@ php artisan test tests/Unit/AiExaminer
 
 ## Tốc độ chấm (chế độ song song)
 
-Mặc định `AI_EXAMINER_LLM_DISPATCH=parallel`: mỗi bài là **1 job** `GradeWritingAll`, gửi 4 tiêu chí **cùng lúc** (`Http::pool`), xong thì chạy luôn bước tổng hợp trong job đó.
+Mặc định `AI_EXAMINER_LLM_DISPATCH=parallel`: mỗi bài là **1 job** `GradeWritingAll`, gửi 4 tiêu chí **cùng lúc** (request bất đồng bộ); tiêu chí nào xong được **lưu ngay** nên màn hình chấm tick từng mục, sau đó chạy luôn bước tổng hợp trong job đó.
+
+`AI_EXAMINER_LLM_DISPATCH=sequential`: cùng 1 job nhưng chấm lần lượt TR/TA → CC → GRA → LR → tổng hợp (đúng thứ tự trên màn hình, chậm hơn ~3 lần).
 Thời gian ≈ tiêu chí chậm nhất + bước tổng hợp, không phụ thuộc số worker — hợp với hosting chỉ chạy được cron.
 
 - Request lỗi mạng / 429 / 5xx trong pool được gửi lại tuần tự (có retry); lỗi 4xx đánh dấu riêng tiêu chí đó là failed.
@@ -189,3 +191,14 @@ thay vì `--stop-when-empty` (job phải chờ tới lần cron sau, mất tới
 ```
 
 Muốn nhanh hơn nữa (đổi lại độ kỹ khi trả lời checklist): `AI_EXAMINER_LLM_EFFORT_TR=low` … (`_TA`, `_CC`, `_LR`, `_GRA`).
+
+
+## Bài kẹt ở màn "đang chấm"
+
+```
+php artisan ai-examiner:doctor          # kiểm tra driver, key, bảng jobs, job chờ quá lâu, failed_jobs, cache, retry_after
+php artisan ai-examiner:doctor --ping   # thêm 1 request API rất nhỏ để thử key (< $0.001)
+```
+
+Nguyên nhân hay gặp: worker không chạy hoặc thiếu `--queue=ai-examiner`; `retry_after` của queue database ≤ thời gian job
+(mặc định Laravel 90s — repo đã nâng lên 900s, chỉnh bằng `DB_QUEUE_RETRY_AFTER`); web và worker chạy khác user nên không đọc được cache file.

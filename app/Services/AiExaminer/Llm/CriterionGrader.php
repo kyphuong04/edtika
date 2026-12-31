@@ -102,28 +102,36 @@ class CriterionGrader
     }
 
     /**
-     * Chấm nhiều tiêu chí, gửi các request song song.
+     * Chấm nhiều tiêu chí, gửi các request song song. $onEach(key, kết quả|Throwable) gọi ngay khi từng tiêu chí xong.
      *
      * @return array<string, array|\Throwable> key => kết quả, hoặc exception của tiêu chí đó
      */
-    public function gradeMany(array $submission, array $keys, array $exclude = []): array
+    public function gradeMany(array $submission, array $keys, array $exclude = [], ?callable $onEach = null): array
     {
         $prepared = $calls = $results = [];
+        $emit = function ($key, $result) use (&$results, $onEach) {
+            $results[$key] = $result;
+            if ($onEach) {
+                $onEach($key, $result);
+            }
+        };
         foreach ($keys as $key) {
             try {
                 $prepared[$key] = $this->prepare($submission, $key, $exclude);
                 $calls[$key] = $prepared[$key]['call'];
             } catch (\Throwable $e) {
-                $results[$key] = $e;
+                $emit($key, $e);
             }
         }
 
-        foreach ($calls ? $this->client->jsonMany($calls) : [] as $key => $response) {
-            try {
-                $results[$key] = $response instanceof \Throwable ? $response : $this->finish($prepared[$key]['ctx'], $response);
-            } catch (\Throwable $e) {
-                $results[$key] = $e;
-            }
+        if ($calls) {
+            $this->client->jsonMany($calls, function ($key, $response) use ($prepared, $emit) {
+                try {
+                    $emit($key, $response instanceof \Throwable ? $response : $this->finish($prepared[$key]['ctx'], $response));
+                } catch (\Throwable $e) {
+                    $emit($key, $e);
+                }
+            });
         }
 
         return $results;
