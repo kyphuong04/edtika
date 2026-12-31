@@ -1,3 +1,12 @@
+@php
+    // Dùng header/footer EDTIKA như trang khóa học, tắt header/footer của theme Rocket LMS
+    $appHeader = true;
+    $appFooter = true;
+
+    // Đơn mua khóa học: nút chính dẫn vào "Khóa học của tôi" / thử lại ở trang khóa học
+    $statusBundle = optional($order->orderItems()->whereNotNull('bundle_id')->with('bundle')->first())->bundle;
+@endphp
+
 @extends("design_1.web.layouts.app")
 
 @push("styles_top")
@@ -5,7 +14,9 @@
 @endpush
 
 @section("content")
-    <section class="container mt-96 mb-104 position-relative">
+    @include('design_1.web.includes.edtika_header')
+
+    <section class="container mt-56 mb-104 position-relative">
         <div class="row justify-content-center">
             <div class="col-12 col-lg-8">
                 <div class="system-status-page-section position-relative">
@@ -23,9 +34,11 @@
                             <p class="font-14 text-gray-500 mt-4">{{ trans('update.successful_payment_hint') }}</p>
 
                             <div class="d-flex align-items-center gap-16 mt-16">
-                                <a href="academyapp://payment-success" class="btn btn-lg btn-outline-primary d-flex d-sm-none">{{ trans('update.redirect_to_app') }}</a>
-
-                                <a href="/panel" class="btn btn-primary btn-lg">{{ trans('public.my_panel') }}</a>
+                                @if(!empty($statusBundle))
+                                    <a href="/panel/courses/purchases" class="btn btn-primary btn-lg">{{ trans('bundle_payment.go_to_my_courses') }}</a>
+                                @else
+                                    <a href="/panel" class="btn btn-primary btn-lg">{{ trans('public.my_panel') }}</a>
+                                @endif
                             </div>
                         @else
                             <div class="system-status-page-image">
@@ -37,9 +50,10 @@
                             <p class="font-14 text-gray-500 mt-4">{{ trans('update.failed_payment_hint') }}</p>
 
                             <div class="d-flex align-items-center gap-16 mt-16">
-                                <a href="academyapp://payment-failed" class="btn btn-lg btn-outline-primary d-flex d-sm-none">{{ trans('update.redirect_to_app') }}</a>
-
-                                <a href="/panel" class="btn btn-primary btn-lg">{{ trans('public.my_panel') }}</a>
+                                @if(!empty($statusBundle))
+                                    <a href="{{ $statusBundle->getUrl() }}" class="btn btn-primary btn-lg">{{ trans('bundle_payment.try_again') }}</a>
+                                @endif
+                                <a href="/panel" class="btn {{ !empty($statusBundle) ? 'btn-outline-primary' : 'btn-primary' }} btn-lg">{{ trans('public.my_panel') }}</a>
                             </div>
                         @endif
                     </div>
@@ -47,6 +61,8 @@
             </div>
         </div>
     </section>
+
+    @include('design_1.web.includes.edtika_footer')
 @endsection
 
 @push('scripts_bottom')

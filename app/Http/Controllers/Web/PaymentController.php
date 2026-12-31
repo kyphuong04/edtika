@@ -85,9 +85,14 @@ class PaymentController extends Controller
         $paymentChannel = $this->resolvePaymentChannel($gateway);
 
         if (!$paymentChannel) {
+            // Phương thức trên giao diện đang trỏ vào cổng Demo nhưng PAYMENT_DEMO_ENABLED tắt
+            // (chưa tích hợp cổng thật): báo rõ cho học viên thay vì "Cổng thanh toán đã bị tắt"
+            $methodChannel = config('bundle_payment.methods.' . $gateway . '.channel');
+            $notReady = (is_string($gateway) and $methodChannel === 'Demo' and !config('bundle_payment.demo_enabled'));
+
             $toastData = [
                 'title' => trans('cart.fail_purchase'),
-                'msg' => trans('public.channel_payment_disabled'),
+                'msg' => $notReady ? trans('bundle_payment.online_payment_not_ready') : trans('public.channel_payment_disabled'),
                 'status' => 'error'
             ];
             return back()->with(['toast' => $toastData]);

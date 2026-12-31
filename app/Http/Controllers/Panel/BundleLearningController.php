@@ -99,10 +99,12 @@ class BundleLearningController extends Controller
             ->orderByDesc('id')
             ->get();
 
-        $unowned = Bundle::query()
+        // Chỉ hiện khóa đã mua. Bật bundle_learning.library_show_unowned để hiện thêm khóa chưa mua (mờ, có nút Mua)
+        $unowned = !config('bundle_learning.library_show_unowned', false) ? collect() : Bundle::query()
             ->where('status', Bundle::$active)
             ->where('is_combo', false)
             ->whereNull('hidden_at')
+            ->where('catalog_visible', true)
             ->whereNotIn('id', $owned->pluck('id')->all())
             ->orderByDesc('id')
             ->get();
@@ -128,6 +130,7 @@ class BundleLearningController extends Controller
         return view('design_1.panel.bundles.learning.my_courses', [
             'pageTitle' => trans('panel.my_courses'),
             'cards' => $cards,
+            'hasOwned' => $owned->isNotEmpty(),
             'otherWebinars' => $otherWebinars,
             'shortVideoMaxSeconds' => (int)config('bundle_learning.short_video_max_seconds', 900),
             'breadcrumbs' => [

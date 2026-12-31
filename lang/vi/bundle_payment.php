@@ -72,4 +72,11 @@ return [
     'combo_course_modules' => ':count module',
     'combo_set_words' => ':count từ vựng',
     'combo_folder_summary' => 'Folder gồm :sets bộ từ · :words từ vựng',
+
+    // Phương thức đang trỏ vào cổng Demo nhưng cổng Demo tắt (chưa có cổng thật)
+    'online_payment_not_ready' => 'Thanh toán trực tuyến chưa được mở. Vui lòng liên hệ EDTIKA để được kích hoạt khóa học.',
+
+    // Trang kết quả thanh toán
+    'go_to_my_courses' => 'Vào Khóa học của tôi',
+    'try_again' => 'Thử thanh toán lại',
 ];

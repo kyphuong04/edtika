@@ -339,4 +339,8 @@ return [
     'module_saving' => 'Saving...',
     'module_saved' => 'Saved',
     'module_name_required' => 'Please enter a module name',
+
+    // Khóa học của tôi: chưa mua khóa nào
+    'library_no_purchase' => 'You have not enrolled in any course yet.',
+    'library_explore' => 'Explore courses',
 ];

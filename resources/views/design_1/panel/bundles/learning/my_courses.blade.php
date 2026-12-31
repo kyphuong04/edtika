@@ -133,7 +133,15 @@
                         @endforeach
                     </div>
 
-                    <p class="edk-library-empty js-library-empty" {{ $cards->isEmpty() ? '' : 'hidden' }}>{{ trans('bundle_learning.library_empty') }}</p>
+                    <p class="edk-library-empty js-library-empty" {{ $cards->isEmpty() ? '' : 'hidden' }}>
+                        @if(!$hasOwned and $otherWebinars->isEmpty())
+                            {{-- Chưa mua khóa nào --}}
+                            {{ trans('bundle_learning.library_no_purchase') }}
+                            <a href="/classes" class="action sm primary" style="margin-left:8px">{{ trans('bundle_learning.library_explore') }} →</a>
+                        @else
+                            {{ trans('bundle_learning.library_empty') }}
+                        @endif
+                    </p>
 
                     <div id="library-pages" class="pagination js-library-pages"></div>
 

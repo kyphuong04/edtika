@@ -339,4 +339,8 @@ return [
     'module_saving' => 'Đang lưu...',
     'module_saved' => 'Đã lưu',
     'module_name_required' => 'Vui lòng nhập tên module',
+
+    // Khóa học của tôi: chưa mua khóa nào
+    'library_no_purchase' => 'Bạn chưa có khóa học nào.',
+    'library_explore' => 'Khám phá khóa học',
 ];

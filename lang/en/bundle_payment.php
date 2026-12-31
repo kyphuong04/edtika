@@ -72,4 +72,11 @@ return [
     'combo_course_modules' => ':count modules',
     'combo_set_words' => ':count words',
     'combo_folder_summary' => 'Folder with :sets sets · :words words',
+
+    // Phương thức đang trỏ vào cổng Demo nhưng cổng Demo tắt (chưa có cổng thật)
+    'online_payment_not_ready' => 'Online payment is not available yet. Please contact EDTIKA to have the course activated.',
+
+    // Trang kết quả thanh toán
+    'go_to_my_courses' => 'Go to My courses',
+    'try_again' => 'Try paying again',
 ];

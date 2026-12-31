@@ -20,6 +20,9 @@ class StudentNextStepService
 {
     private $gate;
 
+    /** [quiz_id => file_id] của Mini Quiz (quiz gắn vào video), 0 = quiz thường */
+    private $miniQuizFiles = [];
+
     public function __construct(BundleLearningGate $gate)
     {
         $this->gate = $gate;
@@ -157,6 +160,9 @@ class StudentNextStepService
         $moduleLabel = trans('student_dashboard.module_no', ['no' => str_pad($moduleIndex + 1, 2, '0', STR_PAD_LEFT)]);
         $locked = !$lesson['content_unlocked'];
         $units = [];
+        $miniQuizFiles = $this->miniQuizFiles(array_column(array_filter($lesson['items'], function ($item) {
+            return $item['type'] === 'quiz';
+        }), 'id'));
 
         if (!empty($lesson['pre'])) {
             $unit = $this->step('pre', $lesson['chapter_id'], $lesson['title'], $moduleLabel, $lessonUrl . '?view=pre');
@@ -171,9 +177,16 @@ class StudentNextStepService
             }
 
             $isVideo = !empty($item['is_video']);
-            $url = $isVideo
-                ? $lessonUrl . '?view=video&item=' . $item['id']
-                : url('/panel/courses/purchases/learning/' . $module['slug']) . '?type=' . $item['type'] . '&item=' . $item['id'];
+            $miniQuizFileId = $item['type'] === 'quiz' ? ($miniQuizFiles[$item['id']] ?? 0) : 0;
+
+            if ($isVideo) {
+                $url = $lessonUrl . '?view=video&item=' . $item['id'];
+            } elseif ($miniQuizFileId > 0) {
+                // Mini Quiz làm ngay trong video ở trang lesson mới (GĐ7), không mở trang học cũ
+                $url = $lessonUrl . '?view=video&item=' . $miniQuizFileId;
+            } else {
+                $url = url('/panel/courses/purchases/learning/' . $module['slug']) . '?type=' . $item['type'] . '&item=' . $item['id'];
+            }
 
             $unit = $this->step($isVideo ? 'video' : $item['type'], $item['id'], $lesson['title'], $moduleLabel, $url, $locked);
             $unit['done'] = $item['done'];
@@ -196,6 +209,21 @@ class StudentNextStepService
         }
 
         return $units;
+    }
+
+    /** @return array [quiz_id => file_id]; quiz thường có file_id = 0 */
+    private function miniQuizFiles(array $quizIds): array
+    {
+        $missing = array_diff(array_map('intval', $quizIds), array_keys($this->miniQuizFiles));
+
+        if (!empty($missing)) {
+            $files = Quiz::query()->whereIn('id', $missing)->pluck('file_id', 'id')->all();
+            foreach ($missing as $quizId) {
+                $this->miniQuizFiles[$quizId] = (int)($files[$quizId] ?? 0);
+            }
+        }
+
+        return array_intersect_key($this->miniQuizFiles, array_flip(array_map('intval', $quizIds)));
     }
 
     private function checkpointSteps(array $course, array $progress): array

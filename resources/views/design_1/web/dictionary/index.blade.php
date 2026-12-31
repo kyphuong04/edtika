@@ -1098,9 +1098,9 @@
     .wp-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
     .wp-card {
         display: flex;
-        gap: 18px;
+        gap: 16px;
         min-width: 0;
-        padding: 16px;
+        padding: 14px;
         border: 1px solid #e3dcef;
         border-radius: 22px;
         background: #fff;
@@ -1110,8 +1110,8 @@
     .wp-card.hidden { display: none !important; }
     .wp-card__thumb {
         position: relative;
-        flex: 0 0 236px;
-        min-height: 240px;
+        flex: 0 0 190px;
+        min-height: 196px;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -1125,30 +1125,31 @@
     }
     .wp-card__deco {
         position: absolute;
-        top: -70px;
-        right: -70px;
-        width: 180px;
-        height: 180px;
+        top: -60px;
+        right: -60px;
+        width: 160px;
+        height: 160px;
         border: 1px solid rgba(91, 42, 134, .16);
         border-radius: 50%;
         pointer-events: none;
     }
-    .wp-card__icon { display: inline-flex; margin-bottom: 24px; }
+    .wp-card__icon { display: inline-flex; margin-bottom: 20px; }
+    .wp-card__icon svg { width: 54px; height: 54px; }
     .wp-card__label {
         position: absolute;
         left: 10px;
         right: 10px;
-        bottom: 22px;
+        bottom: 16px;
         overflow: hidden;
         text-overflow: ellipsis;
         white-space: nowrap;
         text-align: center;
-        font-size: 13px;
+        font-size: 12px;
         font-weight: 800;
         letter-spacing: .16em;
     }
-    .wp-card__body { flex: 1; min-width: 0; display: flex; flex-direction: column; padding-top: 4px; }
-    .wp-card__name { margin: 0; font-size: 24px; font-weight: 800; line-height: 1.25; }
+    .wp-card__body { flex: 1; min-width: 0; display: flex; flex-direction: column; padding-top: 2px; }
+    .wp-card__name { margin: 0; font-size: 22px; font-weight: 800; line-height: 1.25; }
     .wp-card__name button {
         padding: 0;
         border: none;
@@ -1161,42 +1162,45 @@
     }
     .wp-card__name button:hover { text-decoration: underline; }
     .wp-card__desc {
-        margin: 8px 0 0;
-        font-size: 15px;
-        line-height: 1.55;
+        margin: 4px 0 0;
+        font-size: 14px;
+        line-height: 1.45;
         color: var(--dh-muted);
         display: -webkit-box;
         -webkit-line-clamp: 2;
         -webkit-box-orient: vertical;
         overflow: hidden;
     }
-    .wp-card__meta { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 16px; margin: 16px 0 0; }
-    .wp-meta { display: flex; align-items: flex-start; gap: 12px; min-width: 0; }
+    .wp-card__meta { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 16px; margin: 12px 0 0; }
+    .wp-meta { display: flex; align-items: flex-start; gap: 10px; min-width: 0; }
     .wp-meta__icon { flex-shrink: 0; display: inline-flex; margin-top: 2px; color: var(--dh-primary); }
-    .wp-meta dt { margin: 0; font-size: 13px; font-weight: 500; color: var(--dh-muted); }
-    .wp-meta dd { margin: 0; font-size: 14px; font-weight: 800; color: var(--dh-primary); overflow-wrap: break-word; }
+    .wp-meta dt { margin: 0; font-size: 13px; font-weight: 500; line-height: 1.3; color: var(--dh-muted); }
+    .wp-meta dd { margin: 0; font-size: 14px; font-weight: 800; line-height: 1.3; color: var(--dh-primary); overflow-wrap: break-word; }
+    /* Giá bên trái, nút "Xem chi tiết" luôn cùng hàng ở góc phải (giá dài thì tự xuống dòng trong phần của nó) */
     .wp-card__foot {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        flex-wrap: wrap;
         gap: 10px;
         margin-top: auto;
-        padding-top: 16px;
+        padding-top: 12px;
     }
-    .wp-price { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px; }
-    .wp-price__sale { font-size: 28px; font-weight: 800; color: #0f8a4b; letter-spacing: -.01em; }
-    .wp-price__original { font-size: 14px; color: #9a92ad; text-decoration: line-through; }
-    .wp-price__discount { padding: 2px 8px; border-radius: 999px; background: #e7f8ef; font-size: 13px; font-weight: 800; color: #0f8a4b; }
+    .wp-card__foot .wp-price { flex: 1; min-width: 0; }
+    .wp-price { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 6px; }
+    .wp-price__sale { font-size: 22px; font-weight: 800; color: #0f8a4b; letter-spacing: -.01em; }
+    .wp-price__original { font-size: 13px; color: #9a92ad; text-decoration: line-through; }
+    .wp-price__discount { padding: 2px 6px; border-radius: 999px; background: #e7f8ef; font-size: 12px; font-weight: 800; color: #0f8a4b; }
     .wp-price__note { font-size: 14px; font-weight: 700; color: var(--dh-muted); }
     .wp-card__btn {
-        height: 44px;
-        padding: 0 18px;
+        flex-shrink: 0;
+        height: 42px;
+        padding: 0 14px;
+        white-space: nowrap;
         border: 1px solid #cdbfe6;
         border-radius: 12px;
         background: #f3edfb;
         color: var(--dh-primary);
-        font-size: 16px;
+        font-size: 15px;
         font-weight: 800;
         cursor: pointer;
         transition: background .2s, color .2s;
@@ -1279,19 +1283,15 @@
     .wp-course .wp-btn { flex-shrink: 0; min-height: 40px; padding: 0 14px; font-size: 14px; }
 
     @media (max-width: 1599.98px) {
-        .wp-card { gap: 16px; }
-        .wp-card__thumb { flex-basis: 190px; }
-        .wp-card__name { font-size: 22px; }
-        .wp-price { gap: 6px; }
-        .wp-price__sale { font-size: 22px; }
-        .wp-price__original { font-size: 13px; }
-        .wp-price__discount { padding: 2px 6px; font-size: 12px; }
-        .wp-card__btn { height: 42px; padding: 0 14px; font-size: 15px; }
+        .wp-card__thumb { flex-basis: 176px; }
+        .wp-card__name { font-size: 20px; }
+        .wp-price__sale { font-size: 20px; }
+        .wp-card__btn { height: 40px; padding: 0 12px; font-size: 14px; }
     }
     @media (max-width: 1199.98px) {
-        .wp-card__thumb { flex-basis: 170px; min-height: 210px; }
-        .wp-card__icon svg { width: 52px; height: 52px; }
-        .wp-card__label { font-size: 11px; letter-spacing: .1em; }
+        .wp-card__thumb { flex-basis: 140px; }
+        .wp-card__icon svg { width: 46px; height: 46px; }
+        .wp-card__label { font-size: 10px; letter-spacing: .08em; }
     }
     @media (max-width: 991.98px) {
         .wp-grid { grid-template-columns: 1fr; }
@@ -1313,10 +1313,8 @@
         .wp-search { height: 52px; padding: 0 16px; }
         .wp-search__input { font-size: 16px; }
         .wp-card { flex-direction: column; gap: 14px; padding: 12px; }
-        .wp-card__thumb { flex-basis: auto; min-height: 150px; }
+        .wp-card__thumb { flex-basis: auto; min-height: 120px; }
         .wp-card__name { font-size: 20px; }
-        .wp-price__sale { font-size: 24px; }
-        .wp-card__btn { flex: 1 0 auto; }
         .wp-pager__btn { min-width: 40px; height: 40px; font-size: 15px; }
         .pq-modal__dialog.wp-modal { padding: 22px 18px 18px; border-radius: 22px; }
         .wp-modal__title { font-size: 23px; }
