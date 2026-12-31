@@ -75,15 +75,16 @@ class CriterionGrader
 
         $parts[] = ['type' => 'text', 'text' => $this->prompts->submissionText($submission, $group, $task, $stats, $taskType)];
 
-        $response = $this->client->json($this->prompts->system(), $parts, $this->prompts->schema($task, $group));
+        $settings = LlmSettings::for($key);
+        $response = $this->client->json($this->prompts->system(), $parts, $this->prompts->schema($task, $group), 'submit_grading', $settings);
 
-        return $this->normalize($response, $key, $task, $group, $original) + [
+        return $this->normalize($response, $key, $task, $group, $original, $settings) + [
             'examples' => array_column($examples, 'essay_id'),
             'stats' => $stats,
         ];
     }
 
-    private function normalize(array $response, string $key, int $task, string $group, string $essay): array
+    private function normalize(array $response, string $key, int $task, string $group, string $essay, array $settings = []): array
     {
         $data = $response['data'];
         $questions = $this->checklist->questions($task, $group);
@@ -190,6 +191,9 @@ class CriterionGrader
             'notes' => (string)($data['notes'] ?? ''),
             'usage' => $response['usage'] ?? [],
             'model' => $response['model'] ?? null,
+            'requested_model' => $response['requested_model'] ?? null,
+            'effort' => $settings['effort'] ?? null,
+            'cost_usd' => LlmSettings::cost($response['requested_model'] ?? null, $response['usage'] ?? []),
         ];
     }
 

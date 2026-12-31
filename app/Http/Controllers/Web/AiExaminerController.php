@@ -209,6 +209,28 @@ class AiExaminerController extends Controller
         ]);
     }
 
+    /** Tạo bài mẫu Band 8 khi học viên chọn "Band 8.0+" (chỉ bộ chấm LLM, band8_sample = on_demand). */
+    public function sampleBand8(string $id)
+    {
+        $submission = $this->findSubmission($id);
+        $grader = $this->grader();
+        if (!$grader instanceof LlmWritingGrader || $grader->status($submission)['status'] !== 'done') {
+            return response()->json(['status' => 'unavailable'], 409);
+        }
+
+        try {
+            $sample = $grader->sampleBand8($submission);
+        } catch (\Throwable $e) {
+            report($e);
+
+            return response()->json(['status' => 'error'], 500);
+        }
+
+        return $sample
+            ? response()->json(['status' => 'ok', 'sample' => $sample])
+            : response()->json(['status' => 'pending'], 202);
+    }
+
     private function findSubmission(string $id): array
     {
         $submission = session()->get(self::SESSION_KEY . '.items.' . $id);

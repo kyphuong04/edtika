@@ -31,6 +31,7 @@ Route::middleware(['web', 'share', 'check_maintenance', 'check_restriction'])->p
     Route::get('/writing/{id}/grading', [\App\Http\Controllers\Web\AiExaminerController::class, 'grading'])->name('writing.grading');
     Route::get('/writing/{id}/status', [\App\Http\Controllers\Web\AiExaminerController::class, 'status'])->name('writing.status');
     Route::get('/writing/{id}/result', [\App\Http\Controllers\Web\AiExaminerController::class, 'result'])->name('writing.result');
+    Route::post('/writing/{id}/sample-band8', [\App\Http\Controllers\Web\AiExaminerController::class, 'sampleBand8'])->middleware('throttle:6,1')->name('writing.sample_band8');
     Route::get('/writing/{id}/breakdown', [\App\Http\Controllers\Web\AiExaminerController::class, 'breakdown'])->name('writing.breakdown');
 });
 

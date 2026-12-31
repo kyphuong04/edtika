@@ -134,6 +134,47 @@ class LlmWritingGrader implements WritingGraderInterface
         ];
     }
 
+    /**
+     * Bài mẫu Band 8 tạo khi học viên chọn "Band 8.0+" (band8_sample = on_demand).
+     * Cache theo bài; khoá để không gọi API 2 lần khi bấm liên tiếp. Cập nhật luôn vào RESULT đã cache.
+     * @return array|null sample ['text','marked','paragraphs','words'] hoặc null nếu tắt / chưa chấm xong
+     */
+    public function sampleBand8(array $submission): ?array
+    {
+        if (config('ai_examiner.llm.band8_sample', 'on_demand') === 'off') {
+            return null;
+        }
+        $key = self::stepKey($submission['id'], 'band8');
+        if ($cached = self::cache()->get($key)) {
+            return $cached;
+        }
+
+        $lock = self::cache()->lock($key . ':lock', 120);
+        if (!$lock->get()) {
+            return null; // đang tạo ở request khác
+        }
+        try {
+            $result = $this->result($submission);
+            $out = app(\App\Services\AiExaminer\Llm\SummaryGrader::class)->band8($submission, $result['overall_band'] ?? null);
+            $sample = $out['sample'];
+            if (!$sample) {
+                return null;
+            }
+            $sample += ['source' => 'band8'];
+            self::cache()->put($key, $sample, (int)config('ai_examiner.llm.cache_ttl'));
+
+            // Ghi vào RESULT đã cache để lần mở sau có sẵn
+            $result['samples']['8.0'] = $sample;
+            $result['sample_essays']['band8'] = $sample;
+            $result['meta']['cost_usd'] = round(($result['meta']['cost_usd'] ?? 0) + ($out['cost_usd'] ?? 0), 5);
+            self::cache()->put(self::stepKey($submission['id'], 'result'), $result, (int)config('ai_examiner.llm.cache_ttl'));
+
+            return $sample;
+        } finally {
+            $lock->release();
+        }
+    }
+
     public function result(array $submission): array
     {
         $resultKey = self::stepKey($submission['id'], 'result');

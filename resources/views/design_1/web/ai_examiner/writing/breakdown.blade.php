@@ -109,9 +109,12 @@
             essay: @json($submission['essay']),
             result: @json($result),
             activeCriterion: @json($activeCriterion),
-            defaultSample: @json($defaultSample)
+            defaultSample: @json($defaultSample),
+            // Bộ chấm LLM: bài mẫu Band 8 tạo khi học viên chọn "Band 8.0+"
+            band8Url: @json(config('ai_examiner.driver') === 'llm' && config('ai_examiner.llm.band8_sample', 'on_demand') === 'on_demand' ? route('ai_examiner.writing.sample_band8', $submission['id']) : null),
+            csrf: @json(csrf_token())
         };
     </script>
     <script src="/assets/design_1/js/ai-examiner/common.js?v=1.0"></script>
-    <script src="/assets/design_1/js/ai-examiner/breakdown.js?v=1.3"></script>
+    <script src="/assets/design_1/js/ai-examiner/breakdown.js?v=1.4"></script>
 @endpush

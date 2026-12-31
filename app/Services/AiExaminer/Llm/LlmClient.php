@@ -25,17 +25,25 @@ class LlmClient
         $this->config = $config ?: config('ai_examiner.llm');
     }
 
-    /** @return array{data: array, usage: array, model: string} */
-    public function json(string $system, array $parts, array $schema, string $schemaName = 'submit_grading'): array
+    /**
+     * @param array $options ['model' => …, 'effort' => …] — ghi đè cho request này (xem LlmSettings::for())
+     * @return array{data: array, usage: array, model: string, requested_model: string}
+     */
+    public function json(string $system, array $parts, array $schema, string $schemaName = 'submit_grading', array $options = []): array
     {
         if (empty($this->config['api_key'])) {
             throw new RuntimeException('Thiếu AI_EXAMINER_LLM_API_KEY.');
         }
 
-        return match ($this->config['provider']) {
-            'openai' => $this->openai($system, $parts, $schema, $schemaName),
-            default => $this->anthropic($system, $parts, $schema),
+        $model = $options['model'] ?? $this->config['model'];
+        $effort = array_key_exists('effort', $options) ? $options['effort'] : ($this->config['effort'] ?? null);
+
+        $result = match ($this->config['provider']) {
+            'openai' => $this->openai($system, $parts, $schema, $schemaName, $model),
+            default => $this->anthropic($system, $parts, $schema, $model, $effort),
         };
+
+        return $result + ['requested_model' => $model];
     }
 
     private function http(): PendingRequest
@@ -50,7 +58,7 @@ class LlmClient
             ->acceptJson();
     }
 
-    private function anthropic(string $system, array $parts, array $schema): array
+    private function anthropic(string $system, array $parts, array $schema, string $model, ?string $effort): array
     {
         $content = array_map(function ($p) {
             return $p['type'] === 'image'
@@ -59,12 +67,12 @@ class LlmClient
         }, $parts);
 
         $outputConfig = ['format' => ['type' => 'json_schema', 'schema' => $schema]];
-        if (!empty($this->config['effort'])) {
-            $outputConfig['effort'] = $this->config['effort']; // low | medium | high | xhigh | max
+        if (!empty($effort)) {
+            $outputConfig['effort'] = $effort; // low | medium | high | xhigh | max
         }
 
         $body = [
-            'model' => $this->config['model'],
+            'model' => $model,
             // Thinking tính vào max_tokens → để dư chỗ
             'max_tokens' => (int)$this->config['max_output_tokens'],
             // system cố định giữa các request → cache để giảm chi phí
@@ -113,10 +121,10 @@ class LlmClient
             throw new RuntimeException('Anthropic không trả JSON hợp lệ. stop_reason=' . ($stop ?? '?'));
         }
 
-        return ['data' => $data, 'usage' => $body['usage'] ?? [], 'model' => $body['model'] ?? $this->config['model']];
+        return ['data' => $data, 'usage' => $body['usage'] ?? [], 'model' => $body['model'] ?? $model];
     }
 
-    private function openai(string $system, array $parts, array $schema, string $name): array
+    private function openai(string $system, array $parts, array $schema, string $name, string $model): array
     {
         $content = array_map(function ($p) {
             return $p['type'] === 'image'
@@ -125,7 +133,7 @@ class LlmClient
         }, $parts);
 
         $body = [
-            'model' => $this->config['model'],
+            'model' => $model,
             'max_completion_tokens' => (int)$this->config['max_output_tokens'],
             'response_format' => ['type' => 'json_schema', 'json_schema' => ['name' => $name, 'schema' => $schema]],
             'messages' => [
@@ -155,6 +163,6 @@ class LlmClient
             throw new RuntimeException('OpenAI trả JSON không hợp lệ.');
         }
 
-        return ['data' => $data, 'usage' => $body['usage'] ?? [], 'model' => $body['model'] ?? $this->config['model']];
+        return ['data' => $data, 'usage' => $body['usage'] ?? [], 'model' => $body['model'] ?? $model];
     }
 }

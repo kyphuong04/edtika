@@ -26,7 +26,59 @@ return [
     'llm' => [
         // anthropic | openai
         'provider' => env('AI_EXAMINER_LLM_PROVIDER', 'anthropic'),
+        // Model mặc định (dùng cho mọi bước nếu profile / ghi đè bên dưới không chỉ định)
         'model' => env('AI_EXAMINER_LLM_MODEL', 'claude-sonnet-5-6'),
+
+        /*
+         | Profile chọn model + effort cho từng bước (tr/ta, cc, lr, gra, summary, band8):
+         |   quality  : Sonnet 5.6 mọi bước                                   (~$0,30 / bài)
+         |   balanced : Sonnet cho TR/TA, Haiku 5.5 cho CC/LR/GRA + tổng hợp    (~$0,08 / bài)
+         |   economy  : Haiku 5.5 mọi bước — MẶC ĐỊNH                          (~$0,02 / bài)
+         | Ghi đè từng bước: AI_EXAMINER_LLM_MODEL_<BƯỚC>, AI_EXAMINER_LLM_EFFORT_<BƯỚC>
+         | (vd AI_EXAMINER_LLM_MODEL_GRA=claude-sonnet-5-6, AI_EXAMINER_LLM_EFFORT_SUMMARY=low).
+         | Đo trước bằng: php artisan ai-examiner:evaluate --task=2 --profile=economy
+         */
+        'profile' => env('AI_EXAMINER_LLM_PROFILE', 'economy'),
+        'profiles' => [
+            'quality' => [
+                '*' => ['model' => 'claude-sonnet-5-6', 'effort' => 'medium'],
+            ],
+            'balanced' => [
+                '*' => ['model' => 'claude-haiku-5-5', 'effort' => 'medium'],
+                'tr' => ['model' => 'claude-sonnet-5-6', 'effort' => 'medium'],
+                'ta' => ['model' => 'claude-sonnet-5-6', 'effort' => 'medium'],
+                'summary' => ['model' => 'claude-haiku-5-5', 'effort' => 'low'],
+            ],
+            'economy' => [
+                '*' => ['model' => 'claude-haiku-5-5', 'effort' => 'medium'],
+                'summary' => ['model' => 'claude-haiku-5-5', 'effort' => 'low'],
+                'band8' => ['model' => 'claude-haiku-5-5', 'effort' => 'low'],
+            ],
+        ],
+        'steps' => ['tr', 'ta', 'cc', 'lr', 'gra', 'summary', 'band8'],
+        // Ghi đè từng bước qua .env (để trống = theo profile)
+        'overrides' => array_combine(
+            ['tr', 'ta', 'cc', 'lr', 'gra', 'summary', 'band8'],
+            array_map(fn ($step) => [
+                'model' => env('AI_EXAMINER_LLM_MODEL_' . strtoupper($step)),
+                'effort' => env('AI_EXAMINER_LLM_EFFORT_' . strtoupper($step)),
+            ], ['tr', 'ta', 'cc', 'lr', 'gra', 'summary', 'band8'])
+        ),
+
+        // Giá USD / 1 triệu token (để lệnh evaluate và meta.cost ước tính chi phí). Cập nhật khi Anthropic đổi giá.
+        'prices' => [
+            'claude-sonnet-5-6' => ['input' => 2.0, 'output' => 10.0, 'cache_write' => 2.5, 'cache_read' => 0.10],
+            'claude-haiku-5-5' => ['input' => 0.10, 'output' => 0.50, 'cache_write' => 0.125, 'cache_read' => 0.01],
+            'claude-opus-5-6' => ['input' => 4.0, 'output' => 20.0, 'cache_write' => 5.0, 'cache_read' => 0.20],
+        ],
+
+        /*
+         | Bài mẫu Band 8 (output dài nhất của bước tổng hợp):
+         |   on_demand : chỉ tạo khi học viên chọn "Band 8.0+" ở mục Bài mẫu (mặc định — tiết kiệm nhất)
+         |   eager     : tạo luôn trong bước tổng hợp
+         |   off       : không tạo
+         */
+        'band8_sample' => env('AI_EXAMINER_BAND8_SAMPLE', 'on_demand'),
         'api_key' => env('AI_EXAMINER_LLM_API_KEY'),
         'base_url' => env('AI_EXAMINER_LLM_BASE_URL'), // để trống = endpoint mặc định của provider
         // Model Claude hiện tại luôn bật adaptive thinking và trả lỗi 400 nếu gửi temperature → để null.
