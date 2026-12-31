@@ -1,0 +1,2728 @@
+[
+ {
+  "essay_id": "T1-HV1",
+  "task": 1,
+  "task_type": "Mixed (Line Graph + Table)",
+  "topic": "Giáo dục & việc làm",
+  "prompt": "The graphs below illustrate the proportion of Australian university graduates who secured full-time jobs after graduation, along with their average salaries, from 2004 to 2012.",
+  "chart": "charts/T1-HV1.png",
+  "essay": "The given line chart and table give information about the percentage of Math and other graduates of an Australia university who worked as full-time employees after finishing university and their salaries on average between 2004 and 2012.\n \n Overall, while the proportion of Math fresh graduates holding a full-time jobs was relatively stable throughout the period, that of other unidentified majors witnessed a more significant fluctuation, though the rate after 8 years was nearly the same. Additionally, there was a rise in the average salary for both categories.\n \n In 2004, 80% of Math graduated secured a full-time jobs, which was approximately 15% higher than that of other ones (around 65%). Two years later, the growth of Math graduates’ percentages was negligible, whereas the other one surged to its peak with nearly 90%. These two categories converged with each other in 2008 at around roughly 85%, before falling down significantly to just under 80% for Math and 65% for other fields.\n \n Regarding the average salary, in 2004 and 2006, the salary for both Math and other graduates were $41,000 and $43,000, respectively. From 2006 onward, the salary of Math employees’ rose substantially, reaching $56,000 in 2012. In the same period, others graduates’ grew at a lesser extent, which finished at $51,000.",
+  "word_count": 209,
+  "overall_band": 6.0,
+  "criteria": {
+   "TR_TA": {
+    "band": 7.0,
+    "comment": {
+     "KL": "Bài trả lời đúng yêu cầu, có overview và mô tả đủ hai biểu đồ.",
+     "ĐM": "Overview nêu rõ tương phản: tỉ lệ Math ổn định, nhóm khác dao động mạnh hơn.",
+     "HC": "Thiếu số liệu lương năm 2008, chưa nêu năm 2006 nhóm khác vượt Math, và 1 chỗ dùng sai đơn vị chênh lệch (15%).",
+     "CT": "Thêm số liệu lương năm 2008 và một câu so sánh ở năm 2006, khi nhóm khác vượt Math."
+    },
+    "sub_comments": {
+     "TA1": "Bài viết thành đoạn văn, đúng hình thức báo cáo. Bài có 209 từ, đủ yêu cầu tối thiểu 150 từ. Thân bài mô tả đủ hai biểu đồ, hai nhóm và hai mốc 2004, 2012.",
+     "TA2": "Có overview riêng, nêu đặc điểm chung của cả hai biểu đồ. Overview nêu rõ xu hướng việc làm; phần lương mới nêu “tăng”, chưa nêu Math vượt lên từ 2008. Có so sánh năm 2004 và 2008; chưa nêu năm 2006 nhóm khác vượt Math, câu cuối chưa nói chênh bao nhiêu.",
+     "TA3": "Phần lớn ý có số liệu; hai ý thiếu số: tỉ lệ Math năm 2006 và lương năm 2008. Các con số khớp biểu đồ; 1 chỗ dùng sai đơn vị chênh lệch (15% thay vì 15 percentage points). Số liệu được nhóm theo biểu đồ, mỗi thân bài một biểu đồ.",
+     "TA4": "Mọi thông tin đến từ biểu đồ; bài không nêu nguyên nhân hay ý kiến riêng."
+    },
+    "sub_levels": {
+     "TR_TA1": "proficient",
+     "TR_TA2": "competent",
+     "TR_TA3": "competent",
+     "TR_TA4": "proficient"
+    }
+   },
+   "CC": {
+    "band": 6.0,
+    "comment": {
+     "KL": "Bài chia đoạn hợp lý: mở bài, overview, mỗi biểu đồ một thân bài.",
+     "ĐM": "Liên kết trong câu đa dạng và đúng nghĩa: while, whereas, though, which, before.",
+     "HC": "Hai thân bài chưa có câu chủ đề nêu xu hướng; 3 chỗ chỉ đối tượng chưa rõ (the rate, other ones, the other one).",
+     "CT": "Thêm một câu chủ đề nêu xu hướng chính ở đầu mỗi thân bài."
+    },
+    "sub_comments": {
+     "CC1": "Bốn đoạn đúng chức năng; overview hai câu được tách thành đoạn riêng. Thân bài 1 đi thẳng vào số liệu 2004; câu mở thân bài 2 nêu tên nhóm nhưng chưa nêu xu hướng.",
+     "CC2": "Hai thân bài đi theo thứ tự thời gian từ 2004 đến 2012, không nhảy ý.",
+     "CC3": "Từ nối dùng đúng quan hệ; 3/9 câu (33%) mở đầu bằng từ nối hoặc cụm mở đoạn. Có ít nhất 5 loại liên kết trong câu: while, whereas, though, which, before.",
+     "CC4": "Dùng đúng “that of”, “its”, “these two categories”; 3 chỗ chỉ đối tượng chưa rõ hoặc làm người đọc khựng lại. “salary” lặp 3 lần trong thân bài 2 (1 chỗ; 1 × 100 / 209 = 0,5)."
+    },
+    "sub_levels": {
+     "CC1": "average",
+     "CC2": "proficient",
+     "CC3": "proficient",
+     "CC4": "average"
+    }
+   },
+   "LR": {
+    "band": 5.0,
+    "comment": {
+     "KL": "Từ miêu tả xu hướng khá đa dạng, nhưng nhiều cụm kết hợp từ chưa tự nhiên.",
+     "ĐM": "Dùng đúng relatively stable, surged, converged, rose substantially, reaching $56,000.",
+     "HC": "9 lỗi từ vựng (9 × 100 / 209 = 4,3), chủ yếu cách kết hợp từ: around roughly, falling down, at a lesser extent.",
+     "CT": "Sửa 6 cụm kết hợp từ ở hai thân bài, rồi soát dạng từ Australia → Australian, graduated → graduates."
+    },
+    "sub_comments": {
+     "LR1": "7 cụm miêu tả số liệu dùng đúng (7 × 100 / 209 = 3,3): relatively stable, surged, converged, rose substantially… Mở bài viết lại đề bằng từ của em; không có từ lặp quá mức.",
+     "LR2": "1 từ sai nghĩa (1 × 100 / 209 = 0,5): unidentified. Không có từ chung chung đáng kể. Văn phong học thuật, không có văn nói.",
+     "LR3": "6 cụm kết hợp từ chưa tự nhiên (6 × 100 / 209 = 2,9), tập trung ở thân bài 1.",
+     "LR4": "2 lỗi dạng từ (2 × 100 / 209 = 1,0): Australia, graduated. Tổng = 1 + 6 + 2 = 9; 9 × 100 / 209 = 4,3. 8 lỗi nhẹ, 1 lỗi vừa; tổng số lỗi từ vựng còn cao."
+    },
+    "sub_levels": {
+     "LR1": "competent",
+     "LR2": "proficient",
+     "LR3": "developing",
+     "LR4": "developing"
+    }
+   },
+   "GRA": {
+    "band": 5.0,
+    "comment": {
+     "KL": "Em dùng được nhiều câu phức, nhưng 5/9 câu còn lỗi ngữ pháp.",
+     "ĐM": "Có mệnh đề bổ nghĩa (who, which), mệnh đề tương phản (while, whereas) và động từ -ing (holding, reaching).",
+     "HC": "7 lỗi nhẹ: a + danh từ số nhiều (2 lần), chủ ngữ – động từ, dấu sở hữu ’ và “which” chưa rõ chỉ gì.",
+     "CT": "Soát từng câu theo ba điểm: a/an/the, số ít – số nhiều, dấu ’."
+    },
+    "sub_comments": {
+     "GRA1": "4/9 câu không lỗi (44%); lỗi tập trung ở a/an/the, số ít – số nhiều và dấu sở hữu. Chưa có loại lỗi lặp từ 3 lần; lỗi “a full-time jobs” lặp 2 lần.",
+     "GRA2": "Có ít nhất 5 loại cấu trúc: mệnh đề bổ nghĩa, tương phản, động từ -ing, so sánh, mệnh đề thời gian (before falling).",
+     "GRA3": "7/9 câu là câu phức (78%). 3/7 câu phức không lỗi (43%); các lỗi đã ghi ở GRA1.",
+     "GRA4": "Mức Minor: cả 7 lỗi đều sửa bằng một từ, không làm sai nghĩa câu."
+    },
+    "sub_levels": {
+     "GRA1": "developing",
+     "GRA2": "proficient",
+     "GRA3": "developing",
+     "GRA4": "competent"
+    }
+   }
+  },
+  "errors": [
+   {
+    "sub_code": "LR4",
+    "severity": "Minor",
+    "anchor": "an Australia university",
+    "correction": "Australian universities",
+    "explanation": "“Australia” là danh từ; đứng trước university cần tính từ Australian. Đề nói về sinh viên các trường đại học Úc nói chung, không phải một trường. Trước danh từ dùng tính từ chỉ quốc gia; giữ đúng phạm vi của đề."
+   },
+   {
+    "sub_code": "LR3",
+    "severity": "Minor",
+    "anchor": "Math fresh graduates",
+    "correction": "fresh Math graduates",
+    "explanation": "Math là danh từ bổ nghĩa nên phải đứng sát graduates; tính từ fresh đứng trước. Trật tự hiện tại đọc không tự nhiên. Xếp theo thứ tự: tính từ → danh từ bổ nghĩa → danh từ chính."
+   },
+   {
+    "sub_code": "GRA1",
+    "severity": "Minor",
+    "anchor": "a full-time jobs",
+    "correction": "full-time jobs",
+    "explanation": "Mạo từ a chỉ đi với danh từ số ít; jobs là số nhiều. Bỏ a trước danh từ số nhiều."
+   },
+   {
+    "sub_code": "LR2",
+    "severity": "Minor",
+    "anchor": "unidentified majors",
+    "correction": "other graduates",
+    "explanation": "“unidentified” nghĩa là chưa xác định được danh tính. Biểu đồ chỉ ghi Other Graduates, không nói ngành nào là “không xác định”. Gọi nhóm đúng như chú thích của biểu đồ."
+   },
+   {
+    "sub_code": "CC4",
+    "severity": "Moderate",
+    "anchor": "the rate after 8 years was nearly the same",
+    "correction": "their figure in 2012 returned to its 2004 level of about 65%",
+    "explanation": "Người đọc không biết “the rate” là của nhóm nào và “the same” là so với gì, nên phải quay lại biểu đồ để đoán. Gọi lại tên nhóm và nêu rõ mốc được so sánh."
+   },
+   {
+    "sub_code": "TA2",
+    "severity": "Moderate",
+    "anchor": "Additionally, there was a rise in the average salary for both categories.",
+    "correction": "Additionally, average salaries rose for both groups, with Math graduates earning more from 2008 onwards.",
+    "explanation": "Overview mới nêu lương tăng ở cả hai nhóm. Đặc điểm chính thứ hai của bảng là lương nhóm Math vượt lên từ 2008 chưa được nêu. Overview nêu xu hướng chung và nhóm dẫn đầu của từng biểu đồ (thêm ý)."
+   },
+   {
+    "sub_code": "CC1",
+    "severity": "Minor",
+    "anchor": "In 2004,",
+    "correction": "(thêm câu chủ đề) The employment rate of Math graduates changed little, while that of other graduates rose and fell sharply.",
+    "explanation": "Thân bài 1 đi thẳng vào số liệu năm 2004. Người đọc chưa biết đoạn này tả xu hướng gì trước khi gặp các con số. Mở thân bài bằng một câu nêu tên biểu đồ và xu hướng chính."
+   },
+   {
+    "sub_code": "LR4",
+    "severity": "Minor",
+    "anchor": "graduated",
+    "correction": "graduates",
+    "explanation": "“graduated” là động từ quá khứ; sau “80% of Math” cần danh từ graduates. Sau of + tên ngành dùng danh từ graduates."
+   },
+   {
+    "sub_code": "GRA1",
+    "severity": "Minor",
+    "anchor": "a full-time jobs",
+    "correction": "full-time jobs",
+    "explanation": "Lặp lại lỗi ở overview: a không đi với danh từ số nhiều jobs. Bỏ a trước danh từ số nhiều."
+   },
+   {
+    "sub_code": "TA3",
+    "severity": "Minor",
+    "anchor": "15% higher",
+    "correction": "15 percentage points higher",
+    "explanation": "80% và 65% chênh nhau 15 điểm phần trăm. “15% higher” có thể hiểu là cao hơn 15% của 65%, tức khoảng 75%. Chênh lệch giữa hai tỉ lệ phần trăm dùng percentage points."
+   },
+   {
+    "sub_code": "CC4",
+    "severity": "Minor",
+    "anchor": "other ones",
+    "correction": "other graduates",
+    "explanation": "“ones” thay cho graduates nhưng câu đã có nhiều danh từ, người đọc phải dừng lại để xác định. Gọi lại tên nhóm khi so sánh hai nhóm."
+   },
+   {
+    "sub_code": "LR3",
+    "severity": "Moderate",
+    "anchor": "the growth of Math graduates’ percentages was negligible",
+    "correction": "the figure for Math graduates rose only marginally, to about 82%",
+    "explanation": "“the growth of … percentages was negligible” ghép không tự nhiên; percentages số nhiều trong khi chỉ có một tỉ lệ. Câu cũng chưa có số liệu năm 2006. Dùng the figure for + nhóm + động từ xu hướng; thêm số liệu (thêm ý: 82%)."
+   },
+   {
+    "sub_code": "CC4",
+    "severity": "Minor",
+    "anchor": "the other one",
+    "correction": "that of other graduates",
+    "explanation": "“the other one” có thể hiểu là nhóm khác hoặc tỉ lệ khác; người đọc phải dừng lại để xác định. Dùng that of + tên nhóm."
+   },
+   {
+    "sub_code": "LR3",
+    "severity": "Minor",
+    "anchor": "its peak with",
+    "correction": "a peak of",
+    "explanation": "Cụm chuẩn là “surged to a peak of + số liệu”; không dùng with. Học theo cụm: reach / surge to a peak of."
+   },
+   {
+    "sub_code": "TA2",
+    "severity": "Moderate",
+    "anchor": "Two years later,",
+    "correction": "…, overtaking Math graduates.",
+    "explanation": "Năm 2006 nhóm khác (khoảng 87%) vượt nhóm Math (khoảng 82%). Đây là điểm giao nhau đáng so sánh nhưng bài chưa nêu. Ở điểm hai đường cắt nhau, viết rõ nhóm nào vượt nhóm nào (thêm ý)."
+   },
+   {
+    "sub_code": "LR3",
+    "severity": "Minor",
+    "anchor": "around roughly",
+    "correction": "around",
+    "explanation": "around và roughly cùng nghĩa “khoảng”; dùng cả hai là thừa. Chỉ dùng một từ chỉ mức xấp xỉ."
+   },
+   {
+    "sub_code": "LR3",
+    "severity": "Minor",
+    "anchor": "falling down",
+    "correction": "falling",
+    "explanation": "Khi miêu tả số liệu, fall đã có nghĩa giảm; down là thừa. Dùng fall / decline không kèm down."
+   },
+   {
+    "sub_code": "CC1",
+    "severity": "Minor",
+    "anchor": "Regarding the average salary,",
+    "correction": "Regarding salaries, both groups saw rising pay, but Math graduates pulled ahead from 2008.",
+    "explanation": "Câu mở thân bài 2 gọi tên nhóm nhưng chưa nêu xu hướng chung, rồi đi ngay vào số liệu. Câu chủ đề nêu tên biểu đồ + xu hướng + nhóm dẫn đầu (thêm ý)."
+   },
+   {
+    "sub_code": "GRA1",
+    "severity": "Minor",
+    "anchor": "the salary for both Math and other graduates were",
+    "correction": "the salaries for both Math and other graduates were",
+    "explanation": "Chủ ngữ “the salary” số ít nhưng động từ “were” số nhiều. Nói về lương của hai nhóm thì dùng salaries. Tìm chủ ngữ chính rồi chọn was/were cho khớp."
+   },
+   {
+    "sub_code": "TA3",
+    "severity": "Moderate",
+    "anchor": "From 2006 onward,",
+    "correction": "…, to $50,000 in 2008, before reaching $56,000 in 2012.",
+    "explanation": "Bài bỏ qua năm 2008, khi lương Math ($50,000) bắt đầu vượt nhóm khác ($45,000), và cả năm 2010. Người đọc không thấy khoảng cách xuất hiện từ khi nào. Mỗi điểm đổi chiều kèm năm và số liệu (thêm ý: $50,000 năm 2008)."
+   },
+   {
+    "sub_code": "CC4",
+    "severity": "Minor",
+    "anchor": "the salary of",
+    "correction": "the figure for",
+    "explanation": "“salary” xuất hiện lần thứ ba trong đoạn. Lặp nguyên danh từ làm câu nặng nề. Thay bằng the figure for + nhóm."
+   },
+   {
+    "sub_code": "GRA1",
+    "severity": "Minor",
+    "anchor": "employees’",
+    "correction": "employees",
+    "explanation": "Dấu ’ biến employees thành sở hữu cách nhưng phía sau không có danh từ; động từ rose cần chủ ngữ. Chỉ dùng dấu ’ khi có danh từ đi sau."
+   },
+   {
+    "sub_code": "TA2",
+    "severity": "Minor",
+    "anchor": "In the same period,",
+    "correction": "…, $5,000 less than those of Math graduates.",
+    "explanation": "Câu cuối so sánh hai nhóm bằng “to a lesser extent” nhưng chưa nói chênh bao nhiêu. Đoạn kết thúc mà chưa có con số so sánh. Kết đoạn bằng một câu so sánh có số chênh lệch (thêm ý)."
+   },
+   {
+    "sub_code": "GRA1",
+    "severity": "Minor",
+    "anchor": "others",
+    "correction": "other",
+    "explanation": "Trước danh từ graduates dùng từ hạn định other; others là đại từ, không đứng trước danh từ. other + danh từ số nhiều; others đứng một mình."
+   },
+   {
+    "sub_code": "GRA1",
+    "severity": "Minor",
+    "anchor": "graduates’",
+    "correction": "graduates’ salaries",
+    "explanation": "Sau sở hữu cách graduates’ cần danh từ; câu thiếu chủ ngữ thật của grew. Sau dấu ’ phải có danh từ."
+   },
+   {
+    "sub_code": "LR3",
+    "severity": "Minor",
+    "anchor": "at a lesser extent",
+    "correction": "to a lesser extent",
+    "explanation": "Cụm cố định là “to a lesser extent”; không dùng at. Học nguyên cụm to a lesser / greater extent."
+   },
+   {
+    "sub_code": "GRA1",
+    "severity": "Minor",
+    "anchor": "which finished",
+    "correction": "finishing",
+    "explanation": "“which” không có danh từ rõ ràng để bổ nghĩa (extent? graduates?). Dùng động từ -ing để nối kết quả cuối với vế trước."
+   }
+  ],
+  "error_count": 27,
+  "priority_criterion": "GRA",
+  "priority_sub": "GRA1",
+  "priority_override": null,
+  "split": null
+ },
+ {
+  "essay_id": "T1-HV2",
+  "task": 1,
+  "task_type": "Bar Chart",
+  "topic": "Kinh doanh & doanh số",
+  "prompt": "The chart below shows the percentage of a car manufacturer’s total sales in various regions from 2006 to 2010. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+  "chart": "charts/T1-HV2.png",
+  "essay": "The chart graph compares the proportion of a car manufacturer's total revenues across four regions, including South America, North America, Europe and Asia during a 5 - year period spanning from 2006 to 2010.\n \n Overall, it is apparent that South America, North America and Europe exhibited a decrease throughout the years, while Asia experienced an opposite trend. Europe initially maintained the dominant position, but Asia overtook it towards the end of the period.\n \n Regarding Europe and North America, Europe had the highest rate in the percentage of total earnings of a car manufacturer, with 34% in 2006.Having reached a peak of 38% in 2008, Europe then declined dramatically to 30% in the final year. Similarly, the rate of North America secured the second position, beginning at 30% which was equal to that of Europe's final percentage. This rate then experienced a significant fall before hitting a bottom of 9% in 2010 which accounts for a lowest among different regions.\n \n By contrast, Asia showed an upward pattern in the porportion of total sales of a manufacturer over the years. Starting at 25% in 2006, Asia’s sale rate then jumped to 50% which held the leading position by the period. Turning to the South America, this rate showed the lowest point of 11% in 2006 and record an overall stability despite with minor fluctuations",
+  "word_count": 209,
+  "overall_band": 5.0,
+  "criteria": {
+   "TR_TA": {
+    "band": 5.0,
+    "comment": {
+     "KL": "Bài mô tả đủ bốn khu vực và có overview nêu việc Asia vượt Europe.",
+     "ĐM": "Europe và North America có đủ mốc đầu, đỉnh/đáy và mốc cuối (Europe 34% → 38% → 30%; North America 30% → 9%).",
+     "HC": "Overview và thân bài nói sai xu hướng của South America; thân bài chưa nêu năm 2009 Asia vượt Europe.",
+     "CT": "Sửa câu overview và câu về South America theo đúng số liệu 11% → 5% → 11%."
+    },
+    "sub_comments": {
+     "TA1": "Bài viết thành đoạn văn, đúng hình thức báo cáo. 209 từ sau khi bỏ 13 từ chép nguyên đề (222 từ thô), đủ 150 từ. Thân bài mô tả đủ bốn khu vực, có mốc 2006 và 2010.",
+     "TA2": "Có overview riêng gồm hai câu. Overview nêu đủ hai đặc điểm chính: Asia tăng ngược chiều các khu vực khác, và Asia vượt Europe. Có so sánh North America với Europe; chưa nêu năm 2009, khi Asia vượt Europe.",
+     "TA3": "Europe, North America và Asia có số đầu, cuối; thiếu số cho năm Asia vượt Europe và mức thấp nhất của South America. Overview xếp South America vào nhóm giảm (thực tế 11% → 11%); thân bài gọi 11% là mức thấp nhất (thực tế 5% năm 2009). Sai ở xu hướng chính. Số liệu được nhóm theo xu hướng, hợp lý.",
+     "TA4": "Mọi thông tin đến từ biểu đồ; bài không nêu nguyên nhân hay ý kiến riêng."
+    },
+    "sub_levels": {
+     "TR_TA1": "proficient",
+     "TR_TA2": "competent",
+     "TR_TA3": "developing",
+     "TR_TA4": "proficient"
+    }
+   },
+   "CC": {
+    "band": 6.0,
+    "comment": {
+     "KL": "Bài có bốn đoạn rõ chức năng; thân bài chia theo nhóm giảm và nhóm tăng.",
+     "ĐM": "Mỗi khu vực đi theo tiến trình mốc đầu → đỉnh → mốc cuối, dễ theo dõi.",
+     "HC": "South America (ổn định) bị gộp vào đoạn Asia (tăng); “rate” lặp và “this rate” ở câu cuối chưa rõ chỉ gì.",
+     "CT": "Viết câu chủ đề nêu xu hướng chung cho đoạn 3, và tách rõ South America thành nhóm riêng."
+    },
+    "sub_comments": {
+     "CC1": "Overview hai câu đặt đoạn riêng, đúng quy tắc; đoạn 4 trộn Asia (tăng) với South America (ổn định). Câu mở đoạn 3 gọi tên hai khu vực nhưng chưa nêu điểm chung; câu mở đoạn 4 nêu rõ xu hướng của Asia.",
+     "CC2": "Mỗi khu vực đi theo thứ tự mốc đầu → diễn biến → mốc cuối, không nhảy ý.",
+     "CC3": "Từ nối dùng đúng quan hệ (Similarly, By contrast); 4/10 câu (40%) mở đầu bằng từ nối hoặc cụm mở đoạn. Có nhiều loại liên kết trong câu: while, which, before, including, beginning at.",
+     "CC4": "Dùng đúng “it” và “This rate”; “this rate” ở câu cuối chưa rõ chỉ khu vực nào. “rate” lặp 3 lần trong đoạn 3 (1 chỗ; 1 × 100 / 209 = 0,5)."
+    },
+    "sub_levels": {
+     "CC1": "average",
+     "CC2": "proficient",
+     "CC3": "competent",
+     "CC4": "competent"
+    }
+   },
+   "LR": {
+    "band": 5.0,
+    "comment": {
+     "KL": "Từ miêu tả xu hướng khá tốt, nhưng mở bài giữ nhiều chữ của đề và còn cụm chưa tự nhiên.",
+     "ĐM": "Dùng đúng maintained the dominant position, overtook, reached a peak of, declined dramatically, secured the second position.",
+     "HC": "Mở bài giữ nguyên 12/20 từ của câu đề (60%); 5 cụm kết hợp từ chưa tự nhiên (5 × 100 / 209 = 2,4); “rate” lặp 5 lần.",
+     "CT": "Viết lại mở bài bằng từ của em, rồi thay “rate” bằng “share” ở các câu thân bài."
+    },
+    "sub_comments": {
+     "LR1": "7 cụm miêu tả số liệu dùng đúng (7 × 100 / 209 = 3,3). Mở bài giữ nguyên 12/20 từ của câu đề (60%); “rate” xuất hiện 5 lần (5 × 100 / 209 = 2,4).",
+     "LR2": "Không có từ sai nghĩa. Không có từ chung chung đáng kể. Văn phong học thuật, không có văn nói.",
+     "LR3": "5 cụm kết hợp từ chưa tự nhiên (5 × 100 / 209 = 2,4), tập trung ở đoạn 3 và 4.",
+     "LR4": "1 lỗi chính tả (1 × 100 / 209 = 0,5): porportion. Tổng = 0 + 5 + 1 = 6; 6 × 100 / 209 = 2,9. Cả 6 lỗi đều nhẹ nhưng tổng số lỗi còn nhiều."
+    },
+    "sub_levels": {
+     "LR1": "developing",
+     "LR2": "proficient",
+     "LR3": "developing",
+     "LR4": "average"
+    }
+   },
+   "GRA": {
+    "band": 5.0,
+    "comment": {
+     "KL": "Em dùng nhiều câu phức (6/10 câu), nhưng 6/10 câu còn lỗi ngữ pháp hoặc dấu câu.",
+     "ĐM": "Cấu trúc rút gọn dùng đúng: “Having reached a peak of 38% in 2008, Europe then declined…”.",
+     "HC": "12 lỗi nhẹ; a/an/the sai 4 lần nên thành lỗi hệ thống; thiếu dấu phẩy trước which; câu cuối thiếu dấu chấm.",
+     "CT": "Soát a/an/the ở so sánh nhất, tên khu vực và danh từ đã nhắc; thêm dấu phẩy trước which."
+    },
+    "sub_comments": {
+     "GRA1": "4/10 câu không lỗi (40%). Lỗi a/an/the lặp 4 lần (an opposite, a lowest, a manufacturer, the South America): lỗi hệ thống.",
+     "GRA2": "Có ít nhất 5 loại cấu trúc: mệnh đề bổ nghĩa, tương phản (while), rút gọn (Having reached, Starting at), mệnh đề thời gian (before hitting), so sánh.",
+     "GRA3": "6/10 câu là câu phức (60%). 2/6 câu phức không lỗi (33%); các lỗi đã ghi ở GRA1.",
+     "GRA4": "Mức Moderate: 12 lỗi đều nhẹ, nhưng a/an/the lặp 4 lần nên tính thêm 1 lỗi vừa (1 × 100 / 209 = 0,5)."
+    },
+    "sub_levels": {
+     "GRA1": "developing",
+     "GRA2": "proficient",
+     "GRA3": "developing",
+     "GRA4": "average"
+    }
+   }
+  },
+  "errors": [
+   {
+    "sub_code": "LR3",
+    "severity": "Minor",
+    "anchor": "The chart graph",
+    "correction": "The bar chart",
+    "explanation": "“chart” và “graph” cùng nghĩa là biểu đồ; dùng cả hai là thừa. Biểu đồ này là biểu đồ cột. Gọi đúng tên dạng biểu đồ một lần."
+   },
+   {
+    "sub_code": "LR1",
+    "severity": "Minor",
+    "anchor": "of a car manufacturer's total revenues",
+    "correction": "of the company’s total revenues",
+    "explanation": "Mở bài giữ nguyên 12/20 từ của câu đề (60%), trong đó có cả chuỗi “of a car manufacturer’s total” và “from 2006 to 2010”. Đổi chủ ngữ, danh từ chính và cách nêu thời gian so với câu đề."
+   },
+   {
+    "sub_code": "TA3",
+    "severity": "Moderate",
+    "anchor": "South America, North America and Europe exhibited a decrease",
+    "correction": "North America and Europe saw their shares decrease … South America remained relatively stable",
+    "explanation": "South America bắt đầu và kết thúc ở 11%, không giảm. Overview gộp khu vực này vào nhóm giảm nên nói sai một xu hướng chính, và mâu thuẫn với câu cuối bài (“overall stability”). So mốc đầu và mốc cuối của từng khu vực trước khi xếp nhóm ở overview."
+   },
+   {
+    "sub_code": "GRA1",
+    "severity": "Minor",
+    "anchor": "an opposite trend",
+    "correction": "the opposite trend",
+    "explanation": "“opposite” ở đây chỉ xu hướng ngược lại với xu hướng vừa nêu, nên dùng the. Dùng the opposite trend khi đối chiếu với xu hướng đã nêu."
+   },
+   {
+    "sub_code": "CC1",
+    "severity": "Minor",
+    "anchor": "Regarding Europe and North America,",
+    "correction": "Regarding Europe and North America, both regions saw their shares fall after 2008.",
+    "explanation": "Câu mở đoạn gọi tên hai khu vực nhưng đi ngay vào số liệu của Europe, chưa nêu điểm chung của nhóm. Câu đầu đoạn nêu tên nhóm và xu hướng chung trước khi đưa số liệu (thêm ý)."
+   },
+   {
+    "sub_code": "LR3",
+    "severity": "Minor",
+    "anchor": "the highest rate in the percentage of total earnings",
+    "correction": "the largest share of total sales",
+    "explanation": "“rate in the percentage” lặp nghĩa; khi tả phần trăm doanh số, cách kết hợp tự nhiên là the largest share of. Dùng share cho phần trăm trên tổng."
+   },
+   {
+    "sub_code": "LR1",
+    "severity": "Minor",
+    "anchor": "the rate of North America",
+    "correction": "North America",
+    "explanation": "“rate” xuất hiện 5 lần trong bài (5 × 100 / 209 = 2,4) mà chưa có cách gọi thay thế. Chuẩn bị 2–3 cách gọi: share, proportion, figure."
+   },
+   {
+    "sub_code": "GRA1",
+    "severity": "Minor",
+    "anchor": "30% which",
+    "correction": "30%, which",
+    "explanation": "Mệnh đề which bổ sung thông tin cho con số đã xác định nên cần dấu phẩy phía trước. Thêm dấu phẩy trước which khi mệnh đề chỉ bổ sung thông tin."
+   },
+   {
+    "sub_code": "GRA1",
+    "severity": "Minor",
+    "anchor": "that of Europe's",
+    "correction": "Europe's",
+    "explanation": "“that of” và “Europe’s” cùng chỉ sở hữu; dùng cả hai là thừa. Chọn một: Europe’s final figure hoặc that of Europe in 2010."
+   },
+   {
+    "sub_code": "CC4",
+    "severity": "Minor",
+    "anchor": "This rate",
+    "correction": "Its share",
+    "explanation": "“rate” lặp lần thứ ba trong đoạn (1 chỗ; 1 × 100 / 209 = 0,5). Thay danh từ lặp bằng its share."
+   },
+   {
+    "sub_code": "LR3",
+    "severity": "Minor",
+    "anchor": "hitting a bottom of 9%",
+    "correction": "hitting a low of 9%",
+    "explanation": "Cặp chuẩn là “hit a low of” (đối xứng với “reach a peak of” em đã dùng đúng). Học theo cặp: reach a peak of / hit a low of."
+   },
+   {
+    "sub_code": "GRA1",
+    "severity": "Minor",
+    "anchor": "2010 which",
+    "correction": "2010, which",
+    "explanation": "Mệnh đề which bổ sung thông tin cần dấu phẩy phía trước. Thêm dấu phẩy trước which."
+   },
+   {
+    "sub_code": "GRA1",
+    "severity": "Minor",
+    "anchor": "accounts for",
+    "correction": "was",
+    "explanation": "Dữ liệu năm 2010 đã qua nên dùng quá khứ; “accounts for” (chiếm) không đi với “the lowest”. Dùng was + so sánh nhất."
+   },
+   {
+    "sub_code": "GRA1",
+    "severity": "Minor",
+    "anchor": "a lowest",
+    "correction": "the lowest",
+    "explanation": "So sánh nhất đi với the, không đi với a. the + so sánh nhất."
+   },
+   {
+    "sub_code": "LR4",
+    "severity": "Minor",
+    "anchor": "porportion",
+    "correction": "proportion",
+    "explanation": "Sai chính tả từ khóa của bài. Soát chính tả các từ khóa: proportion, percentage."
+   },
+   {
+    "sub_code": "GRA1",
+    "severity": "Minor",
+    "anchor": "of a manufacturer",
+    "correction": "of the manufacturer",
+    "explanation": "Hãng xe đã được nhắc từ mở bài nên dùng the. Danh từ đã nhắc trước dùng the."
+   },
+   {
+    "sub_code": "TA2",
+    "severity": "Moderate",
+    "anchor": "Starting at 25% in 2006,",
+    "correction": "…, rose to 42% in 2009, overtaking Europe (34%), …",
+    "explanation": "Năm 2009 Asia (42%) vượt Europe (34%) để dẫn đầu. Đây là điểm đổi thứ hạng quan trọng nhất nhưng thân bài chưa nêu năm và số liệu. Ở năm thứ hạng thay đổi, viết số liệu của cả hai khu vực (thêm ý)."
+   },
+   {
+    "sub_code": "LR3",
+    "severity": "Minor",
+    "anchor": "sale rate",
+    "correction": "share of sales",
+    "explanation": "“sale rate” không phải cách gọi phần trăm doanh số; dùng share of sales. Dùng share of sales."
+   },
+   {
+    "sub_code": "GRA1",
+    "severity": "Minor",
+    "anchor": "50% which held",
+    "correction": "50%, holding",
+    "explanation": "“which” đứng sau 50% nên đọc như bổ nghĩa cho con số, trong khi ý là Asia giữ vị trí dẫn đầu. Dùng động từ -ing để nói kết quả của chủ ngữ."
+   },
+   {
+    "sub_code": "LR3",
+    "severity": "Minor",
+    "anchor": "by the period",
+    "correction": "by the end of the period",
+    "explanation": "Cụm chỉ thời điểm cuối là “by the end of the period”. Học nguyên cụm by the end of the period."
+   },
+   {
+    "sub_code": "CC1",
+    "severity": "Minor",
+    "anchor": "Turning to",
+    "correction": "Turning to South America, its share recorded overall stability …",
+    "explanation": "South America ổn định nhưng nằm trong đoạn tả Asia tăng mạnh; một đoạn chứa hai nhóm khác xu hướng. Viết rõ South America là nhóm riêng (ổn định), hoặc đặt ở đoạn có cùng xu hướng."
+   },
+   {
+    "sub_code": "GRA1",
+    "severity": "Minor",
+    "anchor": "the South America",
+    "correction": "South America",
+    "explanation": "Tên châu lục, khu vực không dùng the. Bỏ the trước tên khu vực."
+   },
+   {
+    "sub_code": "CC4",
+    "severity": "Minor",
+    "anchor": "this rate",
+    "correction": "its share",
+    "explanation": "“this rate” chưa có danh từ nào trong câu để chỉ; người đọc phải đoán là tỉ lệ của South America. Gọi tên khu vực trước, rồi dùng its share."
+   },
+   {
+    "sub_code": "TA3",
+    "severity": "Moderate",
+    "anchor": "showed the lowest point of 11% in 2006",
+    "correction": "dipped from 11% in 2006 to a low of 5% in 2009",
+    "explanation": "11% là mức cao nhất của South America (2006 và 2010); mức thấp nhất là 5% năm 2009. Tìm đúng đỉnh và đáy của mỗi khu vực trên biểu đồ (thêm ý: 5% năm 2009)."
+   },
+   {
+    "sub_code": "GRA1",
+    "severity": "Minor",
+    "anchor": "record",
+    "correction": "recorded",
+    "explanation": "Động từ song song với “showed” phải cùng thì quá khứ. Hai động từ nối bằng and dùng cùng thì."
+   },
+   {
+    "sub_code": "GRA1",
+    "severity": "Minor",
+    "anchor": "despite with",
+    "correction": "despite",
+    "explanation": "despite đi trực tiếp với danh từ, không cần with. despite + danh từ."
+   },
+   {
+    "sub_code": "GRA1",
+    "severity": "Minor",
+    "anchor": "fluctuations",
+    "correction": "fluctuations.",
+    "explanation": "Câu cuối bài thiếu dấu chấm. Kết thúc mỗi câu bằng dấu chấm."
+   }
+  ],
+  "error_count": 27,
+  "priority_criterion": "TR_TA",
+  "priority_sub": "TR_TA3",
+  "priority_override": null,
+  "split": null
+ },
+ {
+  "essay_id": "T1-HV3",
+  "task": 1,
+  "task_type": "Table",
+  "topic": "Giáo dục & thi cử",
+  "prompt": "The table below shows the average band scores for students from 4 different countries taking the IELTS Test in 2009.",
+  "chart": "charts/T1-HV3.png",
+  "essay": "The table depicts the average IELTS scores received by students from various countries recorded in 2009.\n \n Overall, Germany had the highest overall score among 4 countries. In addition, their students also excelled in speaking skills in comparison with IELTS test takers in France, Vietnam, and Malaysia.\n \n Looking at the data of input skills, it can be seen that German students reached 6.8 in Listening, which was respectively 0.2 and 0.1 higher than both Vietnamese and French learners, and Malaysian ones. On the contrary, by standing at 6.4, Malaysian students beat Germany's by 0.1 in Reading, and made a 0.3 gap toward the other two countries where students scored 6.1 averagely.\n \n Turning to the productive skills, Germany outperformed France in both areas. German students scored 6.6 in Writing and 6.9 in Speaking, compared with 6.5 and 6.6 for their French counterparts, which meant that the gap was only 0.1 in Writing but widened to 0.3 in Speaking. By contrast, the picture for Vietnam and Malaysia was more mixed. Vietnamese test-takers performed better in Writing (6.2 against 6.0), whereas Malaysian students had a slight edge in Speaking, with 6.8 compared with 6.7. In terms of the Overall band, Germany was the highest performer at 6.7, while the other three countries trailed behind by between 0.2 and 0.4 points, with France at 6.5, Malaysia at 6.4 and Vietnam at 6.3.",
+  "word_count": 227,
+  "overall_band": 6.0,
+  "criteria": {
+   "TR_TA": {
+    "band": 6.0,
+    "comment": {
+     "KL": "Bài mô tả đủ bốn nước, năm cột điểm và có overview nêu nước dẫn đầu.",
+     "ĐM": "Đoạn 4 so sánh rất rõ, có số chênh lệch cụ thể (0.1 ở Writing, 0.3 ở Speaking).",
+     "HC": "Hai số chênh lệch ở Listening sai (0.2 và 0.1 thay vì 0.5 và 0.6); overview chưa nêu Speaking cao nhất ở cả bốn nước.",
+     "CT": "Tính lại chênh lệch Listening từ bảng, rồi thêm ý về Speaking vào overview."
+    },
+    "sub_comments": {
+     "TA1": "Bài viết thành đoạn văn, đúng hình thức báo cáo. 227 từ, đủ yêu cầu; dài hơn mức thường viết được trong 20 phút (trên 220 từ, chỉ lưu ý). Mô tả đủ bốn nước và năm cột điểm.",
+     "TA2": "Có overview riêng gồm hai câu. Overview nêu Germany cao nhất; câu thứ hai chỉ nói Germany giỏi Speaking, chưa nêu Speaking cao nhất ở cả bốn nước. So sánh đầy đủ và có số chênh lệch, nhất là ở đoạn 4.",
+     "TA3": "Mỗi ý có số liệu dẫn chứng phù hợp. 2/23 con số sai (9%): chênh lệch Listening là 0.5 và 0.6, không phải 0.2 và 0.1. Nhóm theo kỹ năng tiếp nhận và sản sinh, hợp lý.",
+     "TA4": "Mọi thông tin đến từ bảng; bài không nêu nguyên nhân hay ý kiến riêng."
+    },
+    "sub_levels": {
+     "TR_TA1": "proficient",
+     "TR_TA2": "competent",
+     "TR_TA3": "average",
+     "TR_TA4": "proficient"
+    }
+   },
+   "CC": {
+    "band": 6.0,
+    "comment": {
+     "KL": "Bài chia đoạn rõ: overview, kỹ năng tiếp nhận, kỹ năng sản sinh.",
+     "ĐM": "Liên kết trong câu đa dạng và đúng: which meant that, whereas, while, compared with.",
+     "HC": "6/10 câu mở đầu bằng từ nối hoặc cụm mở câu; “On the contrary” sai quan hệ; câu về Overall nằm cuối đoạn kỹ năng sản sinh.",
+     "CT": "Đổi On the contrary thành By contrast, và bớt cụm mở câu ở đoạn 3."
+    },
+    "sub_comments": {
+     "CC1": "Bốn đoạn đúng chức năng; overview hai câu tách đoạn riêng. Câu mở đoạn 4 gọi tên nhóm và nêu đặc điểm (Germany outperformed France); câu mở đoạn 3 đi ngay vào số liệu của Đức.",
+     "CC2": "Thứ tự trong đoạn hợp lý; 1 câu hơi lệch chỗ: câu về Overall ở cuối đoạn 4.",
+     "CC3": "6/10 câu (60%) mở đầu bằng từ nối hoặc cụm mở câu (In addition, Looking at, On the contrary, Turning to, By contrast, In terms of); “On the contrary” sai quan hệ. Có ít nhất 5 loại liên kết trong câu: which, whereas, while, compared with, where.",
+     "CC4": "Dùng đúng ones, their French counterparts, the other two countries; “Germany’s” thiếu danh từ phía sau. “students” lặp 3 lần trong đoạn 3 (1 chỗ; 1 × 100 / 227 = 0,4), xem LR1 Lỗi 1."
+    },
+    "sub_levels": {
+     "CC1": "competent",
+     "CC2": "proficient",
+     "CC3": "average",
+     "CC4": "competent"
+    }
+   },
+   "LR": {
+    "band": 7.0,
+    "comment": {
+     "KL": "Vốn từ so sánh phong phú, dùng tự nhiên, nhất là ở đoạn 4.",
+     "ĐM": "Dùng đúng outperformed, counterparts, had a slight edge, trailed behind, the picture … was more mixed.",
+     "HC": "2 từ sai nghĩa (input skills, averagely), 1 cụm không tự nhiên (made a 0.3 gap toward); “students” lặp 7 lần.",
+     "CT": "Thay 3 từ, cụm ở đoạn 3, rồi luân phiên learners, test-takers, candidates thay cho students."
+    },
+    "sub_comments": {
+     "LR1": "9 cụm tốt (9 × 100 / 227 = 4,0) nhưng tập trung ở đoạn 4; đoạn 3 có dưới 2 cụm. “students” xuất hiện 7 lần (7 × 100 / 227 = 3,1).",
+     "LR2": "2 từ sai nghĩa (2 × 100 / 227 = 0,9): input skills, averagely. Không có từ chung chung đáng kể. Văn phong học thuật.",
+     "LR3": "1 cụm không tự nhiên (1 × 100 / 227 = 0,4): made a 0.3 gap toward.",
+     "LR4": "Không có lỗi chính tả hay dạng từ. Tổng = 2 + 1 + 0 = 3; 3 × 100 / 227 = 1,3; cả 3 lỗi đều nhẹ."
+    },
+    "sub_levels": {
+     "LR1": "competent",
+     "LR2": "competent",
+     "LR3": "proficient",
+     "LR4": "proficient"
+    }
+   },
+   "GRA": {
+    "band": 6.0,
+    "comment": {
+     "KL": "Em kiểm soát ngữ pháp khá tốt: 7/10 câu không lỗi, 6/10 câu là câu phức.",
+     "ĐM": "Câu phức dài dùng đúng: “…, which meant that the gap was only 0.1 in Writing but widened to 0.3 in Speaking.”",
+     "HC": "Câu dùng respectively ở đoạn 3 rối cấu trúc, người đọc không biết số nào đi với nhóm nào.",
+     "CT": "Viết lại câu respectively thành hai vế, mỗi vế một số chênh lệch."
+    },
+    "sub_comments": {
+     "GRA1": "7/10 câu không lỗi (70%); 3 câu có lỗi. Không có loại lỗi lặp từ 3 lần.",
+     "GRA2": "Có ít nhất 5 loại cấu trúc: mệnh đề bổ nghĩa (which), tương phản (whereas, while), mệnh đề danh từ (that the gap…), so sánh, rút gọn (received, standing).",
+     "GRA3": "6/10 câu là câu phức (60%). 4/6 câu phức không lỗi (67%); các lỗi đã ghi ở GRA1.",
+     "GRA4": "Mức Moderate: 1 lỗi vừa (respectively) buộc người đọc đọc lại (1 × 100 / 227 = 0,4); 2 lỗi còn lại nhẹ."
+    },
+    "sub_levels": {
+     "GRA1": "competent",
+     "GRA2": "proficient",
+     "GRA3": "average",
+     "GRA4": "average"
+    }
+   }
+  },
+  "errors": [
+   {
+    "sub_code": "TA2",
+    "severity": "Moderate",
+    "anchor": "Overall, Germany had the highest overall score",
+    "correction": "Overall, Germany had the highest overall score among the four countries, and Speaking was the strongest skill in every country.",
+    "explanation": "Overview mới nêu một đặc điểm chính (Germany cao nhất). Đặc điểm chung thứ hai của bảng là Speaking cao nhất ở cả bốn nước (6.6–6.9) chưa được nêu; câu sau chỉ nói riêng Germany. Overview nêu nước dẫn đầu và kỹ năng mạnh nhất của cả bảng (thêm ý)."
+   },
+   {
+    "sub_code": "GRA1",
+    "severity": "Minor",
+    "anchor": "among 4 countries",
+    "correction": "among the four countries",
+    "explanation": "Bốn nước đã xác định trong bảng nên cần the; số nhỏ trong văn viết nên viết bằng chữ. Dùng the + số đếm khi nói nhóm đã biết."
+   },
+   {
+    "sub_code": "LR2",
+    "severity": "Minor",
+    "anchor": "input skills",
+    "correction": "receptive skills",
+    "explanation": "“input skills” không phải cách gọi thông dụng; Listening và Reading là receptive skills, tương ứng với productive skills em dùng ở đoạn sau. Dùng cặp receptive / productive skills."
+   },
+   {
+    "sub_code": "CC1",
+    "severity": "Minor",
+    "anchor": "it can be seen that",
+    "correction": "In the receptive skills, Germany led in Listening, while Malaysia came first in Reading.",
+    "explanation": "Câu mở đoạn đi ngay vào số liệu của Đức; chưa nêu điểm chung của hai kỹ năng tiếp nhận. Mở đoạn bằng câu nêu nước dẫn đầu ở từng kỹ năng của nhóm (thêm ý)."
+   },
+   {
+    "sub_code": "GRA1",
+    "severity": "Moderate",
+    "anchor": "respectively",
+    "correction": "(viết lại) which was 0.5 points higher than French and Vietnamese learners and 0.6 higher than Malaysian ones",
+    "explanation": "“respectively” cần hai danh sách cùng thứ tự; ở đây hai con số đi với ba nhóm (“both Vietnamese and French …, and Malaysian ones”), người đọc phải đọc lại để đoán số nào đi với nhóm nào. Viết mỗi chênh lệch ngay cạnh nhóm của nó; bỏ respectively."
+   },
+   {
+    "sub_code": "TA3",
+    "severity": "Moderate",
+    "anchor": "0.2 and 0.1",
+    "correction": "0.5 and 0.6",
+    "explanation": "Listening: Đức 6.8, Pháp và Việt Nam 6.3, Malaysia 6.2. Chênh lệch là 0.5 và 0.6, không phải 0.2 và 0.1. Viết phép trừ ra nháp trước khi đưa số chênh lệch vào bài."
+   },
+   {
+    "sub_code": "CC3",
+    "severity": "Moderate",
+    "anchor": "On the contrary",
+    "correction": "By contrast",
+    "explanation": "“On the contrary” dùng để bác bỏ ý vừa nêu; ở đây em chỉ chuyển sang so sánh kỹ năng khác, nên dùng By contrast / In contrast. So sánh dùng By contrast; bác bỏ mới dùng On the contrary."
+   },
+   {
+    "sub_code": "GRA1",
+    "severity": "Minor",
+    "anchor": "by standing",
+    "correction": "standing",
+    "explanation": "“by + V-ing” nghĩa là “bằng cách”; ở đây chỉ nêu mức điểm nên dùng cụm -ing không có by. Bỏ by trước V-ing chỉ hoàn cảnh."
+   },
+   {
+    "sub_code": "CC4",
+    "severity": "Minor",
+    "anchor": "Germany's",
+    "correction": "German test-takers",
+    "explanation": "“Germany’s” thiếu danh từ phía sau; người đọc phải tự hiểu là học sinh Đức. Sau sở hữu cách phải có danh từ, hoặc gọi lại nhóm: German test-takers."
+   },
+   {
+    "sub_code": "LR3",
+    "severity": "Minor",
+    "anchor": "made a 0.3 gap toward",
+    "correction": "were 0.3 ahead of",
+    "explanation": "“make a gap toward” không phải cách kết hợp thông dụng. Dùng be + số + ahead of / behind."
+   },
+   {
+    "sub_code": "LR1",
+    "severity": "Minor",
+    "anchor": "where students",
+    "correction": "where candidates",
+    "explanation": "“students” xuất hiện 7 lần trong bài (7 × 100 / 227 = 3,1); em đã có learners, test-takers, counterparts nhưng chưa dùng đều. Luân phiên students, learners, test-takers, candidates."
+   },
+   {
+    "sub_code": "LR2",
+    "severity": "Minor",
+    "anchor": "averagely",
+    "correction": "on average",
+    "explanation": "“averagely” nghĩa là ở mức xoàng, không phải “tính trung bình”. Dùng on average."
+   },
+   {
+    "sub_code": "CC2",
+    "severity": "Minor",
+    "anchor": "In terms of the Overall band,",
+    "correction": "(tách thành đoạn riêng, hoặc đưa ý chính lên overview)",
+    "explanation": "Điểm Overall là một nhóm riêng nhưng nằm cuối đoạn tả kỹ năng sản sinh; câu hơi lệch chỗ. Đặt mỗi nhóm số liệu vào đúng đoạn của nó."
+   }
+  ],
+  "error_count": 13,
+  "priority_criterion": "TR_TA",
+  "priority_sub": "TR_TA3",
+  "priority_override": null,
+  "split": null
+ },
+ {
+  "essay_id": "T1-HV4",
+  "task": 1,
+  "task_type": "Pie Chart",
+  "topic": "Dân số",
+  "prompt": "The charts below give information on the ages of the populations of Yemen and Italy in 2000 and projections for 2050.",
+  "chart": "charts/T1-HV4.png",
+  "essay": "The pie charts delineate the shift in age population structure of two countries Yemen and Italy. The given information recorded from different ages and categorized across 3 domains in 2000, besides, it also gave projections for the year 2050.\n \n Overall, It is evident that the decrease in the rate of birth showing a downward trend at the age of 0-14 has appeared in both countries until 2050. Elderly, conversely, has a little increase in the shares. Furthermore, it can be seen that both countries have a big change in citizens adult in 2050.\n \n Firstly, a half of population in Yemen were adolescents in 2000 and only 3.6 per cent of population were senior citizens. Likewise, at this point, Italy only has nearly 15 per cent of population (14.1%) and approximate 24 per cent of population were elderly. While it may be true that Italy has a greater working-age population than Yemen at the gap between the 20-21 century.\n \n Subsequently, Having the potential working-age in the past, Yemen is predicted to has more than a half of population (57.3%) at the age of 15-59 in 2050. Italy, in the other hand, is predicted to experience a decrease in median age, down to 46.2 per cent, at this point. As the consequence, the low rate of birth in Italy in 2000 is predicted to give a financial burden on the youngster with a huge proportion of the elderly (42.3%) in 2050.",
+  "word_count": 239,
+  "overall_band": 5.0,
+  "criteria": {
+   "TR_TA": {
+    "band": 5.0,
+    "comment": {
+     "KL": "Bài nhìn chung trả lời đề và có overview, nhưng có chỗ sai số liệu và nhiều suy luận ngoài biểu đồ.",
+     "ĐM": "Nêu đúng nhiều số liệu quan trọng: 3.6%, 57.3%, 46.2%, 42.3%.",
+     "HC": "Overview gọi mức tăng của nhóm cao tuổi là “a little” (Italy 24.1% → 42.3%); hai câu về tỉ lệ sinh và gánh nặng tài chính không có trên biểu đồ.",
+     "CT": "Bỏ các ý về tỉ lệ sinh và gánh nặng tài chính, thay bằng số liệu còn thiếu của Yemen năm 2050."
+    },
+    "sub_comments": {
+     "TA1": "Bài viết thành đoạn văn, đúng hình thức báo cáo. 239 từ, đủ yêu cầu; dài hơn mức thường viết được trong 20 phút (trên 220 từ, chỉ lưu ý). Nhóm 0-14 và trên 60 của Yemen năm 2050 chỉ được nhắc chung ở overview, chưa có ở thân bài.",
+     "TA2": "Có overview riêng. Overview nêu xu hướng chung chung (“a big change”), chưa nêu Yemen trẻ hơn Italy và Italy già hóa mạnh. Có so sánh năm 2000 (Italy nhiều người tuổi lao động hơn); chưa so sánh hai nước năm 2050.",
+     "TA3": "Phần lớn ý có số liệu; thiếu số cho nhóm 0-14 và trên 60 của Yemen năm 2050. Overview gọi mức tăng của nhóm cao tuổi là “a little” (Italy gần gấp đôi), sai ở xu hướng chính; 1/7 con số sai (14.1% → 14.3%). Mỗi năm một đoạn nên thay đổi của từng nước bị tách ra hai nơi; vẫn đọc được.",
+     "TA4": "2 câu ngoài biểu đồ: tỉ lệ sinh (overview) và gánh nặng tài chính (câu cuối)."
+    },
+    "sub_levels": {
+     "TR_TA1": "average",
+     "TR_TA2": "average",
+     "TR_TA3": "developing",
+     "TR_TA4": "developing"
+    }
+   },
+   "CC": {
+    "band": 6.0,
+    "comment": {
+     "KL": "Bài có bốn đoạn đúng chức năng; thân bài chia theo năm 2000 và 2050.",
+     "ĐM": "Overview được tách đoạn riêng và đặt ngay sau mở bài.",
+     "HC": "Hai thân bài đi thẳng vào số liệu, không có câu chủ đề; Likewise và Subsequently dùng sai quan hệ.",
+     "CT": "Thêm câu chủ đề cho hai thân bài và đổi Likewise thành By contrast."
+    },
+    "sub_comments": {
+     "CC1": "Bốn đoạn đúng chức năng; chia thân bài theo mốc thời gian là hợp lệ. Cả hai thân bài mở bằng số liệu, chưa có câu chủ đề.",
+     "CC2": "Thứ tự trong đoạn hợp lý, đi từ năm 2000 sang 2050.",
+     "CC3": "2 từ nối sai quan hệ (Likewise, Subsequently: 4 chỗ; 4/11 = 36%); khung Firstly … Subsequently. Có 1–2 loại liên kết trong câu (conversely, with …).",
+     "CC4": "Dùng đúng it và “at this point” để chỉ mốc thời gian; có 2 loại cách chỉ đối tượng. “population” lặp 5 lần trong đoạn 3 (1 chỗ; 1 × 100 / 239 = 0,4), xem LR1 Lỗi 1."
+    },
+    "sub_levels": {
+     "CC1": "average",
+     "CC2": "proficient",
+     "CC3": "average",
+     "CC4": "competent"
+    }
+   },
+   "LR": {
+    "band": 5.0,
+    "comment": {
+     "KL": "Có thử từ học thuật, nhưng nhiều cụm sai cách kết hợp và vài từ sai nghĩa.",
+     "ĐM": "Dùng đúng delineate, senior citizens, working-age population, a huge proportion of the elderly.",
+     "HC": "11 lỗi từ vựng (11 × 100 / 239 = 4,6); “median age” làm sai nghĩa câu; 7 cụm kết hợp từ chưa tự nhiên.",
+     "CT": "Sửa “median age” và các cụm cố định (on the other hand, as a result, at the turn of the century) trước."
+    },
+    "sub_comments": {
+     "LR1": "6 cụm tốt (6 × 100 / 239 = 2,5): delineate, senior citizens, working-age population… “population” xuất hiện 7 lần (7 × 100 / 239 = 2,9).",
+     "LR2": "3 từ sai nghĩa (3 × 100 / 239 = 1,3): domains, adolescents, median age. 1 cụm chung chung (a big change). Văn phong học thuật.",
+     "LR3": "7 cụm kết hợp từ chưa tự nhiên (7 × 100 / 239 = 2,9).",
+     "LR4": "1 lỗi dạng từ (1 × 100 / 239 = 0,4): approximate. Tổng = 3 + 7 + 1 = 11; 11 × 100 / 239 = 4,6; 10 lỗi nhẹ, 1 lỗi vừa (median age). Tổng số lỗi còn cao."
+    },
+    "sub_levels": {
+     "LR1": "competent",
+     "LR2": "competent",
+     "LR3": "developing",
+     "LR4": "developing"
+    }
+   },
+   "GRA": {
+    "band": 4.0,
+    "comment": {
+     "KL": "Em có thử câu phức (5/11 câu), nhưng chỉ 1/11 câu không lỗi ngữ pháp.",
+     "ĐM": "Bị động dùng đúng: “Italy … is predicted to experience a decrease…”.",
+     "HC": "3 lỗi nặng: câu 2 thiếu động từ chính, câu While không có mệnh đề chính, cụm Having… không rõ nghĩa; population thiếu the lặp 5 lần.",
+     "CT": "Viết lại 3 câu lỗi nặng trước, mỗi câu một chủ ngữ và một động từ chính."
+    },
+    "sub_comments": {
+     "GRA1": "1/11 câu không lỗi (9%). Lỗi hệ thống: population thiếu the/its lặp 5 lần.",
+     "GRA2": "3 loại cấu trúc dùng đúng: bị động (is predicted to), mệnh đề danh từ (it is evident that), so sánh (greater … than).",
+     "GRA3": "5/11 câu là câu phức (45%). 0/5 câu phức không lỗi (0%); các lỗi đã ghi ở GRA1.",
+     "GRA4": "Mức Severe: 3 lỗi nặng (GRA1 Lỗi 2, 11, 12) cản trở việc hiểu; thêm 2 lỗi vừa (has appeared … until, population thiếu the lặp 5 lần)."
+    },
+    "sub_levels": {
+     "GRA1": "developing",
+     "GRA2": "competent",
+     "GRA3": "developing",
+     "GRA4": "developing"
+    }
+   }
+  },
+  "errors": [
+   {
+    "sub_code": "LR3",
+    "severity": "Minor",
+    "anchor": "age population structure",
+    "correction": "age structure of the populations",
+    "explanation": "“age population structure” xếp sai trật tự; cụm chuẩn là the age structure of a population. Học nguyên cụm the age structure of the population."
+   },
+   {
+    "sub_code": "GRA1",
+    "severity": "Minor",
+    "anchor": "two countries Yemen and Italy",
+    "correction": "two countries, Yemen and Italy",
+    "explanation": "Phần nêu tên hai nước giải thích cho “two countries” nên cần dấu phẩy phía trước. Thêm dấu phẩy trước phần nêu tên cụ thể."
+   },
+   {
+    "sub_code": "LR2",
+    "severity": "Minor",
+    "anchor": "domains",
+    "correction": "age groups",
+    "explanation": "“domains” nghĩa là lĩnh vực; biểu đồ chia theo nhóm tuổi. Gọi đúng như chú thích biểu đồ: age groups."
+   },
+   {
+    "sub_code": "GRA1",
+    "severity": "Severe",
+    "anchor": "besides, it also gave",
+    "correction": "(viết lại cả câu) The data are divided into three age groups for 2000, with projections for 2050.",
+    "explanation": "Vế đầu không có động từ chính (“recorded”, “categorized” chỉ là phân từ), rồi nối thêm vế mới chỉ bằng dấu phẩy. Người đọc không xác định được câu chính. Viết lại thành một câu có một chủ ngữ và một động từ chính."
+   },
+   {
+    "sub_code": "GRA1",
+    "severity": "Minor",
+    "anchor": "Overall, It",
+    "correction": "Overall, it",
+    "explanation": "Sau dấu phẩy không viết hoa. Chỉ viết hoa chữ đầu câu."
+   },
+   {
+    "sub_code": "TA4",
+    "severity": "Moderate",
+    "anchor": "the decrease in the rate of birth",
+    "correction": "the share of children aged 0-14",
+    "explanation": "Biểu đồ cho tỉ lệ nhóm 0-14 tuổi, không cho tỉ lệ sinh. Nói về tỉ lệ sinh là suy luận ngoài biểu đồ. Gọi đúng đại lượng trên biểu đồ."
+   },
+   {
+    "sub_code": "GRA1",
+    "severity": "Moderate",
+    "anchor": "has appeared in both countries until 2050",
+    "correction": "is expected to fall in both countries by 2050",
+    "explanation": "Hiện tại hoàn thành không đi với “until 2050” (thời điểm tương lai); phải đổi cấu trúc động từ. Năm dự báo dùng is expected / predicted to + động từ."
+   },
+   {
+    "sub_code": "GRA1",
+    "severity": "Minor",
+    "anchor": "Elderly,",
+    "correction": "The share of the elderly,",
+    "explanation": "“elderly” là tính từ; nói về nhóm người cần the elderly, và ở đây nói về tỉ trọng nên cần the share of. the elderly = người cao tuổi; the share of the elderly = tỉ trọng người cao tuổi."
+   },
+   {
+    "sub_code": "TA3",
+    "severity": "Moderate",
+    "anchor": "conversely,",
+    "correction": "The share of the elderly, conversely, is projected to rise in both countries, dramatically so in Italy.",
+    "explanation": "Ở Italy nhóm trên 60 tuổi tăng từ 24.1% lên 42.3%, gần gấp đôi; “a little increase” nói sai mức thay đổi của một xu hướng chính. Tính mức thay đổi trước khi chọn từ chỉ mức độ (thêm ý)."
+   },
+   {
+    "sub_code": "LR3",
+    "severity": "Minor",
+    "anchor": "has a little increase in the shares",
+    "correction": "is projected to rise",
+    "explanation": "“have an increase in the shares” không tự nhiên; dùng động từ rise. Dùng động từ xu hướng thay cho have + danh từ."
+   },
+   {
+    "sub_code": "TA2",
+    "severity": "Moderate",
+    "anchor": "Furthermore,",
+    "correction": "Furthermore, Yemen is expected to keep a much younger population than Italy, where the elderly will almost equal the working-age group by 2050.",
+    "explanation": "Overview chưa nêu đặc điểm chính thứ hai: Yemen trẻ hơn Italy, và năm 2050 người cao tuổi ở Italy gần bằng nhóm lao động. Overview nêu xu hướng chung và khác biệt lớn nhất giữa hai nước (thêm ý)."
+   },
+   {
+    "sub_code": "GRA1",
+    "severity": "Minor",
+    "anchor": "both countries have",
+    "correction": "the working-age population is predicted to",
+    "explanation": "Năm 2050 là dự báo, không dùng hiện tại đơn. Năm dự báo dùng is predicted to / will."
+   },
+   {
+    "sub_code": "LR2",
+    "severity": "Minor",
+    "anchor": "a big change",
+    "correction": "change markedly, rising in Yemen but falling in Italy",
+    "explanation": "“a big change” chung chung, không cho biết tăng hay giảm; ở đây hai nước đi ngược chiều. Thay từ chung chung bằng động từ có hướng (rise, fall)."
+   },
+   {
+    "sub_code": "LR3",
+    "severity": "Minor",
+    "anchor": "citizens adult",
+    "correction": "working-age population",
+    "explanation": "Tính từ phải đứng trước danh từ; với nhóm 15-59 cách gọi chuẩn là working-age population. Dùng working-age population cho nhóm 15-59."
+   },
+   {
+    "sub_code": "CC1",
+    "severity": "Minor",
+    "anchor": "Firstly,",
+    "correction": "In 2000, Yemen had a much younger population than Italy.",
+    "explanation": "Cả hai thân bài đi thẳng vào số liệu (Firstly…, Subsequently…), chưa có câu chủ đề nêu đặc điểm của năm được tả. Mở mỗi thân bài bằng một câu so sánh chung hai nước ở năm đó (thêm ý)."
+   },
+   {
+    "sub_code": "GRA1",
+    "severity": "Minor",
+    "anchor": "a half of population",
+    "correction": "half of the population",
+    "explanation": "“half of” không đi với a; population đã xác định (của Yemen) cần the. half of the + danh từ."
+   },
+   {
+    "sub_code": "LR2",
+    "severity": "Minor",
+    "anchor": "adolescents",
+    "correction": "children",
+    "explanation": "“adolescents” là thanh thiếu niên (khoảng 10–19 tuổi), không khớp nhóm 0-14. Gọi nhóm 0-14 là children."
+   },
+   {
+    "sub_code": "GRA1",
+    "severity": "Minor",
+    "anchor": "of population were senior",
+    "correction": "of the population were senior",
+    "explanation": "population đã xác định nên cần the. Thêm the trước population."
+   },
+   {
+    "sub_code": "CC3",
+    "severity": "Moderate",
+    "anchor": "Likewise,",
+    "correction": "By contrast,",
+    "explanation": "Italy có rất ít trẻ em, ngược với Yemen; “Likewise” báo hiệu ý giống nhau nên sai quan hệ. Hai ý khác nhau dùng By contrast / Whereas."
+   },
+   {
+    "sub_code": "GRA1",
+    "severity": "Minor",
+    "anchor": "Italy only has",
+    "correction": "Italy only had",
+    "explanation": "Năm 2000 đã qua nên dùng quá khứ. Năm đã qua dùng quá khứ."
+   },
+   {
+    "sub_code": "TA3",
+    "severity": "Moderate",
+    "anchor": "nearly 15 per cent of population (14.1%)",
+    "correction": "14.3 per cent of its population aged 0-14",
+    "explanation": "Biểu đồ ghi 14.3%, không phải 14.1%. Câu cũng chưa nói 15% này thuộc nhóm tuổi nào. Chép số từ biểu đồ và luôn kèm tên nhóm tuổi."
+   },
+   {
+    "sub_code": "LR4",
+    "severity": "Minor",
+    "anchor": "approximate",
+    "correction": "approximately",
+    "explanation": "“approximate” là tính từ; bổ nghĩa cho con số cần trạng từ approximately. Trước con số dùng approximately."
+   },
+   {
+    "sub_code": "GRA1",
+    "severity": "Minor",
+    "anchor": "of population were elderly",
+    "correction": "of the population were elderly",
+    "explanation": "Lặp lỗi thiếu the trước population. Thêm the trước population."
+   },
+   {
+    "sub_code": "GRA1",
+    "severity": "Severe",
+    "anchor": "While it may be true that",
+    "correction": "(viết lại) Italy also had a larger working-age group than Yemen …",
+    "explanation": "Câu chỉ có mệnh đề phụ bắt đầu bằng While, không có mệnh đề chính; người đọc chờ vế sau mà không có. Câu bắt đầu bằng While phải có vế chính sau dấu phẩy, hoặc bỏ While."
+   },
+   {
+    "sub_code": "LR1",
+    "severity": "Minor",
+    "anchor": "a greater working-age population",
+    "correction": "a larger working-age group",
+    "explanation": "“population” xuất hiện 7 lần trong bài (7 × 100 / 239 = 2,9) mà ít khi thay. Luân phiên population, residents, its people, group."
+   },
+   {
+    "sub_code": "LR3",
+    "severity": "Minor",
+    "anchor": "at the gap between the 20-21 century",
+    "correction": "at the turn of the century",
+    "explanation": "Cụm chuẩn để nói khoảng năm 2000 là “at the turn of the century”. Học nguyên cụm at the turn of the century."
+   },
+   {
+    "sub_code": "CC3",
+    "severity": "Moderate",
+    "anchor": "Subsequently,",
+    "correction": "By 2050,",
+    "explanation": "“Subsequently” chỉ việc xảy ra sau một việc khác; ở đây em chuyển sang năm 2050. Cặp Firstly … Subsequently cũng là khung máy móc. Thay khung Firstly/Subsequently bằng mốc thời gian."
+   },
+   {
+    "sub_code": "GRA1",
+    "severity": "Severe",
+    "anchor": "Having the potential working-age in the past,",
+    "correction": "(bỏ cụm này)",
+    "explanation": "Cụm không rõ nghĩa (“có tiềm năng tuổi lao động trong quá khứ”?) và viết hoa Having giữa câu; người đọc không đoán được ý. Bỏ cụm, hoặc viết lại thành câu có số liệu năm 2000."
+   },
+   {
+    "sub_code": "TA1",
+    "severity": "Moderate",
+    "anchor": "Yemen is predicted",
+    "correction": "…, while its share of children will fall to 37.0% and that of the elderly will rise slightly to 5.7%.",
+    "explanation": "Thân bài chỉ nêu nhóm 15-59 của Yemen năm 2050; nhóm 0-14 (37.0%) và trên 60 (5.7%) chỉ được nhắc chung ở overview. Mô tả đủ ba nhóm tuổi của mỗi biểu đồ ở thân bài (thêm ý)."
+   },
+   {
+    "sub_code": "GRA1",
+    "severity": "Minor",
+    "anchor": "to has",
+    "correction": "to have",
+    "explanation": "Sau to dùng động từ nguyên mẫu. to + động từ nguyên mẫu."
+   },
+   {
+    "sub_code": "GRA1",
+    "severity": "Minor",
+    "anchor": "a half of population",
+    "correction": "half of its population",
+    "explanation": "Lặp lỗi a half of và thiếu its/the trước population. half of its + danh từ."
+   },
+   {
+    "sub_code": "LR3",
+    "severity": "Minor",
+    "anchor": "in the other hand",
+    "correction": "on the other hand",
+    "explanation": "Cụm cố định là “on the other hand”. Học nguyên cụm on the other hand."
+   },
+   {
+    "sub_code": "LR2",
+    "severity": "Moderate",
+    "anchor": "median age",
+    "correction": "its working-age population",
+    "explanation": "“median age” là tuổi trung vị, khác với tỉ lệ nhóm 15-59. Con số 46.2 per cent phía sau cho thấy em muốn nói nhóm tuổi lao động. Dùng working-age population cho nhóm 15-59."
+   },
+   {
+    "sub_code": "TA2",
+    "severity": "Minor",
+    "anchor": "down to 46.2 per cent,",
+    "correction": "…, down to 46.2 per cent, about 11 percentage points lower than Yemen.",
+    "explanation": "Năm 2050 hai nước đi ngược chiều ở nhóm lao động (Yemen 57.3%, Italy 46.2%) và chênh rất xa ở nhóm cao tuổi (5.7% và 42.3%), nhưng bài chưa so sánh trực tiếp. Kết đoạn 2050 bằng một câu so sánh hai nước có số chênh lệch (thêm ý)."
+   },
+   {
+    "sub_code": "LR3",
+    "severity": "Minor",
+    "anchor": "As the consequence",
+    "correction": "As a result",
+    "explanation": "Cụm cố định là “As a result” hoặc “As a consequence”. Học nguyên cụm As a result."
+   },
+   {
+    "sub_code": "TA4",
+    "severity": "Moderate",
+    "anchor": "the low rate of birth in Italy in 2000",
+    "correction": "Italy is projected to have a large elderly population (42.3%) by 2050",
+    "explanation": "Biểu đồ không cho tỉ lệ sinh và không nói đến gánh nặng tài chính; câu là suy luận ngoài biểu đồ. Thay suy luận bằng một so sánh có số liệu trên biểu đồ."
+   },
+   {
+    "sub_code": "LR3",
+    "severity": "Minor",
+    "anchor": "give a financial burden on",
+    "correction": "place a financial burden on",
+    "explanation": "Cụm chuẩn là “place / put a burden on”. (Câu này nên viết lại theo ý biểu đồ, xem TA4.) Học cặp place a burden on."
+   },
+   {
+    "sub_code": "GRA1",
+    "severity": "Minor",
+    "anchor": "the youngster",
+    "correction": "young people",
+    "explanation": "“the youngster” số ít không chỉ được cả nhóm người trẻ. (Câu này nên viết lại theo ý biểu đồ, xem TA4.) Nói về cả nhóm dùng danh từ số nhiều: young people."
+   }
+  ],
+  "error_count": 38,
+  "priority_criterion": "GRA",
+  "priority_sub": "GRA4",
+  "priority_override": null,
+  "split": null
+ },
+ {
+  "essay_id": "T1-HV6",
+  "task": 1,
+  "task_type": "Table",
+  "topic": "Giao thông",
+  "prompt": "The table below gives information about the average annual distance travelled by adults and the types of travel in 1977 and 2007. Summarize the information by selecting and reporting the main features and make comparisons where relevant.",
+  "chart": "charts/T1-HV6.png",
+  "essay": "The given table illustrates how many miles adults travelled by 7 means of transportation in two distinct years: 1977 and 2007.\n \n Overall, people travelled the most and the least miles by car and bicycle in that order in both given years. In addition, the distance travelled by car, train and taxi increased, while other transportations saw a decline in their distance travelled by adults.\n \n Looking first at the figures that increased, the distance which people used car to travel was double, at 3500 miles and 7100 miles. That makes car remained the most popular transportation chosen. Similarly, taxi saw a sharply increase in its figure. In the initial year, that of taxi was 200 miles, which was one fourth that of this vehicle in 2007. Another transportation which was chosen more is train, with a slight rise from 900 to 1000 miles.\n \n Turning to other vehicles which had opposite trend in their figures. The distance travelled by bus decreased most by 300 miles from 800 to 500 miles. The data of walking was declined by one fourth, from 400 miles to 300 miles. Similarly, bicycle and motorcycle saw a slight decline in their figures. The figures for these two means of transportation were equal at 100 miles initially, then decreased to 80 miles for bicycle and 90 miles for motorcycle.",
+  "word_count": 216,
+  "overall_band": 6.0,
+  "criteria": {
+   "TR_TA": {
+    "band": 6.0,
+    "comment": {
+     "KL": "Bài mô tả đủ bảy phương tiện ở cả hai năm, overview nêu đúng hai đặc điểm chính.",
+     "ĐM": "Mỗi thay đổi đều có mức độ rõ: car gấp đôi, taxi tăng gấp bốn, walking giảm một phần tư.",
+     "HC": "Hai chỗ suy ra mức độ ưa chuộng (“the most popular”, “chosen more”) trong khi bảng chỉ cho quãng đường; chưa nêu taxi vượt bus và walking năm 2007.",
+     "CT": "Thay “popular”, “chosen” bằng từ về quãng đường, rồi thêm một câu về thứ hạng của taxi năm 2007."
+    },
+    "sub_comments": {
+     "TA1": "Bài viết thành đoạn văn, đúng hình thức báo cáo. 216 từ sau khi bỏ 4 từ chép nguyên đề (220 từ thô), đủ 150 từ. Mô tả đủ bảy phương tiện ở cả hai năm.",
+     "TA2": "Có overview riêng gồm hai câu. Overview nêu đủ hai đặc điểm chính: car cao nhất, bicycle thấp nhất; ba phương tiện tăng, bốn phương tiện giảm. Có so sánh bicycle với motorcycle và bus giảm nhiều nhất; chưa nêu taxi vượt bus và walking năm 2007.",
+     "TA3": "Mỗi đặc điểm có số liệu; con số 800 của taxi năm 2007 chưa ghi rõ. Các con số đều đúng; 1 chỗ chưa chính xác hẳn: năm 1977 bicycle và motorcycle cùng thấp nhất. Nhóm theo phương tiện tăng và giảm, hợp lý.",
+     "TA4": "1 câu và 1 cụm ngoài bảng: “the most popular transportation chosen”, “which was chosen more”. Bảng chỉ cho quãng đường."
+    },
+    "sub_levels": {
+     "TR_TA1": "proficient",
+     "TR_TA2": "competent",
+     "TR_TA3": "proficient",
+     "TR_TA4": "average"
+    }
+   },
+   "CC": {
+    "band": 7.0,
+    "comment": {
+     "KL": "Bài tổ chức rõ: overview riêng, một đoạn nhóm tăng, một đoạn nhóm giảm.",
+     "ĐM": "Trong mỗi đoạn, hạng mục xếp từ thay đổi lớn đến nhỏ (car → taxi → train; bus → walking → bicycle, motorcycle).",
+     "HC": "5/13 câu mở đầu bằng từ nối hoặc cụm mở câu; “figures” lặp 3 lần trong đoạn cuối.",
+     "CT": "Giữ cụm mở đoạn, bỏ bớt từ nối đầu câu trong đoạn và nối ý bằng while, which."
+    },
+    "sub_comments": {
+     "CC1": "Bốn đoạn đúng chức năng; thân bài chia theo nhóm tăng và nhóm giảm. Câu mở hai thân bài gọi tên nhóm và xu hướng; chưa có ý so sánh hai nhóm.",
+     "CC2": "Trong mỗi đoạn, hạng mục xếp từ thay đổi lớn đến nhỏ; không nhảy ý.",
+     "CC3": "Từ nối dùng đúng quan hệ; 5/13 câu (38%) mở đầu bằng từ nối hoặc cụm mở câu. Có 3 loại liên kết trong câu: while, which, with + số liệu.",
+     "CC4": "Dùng đúng its, their, that of, this vehicle, these two means; không có lỗi chỉ đối tượng. “figures” lặp 3 lần trong đoạn cuối (1 chỗ; 1 × 100 / 216 = 0,5), xem LR1 Lỗi 2."
+    },
+    "sub_levels": {
+     "CC1": "proficient",
+     "CC2": "proficient",
+     "CC3": "competent",
+     "CC4": "competent"
+    }
+   },
+   "LR": {
+    "band": 5.0,
+    "comment": {
+     "KL": "Từ miêu tả thay đổi đúng và rõ mức độ, nhưng lặp nhiều từ khóa.",
+     "ĐM": "Dùng đúng saw a slight decline, declined by one fourth, a slight rise from … to, were equal at.",
+     "HC": "travelled, transportation, figure(s) mỗi từ lặp 5 lần (5 × 100 / 216 = 2,3); 1 chuỗi chép nguyên 4 từ của đề.",
+     "CT": "Chuẩn bị 2–3 cách gọi cho mỗi từ khóa và thay ở các câu thân bài."
+    },
+    "sub_comments": {
+     "LR1": "6 cụm tốt (6 × 100 / 216 = 2,8): saw a slight decline, declined by one fourth, were equal at… 3 từ lặp quá mức: travelled, transportation, figure(s), mỗi từ 5 lần (5 × 100 / 216 = 2,3); 1 chuỗi chép nguyên đề.",
+     "LR2": "1 từ chưa đúng đối tượng (1 × 100 / 216 = 0,5): vehicles (bao cả walking). Không có từ chung chung đáng kể. Văn phong học thuật.",
+     "LR3": "2 cụm chưa tự nhiên (2 × 100 / 216 = 0,9): at … and …, the data of walking.",
+     "LR4": "1 lỗi dạng từ (1 × 100 / 216 = 0,5): a sharply increase. Tổng = 1 + 2 + 1 = 4; 4 × 100 / 216 = 1,9; cả 4 lỗi đều nhẹ."
+    },
+    "sub_levels": {
+     "LR1": "developing",
+     "LR2": "proficient",
+     "LR3": "competent",
+     "LR4": "proficient"
+    }
+   },
+   "GRA": {
+    "band": 5.0,
+    "comment": {
+     "KL": "Em dùng được nhiều loại câu, nhưng 8/13 câu còn lỗi ngữ pháp.",
+     "ĐM": "Câu phức đúng: “In the initial year, that of taxi was 200 miles, which was one fourth that of this vehicle in 2007.”",
+     "HC": "Câu mở đoạn 4 thiếu động từ chính (lỗi nặng); transportation bị dùng như danh từ đếm được; thì và bị động chưa đúng.",
+     "CT": "Viết lại câu “Turning to …” thành câu có động từ chính, rồi soát thì quá khứ trong cả bài."
+    },
+    "sub_comments": {
+     "GRA1": "5/13 câu không lỗi (38%). Chưa có loại lỗi lặp từ 3 lần; transportation dùng như danh từ đếm được 2 lần.",
+     "GRA2": "Có ít nhất 5 loại cấu trúc: mệnh đề danh từ (how many miles…), tương phản (while), mệnh đề bổ nghĩa (which), rút gọn (travelled by), so sánh.",
+     "GRA3": "6/13 câu là câu phức (46%). 2/6 câu phức không lỗi (33%); các lỗi đã ghi ở GRA1.",
+     "GRA4": "Mức Severe: 1 lỗi nặng (GRA1 Lỗi 8, câu thiếu động từ chính) và 1 lỗi vừa (Lỗi 3)."
+    },
+    "sub_levels": {
+     "GRA1": "developing",
+     "GRA2": "proficient",
+     "GRA3": "developing",
+     "GRA4": "developing"
+    }
+   }
+  },
+  "errors": [
+   {
+    "sub_code": "GRA1",
+    "severity": "Minor",
+    "anchor": "the least miles",
+    "correction": "the fewest miles",
+    "explanation": "miles là danh từ đếm được; so sánh nhất của few là the fewest, không dùng the least. Danh từ đếm được dùng fewer / the fewest."
+   },
+   {
+    "sub_code": "TA3",
+    "severity": "Minor",
+    "anchor": "in that order in both given years",
+    "correction": "in both years, although motorcycle matched bicycle in 1977",
+    "explanation": "Năm 1977 bicycle và motorcycle cùng 100 miles, nên “bicycle thấp nhất ở cả hai năm” chưa chính xác hẳn. Khi hai hạng mục bằng nhau, nêu rõ cả hai (thêm ý)."
+   },
+   {
+    "sub_code": "GRA1",
+    "severity": "Minor",
+    "anchor": "other transportations",
+    "correction": "other modes of transport",
+    "explanation": "transportation là danh từ không đếm được, không thêm -s. Dùng mode(s) of transport khi cần đếm."
+   },
+   {
+    "sub_code": "LR1",
+    "severity": "Minor",
+    "anchor": "distance travelled by adults",
+    "correction": "distance covered",
+    "explanation": "Chuỗi “distance travelled by adults” chép nguyên 4 từ của đề. Trong bài, travelled, transportation và figure(s) mỗi từ xuất hiện 5 lần (5 × 100 / 216 = 2,3). Chuẩn bị cách gọi thay: covered, journeyed; mode of transport; figure, distance."
+   },
+   {
+    "sub_code": "GRA1",
+    "severity": "Moderate",
+    "anchor": "which people used car to travel",
+    "correction": "people travelled by car",
+    "explanation": "Mệnh đề “which people used car to travel” không khớp với “the distance” (người ta không “dùng xe” cho quãng đường); phải đổi cấu trúc. the distance (that) people travelled by car."
+   },
+   {
+    "sub_code": "GRA1",
+    "severity": "Minor",
+    "anchor": "was double",
+    "correction": "more than doubled",
+    "explanation": "“double” ở đây cần là động từ (doubled); 3,500 → 7,100 là hơn gấp đôi. Dùng động từ doubled / more than doubled."
+   },
+   {
+    "sub_code": "LR3",
+    "severity": "Minor",
+    "anchor": "at 3500 miles and 7100 miles",
+    "correction": "from 3,500 to 7,100 miles",
+    "explanation": "Tả thay đổi giữa hai mốc thì dùng from … to …; “at … and …” chưa cho thấy chiều thay đổi. Dùng from + số đầu + to + số cuối."
+   },
+   {
+    "sub_code": "GRA1",
+    "severity": "Minor",
+    "anchor": "makes car remained",
+    "correction": "made car remain",
+    "explanation": "Sau make + tân ngữ dùng động từ nguyên mẫu; dữ liệu đã qua nên make chia quá khứ. make + O + V nguyên mẫu."
+   },
+   {
+    "sub_code": "TA4",
+    "severity": "Moderate",
+    "anchor": "the most popular transportation chosen",
+    "correction": "the mode of transport with by far the highest mileage",
+    "explanation": "Bảng chỉ cho quãng đường, không cho biết phương tiện nào được ưa chuộng hay được chọn nhiều. Đây là suy luận ngoài bảng. Chỉ nói điều bảng đo: quãng đường (mileage)."
+   },
+   {
+    "sub_code": "LR4",
+    "severity": "Minor",
+    "anchor": "sharply",
+    "correction": "sharp",
+    "explanation": "Sau mạo từ a cần tính từ sharp, không dùng trạng từ sharply. a + tính từ + danh từ."
+   },
+   {
+    "sub_code": "TA2",
+    "severity": "Moderate",
+    "anchor": "In the initial year,",
+    "correction": "…(800 miles), when taxi overtook both bus (500 miles) and walking (300 miles).",
+    "explanation": "Năm 2007 taxi (800) vượt cả bus (500) và walking (300), một điểm đổi thứ hạng đáng so sánh; bài cũng chưa ghi rõ con số 800. Ở điểm đổi thứ hạng, nêu số liệu của các hạng mục liên quan (thêm ý)."
+   },
+   {
+    "sub_code": "GRA1",
+    "severity": "Minor",
+    "anchor": "Another transportation",
+    "correction": "Another mode of transport",
+    "explanation": "transportation không đếm được nên không đi với another. Dùng another mode of transport."
+   },
+   {
+    "sub_code": "TA4",
+    "severity": "Minor",
+    "anchor": "which was chosen more",
+    "correction": "whose figure rose",
+    "explanation": "“chosen more” suy ra mức độ được chọn, trong khi bảng chỉ cho quãng đường. Nói theo số liệu: the figure rose."
+   },
+   {
+    "sub_code": "GRA1",
+    "severity": "Minor",
+    "anchor": "is train",
+    "correction": "was train",
+    "explanation": "Dữ liệu năm 1977–2007 đã qua nên dùng quá khứ, cùng thì với các câu khác. Giữ thì quá khứ cho dữ liệu đã qua."
+   },
+   {
+    "sub_code": "GRA1",
+    "severity": "Severe",
+    "anchor": "Turning to",
+    "correction": "(viết lại) The other modes of transport showed the opposite trend.",
+    "explanation": "Câu không có động từ chính: “Turning to other vehicles which had …” chỉ là cụm -ing và mệnh đề phụ. Người đọc không xác định được câu chính. Câu mở đoạn cần chủ ngữ và động từ chính; hoặc nối cụm Turning to vào câu sau."
+   },
+   {
+    "sub_code": "LR2",
+    "severity": "Minor",
+    "anchor": "other vehicles",
+    "correction": "the other modes of transport",
+    "explanation": "Nhóm này có walking, mà đi bộ không phải là vehicle. Dùng modes of transport để bao cả đi bộ."
+   },
+   {
+    "sub_code": "GRA1",
+    "severity": "Minor",
+    "anchor": "opposite trend",
+    "correction": "the opposite trend",
+    "explanation": "“opposite trend” chỉ xu hướng ngược với xu hướng đã nêu nên cần the. Dùng the opposite trend."
+   },
+   {
+    "sub_code": "GRA1",
+    "severity": "Minor",
+    "anchor": "decreased most",
+    "correction": "decreased the most",
+    "explanation": "So sánh nhất của trạng từ đi với the khi so trong nhóm. Dùng decreased the most."
+   },
+   {
+    "sub_code": "LR3",
+    "severity": "Minor",
+    "anchor": "The data of walking",
+    "correction": "The figure for walking",
+    "explanation": "Cách kết hợp chuẩn là the figure for + hạng mục; “data of” không tự nhiên. Dùng the figure for walking."
+   },
+   {
+    "sub_code": "GRA1",
+    "severity": "Minor",
+    "anchor": "was declined",
+    "correction": "declined",
+    "explanation": "decline là nội động từ, không dùng bị động. Bỏ was trước declined."
+   },
+   {
+    "sub_code": "LR1",
+    "severity": "Minor",
+    "anchor": "in their figures",
+    "correction": "in the distances covered",
+    "explanation": "“figure(s)” xuất hiện lần thứ năm trong bài và lần thứ ba trong đoạn này. Thay bằng distance(s) covered hoặc mileage."
+   }
+  ],
+  "error_count": 21,
+  "priority_criterion": "LR",
+  "priority_sub": "LR1",
+  "priority_override": null,
+  "split": null
+ },
+ {
+  "essay_id": "T1-HV7",
+  "task": 1,
+  "task_type": "Line Graph",
+  "topic": "Sản xuất & công nghiệp",
+  "prompt": "The graph below shows the average time spent by four car manufacturers to produce vehicles at their US factories.",
+  "chart": "charts/T1-HV7.png",
+  "essay": "The line chart compares how many hours / how long four producers, namely General Motor, Ford, Toyata and Honda, spent on manufacturing means of transport at the US plants from 1998 to 2005.\n \n What is most striking when looking at the data is that vehicles were produced in less time in all four countries, with General Motor witnessing the most dramatical decline. Additionally, Honda remained the lowest for the vast majority of the period, despite such a fluctuation.\n \n Among the car producers with declines in production time, General Motor started at 32 hours, which recorded the highest amount of time and was followed by a sharp decline to 20 hours in the final year. Meanwhile, 28 hours was the figure for Ford in the first year before its manufacturing time (N) reached a peak of more than 30 hours. By 2005, there had been a substantial fall to 24 hours.\n \n The remaining categories experienced (v) relatively (adv) similar patterns. Both of them fluctuated in a range from 19 hours to 23 hours between 1998 to 2022 prior to falling to 20 hours at the end of the year, observing the same hours with General Motor.",
+  "word_count": 189,
+  "overall_band": 7.0,
+  "criteria": {
+   "TR_TA": {
+    "band": 6.0,
+    "comment": {
+     "KL": "Bài mô tả đủ bốn hãng, overview nêu đúng xu hướng chung và hãng thấp nhất.",
+     "ĐM": "Overview chọn đúng đặc điểm chính: cả bốn hãng giảm, General Motor giảm mạnh nhất, Honda thấp nhất gần suốt giai đoạn.",
+     "HC": "Sai số liệu Ford 2005 (24 thay vì 22) và năm “2022”; chưa nêu Ford vượt General Motor năm 2000.",
+     "CT": "Sửa hai chỗ sai số liệu, rồi thêm một câu về điểm giao nhau giữa Ford và General Motor."
+    },
+    "sub_comments": {
+     "TA1": "Bài viết thành đoạn văn, đúng hình thức báo cáo. 189 từ (không tính các ghi chú (N), (v), (adv) và phương án thay thế “/ how long”), đủ 150 từ. Mô tả đủ bốn hãng và hai mốc 1998, 2005.",
+     "TA2": "Có overview riêng gồm hai câu. Overview nêu đủ đặc điểm chính: cả bốn hãng giảm, General Motor giảm mạnh nhất, Honda thấp nhất. Chưa nêu Ford vượt General Motor năm 2000 và Ford vẫn cao nhất năm 2005.",
+     "TA3": "Mỗi đặc điểm có số liệu; đỉnh của Ford thiếu năm. 1/8 con số sai (13%): Ford 2005 là 22, không phải 24; năm “2022” sai. Nhóm hợp lý: hai hãng nhiều giờ, hai hãng ít giờ.",
+     "TA4": "Mọi thông tin đến từ biểu đồ."
+    },
+    "sub_levels": {
+     "TR_TA1": "proficient",
+     "TR_TA2": "average",
+     "TR_TA3": "average",
+     "TR_TA4": "proficient"
+    }
+   },
+   "CC": {
+    "band": 7.0,
+    "comment": {
+     "KL": "Bài tổ chức rõ: hai hãng mất nhiều giờ ở đoạn 3, hai hãng ít giờ ở đoạn 4.",
+     "ĐM": "Từ nối ít và đúng chỗ; liên kết trong câu đa dạng (which, with + -ing, before, prior to).",
+     "HC": "Câu mở đoạn 3 chưa nêu điểm riêng của nhóm, vì cả bốn hãng đều giảm.",
+     "CT": "Viết lại câu mở đoạn 3 để nêu đặc điểm chung của General Motor và Ford."
+    },
+    "sub_comments": {
+     "CC1": "Bốn đoạn đúng chức năng; overview hai câu tách đoạn riêng. Câu mở đoạn 4 nêu nhóm và đặc điểm; câu mở đoạn 3 dùng “with declines”, chưa phân biệt với đoạn 4.",
+     "CC2": "Mỗi hãng đi theo thứ tự mốc đầu → đỉnh → mốc cuối, không nhảy ý.",
+     "CC3": "Từ nối đúng quan hệ; 2/8 câu (25%) mở đầu bằng từ nối. Có ít nhất 5 loại liên kết trong câu: which, with + -ing, before, prior to, followed by.",
+     "CC4": "Dùng đúng its và both of them; mới có 2 loại cách chỉ đối tượng. Không lặp nguyên danh từ."
+    },
+    "sub_levels": {
+     "CC1": "competent",
+     "CC2": "proficient",
+     "CC3": "proficient",
+     "CC4": "competent"
+    }
+   },
+   "LR": {
+    "band": 6.0,
+    "comment": {
+     "KL": "Từ miêu tả xu hướng đa dạng, nhưng còn vài từ sai đối tượng và cụm chưa tự nhiên.",
+     "ĐM": "Dùng đúng for the vast majority of the period, reached a peak of, a substantial fall to, fluctuated in a range from … to.",
+     "HC": "7 lỗi từ vựng (7 × 100 / 189 = 3,7): “countries” thay cho companies, “dramatical”, “observing the same hours with”.",
+     "CT": "Sửa “countries” trước, rồi thay ba cụm chưa tự nhiên bằng cụm chuẩn."
+    },
+    "sub_comments": {
+     "LR1": "7 cụm tốt (7 × 100 / 189 = 3,7); từ ít phổ biến còn ít. Mở bài viết lại đề tốt; không lặp từ quá mức.",
+     "LR2": "2 từ sai đối tượng (2 × 100 / 189 = 1,1): countries, the end of the year. Không có từ chung chung đáng kể. Văn phong học thuật.",
+     "LR3": "3 cụm chưa tự nhiên (3 × 100 / 189 = 1,6).",
+     "LR4": "2 lỗi (2 × 100 / 189 = 1,1): Toyata, dramatical. Tổng = 2 + 3 + 2 = 7; 7 × 100 / 189 = 3,7; 1 lỗi vừa (countries), 6 lỗi nhẹ. Tổng số lỗi còn cao."
+    },
+    "sub_levels": {
+     "LR1": "competent",
+     "LR2": "competent",
+     "LR3": "average",
+     "LR4": "average"
+    }
+   },
+   "GRA": {
+    "band": 8.0,
+    "comment": {
+     "KL": "Ngữ pháp kiểm soát tốt: 7/8 câu không lỗi, 5/8 câu là câu phức.",
+     "ĐM": "Câu phức dài dùng đúng: “What is most striking … is that vehicles were produced in less time …, with General Motor witnessing …”.",
+     "HC": "Chỉ 1 lỗi nhẹ: “between 1998 to”.",
+     "CT": "Giữ độ chính xác; soát cặp between … and / from … to."
+    },
+    "sub_comments": {
+     "GRA1": "7/8 câu không lỗi (88%); 1 câu có lỗi. Không có lỗi lặp.",
+     "GRA2": "Có ít nhất 5 loại cấu trúc: mệnh đề danh từ, mệnh đề bổ nghĩa, rút gọn, so sánh, mệnh đề thời gian.",
+     "GRA3": "5/8 câu là câu phức (63%). 4/5 câu phức không lỗi (80%); 1 lỗi đã ghi ở GRA1.",
+     "GRA4": "Không có lỗi ảnh hưởng việc hiểu."
+    },
+    "sub_levels": {
+     "GRA1": "proficient",
+     "GRA2": "proficient",
+     "GRA3": "proficient",
+     "GRA4": "proficient"
+    }
+   }
+  },
+  "errors": [
+   {
+    "sub_code": "LR4",
+    "severity": "Minor",
+    "anchor": "Toyata",
+    "correction": "Toyota",
+    "explanation": "Sai chính tả tên hãng. Chép tên riêng đúng như chú thích biểu đồ."
+   },
+   {
+    "sub_code": "LR2",
+    "severity": "Moderate",
+    "anchor": "countries",
+    "correction": "companies",
+    "explanation": "Biểu đồ so sánh bốn hãng xe, không phải bốn nước; người đọc phải dừng lại để hiểu “countries” chỉ gì. Gọi đúng đối tượng: companies / manufacturers."
+   },
+   {
+    "sub_code": "LR4",
+    "severity": "Minor",
+    "anchor": "dramatical",
+    "correction": "dramatic",
+    "explanation": "“dramatical” không phải dạng tính từ chuẩn; dùng dramatic. Tính từ của drama là dramatic."
+   },
+   {
+    "sub_code": "LR3",
+    "severity": "Minor",
+    "anchor": "despite such a fluctuation",
+    "correction": "despite some fluctuations",
+    "explanation": "“such a” cần một danh từ đã nhắc trước; ở đây chưa nói đến dao động nào. Honda dao động nhiều lần nên dùng số nhiều. despite some fluctuations / despite fluctuating."
+   },
+   {
+    "sub_code": "CC1",
+    "severity": "Minor",
+    "anchor": "Among the car producers with declines in production time,",
+    "correction": "General Motor and Ford took the longest to build a vehicle, but both saw considerable falls.",
+    "explanation": "Cả bốn hãng đều giảm, nên “the car producers with declines” chưa cho biết đoạn này tả nhóm nào khác với đoạn sau. Câu chủ đề nêu điểm chung riêng của nhóm (hai hãng mất nhiều giờ nhất) (thêm ý)."
+   },
+   {
+    "sub_code": "LR3",
+    "severity": "Minor",
+    "anchor": "recorded the highest amount of time",
+    "correction": "was the highest figure",
+    "explanation": "“32 hours … recorded the highest amount of time” không tự nhiên: con số không “ghi nhận” thời gian. Dùng was the highest figure."
+   },
+   {
+    "sub_code": "TA2",
+    "severity": "Moderate",
+    "anchor": "Meanwhile,",
+    "correction": "…, having overtaken General Motor in 2000.",
+    "explanation": "Năm 2000 Ford (30) vượt General Motor (28) và từ đó mất nhiều giờ nhất. Đây là điểm giao nhau quan trọng nhưng bài chưa nêu. Ở điểm hai đường cắt nhau, viết rõ hãng nào vượt hãng nào (thêm ý)."
+   },
+   {
+    "sub_code": "TA3",
+    "severity": "Minor",
+    "anchor": "a peak of more than 30 hours",
+    "correction": "a peak of about 31 hours in 2001",
+    "explanation": "Đỉnh của Ford chưa có năm; người đọc không biết đỉnh rơi vào năm nào. Mỗi đỉnh, đáy kèm năm."
+   },
+   {
+    "sub_code": "TA2",
+    "severity": "Minor",
+    "anchor": "By 2005,",
+    "correction": "By 2005, Ford's figure had fallen substantially to 22 hours, still the highest of the four.",
+    "explanation": "Năm 2005 Ford vẫn cao nhất trong bốn hãng (các hãng khác 20 giờ); bài chưa so sánh điểm cuối này. Kết đoạn bằng thứ hạng ở mốc cuối (thêm ý)."
+   },
+   {
+    "sub_code": "TA3",
+    "severity": "Moderate",
+    "anchor": "24 hours",
+    "correction": "22 hours",
+    "explanation": "Năm 2005 Ford khoảng 22 giờ, không phải 24 giờ. Đối chiếu lại số liệu mốc cuối với biểu đồ."
+   },
+   {
+    "sub_code": "GRA1",
+    "severity": "Minor",
+    "anchor": "between 1998 to",
+    "correction": "between 1998 and",
+    "explanation": "between đi với and, không đi với to. between … and … / from … to …."
+   },
+   {
+    "sub_code": "TA3",
+    "severity": "Moderate",
+    "anchor": "2022",
+    "correction": "2004",
+    "explanation": "Biểu đồ chỉ đến 2005; “2022” là sai năm. Hai hãng dao động trong khoảng 1998–2004. Kiểm tra lại các năm trước khi nộp."
+   },
+   {
+    "sub_code": "LR2",
+    "severity": "Minor",
+    "anchor": "at the end of the year",
+    "correction": "at the end of the period",
+    "explanation": "“the end of the year” là cuối một năm; ý em là cuối giai đoạn (2005). Dùng at the end of the period."
+   },
+   {
+    "sub_code": "LR3",
+    "severity": "Minor",
+    "anchor": "observing the same hours with",
+    "correction": "the same figure as",
+    "explanation": "“observe the same hours with” không tự nhiên; cụm chuẩn là the same figure as. the same + danh từ + as."
+   }
+  ],
+  "error_count": 14,
+  "priority_criterion": "TR_TA",
+  "priority_sub": "TR_TA3",
+  "priority_override": null,
+  "split": null
+ },
+ {
+  "essay_id": "T1-HV8",
+  "task": 1,
+  "task_type": "Mixed (Bar Chart + Pie Chart)",
+  "topic": "Giải trí & cộng đồng",
+  "prompt": "The charts below show the bookings for a leisure centre made by different groups in 2018 and 2022 and the different time of day it was booked in 2022. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+  "chart": "charts/T1-HV8.png",
+  "essay": "The bar chart illustrates the average reservations for spare-time activities booked by seven distinct groups in two separate years 2018 and 2022, while the pie chart provides the composition of booking at different times in a day in 2022.\n \n Overall, there was an upward trend over the four-year period, while live music and yoga and fitness were exceptions. Live music and dance groups were dominant categories in 2018, whereas the prevalence of language class took over that of live music in 2022. Most individuals were inclined to book in the evening and lunchtime slots were the least common.\n \n Concerning the monthly reservation slots, live music was the most popular in 2018, with around 26 slots and followed by dance groups at exactly 25 bookings. Yoga and fitness remained unchanged both of two years. 10 was the number slot of language class in 2018 before reaching 25 bookings in 2022, while the remaining categories, including book club, quizzes and unspecified groups, witnessed around 6 slots. By 2022, reservations had been predominately concentrated in dance groups, around 27 while other groups, book club and quizzes rose significantly and reached 20, roughly 17 and 14 bookings respectively. Meanwhile, a notable decline was seen in live music, by roughly 20 reservations and becoming the least booking activities.\n \n The pie chart depicted the dominant reservations in 1800-2100 about nearly a half. The share of 1500-1800 time blocks was 25% whereas 1200-1500 was less than 9% that of. 9% was the proportion of 0900 to midday and lunchtime recorded the smallest reservations, at 5%.",
+  "word_count": 258,
+  "overall_band": 6.0,
+  "criteria": {
+   "TR_TA": {
+    "band": 5.0,
+    "comment": {
+     "KL": "Bài mô tả đủ hai biểu đồ và bảy nhóm, nhưng đọc sai chú thích của biểu đồ tròn.",
+     "ĐM": "Biểu đồ cột được tả đủ và đúng: live music giảm khoảng 20 lượt, language class tăng từ 10 lên 25.",
+     "HC": "Overview và đoạn cuối gán sai khung giờ: 5% là 0900-1200 (không phải giờ trưa), 1200-1500 là 16%.",
+     "CT": "Đối chiếu lại màu từng phần với chú thích, rồi sửa overview và đoạn biểu đồ tròn."
+    },
+    "sub_comments": {
+     "TA1": "Bài viết thành đoạn văn, đúng hình thức báo cáo. 258 từ, đủ yêu cầu; dài hơn mức thường viết được trong 20 phút (trên 220 từ, chỉ lưu ý). Mô tả đủ hai biểu đồ, bảy nhóm và năm khung giờ.",
+     "TA2": "Có overview riêng gồm ba câu. Overview nêu đặc điểm chính của cả hai biểu đồ; ý về khung giờ ít nhất bị sai (xem TA3). So sánh đầy đủ: live music với dance, language class với live music, các khung giờ với nhau.",
+     "TA3": "Mỗi đặc điểm có số liệu dẫn chứng. Gán sai 3 khung giờ ở biểu đồ tròn (9%, 5%, 1200-1500), kể cả ở overview: sai ở đặc điểm chính. Đoạn 3 xếp theo năm (2018 rồi 2022) nên xu hướng của từng nhóm bị tách ra.",
+     "TA4": "Mọi thông tin đến từ biểu đồ."
+    },
+    "sub_levels": {
+     "TR_TA1": "proficient",
+     "TR_TA2": "proficient",
+     "TR_TA3": "developing",
+     "TR_TA4": "proficient"
+    }
+   },
+   "CC": {
+    "band": 6.0,
+    "comment": {
+     "KL": "Bài chia đoạn đúng: overview riêng, mỗi biểu đồ một thân bài.",
+     "ĐM": "Liên kết trong câu đa dạng: while, whereas, including, followed by, before.",
+     "HC": "Đoạn 3 xếp theo năm nên số liệu live music và yoga bị tách rời; câu mở đoạn 3 chưa nêu xu hướng.",
+     "CT": "Xếp đoạn 3 theo nhóm xu hướng: tăng, không đổi, giảm."
+    },
+    "sub_comments": {
+     "CC1": "Bốn đoạn đúng chức năng; mỗi biểu đồ một thân bài. Câu mở đoạn 4 nêu đặc điểm chính; câu mở đoạn 3 đi ngay vào số liệu.",
+     "CC2": "1–2 câu lệch chỗ: câu yoga xen giữa số liệu 2018; live music ở đầu và cuối đoạn.",
+     "CC3": "Từ nối đúng quan hệ; 2/12 câu (17%) mở đầu bằng từ nối. Có ít nhất 5 loại liên kết trong câu: while, whereas, including, followed by, before.",
+     "CC4": "Dùng đúng “that of live music”, “the remaining categories”; mới có 2 loại cách chỉ đối tượng. Không lặp nguyên danh từ đáng kể."
+    },
+    "sub_levels": {
+     "CC1": "competent",
+     "CC2": "competent",
+     "CC3": "proficient",
+     "CC4": "competent"
+    }
+   },
+   "LR": {
+    "band": 7.0,
+    "comment": {
+     "KL": "Vốn từ phong phú và phần lớn dùng đúng.",
+     "ĐM": "Dùng đúng spare-time activities, were exceptions, took over, were inclined to, a notable decline.",
+     "HC": "“slots” dùng thay cho bookings; 2 lỗi dạng từ (predominately, least booking activities).",
+     "CT": "Dùng bookings / reservations cho lượt đặt, giữ slot cho khung giờ."
+    },
+    "sub_comments": {
+     "LR1": "Khoảng 10 cụm tốt (10 × 100 / 258 = 3,9), có cả hai thân bài. Mở bài viết lại đề bằng từ của em; không lặp từ quá mức.",
+     "LR2": "1 từ sai nghĩa (1 × 100 / 258 = 0,4): slots dùng thay bookings. Không có từ chung chung. Văn phong học thuật.",
+     "LR3": "1 cụm chưa tự nhiên (1 × 100 / 258 = 0,4): the number slot of.",
+     "LR4": "2 lỗi dạng từ (2 × 100 / 258 = 0,8): predominately, least booking activities. Tổng = 1 + 1 + 2 = 4; 4 × 100 / 258 = 1,6; cả 4 lỗi đều nhẹ."
+    },
+    "sub_levels": {
+     "LR1": "proficient",
+     "LR2": "proficient",
+     "LR3": "proficient",
+     "LR4": "competent"
+    }
+   },
+   "GRA": {
+    "band": 5.0,
+    "comment": {
+     "KL": "Em dùng nhiều câu phức (8/12), nhưng chỉ 3/12 câu không lỗi.",
+     "ĐM": "Câu tương phản đúng: “Overall, there was an upward trend …, while live music and yoga and fitness were exceptions.”",
+     "HC": "Đoạn biểu đồ tròn có 1 lỗi nặng (“less than 9% that of”) và 1 lỗi vừa; nhiều lỗi dấu phẩy và số ít / số nhiều.",
+     "CT": "Viết lại hai câu đầu đoạn biểu đồ tròn, rồi soát dấu phẩy trước while, followed by."
+    },
+    "sub_comments": {
+     "GRA1": "3/12 câu không lỗi (25%). Chưa có loại lỗi lặp từ 3 lần; thiếu dấu phẩy và language class số ít mỗi loại 2 lần.",
+     "GRA2": "Có ít nhất 5 loại cấu trúc: tương phản, rút gọn, so sánh, mệnh đề thời gian, bị động.",
+     "GRA3": "8/12 câu là câu phức (67%). 1/8 câu phức không lỗi (13%); các lỗi đã ghi ở GRA1.",
+     "GRA4": "Mức Severe: 1 lỗi nặng (GRA1 Lỗi 9) và 1 lỗi vừa (Lỗi 8), cùng ở đoạn biểu đồ tròn."
+    },
+    "sub_levels": {
+     "GRA1": "developing",
+     "GRA2": "proficient",
+     "GRA3": "developing",
+     "GRA4": "developing"
+    }
+   }
+  },
+  "errors": [
+   {
+    "sub_code": "GRA1",
+    "severity": "Minor",
+    "anchor": "two separate years 2018",
+    "correction": "two separate years, 2018",
+    "explanation": "Phần nêu hai năm giải thích cho “two separate years” nên cần dấu phẩy phía trước. Thêm dấu phẩy trước phần nêu cụ thể."
+   },
+   {
+    "sub_code": "GRA1",
+    "severity": "Minor",
+    "anchor": "language class",
+    "correction": "language classes",
+    "explanation": "Danh từ đếm được số ít cần a/the; nói về cả nhóm hoạt động thì dùng số nhiều. Dùng language classes."
+   },
+   {
+    "sub_code": "TA3",
+    "severity": "Moderate",
+    "anchor": "lunchtime slots were the least common",
+    "correction": "the 0900-1200 slot was the least common",
+    "explanation": "Theo chú thích, 1200-1500 (giờ trưa) chiếm 16%; khung ít nhất là 0900-1200 (5%). Overview nói sai một đặc điểm chính của biểu đồ tròn. Đối chiếu màu từng phần với chú thích trước khi viết overview."
+   },
+   {
+    "sub_code": "CC1",
+    "severity": "Minor",
+    "anchor": "Concerning the monthly reservation slots,",
+    "correction": "Concerning the bar chart, most groups booked more sessions in 2022, but live music fell sharply.",
+    "explanation": "Câu mở đoạn gọi tên biểu đồ rồi đi ngay vào số liệu live music năm 2018; chưa nêu xu hướng chung của đoạn. Mở đoạn bằng câu nêu xu hướng chung và ngoại lệ (thêm ý)."
+   },
+   {
+    "sub_code": "GRA1",
+    "severity": "Minor",
+    "anchor": "and followed by",
+    "correction": ", followed by",
+    "explanation": "“and followed by” thiếu chủ ngữ cho vế sau; dùng cụm rút gọn sau dấu phẩy. Dùng “…, followed by …”."
+   },
+   {
+    "sub_code": "GRA1",
+    "severity": "Minor",
+    "anchor": "both of two years",
+    "correction": "in both years",
+    "explanation": "“both of two years” thừa từ và thiếu giới từ. Dùng in both years."
+   },
+   {
+    "sub_code": "CC2",
+    "severity": "Minor",
+    "anchor": "Yoga and fitness remained unchanged",
+    "correction": "Yoga and fitness remained unchanged at 15 bookings in both years. (đặt sau các nhóm tăng, trước câu về live music)",
+    "explanation": "Câu về yoga xen giữa số liệu năm 2018 của các nhóm khác; số liệu live music cũng tách ra đầu và cuối đoạn. Tả xong nhóm tăng, rồi nhóm không đổi, rồi nhóm giảm."
+   },
+   {
+    "sub_code": "LR3",
+    "severity": "Minor",
+    "anchor": "the number slot of",
+    "correction": "the number of bookings for",
+    "explanation": "“the number slot of” không phải cụm có nghĩa; dùng the number of bookings for. the number of + danh từ + for + hạng mục."
+   },
+   {
+    "sub_code": "GRA1",
+    "severity": "Minor",
+    "anchor": "language class in 2018",
+    "correction": "language classes in 2018",
+    "explanation": "Lặp lỗi số ít không mạo từ. Dùng language classes."
+   },
+   {
+    "sub_code": "LR2",
+    "severity": "Minor",
+    "anchor": "witnessed around 6 slots",
+    "correction": "had around 6 bookings each",
+    "explanation": "“slot” là khung giờ, không phải lượt đặt; em dùng slots thay bookings nhiều lần. Dùng bookings / reservations cho lượt đặt."
+   },
+   {
+    "sub_code": "LR4",
+    "severity": "Minor",
+    "anchor": "predominately",
+    "correction": "predominantly",
+    "explanation": "Dạng chuẩn thường dùng là predominantly. Dùng predominantly."
+   },
+   {
+    "sub_code": "GRA1",
+    "severity": "Minor",
+    "anchor": "around 27 while",
+    "correction": "around 27, while",
+    "explanation": "Cần dấu phẩy trước while khi nối hai vế tương phản. Thêm dấu phẩy trước while."
+   },
+   {
+    "sub_code": "GRA1",
+    "severity": "Minor",
+    "anchor": "and becoming",
+    "correction": ", making it",
+    "explanation": "“and becoming” không có chủ ngữ rõ; vế sau nói kết quả nên dùng making it. Kết quả của vế trước dùng “…, making it …”."
+   },
+   {
+    "sub_code": "LR4",
+    "severity": "Minor",
+    "anchor": "least booking activities",
+    "correction": "least booked activity",
+    "explanation": "“booking” cần ở dạng phân từ booked (được đặt); live music là một hoạt động nên dùng số ít. the least booked activity."
+   },
+   {
+    "sub_code": "GRA1",
+    "severity": "Moderate",
+    "anchor": "about nearly a half",
+    "correction": ", accounting for nearly half of all bookings",
+    "explanation": "“the dominant reservations in 1800-2100 about nearly a half” thiếu động từ nối con số; about và nearly cùng nghĩa. Đổi cấu trúc: “1800-2100 was the dominant slot, accounting for nearly half …”."
+   },
+   {
+    "sub_code": "TA3",
+    "severity": "Moderate",
+    "anchor": "whereas 1200-1500",
+    "correction": "whereas that of 1200-1500 was 16%",
+    "explanation": "Khung 1200-1500 chiếm 16%. Đọc số trên từng phần của biểu đồ tròn."
+   },
+   {
+    "sub_code": "GRA1",
+    "severity": "Severe",
+    "anchor": "less than 9% that of",
+    "correction": "(viết lại) whereas that of 1200-1500 was 16%",
+    "explanation": "“was less than 9% that of” không đoán được ý: so với khung nào, ít hơn bao nhiêu. Viết lại thành câu so sánh rõ hai khung giờ."
+   },
+   {
+    "sub_code": "TA3",
+    "severity": "Moderate",
+    "anchor": "9% was the proportion of 0900 to midday",
+    "correction": "9% was the proportion of 0600-0900",
+    "explanation": "Theo chú thích, 9% là khung 0600-0900; khung 0900-1200 chỉ 5%. Đối chiếu màu từng phần với chú thích."
+   },
+   {
+    "sub_code": "TA3",
+    "severity": "Moderate",
+    "anchor": "lunchtime recorded the smallest reservations",
+    "correction": "0900-1200 recorded the smallest share",
+    "explanation": "Khung nhỏ nhất (5%) là 0900-1200, không phải giờ trưa; giờ trưa 1200-1500 chiếm 16%. Gọi khung giờ bằng số như trên chú thích."
+   }
+  ],
+  "error_count": 19,
+  "priority_criterion": "TR_TA",
+  "priority_sub": "TR_TA3",
+  "priority_override": null,
+  "split": null
+ },
+ {
+  "essay_id": "T1-HV9",
+  "task": 1,
+  "task_type": "Line Graph",
+  "topic": "Sức khỏe & việc làm",
+  "prompt": "The graph below shows the percentage of workers from five different European countries that were absent for a day or more due to illness from 1991 to 2001.",
+  "chart": "charts/T1-HV9.png",
+  "essay": "The line chart compares the proportion of absent employees as illness from five separate nations, namely the Netherlands, France, Sweden, the UK and Germany, between 1991 and 2001.\n \n What is most striking when looking at the data is that there were more and more workers taking a sick leave in Sweden and the Netherlands, while the opposite was true for France and fluctuations were seen in the UK and Germany. Additionally, the Netherlands was the dominant country in terms of absent employees due to sickness throughout, whereas Germany's firgure remained the lowest.\n \n Regarding the countries that showed changes in absent employees because of sickness, the Netherlands made up the highest point in 1991, at 5% before hitting a low of more than 4% in 1996 and ending at roughly 5,5%. Meanwhile, 3% was the percentage of absent workers in Sweden in the first year and then its data fluctuated around 3% from 1991 to 1995 prior to a significant rise to around 4,8% in 2001, which held the second position. In constrast, the data of France started at nearly 5%, followed by a modest increase to just over one-twentieth in 1992 and surpassed by Sweden in 1995. The year 1999 to 2001 oberserved a relative stability at 3% in its data.\n \n The remaining nations illustrate slight fluctuations over the period. While the UK remained fairly stable at appropximately 2,5%, that of Germany was around 1% point lower/ fluctuated at a level appropximate 1% point lower.",
+  "word_count": 237,
+  "overall_band": 6.0,
+  "criteria": {
+   "TR_TA": {
+    "band": 6.0,
+    "comment": {
+     "KL": "Bài mô tả đủ năm nước, overview nêu đúng xu hướng và nước cao nhất, thấp nhất.",
+     "ĐM": "Overview tốt: Sweden và Netherlands tăng, France giảm, Netherlands cao nhất, Germany thấp nhất.",
+     "HC": "Thân bài chưa tả France giảm mạnh (5.1% → 3.1%); năm Sweden vượt France sai (1995 thay vì 1996); Sweden 2001 là 4.6%.",
+     "CT": "Thêm một câu có số liệu về mức giảm của France, rồi sửa năm và số của Sweden."
+    },
+    "sub_comments": {
+     "TA1": "Bài viết thành đoạn văn, đúng hình thức báo cáo. 237 từ (không tính phương án thay thế sau dấu “/” ở câu cuối), đủ yêu cầu; trên 220 từ, chỉ lưu ý. Mô tả đủ năm nước và hai mốc 1991, 2001.",
+     "TA2": "Có overview riêng gồm hai câu. Overview đủ hai đặc điểm chính; thân bài thiếu xu hướng giảm của France. Có so sánh Sweden vượt France, Sweden đứng thứ hai, Germany thấp hơn UK.",
+     "TA3": "Mỗi đặc điểm có số liệu dẫn chứng. 1/11 con số chưa đúng (9%): Sweden 2001 là 4.6%, không phải 4.8%; năm giao nhau sai (1995 thay vì 1996). Nhóm hợp lý: nước thay đổi nhiều và nước ổn định.",
+     "TA4": "Mọi thông tin đến từ biểu đồ."
+    },
+    "sub_levels": {
+     "TR_TA1": "proficient",
+     "TR_TA2": "average",
+     "TR_TA3": "average",
+     "TR_TA4": "proficient"
+    }
+   },
+   "CC": {
+    "band": 7.0,
+    "comment": {
+     "KL": "Bài tổ chức rõ: các nước thay đổi nhiều ở đoạn 3, các nước ổn định ở đoạn 4.",
+     "ĐM": "Liên kết trong câu đa dạng: while, whereas, which, followed by, prior to.",
+     "HC": "4/9 câu mở đầu bằng từ nối; câu mở đoạn 3 chưa nêu xu hướng; “that of Germany” chưa có danh từ để thay.",
+     "CT": "Viết câu chủ đề cho đoạn 3, và gọi rõ “Germany’s figure”."
+    },
+    "sub_comments": {
+     "CC1": "Bốn đoạn đúng chức năng; overview hai câu tách đoạn riêng. Câu mở đoạn 4 nêu nhóm và đặc điểm; câu mở đoạn 3 đi ngay vào số liệu Netherlands.",
+     "CC2": "Thứ tự hợp lý: Netherlands → Sweden → France, mỗi nước từ mốc đầu đến mốc cuối.",
+     "CC3": "Từ nối đúng quan hệ; 4/9 câu (44%) mở đầu bằng từ nối hoặc cụm mở đoạn. Có ít nhất 5 loại liên kết trong câu: while, whereas, which, followed by, prior to.",
+     "CC4": "Dùng đúng its và the remaining nations; “that of Germany” chưa có danh từ để thay. “data” lặp 3 lần trong đoạn 3 (1 chỗ; 1 × 100 / 237 = 0,4)."
+    },
+    "sub_levels": {
+     "CC1": "competent",
+     "CC2": "proficient",
+     "CC3": "competent",
+     "CC4": "competent"
+    }
+   },
+   "LR": {
+    "band": 6.0,
+    "comment": {
+     "KL": "Vốn từ miêu tả xu hướng tốt, nhưng còn nhiều lỗi chính tả và vài cụm chưa tự nhiên.",
+     "ĐM": "Dùng đúng the opposite was true for, hitting a low of, a modest increase to, just over one-twentieth.",
+     "HC": "4 lỗi chính tả (firgure, constrast, oberserved, appropximately) và 4 cụm chưa tự nhiên (8 × 100 / 237 = 3,4).",
+     "CT": "Soát chính tả các từ dài trước khi nộp, rồi thay “the data of” bằng “the figure for”."
+    },
+    "sub_comments": {
+     "LR1": "Khoảng 9 cụm tốt (9 × 100 / 237 = 3,8), có ở cả hai thân bài. Mở bài viết lại đề bằng từ của em; không lặp từ quá mức.",
+     "LR2": "Không có từ sai nghĩa. Không có từ chung chung. Văn phong học thuật.",
+     "LR3": "4 cụm chưa tự nhiên (4 × 100 / 237 = 1,7).",
+     "LR4": "4 lỗi chính tả (4 × 100 / 237 = 1,7): firgure, constrast, oberserved, appropximately. Tổng = 0 + 4 + 4 = 8; 8 × 100 / 237 = 3,4; cả 8 lỗi đều nhẹ nhưng tổng số lỗi còn cao."
+    },
+    "sub_levels": {
+     "LR1": "proficient",
+     "LR2": "proficient",
+     "LR3": "average",
+     "LR4": "average"
+    }
+   },
+   "GRA": {
+    "band": 5.0,
+    "comment": {
+     "KL": "Em dùng nhiều câu phức (6/9), nhưng chỉ 2/9 câu không lỗi.",
+     "ĐM": "Câu phức dài dùng đúng: “Additionally, the Netherlands was the dominant country …, whereas Germany's figure remained the lowest.”",
+     "HC": "Dấu phẩy thập phân lặp 3 lần (lỗi hệ thống); a + danh từ không đếm được (a sick leave, a relative stability).",
+     "CT": "Đổi mọi số thập phân sang dấu chấm, rồi soát a/an trước danh từ không đếm được."
+    },
+    "sub_comments": {
+     "GRA1": "2/9 câu không lỗi (22%). Lỗi hệ thống: dấu phẩy thập phân lặp 3 lần (5,5%; 4,8%; 2,5%).",
+     "GRA2": "Có ít nhất 5 loại cấu trúc: mệnh đề danh từ, tương phản, rút gọn, mệnh đề thời gian, so sánh, bị động.",
+     "GRA3": "6/9 câu là câu phức (67%). 1/6 câu phức không lỗi (17%); các lỗi đã ghi ở GRA1.",
+     "GRA4": "Mức Moderate: các lỗi đều nhẹ, nhưng dấu phẩy thập phân lặp 3 lần nên tính thêm 1 lỗi vừa (1 × 100 / 237 = 0,4)."
+    },
+    "sub_levels": {
+     "GRA1": "developing",
+     "GRA2": "proficient",
+     "GRA3": "developing",
+     "GRA4": "average"
+    }
+   }
+  },
+  "errors": [
+   {
+    "sub_code": "LR3",
+    "severity": "Minor",
+    "anchor": "absent employees as illness",
+    "correction": "employees absent due to illness",
+    "explanation": "“absent … as illness” không phải cách kết hợp đúng; nguyên nhân dùng due to / because of. Dùng absent due to illness."
+   },
+   {
+    "sub_code": "GRA1",
+    "severity": "Minor",
+    "anchor": "a sick leave",
+    "correction": "sick leave",
+    "explanation": "sick leave là danh từ không đếm được, không dùng a. Bỏ a trước sick leave."
+   },
+   {
+    "sub_code": "LR4",
+    "severity": "Minor",
+    "anchor": "firgure",
+    "correction": "figure",
+    "explanation": "Sai chính tả. Soát chính tả từ khóa figure."
+   },
+   {
+    "sub_code": "CC1",
+    "severity": "Minor",
+    "anchor": "Regarding the countries that showed changes in absent employees because of sickness,",
+    "correction": "The Netherlands and Sweden ended the period with higher rates, while France saw a marked fall.",
+    "explanation": "Câu mở đoạn gọi tên nhóm rồi đi ngay vào số liệu Netherlands; chưa nêu điểm chung hay khác biệt của nhóm. Câu chủ đề nêu xu hướng của các nước trong nhóm (thêm ý)."
+   },
+   {
+    "sub_code": "LR3",
+    "severity": "Minor",
+    "anchor": "made up the highest point",
+    "correction": "had the highest figure",
+    "explanation": "“made up the highest point” không tự nhiên (make up = chiếm, cấu thành). Dùng had the highest figure."
+   },
+   {
+    "sub_code": "GRA1",
+    "severity": "Minor",
+    "anchor": "5,5%",
+    "correction": "5.5%",
+    "explanation": "Tiếng Anh dùng dấu chấm cho số thập phân; dấu phẩy dùng để tách hàng nghìn. Lỗi này lặp 3 lần (5,5%; 4,8%; 2,5%). Viết số thập phân bằng dấu chấm."
+   },
+   {
+    "sub_code": "TA3",
+    "severity": "Minor",
+    "anchor": "around 4,8%",
+    "correction": "around 4.6%",
+    "explanation": "Năm 2001 Sweden khoảng 4.6%, chưa đến 4.8%. (Số thập phân cũng cần dấu chấm.) Đọc số tại đúng điểm trên đường."
+   },
+   {
+    "sub_code": "GRA1",
+    "severity": "Minor",
+    "anchor": "which held",
+    "correction": ", making Sweden",
+    "explanation": "“which” đứng sau “2001” nên đọc như bổ nghĩa cho năm, trong khi ý là Sweden đứng thứ hai. Dùng making + chủ thể để nói kết quả."
+   },
+   {
+    "sub_code": "LR4",
+    "severity": "Minor",
+    "anchor": "constrast",
+    "correction": "contrast",
+    "explanation": "Sai chính tả. Viết đúng In contrast."
+   },
+   {
+    "sub_code": "LR3",
+    "severity": "Minor",
+    "anchor": "the data of France",
+    "correction": "the figure for France",
+    "explanation": "Cách kết hợp chuẩn là the figure for + nước. Dùng the figure for."
+   },
+   {
+    "sub_code": "TA2",
+    "severity": "Moderate",
+    "anchor": "followed by a modest increase",
+    "correction": "…, then fell sharply to about 3.1% in 1996, …",
+    "explanation": "Thân bài chưa nêu France giảm mạnh từ 5.1% (1992) xuống khoảng 3.1% (1996), dù đây là xu hướng chính của France mà overview đã nêu. Mỗi xu hướng chính ở overview cần có số liệu ở thân bài (thêm ý)."
+   },
+   {
+    "sub_code": "GRA1",
+    "severity": "Minor",
+    "anchor": "and surpassed",
+    "correction": "before being surpassed",
+    "explanation": "“and surpassed by Sweden” không song song với “followed by …”; cần dạng bị động -ing. Dùng before being + V3."
+   },
+   {
+    "sub_code": "TA3",
+    "severity": "Minor",
+    "anchor": "in 1995",
+    "correction": "in 1996",
+    "explanation": "Năm 1995 France (3.6%) vẫn cao hơn Sweden (3.0%); hai đường gặp nhau năm 1996. Đối chiếu năm của điểm giao nhau."
+   },
+   {
+    "sub_code": "GRA1",
+    "severity": "Minor",
+    "anchor": "The year 1999 to 2001",
+    "correction": "From 1999 to 2001,",
+    "explanation": "“The year … to …” thiếu giới từ; khoảng thời gian dùng From … to …. Dùng From … to … ở đầu câu."
+   },
+   {
+    "sub_code": "LR4",
+    "severity": "Minor",
+    "anchor": "oberserved",
+    "correction": "observed",
+    "explanation": "Sai chính tả. Viết đúng observed."
+   },
+   {
+    "sub_code": "GRA1",
+    "severity": "Minor",
+    "anchor": "a relative stability",
+    "correction": "relative stability",
+    "explanation": "stability là danh từ không đếm được, không dùng a. Bỏ a trước relative stability."
+   },
+   {
+    "sub_code": "GRA1",
+    "severity": "Minor",
+    "anchor": "illustrate",
+    "correction": "showed",
+    "explanation": "Dữ liệu 1991–2001 đã qua nên dùng quá khứ; illustrate dùng cho biểu đồ, không dùng cho quốc gia. Nói về xu hướng đã qua dùng quá khứ."
+   },
+   {
+    "sub_code": "LR4",
+    "severity": "Minor",
+    "anchor": "appropximately",
+    "correction": "approximately",
+    "explanation": "Sai chính tả. Viết đúng approximately."
+   },
+   {
+    "sub_code": "GRA1",
+    "severity": "Minor",
+    "anchor": "2,5%",
+    "correction": "2.5%",
+    "explanation": "Lặp lỗi dấu phẩy thập phân. Viết số thập phân bằng dấu chấm."
+   },
+   {
+    "sub_code": "CC4",
+    "severity": "Minor",
+    "anchor": "that of Germany",
+    "correction": "Germany's figure",
+    "explanation": "“that of” cần một danh từ đứng trước để thay thế, nhưng vế trước chỉ có “the UK remained…”, không có danh từ figure. Gọi rõ Germany’s figure."
+   },
+   {
+    "sub_code": "LR3",
+    "severity": "Minor",
+    "anchor": "1% point lower",
+    "correction": "1 percentage point lower",
+    "explanation": "Đơn vị chênh lệch giữa hai tỉ lệ là percentage point. Dùng percentage point(s)."
+   }
+  ],
+  "error_count": 21,
+  "priority_criterion": "GRA",
+  "priority_sub": "GRA1",
+  "priority_override": null,
+  "split": null
+ },
+ {
+  "essay_id": "T1-HV10",
+  "task": 1,
+  "task_type": "Line Graph",
+  "topic": "Việc làm & kinh tế",
+  "prompt": "The graph below gives information about the number of jobs in four sectors of the economy in the US between 1960 and 2020.",
+  "chart": "charts/T1-HV10.png",
+  "essay": "The line chart illustrates the US's employment rates of 4 distinct economic sectors, namely manufacturing, retail, agriculture, and healthcare, between 1960 and 2020.\n \n Overall, the manufacturing sector holds the highest number for most of the period while agriculture being the lowest in its later years. Moreover, both healthcare and retail sectors gain gradual increase in the recorded time.\n \n Regarding the upwarding ones, 5 million jobs were recorded as the starting figure of retail, which nearly doubled the healthcare's number in 1960. From 1980 to 2000, both figures grew rapidly, but healthcare was always 1 year slower to reach the same number of retail. The year 2020 witnessed a rise to 16 million jobs in healthcare and retail sectors.\n \n In regards of the other two, despite continuously decline, manufacturing still reached it summit at 20 million job in 1980 and then fell down constantly to about 15 million jobs. In contrast, agriculture slowly diminished to 2 million in 2020.",
+  "word_count": 154,
+  "overall_band": 5.0,
+  "criteria": {
+   "TR_TA": {
+    "band": 4.0,
+    "comment": {
+     "KL": "Bài có overview và tả đủ bốn ngành, nhưng nhiều số liệu sai.",
+     "ĐM": "Chọn đúng các mốc quan trọng: đỉnh 20 triệu của manufacturing năm 1980, healthcare và retail cùng 16 triệu năm 2020.",
+     "HC": "4/7 con số sai (57%): retail 1960 là 6 triệu, gấp ba healthcare; manufacturing 2020 là 13 triệu; “1 year slower” sai. Chưa nêu manufacturing bị vượt năm 2020.",
+     "CT": "Đối chiếu lại từng số với trục dọc, rồi thêm ý manufacturing bị healthcare và retail vượt."
+    },
+    "sub_comments": {
+     "TA1": "Bài viết thành đoạn văn, đúng hình thức báo cáo. 154 từ sau khi bỏ 4 từ chép nguyên đề (158 từ thô), vừa đủ 150 từ. Mô tả đủ bốn ngành.",
+     "TA2": "Có overview riêng gồm hai câu. Overview nêu ngành cao nhất, thấp nhất và hai ngành tăng; chưa nêu manufacturing bị vượt cuối kỳ. Chưa so sánh ở hai điểm giao nhau: healthcare vượt agriculture (thập niên 1970), healthcare và retail vượt manufacturing (2010–2020).",
+     "TA3": "Thiếu số mốc đầu của manufacturing và agriculture. 4/7 con số sai (57%): retail 1960, tỉ lệ gấp đôi, “1 year”, manufacturing 2020. Nhóm hợp lý: ngành tăng và ngành giảm.",
+     "TA4": "Mọi thông tin đến từ biểu đồ."
+    },
+    "sub_levels": {
+     "TR_TA1": "proficient",
+     "TR_TA2": "average",
+     "TR_TA3": "developing",
+     "TR_TA4": "proficient"
+    }
+   },
+   "CC": {
+    "band": 5.0,
+    "comment": {
+     "KL": "Bài chia đoạn rõ: nhóm tăng và nhóm giảm.",
+     "ĐM": "Overview tách đoạn riêng; mỗi thân bài tả hai ngành cùng xu hướng.",
+     "HC": "“In contrast” sai quan hệ; câu manufacturing mâu thuẫn (despite decline … still reached its summit); câu mở đoạn 3 chưa nêu xu hướng.",
+     "CT": "Đổi In contrast thành Similarly và kể manufacturing theo thứ tự tăng rồi giảm."
+    },
+    "sub_comments": {
+     "CC1": "Bốn đoạn đúng chức năng; overview tách đoạn riêng. Câu mở đoạn 4 nêu nhóm và xu hướng; câu mở đoạn 3 đi ngay vào số liệu.",
+     "CC2": "1 câu hơi lệch logic: “despite continuous decline … still reached its summit”.",
+     "CC3": "“In contrast” sai quan hệ (2 chỗ; 2/8 = 25%); 4/8 câu mở đầu bằng từ nối hoặc cụm mở đoạn. 3 loại liên kết trong câu: which, while, but.",
+     "CC4": "Dùng đúng the upwarding ones, both figures, the other two; không có lỗi chỉ đối tượng. Không lặp nguyên danh từ."
+    },
+    "sub_levels": {
+     "CC1": "competent",
+     "CC2": "proficient",
+     "CC3": "average",
+     "CC4": "proficient"
+    }
+   },
+   "LR": {
+    "band": 6.0,
+    "comment": {
+     "KL": "Vốn từ miêu tả xu hướng khá tốt nhưng còn cụm chưa tự nhiên.",
+     "ĐM": "Dùng đúng grew rapidly, witnessed a rise to, reached its summit at, slowly diminished to.",
+     "HC": "6 lỗi từ vựng (6 × 100 / 154 = 3,9): in the recorded time, In regards of, fell down, upwarding.",
+     "CT": "Học nguyên các cụm: over the period, with regard to, the rising ones."
+    },
+    "sub_comments": {
+     "LR1": "6 cụm tốt (6 × 100 / 154 = 3,9), có ở cả hai thân bài. Không lặp từ quá mức.",
+     "LR2": "1 từ sai nghĩa (1 × 100 / 154 = 0,6): employment rates. Không có từ chung chung. Văn phong học thuật.",
+     "LR3": "3 cụm chưa tự nhiên (3 × 100 / 154 = 1,9): in the recorded time, In regards of, fell down.",
+     "LR4": "2 lỗi dạng từ (2 × 100 / 154 = 1,3): upwarding, continuously. Tổng = 1 + 3 + 2 = 6; 6 × 100 / 154 = 3,9; cả 6 lỗi đều nhẹ nhưng tổng số lỗi còn cao."
+    },
+    "sub_levels": {
+     "LR1": "proficient",
+     "LR2": "proficient",
+     "LR3": "average",
+     "LR4": "average"
+    }
+   },
+   "GRA": {
+    "band": 5.0,
+    "comment": {
+     "KL": "Bài chủ yếu dùng câu đơn (6/8 câu), 5/8 câu còn lỗi.",
+     "ĐM": "Bị động dùng đúng: “5 million jobs were recorded as the starting figure of retail”.",
+     "HC": "7 lỗi nhẹ: thì hiện tại cho dữ liệu đã qua (holds, gain), it/its, số nhiều (20 million job).",
+     "CT": "Chuyển overview sang quá khứ, rồi thêm 2–3 câu có which hoặc while."
+    },
+    "sub_comments": {
+     "GRA1": "3/8 câu không lỗi (38%). Thì hiện tại cho dữ liệu đã qua lặp 2 lần (holds, gain).",
+     "GRA2": "2 loại cấu trúc dùng đúng: mệnh đề bổ nghĩa (which), bị động (were recorded).",
+     "GRA3": "2/8 câu là câu phức (25%). 0/2 câu phức không lỗi (0%); các lỗi đã ghi ở GRA1.",
+     "GRA4": "Mức Minor: các lỗi đều sửa bằng một từ, không làm sai nghĩa câu."
+    },
+    "sub_levels": {
+     "GRA1": "developing",
+     "GRA2": "average",
+     "GRA3": "developing",
+     "GRA4": "competent"
+    }
+   }
+  },
+  "errors": [
+   {
+    "sub_code": "LR2",
+    "severity": "Minor",
+    "anchor": "employment rates",
+    "correction": "the number of jobs",
+    "explanation": "Biểu đồ cho số việc làm (triệu), không phải tỉ lệ việc làm. Gọi đúng đại lượng trên trục: number of jobs."
+   },
+   {
+    "sub_code": "GRA1",
+    "severity": "Minor",
+    "anchor": "holds",
+    "correction": "held",
+    "explanation": "Dữ liệu 1960–2020 đã qua nên dùng quá khứ. Dữ liệu đã qua dùng quá khứ."
+   },
+   {
+    "sub_code": "GRA1",
+    "severity": "Minor",
+    "anchor": "being",
+    "correction": "was",
+    "explanation": "Vế sau while cần động từ chia thì; “being” không làm động từ chính. while + chủ ngữ + động từ chia thì."
+   },
+   {
+    "sub_code": "TA2",
+    "severity": "Moderate",
+    "anchor": "Moreover,",
+    "correction": "Moreover, both healthcare and retail saw gradual increases over the period, overtaking manufacturing by 2020.",
+    "explanation": "Overview chưa nêu đặc điểm chính: đến 2020 healthcare và retail (16 triệu) đã vượt manufacturing (13 triệu); manufacturing tăng rồi giảm. Overview nêu cả xu hướng và thay đổi thứ hạng cuối kỳ (thêm ý)."
+   },
+   {
+    "sub_code": "GRA1",
+    "severity": "Minor",
+    "anchor": "gain gradual increase",
+    "correction": "saw gradual increases",
+    "explanation": "Dữ liệu đã qua nên dùng quá khứ; increase đếm được nên cần số nhiều hoặc a. Dùng saw + danh từ xu hướng."
+   },
+   {
+    "sub_code": "LR3",
+    "severity": "Minor",
+    "anchor": "in the recorded time",
+    "correction": "over the period",
+    "explanation": "Cụm chuẩn để nói cả giai đoạn là over the period. Dùng over the period."
+   },
+   {
+    "sub_code": "CC1",
+    "severity": "Minor",
+    "anchor": "Regarding",
+    "correction": "Healthcare and retail both grew steadily, with healthcare catching up with retail by 2020.",
+    "explanation": "Câu mở đoạn gọi “the upwarding ones” rồi đi ngay vào số liệu; chưa nêu điểm chung của nhóm. Câu chủ đề nêu tên nhóm và xu hướng chung (thêm ý)."
+   },
+   {
+    "sub_code": "LR4",
+    "severity": "Minor",
+    "anchor": "upwarding",
+    "correction": "rising",
+    "explanation": "“upwarding” không phải từ có thật; dùng rising hoặc upward. Dùng the rising ones."
+   },
+   {
+    "sub_code": "TA3",
+    "severity": "Moderate",
+    "anchor": "5 million jobs",
+    "correction": "6 million jobs",
+    "explanation": "Năm 1960 retail khoảng 6 triệu việc làm, không phải 5 triệu. Đối chiếu điểm đầu với trục dọc."
+   },
+   {
+    "sub_code": "TA3",
+    "severity": "Moderate",
+    "anchor": "nearly doubled",
+    "correction": "was three times",
+    "explanation": "Retail (6 triệu) gấp ba healthcare (2 triệu), không phải gần gấp đôi. Tính tỉ lệ trước khi dùng double / triple."
+   },
+   {
+    "sub_code": "GRA1",
+    "severity": "Minor",
+    "anchor": "the healthcare's",
+    "correction": "healthcare's",
+    "explanation": "Sở hữu cách của danh từ chung không cần the. Bỏ the trước healthcare’s."
+   },
+   {
+    "sub_code": "TA3",
+    "severity": "Moderate",
+    "anchor": "always 1 year slower",
+    "correction": "about 20 years behind",
+    "explanation": "Healthcare đạt 10 triệu khoảng năm 1998, sau retail khoảng 20 năm; “1 year” sai và làm người đọc hiểu nhầm. Tính khoảng cách thời gian từ trục ngang."
+   },
+   {
+    "sub_code": "GRA1",
+    "severity": "Minor",
+    "anchor": "the same number of",
+    "correction": "the same level as",
+    "explanation": "So sánh bằng dùng the same … as. the same + danh từ + as."
+   },
+   {
+    "sub_code": "TA2",
+    "severity": "Moderate",
+    "anchor": "The year 2020",
+    "correction": "…, overtaking manufacturing (13 million).",
+    "explanation": "Healthcare và retail vượt manufacturing vào cuối giai đoạn; đây là điểm giao nhau quan trọng nhất nhưng bài chưa so sánh. Ở điểm giao nhau, nêu nhóm nào vượt nhóm nào (thêm ý)."
+   },
+   {
+    "sub_code": "LR3",
+    "severity": "Minor",
+    "anchor": "In regards of",
+    "correction": "With regard to",
+    "explanation": "Cụm chuẩn là With regard to / In regard to. Học nguyên cụm With regard to."
+   },
+   {
+    "sub_code": "CC2",
+    "severity": "Minor",
+    "anchor": "despite",
+    "correction": "(bỏ cụm despite …)",
+    "explanation": "“despite continuous decline … still reached its summit” mâu thuẫn: manufacturing tăng đến 1980 rồi mới giảm. Kể theo thứ tự thời gian: tăng đến đỉnh, rồi giảm."
+   },
+   {
+    "sub_code": "LR4",
+    "severity": "Minor",
+    "anchor": "continuously",
+    "correction": "continuous",
+    "explanation": "Trước danh từ decline cần tính từ continuous. Tính từ đứng trước danh từ."
+   },
+   {
+    "sub_code": "GRA1",
+    "severity": "Minor",
+    "anchor": "it summit",
+    "correction": "its summit",
+    "explanation": "Sở hữu dùng its, không dùng it. its + danh từ."
+   },
+   {
+    "sub_code": "GRA1",
+    "severity": "Minor",
+    "anchor": "20 million job",
+    "correction": "20 million jobs",
+    "explanation": "Sau 20 million cần danh từ số nhiều. Số lớn hơn 1 + danh từ số nhiều."
+   },
+   {
+    "sub_code": "LR3",
+    "severity": "Minor",
+    "anchor": "fell down",
+    "correction": "fell",
+    "explanation": "Khi tả số liệu, fall đã có nghĩa giảm; down là thừa. Dùng fell / declined."
+   },
+   {
+    "sub_code": "TA3",
+    "severity": "Moderate",
+    "anchor": "about 15 million jobs",
+    "correction": "about 13 million jobs in 2020",
+    "explanation": "Năm 2020 manufacturing khoảng 13 triệu; 15 triệu là số năm 1960. Đối chiếu điểm cuối với trục dọc."
+   },
+   {
+    "sub_code": "CC3",
+    "severity": "Minor",
+    "anchor": "In contrast,",
+    "correction": "Similarly,",
+    "explanation": "Agriculture cũng giảm như manufacturing nên “In contrast” sai quan hệ. Hai ý cùng chiều dùng Similarly / Likewise."
+   },
+   {
+    "sub_code": "TA3",
+    "severity": "Minor",
+    "anchor": "slowly diminished",
+    "correction": "slowly diminished from 6 million in 1960",
+    "explanation": "Agriculture chưa có số mốc đầu (6 triệu năm 1960). Mỗi hạng mục có số mốc đầu và mốc cuối (thêm ý)."
+   }
+  ],
+  "error_count": 23,
+  "priority_criterion": "TR_TA",
+  "priority_sub": "TR_TA3",
+  "priority_override": null,
+  "split": null
+ },
+ {
+  "essay_id": "T1-HV11",
+  "task": 1,
+  "task_type": "Pie Chart",
+  "topic": "Du lịch",
+  "prompt": "The pie charts give information about visitors to the US from different countries from 1988 to 1992.",
+  "chart": "charts/T1-HV11.png",
+  "essay": "The pie charts highlight the percentage of tourists to the US FROM three different countries including Canada, Mexico, China, and Others in the years 1988, 1990 and 1992.\n \n Overall, visitors from other countries contributed the least to the percentage of visitors and Canadian travellers was the most significant sector. In addition, Canada and Other countries factors met a downward trend while the opposite was true for tourists coming from Mexico and China.\n \n Looking at the chart in more detail, China's factor accounted for 10% in 1988, and experienced a more than threefold increase to almost a third in 1992. The percentage of travellers coming from Mexico was a quarter in 1988, then slightly dropped by 5% in 1990(,) but later increased to 26% in 1992.\n \n Canada, which comprised almost a half in the proportion of travellers in 1988, fell by 10% and 3% respectively in 1990 and 1992. Stading at 12% in 1988, the percentage of visitors from Other nations continued to drop by 8% after the 4-year period.",
+  "word_count": 165,
+  "overall_band": 5.5,
+  "criteria": {
+   "TR_TA": {
+    "band": 5.0,
+    "comment": {
+     "KL": "Bài tả đủ bốn nhóm và ba năm, có overview, nhưng overview chưa chính xác.",
+     "ĐM": "Dùng phân số linh hoạt và đúng: China tăng lên “almost a third”, Mexico “a quarter”.",
+     "HC": "Overview: Others không ít nhất năm 1988 và Mexico không tăng rõ; Canada 53% là “just over half”; chưa nêu China vượt Mexico năm 1990.",
+     "CT": "Kiểm tra từng ý ở overview với cả ba biểu đồ, rồi thêm câu so sánh China với Mexico năm 1990."
+    },
+    "sub_comments": {
+     "TA1": "Bài viết thành đoạn văn, đúng hình thức báo cáo. 165 từ sau khi bỏ 4 từ chép nguyên đề (169 từ thô), đủ 150 từ. Mô tả đủ bốn nhóm.",
+     "TA2": "Có overview riêng gồm hai câu. Overview nêu nhóm lớn nhất và xu hướng; một ý chưa đúng hẳn (xem TA3). Chưa nêu China vượt Mexico năm 1990.",
+     "TA3": "Mỗi đặc điểm có số liệu; China và Others năm 1990 chưa có số. Overview chưa đúng ở hai ý chính (Others ít nhất, Mexico tăng); 2/11 con số chưa chính xác (more than threefold, almost a half). Nhóm hợp lý: nhóm tăng và nhóm giảm.",
+     "TA4": "Mọi thông tin đến từ biểu đồ."
+    },
+    "sub_levels": {
+     "TR_TA1": "proficient",
+     "TR_TA2": "competent",
+     "TR_TA3": "developing",
+     "TR_TA4": "proficient"
+    }
+   },
+   "CC": {
+    "band": 6.0,
+    "comment": {
+     "KL": "Bài chia đoạn hợp lý: nhóm tăng ở đoạn 3, nhóm giảm ở đoạn 4.",
+     "ĐM": "Từ nối ít và đúng; liên kết trong câu đa dạng (while, which, coming from, respectively).",
+     "HC": "Hai thân bài chưa có câu chủ đề; mới có 1 loại cách chỉ đối tượng.",
+     "CT": "Thêm câu chủ đề cho mỗi thân bài và dùng thêm its, that of."
+    },
+    "sub_comments": {
+     "CC1": "Bốn đoạn đúng chức năng; mỗi thân bài một nhóm xu hướng. Cả hai thân bài mở bằng số liệu, chưa có câu chủ đề.",
+     "CC2": "Thứ tự hợp lý: mỗi nhóm từ 1988 đến 1992.",
+     "CC3": "Từ nối đúng quan hệ; 2/7 câu (29%) mở đầu bằng từ nối. Có ít nhất 4 loại liên kết trong câu: while, which, coming from, respectively.",
+     "CC4": "Mới có 1 loại cách chỉ đối tượng (the opposite); không có lỗi. Không lặp nguyên danh từ."
+    },
+    "sub_levels": {
+     "CC1": "average",
+     "CC2": "proficient",
+     "CC3": "proficient",
+     "CC4": "average"
+    }
+   },
+   "LR": {
+    "band": 6.0,
+    "comment": {
+     "KL": "Vốn từ mô tả số liệu phong phú, nhất là phân số.",
+     "ĐM": "Dùng đúng accounted for, a threefold increase, almost a third, a quarter, comprised.",
+     "HC": "6 lỗi từ vựng (6 × 100 / 165 = 3,6): factor, sector, met a downward trend, by 5% thay cho percentage points.",
+     "CT": "Dùng share cho tỉ trọng và percentage points cho chênh lệch."
+    },
+    "sub_comments": {
+     "LR1": "Khoảng 9 cụm tốt (9 × 100 / 165 = 5,5); đoạn 4 có ít cụm hơn đoạn 3. Mở bài viết lại đề; không lặp từ quá mức.",
+     "LR2": "2 từ sai nghĩa (2 × 100 / 165 = 1,2): factor, sector. Không có từ chung chung. Văn phong học thuật.",
+     "LR3": "3 cụm chưa tự nhiên (3 × 100 / 165 = 1,8): met a downward trend, by 5% (lặp ở by 10% and 3%, by 8%), after the 4-year period.",
+     "LR4": "1 lỗi chính tả (1 × 100 / 165 = 0,6): Stading. Tổng = 2 + 3 + 1 = 6; 6 × 100 / 165 = 3,6; cả 6 lỗi đều nhẹ nhưng tổng số lỗi còn cao."
+    },
+    "sub_levels": {
+     "LR1": "proficient",
+     "LR2": "competent",
+     "LR3": "average",
+     "LR4": "average"
+    }
+   },
+   "GRA": {
+    "band": 5.0,
+    "comment": {
+     "KL": "Em dùng nhiều câu phức (5/7), nhưng 4/7 câu còn lỗi.",
+     "ĐM": "Mệnh đề bổ nghĩa đúng: “Canada, which comprised …, fell by …”.",
+     "HC": "Viết hoa sai lặp 3 lần (FROM, Other, Other) thành lỗi hệ thống; 1 lỗi chủ ngữ – động từ.",
+     "CT": "Soát một lượt chữ viết hoa và hòa hợp chủ ngữ – động từ."
+    },
+    "sub_comments": {
+     "GRA1": "3/7 câu không lỗi (43%). Lỗi hệ thống: viết hoa sai lặp 3 lần (FROM, Other, Other).",
+     "GRA2": "Có 4 loại cấu trúc: tương phản (while), mệnh đề bổ nghĩa (which), rút gọn (coming from, Standing at), so sánh.",
+     "GRA3": "5/7 câu là câu phức (71%). 3/5 câu phức không lỗi (60%); các lỗi đã ghi ở GRA1.",
+     "GRA4": "Mức Moderate: các lỗi đều nhẹ, nhưng viết hoa sai lặp 3 lần nên tính thêm 1 lỗi vừa (1 × 100 / 165 = 0,6)."
+    },
+    "sub_levels": {
+     "GRA1": "developing",
+     "GRA2": "proficient",
+     "GRA3": "average",
+     "GRA4": "average"
+    }
+   }
+  },
+  "errors": [
+   {
+    "sub_code": "GRA1",
+    "severity": "Minor",
+    "anchor": "FROM",
+    "correction": "from",
+    "explanation": "Không viết hoa cả từ giữa câu. Chỉ viết hoa chữ đầu câu và tên riêng."
+   },
+   {
+    "sub_code": "TA3",
+    "severity": "Minor",
+    "anchor": "three different countries",
+    "correction": "three countries … and other countries",
+    "explanation": "Biểu đồ có bốn nhóm; “Others” không phải một quốc gia. Nêu đúng số nhóm và tên nhóm như chú thích."
+   },
+   {
+    "sub_code": "TA3",
+    "severity": "Moderate",
+    "anchor": "visitors from other countries contributed the least",
+    "correction": "visitors from other countries made up the smallest share in 1990 and 1992",
+    "explanation": "Năm 1988 China (10%) thấp hơn Others (12%), nên “Others ít nhất” chỉ đúng với 1990 và 1992. Overview nói chưa đúng một đặc điểm chính. Kiểm tra đặc điểm ở overview có đúng với mọi năm không."
+   },
+   {
+    "sub_code": "GRA1",
+    "severity": "Minor",
+    "anchor": "travellers was",
+    "correction": "travellers were",
+    "explanation": "Chủ ngữ số nhiều travellers đi với were. Chủ ngữ số nhiều + were."
+   },
+   {
+    "sub_code": "LR2",
+    "severity": "Minor",
+    "anchor": "sector",
+    "correction": "group",
+    "explanation": "“sector” là khu vực kinh tế; ở đây nói nhóm du khách. Dùng group / share."
+   },
+   {
+    "sub_code": "GRA1",
+    "severity": "Minor",
+    "anchor": "Other countries",
+    "correction": "other countries",
+    "explanation": "Không viết hoa other giữa câu. Chỉ viết hoa tên riêng."
+   },
+   {
+    "sub_code": "LR2",
+    "severity": "Minor",
+    "anchor": "factors",
+    "correction": "shares",
+    "explanation": "“factor” là yếu tố; ở đây nói tỉ trọng. Em dùng từ này hai lần (factors, China's factor). Dùng share / proportion."
+   },
+   {
+    "sub_code": "LR3",
+    "severity": "Minor",
+    "anchor": "met a downward trend",
+    "correction": "declined",
+    "explanation": "“meet a trend” không phải cách kết hợp tự nhiên. Dùng động từ declined / saw a downward trend."
+   },
+   {
+    "sub_code": "TA3",
+    "severity": "Moderate",
+    "anchor": "coming from Mexico and China",
+    "correction": "the share of Chinese tourists rose sharply and that of Mexican tourists fluctuated",
+    "explanation": "Mexico đi từ 25% xuống 20% rồi lên 26%, gần như không đổi; chỉ China tăng rõ. Overview gộp Mexico vào nhóm tăng là chưa đúng. Tách nhóm dao động khỏi nhóm tăng."
+   },
+   {
+    "sub_code": "CC1",
+    "severity": "Minor",
+    "anchor": "Looking at the chart in more detail,",
+    "correction": "China and Mexico were the two groups whose shares did not fall overall.",
+    "explanation": "Cả hai thân bài mở bằng số liệu, chưa có câu nêu điểm chung của nhóm được tả. Câu đầu đoạn nêu tên nhóm và xu hướng chung (thêm ý)."
+   },
+   {
+    "sub_code": "TA3",
+    "severity": "Minor",
+    "anchor": "a more than threefold increase",
+    "correction": "a threefold increase",
+    "explanation": "10% lên 30% là đúng gấp ba, không phải hơn gấp ba. Tính tỉ lệ trước khi dùng more than."
+   },
+   {
+    "sub_code": "TA2",
+    "severity": "Moderate",
+    "anchor": "The percentage of travellers coming from Mexico",
+    "correction": "…, falling behind China (28%), …",
+    "explanation": "Năm 1990 China (28%) vượt Mexico (20%); đây là điểm đổi thứ hạng quan trọng nhưng bài chưa so sánh. Ở năm đổi thứ hạng, nêu số của cả hai nhóm (thêm ý)."
+   },
+   {
+    "sub_code": "LR3",
+    "severity": "Minor",
+    "anchor": "by 5%",
+    "correction": "by 5 percentage points",
+    "explanation": "Chênh lệch giữa hai tỉ lệ dùng percentage points; “by 5%” có thể hiểu là giảm 5% của 25%. Lỗi lặp ở “by 10% and 3%”, “by 8%”. Dùng percentage points."
+   },
+   {
+    "sub_code": "TA3",
+    "severity": "Moderate",
+    "anchor": "almost a half",
+    "correction": "just over half (53%)",
+    "explanation": "Canada năm 1988 là 53%, hơn một nửa, không phải gần một nửa. Hơn 50% dùng just over / more than half."
+   },
+   {
+    "sub_code": "LR4",
+    "severity": "Minor",
+    "anchor": "Stading",
+    "correction": "Standing",
+    "explanation": "Sai chính tả. Viết đúng Standing."
+   },
+   {
+    "sub_code": "GRA1",
+    "severity": "Minor",
+    "anchor": "Other nations",
+    "correction": "other nations",
+    "explanation": "Lặp lỗi viết hoa Other. Chỉ viết hoa tên riêng."
+   },
+   {
+    "sub_code": "LR3",
+    "severity": "Minor",
+    "anchor": "after the 4-year period",
+    "correction": "over the four-year period",
+    "explanation": "Tả thay đổi trong suốt giai đoạn dùng over, không dùng after. Dùng over the period."
+   }
+  ],
+  "error_count": 17,
+  "priority_criterion": "TR_TA",
+  "priority_sub": "TR_TA3",
+  "priority_override": null,
+  "split": null
+ },
+ {
+  "essay_id": "T1-HV12",
+  "task": 1,
+  "task_type": "Mixed (Line Graph + Table)",
+  "topic": "Tài nguyên nước",
+  "prompt": "The graph and table below give information about water use worldwide and water consumption in two different countries.",
+  "chart": "charts/T1-HV12.png",
+  "essay": "The charts compare the amount of water used for agriculture, industry and homes around the world, and water use in Brazil and the Democratic Republic of Congo.\n \n It is clear that global water needs rose significantly between 1900 and 2000, and that agriculture accounted for the largest proportion of water used. We can also see that water consumption was considerably higher in Brazil than in the Congo.\n \n In 1900, around 500km³ of water was used by the agriculture sector worldwide. The figures for industrial and domestic water consumption stood at around one fifth of that amount. By 2000, global water use for agriculture had increased to around 3000km³, industrial water use had risen to just under half that amount, and domestic consumption had reached approximately 500km³.\n \n In the year 2000, the populations of Brazil and the Congo were 176 million and 5.2 million respectively. Water consumption per person in Brazil, at 359m³, was much higher than that in the Congo, at only 8m³, and this could be explained by the fact that Brazil had 265 times more irrigated land.",
+  "word_count": 179,
+  "overall_band": 6.5,
+  "criteria": {
+   "TR_TA": {
+    "band": 6.0,
+    "comment": {
+     "KL": "Bài tả đủ hai biểu đồ, overview rõ và chọn đúng đặc điểm chính.",
+     "ĐM": "Dùng tỉ lệ thông minh: “just under half that amount”, “265 times more irrigated land”.",
+     "HC": "Một câu giải thích nguyên nhân (“this could be explained by …”) không có trên bảng; số năm 1900 (“one fifth”) và domestic 2000 (500) lệch so với biểu đồ.",
+     "CT": "Bỏ phần giải thích nguyên nhân, chỉ đặt hai số liệu cạnh nhau."
+    },
+    "sub_comments": {
+     "TA1": "Bài viết thành đoạn văn, đúng hình thức báo cáo. 179 từ, đủ yêu cầu. Mô tả đủ ba mục đích dùng nước và cả ba cột của bảng.",
+     "TA2": "Có overview riêng gồm hai câu. Overview nêu đủ ba đặc điểm chính; thân bài chưa nêu điểm tăng tốc sau 1950. So sánh đầy đủ: nông nghiệp với hai mục đích còn lại, Brazil với Congo.",
+     "TA3": "Mỗi đặc điểm có số liệu dẫn chứng. 1/10 con số lệch rõ (“one fifth” năm 1900); 1 chỗ làm tròn chưa báo (domestic 2000: 500 thay vì khoảng 400). Nhóm hợp lý: mỗi biểu đồ một đoạn.",
+     "TA4": "1 câu ngoài biểu đồ: giải thích nguyên nhân bằng diện tích tưới tiêu."
+    },
+    "sub_levels": {
+     "TR_TA1": "proficient",
+     "TR_TA2": "proficient",
+     "TR_TA3": "average",
+     "TR_TA4": "average"
+    }
+   },
+   "CC": {
+    "band": 6.0,
+    "comment": {
+     "KL": "Bài tổ chức rõ: overview riêng, mỗi biểu đồ một thân bài.",
+     "ĐM": "Cách chỉ đối tượng đa dạng và chính xác: that amount, that in the Congo, the figures for.",
+     "HC": "Hai thân bài đều mở bằng số liệu, chưa có câu chủ đề.",
+     "CT": "Thêm một câu chủ đề nêu xu hướng hoặc so sánh chính ở đầu mỗi thân bài."
+    },
+    "sub_comments": {
+     "CC1": "Bốn đoạn đúng chức năng; mỗi biểu đồ một thân bài. Cả hai thân bài mở bằng số liệu, chưa có câu chủ đề.",
+     "CC2": "Thứ tự hợp lý: 1900 rồi 2000; dân số rồi mức tiêu thụ.",
+     "CC3": "Không có từ nối sai; câu mở đầu ít dùng từ nối, ý vẫn liền mạch. Có 4 loại liên kết trong câu: and that, respectively, than that in, this.",
+     "CC4": "Dùng đúng 4 loại: that amount, that in the Congo, the figures for, this; không có lỗi. Không lặp nguyên danh từ ở chỗ cần thay."
+    },
+    "sub_levels": {
+     "CC1": "average",
+     "CC2": "proficient",
+     "CC3": "proficient",
+     "CC4": "proficient"
+    }
+   },
+   "LR": {
+    "band": 8.0,
+    "comment": {
+     "KL": "Vốn từ chính xác, tự nhiên, không có lỗi.",
+     "ĐM": "Dùng đúng accounted for the largest proportion, considerably higher, stood at, just under half that amount.",
+     "HC": "Không có lỗi từ vựng được đánh dấu.",
+     "CT": "Giữ độ chính xác; thêm 1–2 từ ít phổ biến khi tả tốc độ tăng."
+    },
+    "sub_comments": {
+     "LR1": "9 cụm tốt (9 × 100 / 179 = 5,0). Mở bài viết lại đề bằng từ của em; không lặp từ quá mức.",
+     "LR2": "Không có từ sai nghĩa. Không có từ chung chung. Văn phong học thuật.",
+     "LR3": "Không có cụm sai cách kết hợp.",
+     "LR4": "Không có lỗi chính tả hay dạng từ. Không có lỗi từ vựng."
+    },
+    "sub_levels": {
+     "LR1": "proficient",
+     "LR2": "proficient",
+     "LR3": "proficient",
+     "LR4": "proficient"
+    }
+   },
+   "GRA": {
+    "band": 6.0,
+    "comment": {
+     "KL": "Ngữ pháp chính xác tuyệt đối (8/8 câu không lỗi), nhưng câu phức còn ít.",
+     "ĐM": "Câu ghép ba vế với quá khứ hoàn thành dùng đúng: “By 2000, global water use … had increased …, industrial water use had risen …, and domestic consumption had reached …”.",
+     "HC": "Chỉ 3/8 câu là câu phức; chưa có mệnh đề bổ nghĩa, tương phản hay rút gọn.",
+     "CT": "Gộp vài câu đơn bằng while, which hoặc cụm -ing."
+    },
+    "sub_comments": {
+     "GRA1": "8/8 câu không lỗi (100%). Không có lỗi lặp.",
+     "GRA2": "3 loại cấu trúc: mệnh đề danh từ (It is clear that …), bị động (was used), so sánh (much higher than).",
+     "GRA3": "3/8 câu là câu phức (38%). 3/3 câu phức không lỗi.",
+     "GRA4": "Không có lỗi ảnh hưởng việc hiểu."
+    },
+    "sub_levels": {
+     "GRA1": "proficient",
+     "GRA2": "competent",
+     "GRA3": "average",
+     "GRA4": "proficient"
+    }
+   }
+  },
+  "errors": [
+   {
+    "sub_code": "CC1",
+    "severity": "Minor",
+    "anchor": "In 1900,",
+    "correction": "Global water use rose for all three purposes over the century, especially after 1950.",
+    "explanation": "Thân bài 1 đi thẳng vào số liệu năm 1900; thân bài 2 cũng mở bằng số liệu (xem CC1 Lỗi 2). Người đọc chưa biết ý chính của đoạn trước khi gặp số. Mở mỗi thân bài bằng một câu nêu xu hướng hoặc so sánh chính (thêm ý)."
+   },
+   {
+    "sub_code": "TA3",
+    "severity": "Minor",
+    "anchor": "around one fifth of that amount",
+    "correction": "well under 100km³",
+    "explanation": "Năm 1900 hai đường industrial và domestic gần sát trục 0 (khoảng 20–50km³), thấp hơn nhiều so với “one fifth” (100km³). Với giá trị rất nhỏ, mô tả là “very small / close to zero”."
+   },
+   {
+    "sub_code": "TA2",
+    "severity": "Minor",
+    "anchor": "By 2000,",
+    "correction": "By 2000, after a sharp rise from the 1950s, …",
+    "explanation": "Biểu đồ cho thấy cả ba đường tăng nhanh rõ rệt từ khoảng 1950; bài chỉ nêu mốc đầu và mốc cuối nên chưa làm nổi bật điểm đổi tốc độ. Nêu thời điểm xu hướng tăng tốc (thêm ý)."
+   },
+   {
+    "sub_code": "TA3",
+    "severity": "Minor",
+    "anchor": "approximately 500km³",
+    "correction": "approximately 400km³",
+    "explanation": "Năm 2000 domestic khoảng 400km³; làm tròn lên 500 là lệch đáng kể so với biểu đồ. Đọc điểm cuối bằng thước kẻ ngang."
+   },
+   {
+    "sub_code": "CC1",
+    "severity": "Minor",
+    "anchor": "In the year 2000,",
+    "correction": "The table shows that Brazil used far more water per person than the Congo.",
+    "explanation": "Thân bài 2 mở bằng số dân, chưa nêu ý chính của bảng. Câu đầu đoạn nêu so sánh chính của bảng (thêm ý)."
+   },
+   {
+    "sub_code": "TA4",
+    "severity": "Moderate",
+    "anchor": "this could be explained by the fact that",
+    "correction": "Brazil also had",
+    "explanation": "Bảng chỉ cho số liệu, không cho biết nguyên nhân. Giải thích “vì Brazil có nhiều đất tưới tiêu hơn” là suy luận ngoài biểu đồ. Nêu hai số liệu cạnh nhau, không gán quan hệ nhân quả."
+   }
+  ],
+  "error_count": 6,
+  "priority_criterion": "CC",
+  "priority_sub": "CC1",
+  "priority_override": null,
+  "split": null
+ }
+]

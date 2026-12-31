@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Web;
 
 use App\Http\Controllers\Controller;
 use App\Services\AiExaminer\MockWritingData;
+use App\Services\AiExaminer\LlmWritingGrader;
 use App\Services\AiExaminer\MockWritingGrader;
 use App\Services\AiExaminer\WritingGraderInterface;
 use Illuminate\Http\Request;
@@ -138,11 +139,16 @@ class AiExaminerController extends Controller
     public function grading(string $id)
     {
         $submission = $this->findSubmission($id);
+        $criteria = config('ai_examiner.writing.criteria.' . $submission['task']);
+        if (config('ai_examiner.driver') === 'llm') {
+            // Bộ chấm LLM có thêm bước tổng hợp sau 4 tiêu chí
+            $criteria[LlmWritingGrader::SUMMARY] = ['name' => 'Kế hoạch cải thiện & bài sửa'];
+        }
 
         return view('design_1.web.ai_examiner.writing.grading', [
             'pageTitle' => 'Đang chấm bài | AI Examiner',
             'submission' => $submission,
-            'criteria' => config('ai_examiner.writing.criteria.' . $submission['task']),
+            'criteria' => $criteria,
             'statusUrl' => route('ai_examiner.writing.status', $id),
             'resultUrl' => route('ai_examiner.writing.result', $id),
         ]);
@@ -214,7 +220,9 @@ class AiExaminerController extends Controller
 
     private function grader(): WritingGraderInterface
     {
-        // Sau này: 'http' => app(HttpWritingGrader::class)
-        return app(MockWritingGrader::class);
+        return match (config('ai_examiner.driver')) {
+            'llm' => app(LlmWritingGrader::class),
+            default => app(MockWritingGrader::class),
+        };
     }
 }

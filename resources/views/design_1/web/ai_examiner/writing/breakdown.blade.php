@@ -113,5 +113,5 @@
         };
     </script>
     <script src="/assets/design_1/js/ai-examiner/common.js?v=1.0"></script>
-    <script src="/assets/design_1/js/ai-examiner/breakdown.js?v=1.0"></script>
+    <script src="/assets/design_1/js/ai-examiner/breakdown.js?v=1.3"></script>
 @endpush

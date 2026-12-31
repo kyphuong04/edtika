@@ -12,8 +12,53 @@
 
 return [
 
-    // 'mock' = dữ liệu giả. Sau này: 'http' (gọi AI service của team AI).
+    // 'mock' = dữ liệu giả cho bản mẫu UI.
+    // 'llm'  = chấm thật bằng LLM, học theo bộ bài đã chấm của EDTIKA (App\Services\AiExaminer\LlmWritingGrader).
     'driver' => env('AI_EXAMINER_DRIVER', 'mock'),
+
+    /*
+     | Bộ chấm LLM (driver = llm) — theo Grading Checklist của EDTIKA
+     | - Mỗi tiêu chí lớn (TR/TA, CC, LR, GRA) là 1 request: AI trả lời từng Q của checklist + liệt kê lỗi + viết nhận xét.
+     | - Band, trần, trừ điểm, overall (làm tròn xuống), tiêu chí ưu tiên: tính bằng code (ChecklistScorer).
+     | - Request thứ 5 (tổng hợp): lý do ưu tiên, kế hoạch cải thiện, 5 điểm sửa trước, bài sửa.
+     | - Checklist: resources/ai_examiner/checklist; bài mẫu đã chấm: resources/ai_examiner/dataset.
+     */
+    'llm' => [
+        // anthropic | openai
+        'provider' => env('AI_EXAMINER_LLM_PROVIDER', 'anthropic'),
+        'model' => env('AI_EXAMINER_LLM_MODEL', 'claude-sonnet-5-6'),
+        'api_key' => env('AI_EXAMINER_LLM_API_KEY'),
+        'base_url' => env('AI_EXAMINER_LLM_BASE_URL'), // để trống = endpoint mặc định của provider
+        // Model Claude hiện tại luôn bật adaptive thinking và trả lỗi 400 nếu gửi temperature → để null.
+        // Độ sâu suy nghĩ chỉnh bằng effort: low | medium | high | xhigh | max (để trống = mặc định của model).
+        'temperature' => env('AI_EXAMINER_LLM_TEMPERATURE'),
+        'effort' => env('AI_EXAMINER_LLM_EFFORT', 'medium'),
+        'anthropic_version' => env('AI_EXAMINER_ANTHROPIC_VERSION', '2023-06-01'),
+        // Gồm cả token suy nghĩ (thinking) → để dư
+        'max_output_tokens' => (int)env('AI_EXAMINER_LLM_MAX_OUTPUT_TOKENS', 32000),
+        'timeout' => 180,
+        'retries' => 2,
+
+        // Số bài mẫu đưa vào prompt cho mỗi tiêu chí
+        'examples' => (int)env('AI_EXAMINER_LLM_EXAMPLES', 2),
+
+        // Task 1: gửi ảnh biểu đồ của bài mẫu kèm theo (chỉ ở tiêu chí TA). Tắt để giảm token.
+        'example_charts' => true,
+
+        // Host được phép tải ảnh biểu đồ từ xa (ngoài host của APP_URL), vd CDN/S3
+        'chart_hosts' => array_filter(explode(',', (string)env('AI_EXAMINER_CHART_HOSTS', ''))),
+
+        'dataset_path' => resource_path('ai_examiner/dataset'),
+        // Grading Checklist của EDTIKA (Q từng tiêu chí, bảng trần, hướng dẫn mức lỗi + cách viết nhận xét)
+        'checklist_path' => resource_path('ai_examiner/checklist'),
+
+        // Kết quả chấm lưu trong cache (bản mẫu chưa có bảng DB)
+        'cache_store' => env('AI_EXAMINER_CACHE_STORE'),
+        'cache_ttl' => 60 * 60 * 24 * 30,
+
+        // Hàng đợi chạy job chấm. Cần worker: php artisan queue:work --queue=ai-examiner
+        'queue' => env('AI_EXAMINER_QUEUE', 'ai-examiner'),
+    ],
 
     // Endpoint AI service thật (chưa dùng ở bản mẫu)
     'service_url' => env('AI_EXAMINER_SERVICE_URL'),

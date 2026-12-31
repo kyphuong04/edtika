@@ -1,0 +1,170 @@
+[
+ {
+  "group": "A. Giọng văn và chủ ngữ",
+  "name": "Giọng",
+  "rule": "Tiếng Việt sư phạm, trung tính; mô tả điều xảy ra trong bài, không khen hay chê cảm tính, không ẩn dụ.",
+  "good": "Body 2 chỉ dừng ở ý chính, thiếu giải thích và ví dụ nên chưa chứng minh được ý chính của bài.",
+  "avoid": "“Body 2 viết rất yếu”, “bài như một danh sách”"
+ },
+ {
+  "group": "A. Giọng văn và chủ ngữ",
+  "name": "Chủ ngữ",
+  "rule": "Dùng “Bài” hoặc tên đoạn (Introduction, Body 1, Body 2, Conclusion) làm chủ ngữ. Chỉ dùng “Em” khi nói về việc học sinh làm hoặc ý định của học sinh (thường trong KL và phần giải thích lỗi).",
+  "good": "Em trả lời đúng hướng câu hỏi và giữ lập trường xuyên suốt bài. / diễn đạt ngược với ý em",
+  "avoid": "“Em viết sai nhiều”, “Em nên…”"
+ },
+ {
+  "group": "A. Giọng văn và chủ ngữ",
+  "name": "Độ dài câu",
+  "rule": "Mỗi câu một ý, khoảng 30 từ trở xuống; nhiều ý trong một dòng thì ngăn bằng dấu chấm phẩy.",
+  "good": "HC: Mở bài và kết bài đưa ra hai lập trường khác nhau; ý ở Body 2 chỉ được nêu; không có ví dụ.",
+  "avoid": "Câu dài nhiều mệnh đề lồng nhau"
+ },
+ {
+  "group": "A. Giọng văn và chủ ngữ",
+  "name": "Thì và ngữ khí",
+  "rule": "Thì hiện tại, câu khẳng định. Không câu hỏi, không câu cảm thán, không viết tắt, không emoji.",
+  "good": "Bài có 4 đoạn, mỗi đoạn một chủ đề.",
+  "avoid": "“Bài có ổn không nhỉ?”, “Tuyệt!”"
+ },
+ {
+  "group": "B. Từ chỉ mức độ",
+  "name": "Nói về thiếu sót",
+  "rule": "Dùng “chưa”, “còn”, “thiếu” thay cho “sai”, “kém”, “yếu”. Chỉ dùng “sai” khi sai thật về nghĩa hoặc chính tả.",
+  "good": "Câu chủ đề chưa nêu rõ ý chính; từ khóa chính còn lặp lại nhiều.",
+  "avoid": "“viết sai”, “kém”, “yếu”, “tệ”"
+ },
+ {
+  "group": "B. Từ chỉ mức độ",
+  "name": "Nói về điểm tốt",
+  "rule": "Dùng “đúng”, “đủ”, “rõ”, “hợp lý”, “nhất quán”, “tự nhiên”, kèm bằng chứng cụ thể.",
+  "good": "Lập trường rõ và nhất quán từ Introduction đến Conclusion.",
+  "avoid": "“tốt lắm”, “xuất sắc”, “ấn tượng”"
+ },
+ {
+  "group": "B. Từ chỉ mức độ",
+  "name": "Nói về số lượng",
+  "rule": "Có số đếm được thì dùng số; không thì dùng “một số”, “nhiều”, “hầu hết”, “chủ yếu”, “một chỗ”, “ở cả hai body”.",
+  "good": "9/11 câu mở bằng từ nối; Một số cặp động từ + danh từ chưa tự nhiên.",
+  "avoid": "“rất nhiều”, “quá nhiều”, “cực kỳ”"
+ },
+ {
+  "group": "B. Từ chỉ mức độ",
+  "name": "Mức Proficient",
+  "rule": "Khẳng định dùng đúng, nhất quán; không có hoặc gần như không có hạn chế.",
+  "good": "Bài không có lỗi chính tả hay dạng từ đáng kể, và cách viết nhất quán trong toàn bài.",
+  "avoid": null
+ },
+ {
+  "group": "B. Từ chỉ mức độ",
+  "name": "Mức Competent",
+  "rule": "“nhìn chung”, “hầu hết”, “ở hầu hết các câu” rồi nêu một vài chỗ chưa đạt.",
+  "good": "Đại từ và từ thay thế dùng đúng ở hầu hết các câu. Một số chỗ cụm từ thay thế chưa khớp với đối tượng vừa nhắc.",
+  "avoid": null
+ },
+ {
+  "group": "B. Từ chỉ mức độ",
+  "name": "Mức Average",
+  "rule": "“chủ yếu”, “còn hạn chế”, “chưa đều”: phần đạt và phần chưa đạt có độ nặng gần nhau.",
+  "good": "Từ nối chủ yếu dùng đúng nghĩa nhưng số lượng và chủng loại còn hạn chế.",
+  "avoid": null
+ },
+ {
+  "group": "B. Từ chỉ mức độ",
+  "name": "Mức Developing",
+  "rule": "“chưa”, “thiếu”, “lặp lại nhiều”, “người đọc phải đọc lại”: nêu rõ vấn đề chính và hệ quả.",
+  "good": "Có 6 chỗ lặp nguyên danh từ ở các câu liền kề.",
+  "avoid": null
+ },
+ {
+  "group": "C. Mẫu câu theo từng dòng",
+  "name": "KL",
+  "rule": "Một câu: [Bài/Em] + điều làm được + “nhưng” + hạn chế chính.",
+  "good": "Vốn từ đủ theo chủ đề; một số từ và cụm từ chưa khớp nghĩa trong ngữ cảnh.",
+  "avoid": "Nêu nhiều hạn chế trong một câu KL"
+ },
+ {
+  "group": "C. Mẫu câu theo từng dòng",
+  "name": "ĐM",
+  "rule": "“Dùng đúng / Có / Đủ” + 2–4 cụm trích nguyên văn hoặc việc làm được ở đoạn nào.",
+  "good": "Dùng đúng widespread damage, evacuate, raise awareness, authentic; chính tả và dạng từ chính xác.",
+  "avoid": "Khen chung chung không có bằng chứng"
+ },
+ {
+  "group": "C. Mẫu câu theo từng dòng",
+  "name": "HC",
+  "rule": "[Vị trí hoặc cụm trích] + “chưa” + hành động + hệ quả (nếu có).",
+  "good": "Câu mở của hai body chưa nêu ý chính và lặp khung.",
+  "avoid": "Liệt kê quá 2 hạn chế"
+ },
+ {
+  "group": "C. Mẫu câu theo từng dòng",
+  "name": "CT",
+  "rule": "Câu mệnh lệnh, không có chủ ngữ; nêu thứ tự làm (“trước … rồi …”); có A → B khi có thể.",
+  "good": "Thay các từ sai nghĩa trước (priorities → property), rồi chuẩn bị 2–3 cách gọi thay thế cho từ khóa chính.",
+  "avoid": "“Em nên…”, “Em cần phải…”, giao bài tập"
+ },
+ {
+  "group": "C. Mẫu câu theo từng dòng",
+  "name": "Tiêu chí nhỏ",
+  "rule": "Câu 1 nói điều đạt được; câu sau nói điều chưa đạt, nối bằng “nhưng” hoặc tách câu. Mỗi dòng bắt đầu bằng “MÃ:”.",
+  "good": "GRA2: Bài có đủ câu đơn, câu ghép và câu phức, độ dài câu thay đổi. Cách mở câu và khung câu giữa hai body còn giống nhau.",
+  "avoid": "Viết đề xuất sửa vào ô nhận xét"
+ },
+ {
+  "group": "D. Giải thích lỗi (cột loi)",
+  "name": "Trình tự câu",
+  "rule": "Cụm sai + vì sao sai (nghĩa hoặc cách kết hợp) + hệ quả với người đọc + cách sửa.",
+  "good": "“priorities” nghĩa là những điều được ưu tiên, không phù hợp với danh sách những thứ chịu thiệt hại. Nếu ý là tài sản, thay bằng “property”.",
+  "avoid": null
+ },
+ {
+  "group": "D. Giải thích lỗi (cột loi)",
+  "name": "Câu cuối",
+  "rule": "Kết bằng câu mệnh lệnh ngắn nêu cách sửa hoặc quy tắc, không chép lại cụm sửa.",
+  "good": "Kết thúc mỗi câu bằng dấu chấm. / Dùng real data hoặc reliable evidence.",
+  "avoid": "Lặp lại nguyên cụm sửa đã có ở cột bên"
+ },
+ {
+  "group": "D. Giải thích lỗi (cột loi)",
+  "name": "Lỗi Moderate",
+  "rule": "Nêu hệ quả: “người đọc phải đọc lại”, “phải tự bổ sung”, “phải đoán”, “lệch nghĩa”, “đảo nghĩa”.",
+  "good": "Người đọc phải đọc lại; câu có nghĩa ngược với ý của em.",
+  "avoid": null
+ },
+ {
+  "group": "D. Giải thích lỗi (cột loi)",
+  "name": "Lỗi Minor",
+  "rule": "Nêu rõ mức nhẹ: “nghĩa vẫn rõ”, “người đọc vẫn hiểu”.",
+  "good": "Sai cấu trúc sau “foster”; nghĩa vẫn rõ.",
+  "avoid": null
+ },
+ {
+  "group": "E. Thuật ngữ và ký hiệu",
+  "name": "Tên các phần",
+  "rule": "Dùng Introduction, Body 1, Body 2, Conclusion (viết hoa, giữ tiếng Anh); khi cần thêm “(đoạn 2)”. Không trộn với “mở bài / thân bài / kết bài” trong cùng một bài.",
+  "good": "Body 2 thiếu từ chuyển ý so với Body 1.",
+  "avoid": "Lúc “Body 2”, lúc “thân bài 2”"
+ },
+ {
+  "group": "E. Thuật ngữ và ký hiệu",
+  "name": "Thuật ngữ",
+  "rule": "Thuật ngữ ngữ pháp và bố cục bằng tiếng Việt: mệnh đề quan hệ, câu phức, mạo từ, chia động từ, từ nối, cụm từ thay thế. Từ và cụm tiếng Anh trong bài thì trích nguyên văn.",
+  "good": "Thêm mạo từ trước warning.",
+  "avoid": null
+ },
+ {
+  "group": "E. Thuật ngữ và ký hiệu",
+  "name": "Thuật ngữ nội bộ",
+  "rule": "Không viết “Lỗi 1”, “Q”, tên guideline hoặc mã checklist trong ô nhận xét. Mã chỉ xuất hiện đầu dòng tiêu chí nhỏ và ở cột loi.",
+  "good": "“…(“students have a greater influence…”)”",
+  "avoid": "“(GRA1 – Lỗi 2)”"
+ },
+ {
+  "group": "E. Thuật ngữ và ký hiệu",
+  "name": "Ký hiệu",
+  "rule": "“ ” cho trích dẫn; → cho chuỗi ý hoặc cụm sửa; “;” ngăn các ý trong một dòng; (đoạn k) cho vị trí; số liệu dạng 8/11 câu (73%).",
+  "good": "chuỗi thiệt hại → cảnh báo → phòng tránh",
+  "avoid": null
+ }
+]
