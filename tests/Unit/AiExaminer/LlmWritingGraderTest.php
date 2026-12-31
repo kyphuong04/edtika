@@ -33,12 +33,18 @@ class LlmWritingGraderTest extends TestCase
     /**
      * Giả lập Anthropic. $options: Q code => option. Mọi Q khác trả 0 ("không câu nào đúng" → 8+).
      */
-    private function fakeAnthropic(array $options = [], bool $summaryFails = false): void
+    private function fakeAnthropic(array $options = [], bool $summaryFails = false, array $failGroups = []): void
     {
-        Http::fake(function (Request $request) use ($options, $summaryFails) {
+        Http::fake(function (Request $request) use ($options, $summaryFails, $failGroups) {
             $data = $request->data();
             $this->requests[] = $data;
             $schema = $data['output_config']['format']['schema'];
+            $text = collect($data['messages'][0]['content'] ?? [])->where('type', 'text')->pluck('text')->implode('');
+            foreach ($failGroups as $g) {
+                if (str_contains($text, 'TIÊU CHÍ ĐANG CHẤM: ' . $g)) {
+                    return Http::response(['type' => 'error', 'error' => ['message' => 'bad request']], 400);
+                }
+            }
 
             if (array_keys($schema['properties']) === ['sample_band8']) {
                 return $this->apiJson(['sample_band8' => "A band eight essay.\n\nWith two paragraphs."]);
@@ -161,7 +167,8 @@ class LlmWritingGraderTest extends TestCase
         // TR3-Q1 câu 2 → 5; CC2-Q1 câu 4 → 7; LR1-Q1 câu 5 → 7; GRA1-Q1 câu 3 → 6
         $this->fakeAnthropic(['TR0-Q1' => 1, 'TR3-Q1' => 2, 'CC2-Q1' => 4, 'LR1-Q1' => 5, 'GRA1-Q1' => 3]);
         // Kiểm tra cả việc trộn model: dùng profile balanced cho test này (mặc định hệ thống là economy)
-        config(['queue.default' => 'database', 'ai_examiner.llm.profile' => 'balanced']);
+        // Kiểu cũ (mỗi tiêu chí 1 job) — chế độ song song mặc định có test riêng bên dưới
+        config(['queue.default' => 'database', 'ai_examiner.llm.profile' => 'balanced', 'ai_examiner.llm.dispatch' => 'jobs']);
         Queue::fake();
 
         $grader = app(LlmWritingGrader::class);
@@ -349,5 +356,58 @@ class LlmWritingGraderTest extends TestCase
         $status = app(LlmWritingGrader::class)->status($submission);
         $this->assertSame('failed', $status['status']);
         $this->assertSame('failed', $status['criteria'][0]['status']);
+    }
+
+    public function test_parallel_mode_grades_all_criteria_in_one_job(): void
+    {
+        $this->fakeAnthropic(['TR0-Q1' => 1, 'TR3-Q1' => 2, 'CC2-Q1' => 4, 'LR1-Q1' => 5, 'GRA1-Q1' => 3]);
+        config(['queue.default' => 'database', 'ai_examiner.llm.profile' => 'balanced']);
+        Queue::fake();
+
+        $grader = app(LlmWritingGrader::class);
+        $submission = $grader->submit($this->submission('aiw_par'));
+        Queue::assertPushed(\App\Jobs\AiExaminer\GradeWritingAll::class, 1);
+        Queue::assertNotPushed(GradeWritingCriterion::class);
+
+        (new \App\Jobs\AiExaminer\GradeWritingAll($submission))->handle(
+            app(CriterionGrader::class),
+            app(\App\Services\AiExaminer\Llm\ResultAssembler::class),
+            app(\App\Services\AiExaminer\Llm\SummaryGrader::class)
+        );
+
+        // 4 request tiêu chí (gửi song song) + 1 tổng hợp, không job phụ nào được đẩy thêm
+        $this->assertCount(5, $this->requests);
+        Queue::assertNotPushed(GradeWritingSummary::class);
+        $status = $grader->status($submission);
+        $this->assertSame('done', $status['status']);
+
+        $result = $grader->result($submission);
+        $bands = array_column($result['criteria'], 'band', 'key');
+        $this->assertSame(['gra' => 6.0, 'lr' => 7.0, 'cc' => 6.0, 'tr' => 4.0], $bands);
+        $this->assertSame(5.5, $result['overall_band']);
+        $this->assertSame('claude-sonnet-5-6 · medium', $result['meta']['models']['tr']);
+    }
+
+    public function test_parallel_mode_marks_failed_criterion(): void
+    {
+        // GRA trả lỗi 400 (không thử lại) → chỉ GRA báo lỗi, 3 tiêu chí kia vẫn lưu, không chạy tổng hợp
+        $this->fakeAnthropic(['TR0-Q1' => 1], false, ['GRA']);
+        config(['queue.default' => 'database']);
+        Queue::fake();
+
+        $grader = app(LlmWritingGrader::class);
+        $submission = $grader->submit($this->submission('aiw_fail'));
+        (new \App\Jobs\AiExaminer\GradeWritingAll($submission))->handle(
+            app(CriterionGrader::class),
+            app(\App\Services\AiExaminer\Llm\ResultAssembler::class),
+            app(\App\Services\AiExaminer\Llm\SummaryGrader::class)
+        );
+
+        $status = $grader->status($submission);
+        $this->assertSame('failed', $status['status']);
+        $states = array_column($status['criteria'], 'status', 'key');
+        $this->assertSame('failed', $states['gra']);
+        $this->assertSame('done', $states['tr']);
+        $this->assertSame('processing', $states['summary']);
     }
 }

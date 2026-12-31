@@ -33,8 +33,9 @@ class CriterionGrader
     /**
      * @param array $submission ['task','prompt','essay','chart_url'?, 'chart_path'?, 'task_type'?]
      * @param array $exclude    essay_id loại khỏi bài mẫu (đánh giá leave-one-out)
+     * @return array{call: array, ctx: array} request đã dựng (chưa gửi) + ngữ cảnh để chuẩn hoá
      */
-    public function grade(array $submission, string $key, array $exclude = []): array
+    public function prepare(array $submission, string $key, array $exclude = []): array
     {
         $task = (int)$submission['task'];
         $group = Checklist::group($key, $task);
@@ -76,12 +77,56 @@ class CriterionGrader
         $parts[] = ['type' => 'text', 'text' => $this->prompts->submissionText($submission, $group, $task, $stats, $taskType)];
 
         $settings = LlmSettings::for($key);
-        $response = $this->client->json($this->prompts->system(), $parts, $this->prompts->schema($task, $group), 'submit_grading', $settings);
 
-        return $this->normalize($response, $key, $task, $group, $original, $settings) + [
-            'examples' => array_column($examples, 'essay_id'),
-            'stats' => $stats,
+        return [
+            'call' => [$this->prompts->system(), $parts, $this->prompts->schema($task, $group), 'submit_grading', $settings],
+            'ctx' => compact('key', 'task', 'group', 'original', 'settings', 'examples', 'stats'),
         ];
+    }
+
+    /** Chuẩn hoá response của LLM thành kết quả 1 tiêu chí. */
+    public function finish(array $ctx, array $response): array
+    {
+        return $this->normalize($response, $ctx['key'], $ctx['task'], $ctx['group'], $ctx['original'], $ctx['settings']) + [
+            'examples' => array_column($ctx['examples'], 'essay_id'),
+            'stats' => $ctx['stats'],
+        ];
+    }
+
+    /** Chấm 1 tiêu chí (1 request). */
+    public function grade(array $submission, string $key, array $exclude = []): array
+    {
+        $prepared = $this->prepare($submission, $key, $exclude);
+
+        return $this->finish($prepared['ctx'], $this->client->json(...$prepared['call']));
+    }
+
+    /**
+     * Chấm nhiều tiêu chí, gửi các request song song.
+     *
+     * @return array<string, array|\Throwable> key => kết quả, hoặc exception của tiêu chí đó
+     */
+    public function gradeMany(array $submission, array $keys, array $exclude = []): array
+    {
+        $prepared = $calls = $results = [];
+        foreach ($keys as $key) {
+            try {
+                $prepared[$key] = $this->prepare($submission, $key, $exclude);
+                $calls[$key] = $prepared[$key]['call'];
+            } catch (\Throwable $e) {
+                $results[$key] = $e;
+            }
+        }
+
+        foreach ($calls ? $this->client->jsonMany($calls) : [] as $key => $response) {
+            try {
+                $results[$key] = $response instanceof \Throwable ? $response : $this->finish($prepared[$key]['ctx'], $response);
+            } catch (\Throwable $e) {
+                $results[$key] = $e;
+            }
+        }
+
+        return $results;
     }
 
     private function normalize(array $response, string $key, int $task, string $group, string $essay, array $settings = []): array

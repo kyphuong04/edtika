@@ -2,6 +2,7 @@
 
 namespace App\Services\AiExaminer;
 
+use App\Jobs\AiExaminer\GradeWritingAll;
 use App\Jobs\AiExaminer\GradeWritingCriterion;
 use App\Jobs\AiExaminer\GradeWritingSummary;
 use App\Services\AiExaminer\Llm\ResultAssembler;
@@ -58,8 +59,14 @@ class LlmWritingGrader implements WritingGraderInterface
         // Chỉ gửi sang job các trường cần thiết
         $payload = array_intersect_key($submission, array_flip(['id', 'task', 'prompt', 'essay', 'chart_url', 'task_type']));
 
-        foreach (array_keys(config('ai_examiner.writing.criteria.' . $submission['task'])) as $key) {
-            self::dispatchJob(new GradeWritingCriterion($payload, $key));
+        if (config('ai_examiner.llm.dispatch', 'parallel') === 'jobs') {
+            // Mỗi tiêu chí 1 job — chỉ nhanh khi có ≥4 worker chạy song song
+            foreach (array_keys(config('ai_examiner.writing.criteria.' . $submission['task'])) as $key) {
+                self::dispatchJob(new GradeWritingCriterion($payload, $key));
+            }
+        } else {
+            // Mặc định: 1 job gửi 4 tiêu chí song song rồi tổng hợp luôn — nhanh cả khi chỉ có 1 worker
+            self::dispatchJob(new GradeWritingAll($payload));
         }
 
         return $submission;
@@ -68,13 +75,22 @@ class LlmWritingGrader implements WritingGraderInterface
     /**
      * Gọi sau khi 1 tiêu chí chấm xong: nếu đã đủ 4 tiêu chí thì dispatch bước tổng hợp (đúng 1 lần).
      */
-    public static function afterCriterion(array $payload): void
+    public static function allCriteriaDone(array $payload): bool
     {
         foreach (array_keys(config('ai_examiner.writing.criteria.' . $payload['task'])) as $key) {
             $stored = self::cache()->get(self::stepKey($payload['id'], $key));
             if (!is_array($stored) || isset($stored['error'])) {
-                return;
+                return false;
             }
+        }
+
+        return true;
+    }
+
+    public static function afterCriterion(array $payload): void
+    {
+        if (!self::allCriteriaDone($payload)) {
+            return;
         }
         if (self::cache()->add(self::stepKey($payload['id'], 'summary_dispatched'), true, 3600)) {
             if (config('queue.default') === 'sync') {

@@ -88,7 +88,9 @@
                         </div>
 
                         <div class="aie-setup__demo">
-                            <span class="aie-mock-note">Bản mẫu: kết quả chấm là dữ liệu giả</span>
+                            @if(config('ai_examiner.driver') !== 'llm')
+                                <span class="aie-mock-note">Bản mẫu: kết quả chấm là dữ liệu giả</span>
+                            @endif
                             <button type="button" class="aie-link-btn" id="aieFillDemo">Điền đề + bài demo</button>
                         </div>
                     </section>

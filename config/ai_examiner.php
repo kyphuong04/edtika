@@ -110,6 +110,10 @@ return [
 
         // Hàng đợi chạy job chấm. Cần worker: php artisan queue:work --queue=ai-examiner
         'queue' => env('AI_EXAMINER_QUEUE', 'ai-examiner'),
+
+        // parallel (mặc định): 1 job gửi 4 tiêu chí song song rồi tổng hợp — nhanh kể cả với 1 worker / cron.
+        // jobs: mỗi tiêu chí 1 job (kiểu cũ) — chỉ nên dùng khi có ≥4 worker supervisor.
+        'dispatch' => env('AI_EXAMINER_LLM_DISPATCH', 'parallel'),
     ],
 
     // Endpoint AI service thật (chưa dùng ở bản mẫu)

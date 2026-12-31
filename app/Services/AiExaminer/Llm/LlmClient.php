@@ -3,8 +3,11 @@
 namespace App\Services\AiExaminer\Llm;
 
 use Illuminate\Http\Client\PendingRequest;
+use Illuminate\Http\Client\Pool;
+use Illuminate\Http\Client\Response;
 use Illuminate\Support\Facades\Http;
 use RuntimeException;
+use Throwable;
 
 /**
  * Gọi LLM và bắt buộc trả về JSON đúng schema.
@@ -31,6 +34,57 @@ class LlmClient
      */
     public function json(string $system, array $parts, array $schema, string $schemaName = 'submit_grading', array $options = []): array
     {
+        $prepared = $this->prepare($system, $parts, $schema, $schemaName, $options);
+        $response = $this->http()->withHeaders($prepared['headers'])->post($prepared['url'], $prepared['body']);
+
+        return $this->parse($prepared, $response);
+    }
+
+    /**
+     * Gửi nhiều request CÙNG LÚC (Http::pool) — dùng để chấm 4 tiêu chí song song trong 1 job,
+     * không phụ thuộc số worker. Request nào lỗi mạng / 429 / 5xx thì gửi lại tuần tự qua json() (có retry).
+     *
+     * @param array<string, array{0:string,1:array,2:array,3?:string,4?:array}> $calls key => [system, parts, schema, schemaName, options]
+     * @return array<string, array|\Throwable> key => kết quả như json(), hoặc exception nếu vẫn lỗi
+     */
+    public function jsonMany(array $calls): array
+    {
+        $prepared = [];
+        foreach ($calls as $key => $c) {
+            $prepared[$key] = $this->prepare($c[0], $c[1], $c[2], $c[3] ?? 'submit_grading', $c[4] ?? []);
+        }
+
+        $timeout = (int)($this->config['timeout'] ?? 180);
+        $responses = Http::pool(function (Pool $pool) use ($prepared, $timeout) {
+            $out = [];
+            foreach ($prepared as $key => $p) {
+                $out[] = $pool->as((string)$key)->timeout($timeout)->acceptJson()->withHeaders($p['headers'])->post($p['url'], $p['body']);
+            }
+
+            return $out;
+        });
+
+        $results = [];
+        foreach ($prepared as $key => $p) {
+            $response = $responses[(string)$key] ?? null;
+            $retryable = !$response instanceof Response
+                || $response->status() === 429
+                || $response->status() >= 500;
+            try {
+                $results[$key] = $retryable
+                    ? $this->json($calls[$key][0], $calls[$key][1], $calls[$key][2], $calls[$key][3] ?? 'submit_grading', $calls[$key][4] ?? [])
+                    : $this->parse($p, $response);
+            } catch (Throwable $e) {
+                $results[$key] = $e;
+            }
+        }
+
+        return $results;
+    }
+
+    /** Dựng URL, header, body cho 1 request (chưa gửi). */
+    public function prepare(string $system, array $parts, array $schema, string $schemaName = 'submit_grading', array $options = []): array
+    {
         if (empty($this->config['api_key'])) {
             throw new RuntimeException('Thiếu AI_EXAMINER_LLM_API_KEY.');
         }
@@ -38,12 +92,19 @@ class LlmClient
         $model = $options['model'] ?? $this->config['model'];
         $effort = array_key_exists('effort', $options) ? $options['effort'] : ($this->config['effort'] ?? null);
 
-        $result = match ($this->config['provider']) {
-            'openai' => $this->openai($system, $parts, $schema, $schemaName, $model),
-            default => $this->anthropic($system, $parts, $schema, $model, $effort),
-        };
+        return ($this->config['provider'] ?? 'anthropic') === 'openai'
+            ? $this->openaiRequest($system, $parts, $schema, $schemaName, $model)
+            : $this->anthropicRequest($system, $parts, $schema, $model, $effort);
+    }
 
-        return $result + ['requested_model' => $model];
+    /** Đọc response thành ['data','usage','model','requested_model'] hoặc ném lỗi. */
+    public function parse(array $prepared, Response $response): array
+    {
+        $result = $prepared['provider'] === 'openai'
+            ? $this->openaiParse($response, $prepared['model'])
+            : $this->anthropicParse($response, $prepared['model']);
+
+        return $result + ['requested_model' => $prepared['model']];
     }
 
     private function http(): PendingRequest
@@ -58,7 +119,7 @@ class LlmClient
             ->acceptJson();
     }
 
-    private function anthropic(string $system, array $parts, array $schema, string $model, ?string $effort): array
+    private function anthropicRequest(string $system, array $parts, array $schema, string $model, ?string $effort): array
     {
         $content = array_map(function ($p) {
             return $p['type'] === 'image'
@@ -85,13 +146,20 @@ class LlmClient
             $body['temperature'] = (float)$this->config['temperature'];
         }
 
-        $response = $this->http()
-            ->withHeaders([
+        return [
+            'provider' => 'anthropic',
+            'model' => $model,
+            'url' => rtrim($this->config['base_url'] ?: 'https://api.anthropic.com', '/') . '/v1/messages',
+            'headers' => [
                 'x-api-key' => $this->config['api_key'],
                 'anthropic-version' => $this->config['anthropic_version'] ?? '2023-06-01',
-            ])
-            ->post(rtrim($this->config['base_url'] ?: 'https://api.anthropic.com', '/') . '/v1/messages', $body);
+            ],
+            'body' => $body,
+        ];
+    }
 
+    private function anthropicParse(Response $response, string $model): array
+    {
         if ($response->failed()) {
             throw new RuntimeException('Anthropic API ' . $response->status() . ': ' . mb_substr($response->body(), 0, 500));
         }
@@ -124,7 +192,7 @@ class LlmClient
         return ['data' => $data, 'usage' => $body['usage'] ?? [], 'model' => $body['model'] ?? $model];
     }
 
-    private function openai(string $system, array $parts, array $schema, string $name, string $model): array
+    private function openaiRequest(string $system, array $parts, array $schema, string $name, string $model): array
     {
         $content = array_map(function ($p) {
             return $p['type'] === 'image'
@@ -145,10 +213,17 @@ class LlmClient
             $body['temperature'] = (float)$this->config['temperature'];
         }
 
-        $response = $this->http()
-            ->withToken($this->config['api_key'])
-            ->post(rtrim($this->config['base_url'] ?: 'https://api.openai.com', '/') . '/v1/chat/completions', $body);
+        return [
+            'provider' => 'openai',
+            'model' => $model,
+            'url' => rtrim($this->config['base_url'] ?: 'https://api.openai.com', '/') . '/v1/chat/completions',
+            'headers' => ['Authorization' => 'Bearer ' . $this->config['api_key']],
+            'body' => $body,
+        ];
+    }
 
+    private function openaiParse(Response $response, string $model): array
+    {
         if ($response->failed()) {
             throw new RuntimeException('OpenAI API ' . $response->status() . ': ' . mb_substr($response->body(), 0, 500));
         }

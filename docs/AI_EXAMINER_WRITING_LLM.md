@@ -171,3 +171,21 @@ php artisan test tests/Unit/AiExaminer
 
 - `ChecklistScorerTest`: cách tính điểm (dùng kết quả Q của bài AIW_T2_03 trong tab Q), trần, trừ số từ, chênh TR/CC, làm tròn xuống, nâng mức lỗi lặp, tiêu chí ưu tiên, Task 1.
 - `LlmWritingGraderTest`: luồng đầy đủ với API giả lập (`Http::fake`), không tốn token.
+
+
+## Tốc độ chấm (chế độ song song)
+
+Mặc định `AI_EXAMINER_LLM_DISPATCH=parallel`: mỗi bài là **1 job** `GradeWritingAll`, gửi 4 tiêu chí **cùng lúc** (`Http::pool`), xong thì chạy luôn bước tổng hợp trong job đó.
+Thời gian ≈ tiêu chí chậm nhất + bước tổng hợp, không phụ thuộc số worker — hợp với hosting chỉ chạy được cron.
+
+- Request lỗi mạng / 429 / 5xx trong pool được gửi lại tuần tự (có retry); lỗi 4xx đánh dấu riêng tiêu chí đó là failed.
+- `AI_EXAMINER_LLM_DISPATCH=jobs`: kiểu cũ, mỗi tiêu chí 1 job — chỉ dùng khi có ≥4 worker supervisor.
+
+Worker trên hosting cPanel (cron mỗi phút): dùng `--max-time` để worker sống gần trọn phút và nhặt job trong vài giây,
+thay vì `--stop-when-empty` (job phải chờ tới lần cron sau, mất tới 60 giây):
+
+```
+* * * * * cd /path/to/edtika && php artisan queue:work --queue=ai-examiner --max-time=55 --sleep=2 --timeout=600 --tries=1 >> storage/logs/ai-worker.log 2>&1
+```
+
+Muốn nhanh hơn nữa (đổi lại độ kỹ khi trả lời checklist): `AI_EXAMINER_LLM_EFFORT_TR=low` … (`_TA`, `_CC`, `_LR`, `_GRA`).
